@@ -11421,5 +11421,2645 @@
         "sha256": "2ef0fcb39512d2d1aee0cbe41240e4bbc1f5a1a1ab03f59f2dc43f895001c45d"
       }
     ]
+  },
+  "kots": {
+    "folder": "Flame Zapper Kotsujin MD (Mega Drive)",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Opening Demo.vgz",
+        "gd3": [
+          "Opening Demo",
+          "Opening Demo",
+          "Flame Zapper Kotsujin MD",
+          "Flame Zapper 骨塵 MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "Nobuhisa Shinoda (I.C.KaZe), Allex, MADevil (MD port)",
+          "I.C.KaZe、Allex、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Opening. Sound Test No. 01. MD v1.1.0, XGM2 slot 0x00."
+        ],
+        "sha256": "9070d59cc1935de5c55a82c601e2aff37aba49cbb064905a5f5c31e98ee4776f"
+      },
+      {
+        "id": 2,
+        "filename": "02 Sky Is Well Supplied With (Stage 1).vgz",
+        "gd3": [
+          "Sky Is Well Supplied With",
+          "Sky Is Well Supplied With",
+          "Flame Zapper Kotsujin MD",
+          "Flame Zapper 骨塵 MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "Nobuhisa Shinoda (I.C.KaZe), Allex, MADevil (MD port)",
+          "I.C.KaZe、Allex、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 1. Sound Test No. 02. MD v1.1.0, XGM2 slot 0x01."
+        ],
+        "sha256": "d64c0fd60304c93b304f2caecd71e5ac59d2acd57dacc036d3e0860a478dbb57"
+      },
+      {
+        "id": 8,
+        "filename": "03 Gigantic Girdner (Boss).vgz",
+        "gd3": [
+          "Gigantic Girdner",
+          "Gigantic Girdner",
+          "Flame Zapper Kotsujin MD",
+          "Flame Zapper 骨塵 MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "Nobuhisa Shinoda (I.C.KaZe), Allex, MADevil (MD port)",
+          "I.C.KaZe、Allex、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Boss. Sound Test No. 08. MD v1.1.0, XGM2 slot 0x07."
+        ],
+        "sha256": "e32fc999f9c24d765d1d15e8513705a2d914e677d62eb59b4b823b5f04a8862c"
+      },
+      {
+        "id": 12,
+        "filename": "04 Stage Clear.vgz",
+        "gd3": [
+          "Stage Clear",
+          "Stage Clear",
+          "Flame Zapper Kotsujin MD",
+          "Flame Zapper 骨塵 MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "Nobuhisa Shinoda (I.C.KaZe), Allex, MADevil (MD port)",
+          "I.C.KaZe、Allex、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage Clear. Sound Test No. 12. MD v1.1.0, XGM2 slot 0x0B."
+        ],
+        "sha256": "1e4d054600881348abb5da7e99d3e06f7c748f700309c36437c34ffbc8850709"
+      },
+      {
+        "id": 3,
+        "filename": "05 Ray Future (Stage 2).vgz",
+        "gd3": [
+          "Ray Future",
+          "Ray Future",
+          "Flame Zapper Kotsujin MD",
+          "Flame Zapper 骨塵 MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "Nobuhisa Shinoda (I.C.KaZe), Allex, MADevil (MD port)",
+          "I.C.KaZe、Allex、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 2. Sound Test No. 03. MD v1.1.0, XGM2 slot 0x02."
+        ],
+        "sha256": "9ae7790be4f076d1018635e7e06419b80471ad655ec89cce0048720e60f1205f"
+      },
+      {
+        "id": 9,
+        "filename": "06 Try (Boss).vgz",
+        "gd3": [
+          "Try",
+          "Try",
+          "Flame Zapper Kotsujin MD",
+          "Flame Zapper 骨塵 MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "Nobuhisa Shinoda (I.C.KaZe), Allex, MADevil (MD port)",
+          "I.C.KaZe、Allex、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Boss. Sound Test No. 09. MD v1.1.0, XGM2 slot 0x08."
+        ],
+        "sha256": "6f27e57850d33d74a6b7d9303b5776a133c1c1a5250f6cd761fd24fe87dd304e"
+      },
+      {
+        "id": 4,
+        "filename": "07 Hijack (Stage 3).vgz",
+        "gd3": [
+          "Hijack",
+          "Hijack",
+          "Flame Zapper Kotsujin MD",
+          "Flame Zapper 骨塵 MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "Nobuhisa Shinoda (I.C.KaZe), Allex, MADevil (MD port)",
+          "I.C.KaZe、Allex、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 3. Sound Test No. 04. MD v1.1.0, XGM2 slot 0x03."
+        ],
+        "sha256": "4d6ed7741fb61ebe3d1ce8657f97a51c4280698c74d7c566ac469205bb6556b9"
+      },
+      {
+        "id": 5,
+        "filename": "08 Silent Corony (Stage 4).vgz",
+        "gd3": [
+          "Silent Corony",
+          "Silent Corony",
+          "Flame Zapper Kotsujin MD",
+          "Flame Zapper 骨塵 MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "Nobuhisa Shinoda (I.C.KaZe), Allex, MADevil (MD port)",
+          "I.C.KaZe、Allex、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 4. Sound Test No. 05. MD v1.1.0, XGM2 slot 0x04. Spelling as displayed in the MD Sound Test."
+        ],
+        "sha256": "143609d4372976983b8717a09dd7950a881580ec7a3e28ca15d1e07fa825b812"
+      },
+      {
+        "id": 6,
+        "filename": "09 Into The Last Battle (Stage 5).vgz",
+        "gd3": [
+          "Into The Last Battle",
+          "Into The Last Battle",
+          "Flame Zapper Kotsujin MD",
+          "Flame Zapper 骨塵 MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "Nobuhisa Shinoda (I.C.KaZe), Allex, MADevil (MD port)",
+          "I.C.KaZe、Allex、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 5. Sound Test No. 06. MD v1.1.0, XGM2 slot 0x05."
+        ],
+        "sha256": "9f21e723456b32526769dbe64259277b0683801d2b07e0563dd9d56126f59f7f"
+      },
+      {
+        "id": 14,
+        "filename": "10 E.N.K.A. (Boss).vgz",
+        "gd3": [
+          "E.N.K.A.",
+          "E.N.K.A.",
+          "Flame Zapper Kotsujin MD",
+          "Flame Zapper 骨塵 MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "Nobuhisa Shinoda (I.C.KaZe), Allex, MADevil (MD port)",
+          "I.C.KaZe、Allex、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Boss. Sound Test No. 14. MD v1.1.0, XGM2 slot 0x0D."
+        ],
+        "sha256": "f0cf916aa4907364cbf4af68ef95df0b6549b8fdf023585f50495e314f62cb26"
+      },
+      {
+        "id": 10,
+        "filename": "11 Ending.vgz",
+        "gd3": [
+          "Ending",
+          "Ending",
+          "Flame Zapper Kotsujin MD",
+          "Flame Zapper 骨塵 MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "Nobuhisa Shinoda (I.C.KaZe), Allex, MADevil (MD port)",
+          "I.C.KaZe、Allex、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Ending. Sound Test No. 10. MD v1.1.0, XGM2 slot 0x09."
+        ],
+        "sha256": "e905d2894ff1c915d78f395604fc365f61de8238638bb68deff88df8a3de16bf"
+      },
+      {
+        "id": 15,
+        "filename": "12 Top Of Attacker (Score Mode).vgz",
+        "gd3": [
+          "Top Of Attacker",
+          "Top Of Attacker",
+          "Flame Zapper Kotsujin MD",
+          "Flame Zapper 骨塵 MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "Nobuhisa Shinoda (I.C.KaZe), Allex, MADevil (MD port)",
+          "I.C.KaZe、Allex、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Score Mode. Sound Test No. 15. MD v1.1.0, XGM2 slot 0x0E."
+        ],
+        "sha256": "abd2fb697285cc12e88d8d47f5df1a31a368a780758a2c1a9c5fbf74acbc6b6d"
+      },
+      {
+        "id": 11,
+        "filename": "13 You Are The Best Shooter! (Name Entry).vgz",
+        "gd3": [
+          "You Are The Best Shooter!",
+          "You Are The Best Shooter!",
+          "Flame Zapper Kotsujin MD",
+          "Flame Zapper 骨塵 MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "Nobuhisa Shinoda (I.C.KaZe), Allex, MADevil (MD port)",
+          "I.C.KaZe、Allex、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Name Entry. Sound Test No. 11. MD v1.1.0, XGM2 slot 0x0A."
+        ],
+        "sha256": "db8a5a73197a3697afd94428cf47fdc6e57d9cb9a55c58a5fb66e5e1cec916d7"
+      },
+      {
+        "id": 13,
+        "filename": "14 Glasses Of Love Eyes (Game Over).vgz",
+        "gd3": [
+          "Glasses Of Love Eyes",
+          "Glasses Of Love Eyes",
+          "Flame Zapper Kotsujin MD",
+          "Flame Zapper 骨塵 MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "Nobuhisa Shinoda (I.C.KaZe), Allex, MADevil (MD port)",
+          "I.C.KaZe、Allex、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Game Over. Sound Test No. 13. MD v1.1.0, XGM2 slot 0x0C."
+        ],
+        "sha256": "168fc66e360348cb6e45c4865f6de751ebbfd15d74d7161632bf5180a74a81fd"
+      }
+    ],
+    "extras": {
+      "Flame Zapper Kotsujin MD.m3u": "b2d5ee3643bdf3c1726a896b5b37ab43b27cb09898542c83cfc145916a588377",
+      "Flame Zapper Kotsujin MD.png": "2f62509f63d8db861002274591998fed6059cc788c0b22366b98c94b3f16e31d",
+      "Flame Zapper Kotsujin MD.txt": "5693dd6743e9223ff6d29c939a5bd4ce81efdc4fe724261ad489e20994ed2974"
+    }
+  },
+  "touhou4": {
+    "folder": "Touhou 4 - Lotus Land Story MD (Mega Drive)",
+    "tracks": [
+      {
+        "id": 23,
+        "filename": "01 ZUN Soft Logo (Startup).vgz",
+        "gd3": [
+          "ZUN Soft Logo",
+          "ZUN Soft ロゴ",
+          "Touhou 4 - Lotus Land Story MD",
+          "東方幻想郷 ～ Lotus Land Story MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Startup. Outside the Music Room. MD v1.2.1, XGM2 slot 0x16."
+        ],
+        "sha256": "84d2e07d81aeeeb8ae2355c0fd6ddcb27aab0670d3c37367e6d55dff38bd59e7"
+      },
+      {
+        "id": 18,
+        "filename": "02 Gensokyo ~ Lotus Land Story (Title).vgz",
+        "gd3": [
+          "Gensokyo ~ Lotus Land Story",
+          "幻想郷 ～ Lotus Land Story",
+          "Touhou 4 - Lotus Land Story MD",
+          "東方幻想郷 ～ Lotus Land Story MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Title. Music Room - Lotus Land Story No. 01. MD v1.2.1, XGM2 slot 0x11."
+        ],
+        "sha256": "212924df338fc623b1af8b9a74c262b65ab1ee7dde0c5cbdb5a41f7d476c3029"
+      },
+      {
+        "id": 1,
+        "filename": "03 Witching Dream (Stage 1, Reimu).vgz",
+        "gd3": [
+          "Witching Dream",
+          "Witching Dream",
+          "Touhou 4 - Lotus Land Story MD",
+          "東方幻想郷 ～ Lotus Land Story MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 1, Reimu. Music Room - Lotus Land Story No. 02. MD v1.2.1, XGM2 slot 0x00."
+        ],
+        "sha256": "e173544aea050b644866d05fc912bef46334cc1d0e4b49a4b1b8fee25c60f36d"
+      },
+      {
+        "id": 2,
+        "filename": "04 Selene's Light (Stage 1, Marisa).vgz",
+        "gd3": [
+          "Selene's Light",
+          "Selene's light",
+          "Touhou 4 - Lotus Land Story MD",
+          "東方幻想郷 ～ Lotus Land Story MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 1, Marisa. Music Room - Lotus Land Story No. 03. MD v1.2.1, XGM2 slot 0x01."
+        ],
+        "sha256": "c237fa3613005efdf58b62d7f52359b0a1eadbb75dcc3660f98363ec93c5256e"
+      },
+      {
+        "id": 3,
+        "filename": "05 Decoration Battle (Orange).vgz",
+        "gd3": [
+          "Decoration Battle",
+          "装飾戦 ～ Decoration Battle",
+          "Touhou 4 - Lotus Land Story MD",
+          "東方幻想郷 ～ Lotus Land Story MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Orange. Music Room - Lotus Land Story No. 04. MD v1.2.1, XGM2 slot 0x02."
+        ],
+        "sha256": "30376c290179c53d2639020440922e25b37c08a3c1b41205f53f59f1316929e0"
+      },
+      {
+        "id": 4,
+        "filename": "06 Break the Sabbath (Stage 2).vgz",
+        "gd3": [
+          "Break the Sabbath",
+          "Break the Sabbath",
+          "Touhou 4 - Lotus Land Story MD",
+          "東方幻想郷 ～ Lotus Land Story MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 2. Music Room - Lotus Land Story No. 05. MD v1.2.1, XGM2 slot 0x03."
+        ],
+        "sha256": "702d0e2855aa8016fa38e7e3f8e3d56103fe631176f85239961f67b84d581a57"
+      },
+      {
+        "id": 5,
+        "filename": "07 Scarlet Symphony ~ Scarlet Phoneme (Kurumi).vgz",
+        "gd3": [
+          "Scarlet Symphony ~ Scarlet Phoneme",
+          "紅響曲 ～ Scarlet Phoneme",
+          "Touhou 4 - Lotus Land Story MD",
+          "東方幻想郷 ～ Lotus Land Story MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Kurumi. Music Room - Lotus Land Story No. 06. MD v1.2.1, XGM2 slot 0x04."
+        ],
+        "sha256": "85a9530197c3bf3d64285b7282d234e27ddbe8e5ab9d3350d074698a98b036fd"
+      },
+      {
+        "id": 6,
+        "filename": "08 Bad Apple!! (Stage 3).vgz",
+        "gd3": [
+          "Bad Apple!!",
+          "Bad Apple!!",
+          "Touhou 4 - Lotus Land Story MD",
+          "東方幻想郷 ～ Lotus Land Story MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 3. Music Room - Lotus Land Story No. 07. MD v1.2.1, XGM2 slot 0x05."
+        ],
+        "sha256": "0e20c9d389ddb93c689ae6d679ff776ed2d40f322c78d2cf11ce5be5c47444b4"
+      },
+      {
+        "id": 7,
+        "filename": "09 Spirit Battle ~ Perdition Crisis (Elly).vgz",
+        "gd3": [
+          "Spirit Battle ~ Perdition Crisis",
+          "霊戦 ～ Perdition crisis",
+          "Touhou 4 - Lotus Land Story MD",
+          "東方幻想郷 ～ Lotus Land Story MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Elly. Music Room - Lotus Land Story No. 08. MD v1.2.1, XGM2 slot 0x06."
+        ],
+        "sha256": "da73ca353c8f8218b9cba87368d54e98744804926941960bec936c8c9af22613"
+      },
+      {
+        "id": 8,
+        "filename": "10 Alice Maestra (Stage 4).vgz",
+        "gd3": [
+          "Alice Maestra",
+          "アリスマエステラ",
+          "Touhou 4 - Lotus Land Story MD",
+          "東方幻想郷 ～ Lotus Land Story MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 4. Music Room - Lotus Land Story No. 09. MD v1.2.1, XGM2 slot 0x07."
+        ],
+        "sha256": "7ae7c14b89b70396a79c7c28f5fc46c4cf6afef0919cedef258e82b69aa6a8ee"
+      },
+      {
+        "id": 9,
+        "filename": "11 Maiden's Capriccio (Reimu).vgz",
+        "gd3": [
+          "Maiden's Capriccio",
+          "少女綺想曲 ～ Capriccio",
+          "Touhou 4 - Lotus Land Story MD",
+          "東方幻想郷 ～ Lotus Land Story MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Reimu. Music Room - Lotus Land Story No. 10. MD v1.2.1, XGM2 slot 0x08."
+        ],
+        "sha256": "6dc3a9b3cd004a3f110005d61aa4bdc62a5d7457c93c7b3949cc5e4289570e78"
+      },
+      {
+        "id": 10,
+        "filename": "12 Vessel of Stars ~ Casket of Star (Marisa).vgz",
+        "gd3": [
+          "Vessel of Stars ~ Casket of Star",
+          "星の器 ～ Casket of Star",
+          "Touhou 4 - Lotus Land Story MD",
+          "東方幻想郷 ～ Lotus Land Story MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Marisa. Music Room - Lotus Land Story No. 11. MD v1.2.1, XGM2 slot 0x09."
+        ],
+        "sha256": "e532e0944bcb429e1144b6b57fe872664297e74bea212affdad5db632b688edb"
+      },
+      {
+        "id": 11,
+        "filename": "13 Lotus Love (Stage 5).vgz",
+        "gd3": [
+          "Lotus Love",
+          "Lotus Love",
+          "Touhou 4 - Lotus Land Story MD",
+          "東方幻想郷 ～ Lotus Land Story MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 5. Music Room - Lotus Land Story No. 12. MD v1.2.1, XGM2 slot 0x0A."
+        ],
+        "sha256": "6df5c82887369fadf6b3d64303e7d7fe6d01e7d7eed8500c09b70b60808191b9"
+      },
+      {
+        "id": 12,
+        "filename": "14 Sleeping Terror (Yuuka, First Battle).vgz",
+        "gd3": [
+          "Sleeping Terror",
+          "眠れる恐怖 ～ Sleeping Terror",
+          "Touhou 4 - Lotus Land Story MD",
+          "東方幻想郷 ～ Lotus Land Story MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Yuuka, First Battle. Music Room - Lotus Land Story No. 13. MD v1.2.1, XGM2 slot 0x0B."
+        ],
+        "sha256": "6453350c208b130b8d186c85b011e50caef588b1583f71378428e7e40d9d952f"
+      },
+      {
+        "id": 13,
+        "filename": "15 Dream Land (Final Stage).vgz",
+        "gd3": [
+          "Dream Land",
+          "Dream Land",
+          "Touhou 4 - Lotus Land Story MD",
+          "東方幻想郷 ～ Lotus Land Story MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Final Stage. Music Room - Lotus Land Story No. 14. MD v1.2.1, XGM2 slot 0x0C."
+        ],
+        "sha256": "ba88ffccdf268805cf96e6c80a8c528faa52eca9c2f07031ba14760d14133c21"
+      },
+      {
+        "id": 14,
+        "filename": "16 Faint Dream ~ Inanimate Dream (Yuuka, Final Battle).vgz",
+        "gd3": [
+          "Faint Dream ~ Inanimate Dream",
+          "幽夢 ～ Inanimate Dream",
+          "Touhou 4 - Lotus Land Story MD",
+          "東方幻想郷 ～ Lotus Land Story MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Yuuka, Final Battle. Music Room - Lotus Land Story No. 15. MD v1.2.1, XGM2 slot 0x0D."
+        ],
+        "sha256": "afdc46fa542494a90a2d8594610cff50acb04f16b648a06200ff4378d615f3f0"
+      },
+      {
+        "id": 15,
+        "filename": "17 The Inevitably Forbidden Game (Extra Stage).vgz",
+        "gd3": [
+          "The Inevitably Forbidden Game",
+          "禁じざるをえない遊戯",
+          "Touhou 4 - Lotus Land Story MD",
+          "東方幻想郷 ～ Lotus Land Story MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Extra Stage. Music Room - Lotus Land Story No. 16. MD v1.2.1, XGM2 slot 0x0E."
+        ],
+        "sha256": "f986e118b8bc6ce918baf5adbb7c59645e0db67d36a15dd84bc6a1ffa75e6794"
+      },
+      {
+        "id": 16,
+        "filename": "18 Illusion of Maid ~ Icemilk Magic (Mugetsu).vgz",
+        "gd3": [
+          "Illusion of Maid ~ Icemilk Magic",
+          "メイド幻想 ～ Icemilk Magic",
+          "Touhou 4 - Lotus Land Story MD",
+          "東方幻想郷 ～ Lotus Land Story MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Mugetsu. Music Room - Lotus Land Story No. 17. MD v1.2.1, XGM2 slot 0x0F."
+        ],
+        "sha256": "c5781717519d5dd082b4dd850254e13e74d83485d4be1afed7a011a7d76e7c67"
+      },
+      {
+        "id": 17,
+        "filename": "19 Cute Devil ~ Innocence (Gengetsu).vgz",
+        "gd3": [
+          "Cute Devil ~ Innocence",
+          "かわいい悪魔 ～ Innocence",
+          "Touhou 4 - Lotus Land Story MD",
+          "東方幻想郷 ～ Lotus Land Story MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Gengetsu. Music Room - Lotus Land Story No. 18. MD v1.2.1, XGM2 slot 0x10."
+        ],
+        "sha256": "1da8636948d665444fe246878770b912b7fe3c92d10f3edfc38ab44178c0f9ba"
+      },
+      {
+        "id": 19,
+        "filename": "20 Days (Bad Ending).vgz",
+        "gd3": [
+          "Days",
+          "Days",
+          "Touhou 4 - Lotus Land Story MD",
+          "東方幻想郷 ～ Lotus Land Story MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Bad Ending. Music Room - Lotus Land Story No. 19. MD v1.2.1, XGM2 slot 0x12."
+        ],
+        "sha256": "f827aa9fa758e02b71f518cb7c8674f8b91cf42a576c2a0da96c21faaf2951c2"
+      },
+      {
+        "id": 20,
+        "filename": "21 Peaceful (Good Ending).vgz",
+        "gd3": [
+          "Peaceful",
+          "Peaceful",
+          "Touhou 4 - Lotus Land Story MD",
+          "東方幻想郷 ～ Lotus Land Story MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Good Ending. Music Room - Lotus Land Story No. 20. MD v1.2.1, XGM2 slot 0x13."
+        ],
+        "sha256": "d0531c665f0c7eb251c326abce02c153ee83221c5a78e920c355f887ea756aa2"
+      },
+      {
+        "id": 21,
+        "filename": "22 Arcadian Dream (Staff Roll).vgz",
+        "gd3": [
+          "Arcadian Dream",
+          "Arcadian Dream",
+          "Touhou 4 - Lotus Land Story MD",
+          "東方幻想郷 ～ Lotus Land Story MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Staff Roll. Music Room - Lotus Land Story No. 21. MD v1.2.1, XGM2 slot 0x14."
+        ],
+        "sha256": "858cd4af80085330ed0efc4cd85672c0a46e04d9d0ae2f73fc81d8575d86ba60"
+      },
+      {
+        "id": 22,
+        "filename": "23 Those Who Live in Illusions (Name Entry).vgz",
+        "gd3": [
+          "Those Who Live in Illusions",
+          "幻想の住人",
+          "Touhou 4 - Lotus Land Story MD",
+          "東方幻想郷 ～ Lotus Land Story MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Name Entry. Music Room - Lotus Land Story No. 22. MD v1.2.1, XGM2 slot 0x15."
+        ],
+        "sha256": "7c97a8a9363af274757fee873a7ac516519721f0fdf1f266c2ab63f74fe1409d"
+      }
+    ],
+    "extras": {
+      "Touhou 4 - Lotus Land Story MD.m3u": "ac61314ea1450cb8bc0382157ba955e4535169e0374ada2ac490a2a77466469a",
+      "Touhou 4 - Lotus Land Story MD.png": "a2fa37f9784541b6f9637d603f4fafa256c58d910ce4285fd36c1f19555c5ef3",
+      "Touhou 4 - Lotus Land Story MD.txt": "0f13c94275f3abade2779907bc1981a035c90438f3ee019a28f29cd74f130db9"
+    }
+  },
+  "touhou5": {
+    "folder": "Touhou 5 - Mystic Square MD (Mega Drive)",
+    "tracks": [
+      {
+        "id": 17,
+        "filename": "001 ZUN Soft Logo (Startup).vgz",
+        "gd3": [
+          "ZUN Soft Logo",
+          "ZUN Soft ロゴ",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Startup. Outside the Music Room. MD v1.3.1, XGM2 slot 0x10."
+        ],
+        "sha256": "67e011829c37fa8b174b16c6f950735a9f81441d73aa3711b4c94580bc0ab274"
+      },
+      {
+        "id": 18,
+        "filename": "002 Ghostly and Beautiful Tales ~ Mystic Square (Title).vgz",
+        "gd3": [
+          "Ghostly and Beautiful Tales ~ Mystic Square",
+          "怪綺談 ～ Mystic Square",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Title. Music Room - Mystic Square No. 01. MD v1.3.1, XGM2 slot 0x11."
+        ],
+        "sha256": "23ae6d68b0b9ec38651efe79c32816075752ca22822c15001118fae0723ed12a"
+      },
+      {
+        "id": 1,
+        "filename": "003 Dream Express (Stage 1).vgz",
+        "gd3": [
+          "Dream Express",
+          "Dream Express",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 1. Music Room - Mystic Square No. 02. MD v1.3.1, XGM2 slot 0x00."
+        ],
+        "sha256": "472dea860160653f6174538c3a443d569ae651c60958306f67d5fbed4368e495"
+      },
+      {
+        "id": 2,
+        "filename": "004 Magic Square (Sara).vgz",
+        "gd3": [
+          "Magic Square",
+          "魔法陣 ～ Magic Square",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Sara. Music Room - Mystic Square No. 03. MD v1.3.1, XGM2 slot 0x01."
+        ],
+        "sha256": "e579fd992e091c09487d5a6ad087fb5b9ef7f4709ec92555a4f9139ff8aac692"
+      },
+      {
+        "id": 3,
+        "filename": "005 Dimension of Reverie (Stage 2).vgz",
+        "gd3": [
+          "Dimension of Reverie",
+          "夢想時空",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 2. Music Room - Mystic Square No. 04. MD v1.3.1, XGM2 slot 0x02."
+        ],
+        "sha256": "b996daf5ed8411f9674910076743685427b92d6b7d01b1048270ede4bd7edafe"
+      },
+      {
+        "id": 4,
+        "filename": "006 Spiritual Heaven (Louise).vgz",
+        "gd3": [
+          "Spiritual Heaven",
+          "霊天 ～ Spiritual Heaven",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Louise. Music Room - Mystic Square No. 05. MD v1.3.1, XGM2 slot 0x03."
+        ],
+        "sha256": "951d9aa9ec94864438e0a6a4375b9b96b86c3332d33e5ecca223ea5b92bebab4"
+      },
+      {
+        "id": 5,
+        "filename": "007 Romantic Children (Stage 3).vgz",
+        "gd3": [
+          "Romantic Children",
+          "Romantic Children",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 3. Music Room - Mystic Square No. 06. MD v1.3.1, XGM2 slot 0x04."
+        ],
+        "sha256": "a1c98c13c98a7b75b722720dd8e96657cbe9c6844897b5f4d326de18e1786a25"
+      },
+      {
+        "id": 6,
+        "filename": "008 Plastic Mind (Alice).vgz",
+        "gd3": [
+          "Plastic Mind",
+          "プラスチックマインド",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Alice. Music Room - Mystic Square No. 07. MD v1.3.1, XGM2 slot 0x05."
+        ],
+        "sha256": "da1241198a8ed42845666ca5b1c01eea7fbcd319f84849ef1d06de1e1b4a0838"
+      },
+      {
+        "id": 7,
+        "filename": "009 Maple Wise (Stage 4).vgz",
+        "gd3": [
+          "Maple Wise",
+          "メイプルワイズ",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 4. Music Room - Mystic Square No. 08. MD v1.3.1, XGM2 slot 0x06."
+        ],
+        "sha256": "ea037e8a1e40a3a6d9dc2480f08f8ff653595e57b36abfb1f83c798ad2e84caf"
+      },
+      {
+        "id": 8,
+        "filename": "010 Forbidden Magic (Yuki and Mai).vgz",
+        "gd3": [
+          "Forbidden Magic",
+          "禁断の魔法 ～ Forbidden Magic",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Yuki and Mai. Music Room - Mystic Square No. 09. MD v1.3.1, XGM2 slot 0x07."
+        ],
+        "sha256": "e57bd77f46e8e725c6672927fe67c86cbeeecebf044b908b72d6f5aef2f7738f"
+      },
+      {
+        "id": 9,
+        "filename": "011 Crimson Maiden ~ Crimson Dead!! (Yuki).vgz",
+        "gd3": [
+          "Crimson Maiden ~ Crimson Dead!!",
+          "真紅の少女 ～ Crimson Dead!!",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Yuki. Music Room - Mystic Square No. 10. MD v1.3.1, XGM2 slot 0x08."
+        ],
+        "sha256": "6d7533f4fa0ce7d99568b09daf17fe103ac091fc8c903d9e000747d43e622ed4"
+      },
+      {
+        "id": 10,
+        "filename": "012 Treacherous Maiden ~ Judas Kiss (Mai).vgz",
+        "gd3": [
+          "Treacherous Maiden ~ Judas Kiss",
+          "裏切りの少女 ～ Judas Kiss",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Mai. Music Room - Mystic Square No. 11. MD v1.3.1, XGM2 slot 0x09."
+        ],
+        "sha256": "2c2bbf3e8471670b63496d3d98e1434f7613e0d381d308d4c256abf62c6c65b3"
+      },
+      {
+        "id": 11,
+        "filename": "013 The Last Judgement (Stage 5).vgz",
+        "gd3": [
+          "The Last Judgement",
+          "the Last Judgement",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 5. Music Room - Mystic Square No. 12. MD v1.3.1, XGM2 slot 0x0A."
+        ],
+        "sha256": "6b75dfb44330938fe7f8bc17b2a8529f393688c394bc25c6b7bd6ba778cf0d94"
+      },
+      {
+        "id": 12,
+        "filename": "014 Doll of Misery (Yumeko).vgz",
+        "gd3": [
+          "Doll of Misery",
+          "悲しき人形 ～ Doll of Misery",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Yumeko. Music Room - Mystic Square No. 13. MD v1.3.1, XGM2 slot 0x0B."
+        ],
+        "sha256": "6fc4a94be216f997441d93dfbdbd478bf2e5e202fd6b9406ff830f6017c25c3a"
+      },
+      {
+        "id": 13,
+        "filename": "015 World's End (Final Stage).vgz",
+        "gd3": [
+          "World's End",
+          "世界の果て ～ World's End",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Final Stage. Music Room - Mystic Square No. 14. MD v1.3.1, XGM2 slot 0x0C."
+        ],
+        "sha256": "c64fe0e6e613ba4429766486b403c5f3b168232229c7127fac854deb076fd267"
+      },
+      {
+        "id": 14,
+        "filename": "016 Legendary Illusion ~ Infinite Being (Shinki).vgz",
+        "gd3": [
+          "Legendary Illusion ~ Infinite Being",
+          "神話幻想 ～ Infinite Being",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Shinki. Music Room - Mystic Square No. 15. MD v1.3.1, XGM2 slot 0x0D."
+        ],
+        "sha256": "a879c6e62cf7912c7f4cd17fef179e2e2ff6c32b7f3a9ab38dcb9f78bb32ff51"
+      },
+      {
+        "id": 15,
+        "filename": "017 Alice in Wonderland (Extra Stage).vgz",
+        "gd3": [
+          "Alice in Wonderland",
+          "不思議の国のアリス",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Extra Stage. Music Room - Mystic Square No. 16. MD v1.3.1, XGM2 slot 0x0E."
+        ],
+        "sha256": "55360542a9fffabc06511080ad0005e4eb9cb921dd4d1638290c63f0884e8b0c"
+      },
+      {
+        "id": 16,
+        "filename": "018 The Grimoire of Alice (Alice, Extra Stage).vgz",
+        "gd3": [
+          "The Grimoire of Alice",
+          "the Grimoire of Alice",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Alice, Extra Stage. Music Room - Mystic Square No. 17. MD v1.3.1, XGM2 slot 0x0F."
+        ],
+        "sha256": "a42619c9325c4705b6c6b965d66c54dd8cde1798feb919aa1425e11683493729"
+      },
+      {
+        "id": 20,
+        "filename": "019 Shinto Shrine (Bad Ending).vgz",
+        "gd3": [
+          "Shinto Shrine",
+          "神社",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Bad Ending. Music Room - Mystic Square No. 18. MD v1.3.1, XGM2 slot 0x13."
+        ],
+        "sha256": "0c75ca973ad4536f78035e4bfa6a23b668b44778c6d1fa5b27c023c2cd2e66e9"
+      },
+      {
+        "id": 21,
+        "filename": "020 Endless (Good Ending).vgz",
+        "gd3": [
+          "Endless",
+          "Endless",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Good Ending. Music Room - Mystic Square No. 19. MD v1.3.1, XGM2 slot 0x14."
+        ],
+        "sha256": "78844c83140274a3d4e579aaa706bd9c988bebfb1b7b47e4a1df6432fb6cdb5f"
+      },
+      {
+        "id": 22,
+        "filename": "021 Eternal Paradise (Good Ending).vgz",
+        "gd3": [
+          "Eternal Paradise",
+          "久遠の楽園",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Good Ending. Music Room - Mystic Square No. 20. MD v1.3.1, XGM2 slot 0x15."
+        ],
+        "sha256": "3e6788fa91c55182f47314bcc2708e35ed7589a3451a4a2fff5861e314d8e852"
+      },
+      {
+        "id": 19,
+        "filename": "022 Mystic Dream (Staff Roll).vgz",
+        "gd3": [
+          "Mystic Dream",
+          "Mystic Dream",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Staff Roll. Music Room - Mystic Square No. 21. MD v1.3.1, XGM2 slot 0x12."
+        ],
+        "sha256": "87108c9e683bb81a82cb2c9109d24d857c37caa65f2eeec2ae7893cc9d8c9179"
+      },
+      {
+        "id": 23,
+        "filename": "023 Peaceful Romancer (Extra Ending).vgz",
+        "gd3": [
+          "Peaceful Romancer",
+          "Peaceful Romancer",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Extra Ending. Music Room - Mystic Square No. 22. MD v1.3.1, XGM2 slot 0x16."
+        ],
+        "sha256": "20be326dba13e2f4a663c4ff5a0b68886b6102aff34f88d1c59f3c39d25009c3"
+      },
+      {
+        "id": 24,
+        "filename": "024 Soul's Resting Place (Name Entry).vgz",
+        "gd3": [
+          "Soul's Resting Place",
+          "魂の休らむ所",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Name Entry. Music Room - Mystic Square No. 23. MD v1.3.1, XGM2 slot 0x17."
+        ],
+        "sha256": "bf6b5965161f4ecc9cdee0961122a09bd701cf17920d45059a8414ef90f214fd"
+      },
+      {
+        "id": 25,
+        "filename": "025 A Sacred Lot (Title).vgz",
+        "gd3": [
+          "A Sacred Lot",
+          "A Sacred Lot",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Title. Music Room - Highly Responsive to Prayers No. 01. MD v1.3.1, XGM2 slot 0x18."
+        ],
+        "sha256": "66e895ecefd6ee978cf039ea24666257753be48c5a5c6d8269006277bb872146"
+      },
+      {
+        "id": 26,
+        "filename": "026 Eternal Shrine Maiden (Stages 1-4 and Hell 16-19).vgz",
+        "gd3": [
+          "Eternal Shrine Maiden",
+          "永遠の巫女",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stages 1-4 and Hell 16-19. Music Room - Highly Responsive to Prayers No. 02. MD v1.3.1, XGM2 slot 0x19."
+        ],
+        "sha256": "f3a7f924e0939b737b60803867f61038191ab81b302867e666d36cd37690bf03"
+      },
+      {
+        "id": 27,
+        "filename": "027 Yin and Yang ~ The Positive and Negative (Stage 5).vgz",
+        "gd3": [
+          "Yin and Yang ~ The Positive and Negative",
+          "Positive and Negative",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 5. Music Room - Highly Responsive to Prayers No. 03. MD v1.3.1, XGM2 slot 0x1A."
+        ],
+        "sha256": "c7a31f16693668fc6ba83f2d03ce2a004d248a3b52d025bad82c9ebb0f845b98"
+      },
+      {
+        "id": 28,
+        "filename": "028 Soul Devoted to God ~ Highly Responsive to Prayers (Makai 6-9).vgz",
+        "gd3": [
+          "Soul Devoted to God ~ Highly Responsive to Prayers",
+          "Highly Responsive to Prayers",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Makai 6-9. Music Room - Highly Responsive to Prayers No. 04. MD v1.3.1, XGM2 slot 0x1B."
+        ],
+        "sha256": "bc5c89fd14bf1b96bf7bf28c6c764847779e31722f069c2fed4d54075bfb1153"
+      },
+      {
+        "id": 29,
+        "filename": "029 Strange Oriental Discourse (Hell 6-9).vgz",
+        "gd3": [
+          "Strange Oriental Discourse",
+          "東方怪奇談",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Hell 6-9. Music Room - Highly Responsive to Prayers No. 05. MD v1.3.1, XGM2 slot 0x1C."
+        ],
+        "sha256": "afffaacece590169af5cc4c49d75ca1ea1202414d0e3acc6e9db42942fcee5ac"
+      },
+      {
+        "id": 30,
+        "filename": "030 Angel's Legend (Stage 10).vgz",
+        "gd3": [
+          "Angel's Legend",
+          "天使伝説",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 10. Music Room - Highly Responsive to Prayers No. 06. MD v1.3.1, XGM2 slot 0x1D."
+        ],
+        "sha256": "50dd73f16330d5e18db89e371b302a8b45e8a251cac6b88150d79539c434153e"
+      },
+      {
+        "id": 31,
+        "filename": "031 Oriental Magician (Makai 11-14).vgz",
+        "gd3": [
+          "Oriental Magician",
+          "Oriental Magician",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Makai 11-14. Music Room - Highly Responsive to Prayers No. 07. MD v1.3.1, XGM2 slot 0x1E."
+        ],
+        "sha256": "21e4786bf996a2c15b57331479e813cf4eb2fbe60443028287209da15332f09f"
+      },
+      {
+        "id": 32,
+        "filename": "032 Blade of Banishment (Hell 11-14).vgz",
+        "gd3": [
+          "Blade of Banishment",
+          "破邪の小太刀",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Hell 11-14. Music Room - Highly Responsive to Prayers No. 08. MD v1.3.1, XGM2 slot 0x1F."
+        ],
+        "sha256": "2e49bfcceb214bfb8fed0b52711d33669e92c0607758473e0302dd46aa9298a6"
+      },
+      {
+        "id": 33,
+        "filename": "033 Magic Mirror (Stage 15).vgz",
+        "gd3": [
+          "Magic Mirror",
+          "魔鏡",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 15. Music Room - Highly Responsive to Prayers No. 09. MD v1.3.1, XGM2 slot 0x20."
+        ],
+        "sha256": "7ac1d418600cf4838d4509b902202dc8de70238b7bde9fef16f1ab07b7b376cd"
+      },
+      {
+        "id": 34,
+        "filename": "034 The Legend of KAGE (Makai 16-19).vgz",
+        "gd3": [
+          "The Legend of KAGE",
+          "the Legend of KAGE",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Makai 16-19. Music Room - Highly Responsive to Prayers No. 10. MD v1.3.1, XGM2 slot 0x21."
+        ],
+        "sha256": "1f37207baa2d6c9f987025e18f0b687c38c8a148e97611a8e9af70ae00770daf"
+      },
+      {
+        "id": 35,
+        "filename": "035 Now, Until the Moment You Die (Sariel, Phase 1).vgz",
+        "gd3": [
+          "Now, Until the Moment You Die",
+          "いざ倒れ逝くその時まで",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Sariel, Phase 1. Music Room - Highly Responsive to Prayers No. 11. MD v1.3.1, XGM2 slot 0x22."
+        ],
+        "sha256": "845a6edcf7870df54f2b9097703b55d01afb380b210d30c598b391f27a28dcfb"
+      },
+      {
+        "id": 36,
+        "filename": "036 Civilization of Magic (Sariel, Phase 2).vgz",
+        "gd3": [
+          "Civilization of Magic",
+          "死なばもろとも",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Sariel, Phase 2. Music Room - Highly Responsive to Prayers No. 12. MD v1.3.1, XGM2 slot 0x23."
+        ],
+        "sha256": "c44ccf6010cf27a30482643a907fd20b032230cc809a1e9a4492208c69c10b0c"
+      },
+      {
+        "id": 37,
+        "filename": "037 Angel of a Distant Star (Konngara).vgz",
+        "gd3": [
+          "Angel of a Distant Star",
+          "星幽剣士",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Konngara. Music Room - Highly Responsive to Prayers No. 13. MD v1.3.1, XGM2 slot 0x24."
+        ],
+        "sha256": "a05aa1e8168e279d5e7d23d8d70dc1cdfa296764f99187ad2634d3c4537d3f0b"
+      },
+      {
+        "id": 38,
+        "filename": "038 Iris (Ending).vgz",
+        "gd3": [
+          "Iris",
+          "アイリス",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Ending. Music Room - Highly Responsive to Prayers No. 14. MD v1.3.1, XGM2 slot 0x25."
+        ],
+        "sha256": "6790ec2a0acdbcefc6df482aa49b76d0935fd13c49e54173c737f08652aff55e"
+      },
+      {
+        "id": 39,
+        "filename": "039 Fuumaroku ~ Pure Land Mandala (Title).vgz",
+        "gd3": [
+          "Fuumaroku ~ Pure Land Mandala",
+          "東方封魔録 ～ 浄土曼荼羅",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Title. Music Room - Story of Eastern Wonderland No. 01. MD v1.3.1, XGM2 slot 0x26."
+        ],
+        "sha256": "897069471282979d3854c53ad62a8092775be76bb1d86b1e0d15737bbb9b9465"
+      },
+      {
+        "id": 40,
+        "filename": "040 Hakurei ~ Eastern Wind (Stage 1).vgz",
+        "gd3": [
+          "Hakurei ~ Eastern Wind",
+          "博麗 ～ Eastern Wind",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 1. Music Room - Story of Eastern Wonderland No. 02. MD v1.3.1, XGM2 slot 0x27."
+        ],
+        "sha256": "90b66641199916039922f9012bebaa4b6038f236e54ec253114cd3e052a2be3d"
+      },
+      {
+        "id": 41,
+        "filename": "041 She's in a Temper! (Rika).vgz",
+        "gd3": [
+          "She's in a Temper!",
+          "She's in a temper!!",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Rika. Music Room - Story of Eastern Wonderland No. 03. MD v1.3.1, XGM2 slot 0x28."
+        ],
+        "sha256": "9968c2d76f05f81be15c4d5b6381a687954f11008f558e97241e84dc0ff407b2"
+      },
+      {
+        "id": 42,
+        "filename": "042 End of Daylight (Stage 2).vgz",
+        "gd3": [
+          "End of Daylight",
+          "End of Daylight",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 2. Music Room - Story of Eastern Wonderland No. 04. MD v1.3.1, XGM2 slot 0x29."
+        ],
+        "sha256": "afe5ef28f974c0163443d31aeb5ee933307129bd72512f8b0dec8f632cbb417e"
+      },
+      {
+        "id": 43,
+        "filename": "043 Power of Darkness (Meira).vgz",
+        "gd3": [
+          "Power of Darkness",
+          "やみのちから",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Meira. Music Room - Story of Eastern Wonderland No. 05. MD v1.3.1, XGM2 slot 0x2A."
+        ],
+        "sha256": "5ade8a95b365e86a4360f21ea7baa561ce6d2a5966de0667ae81e85c41bef2db"
+      },
+      {
+        "id": 44,
+        "filename": "044 World of Empty Dreams (Stage 3).vgz",
+        "gd3": [
+          "World of Empty Dreams",
+          "幻夢界",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 3. Music Room - Story of Eastern Wonderland No. 06. MD v1.3.1, XGM2 slot 0x2B."
+        ],
+        "sha256": "d63ad0d321d679d22a999b53bfccfc78ed0d32e9ce9a2e22da02de59487011d3"
+      },
+      {
+        "id": 45,
+        "filename": "045 Bet on Death (Stage 3 Boss).vgz",
+        "gd3": [
+          "Bet on Death",
+          "死を賭して",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 3 Boss. Music Room - Story of Eastern Wonderland No. 07. MD v1.3.1, XGM2 slot 0x2C."
+        ],
+        "sha256": "461f5fd2122936611fab10a59317733f102976bee1d0344dab74d059e7f5d704"
+      },
+      {
+        "id": 46,
+        "filename": "046 Himorogi, Burn in Violet (Stage 4).vgz",
+        "gd3": [
+          "Himorogi, Burn in Violet",
+          "ひもろぎ、むらさきにもえ",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 4. Music Room - Story of Eastern Wonderland No. 08. MD v1.3.1, XGM2 slot 0x2D."
+        ],
+        "sha256": "b49c0c60d1153f99037937dacdb3383a9e9967e50f1b82c13b5544cc4a0f55f4"
+      },
+      {
+        "id": 47,
+        "filename": "047 Love-Coloured Magic (Marisa).vgz",
+        "gd3": [
+          "Love-Coloured Magic",
+          "恋色マジック",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Marisa. Music Room - Story of Eastern Wonderland No. 09. MD v1.3.1, XGM2 slot 0x2E."
+        ],
+        "sha256": "6e6e47e58881fd8bc64006b9118cf59ed9b7520e0ebdc6701a956a326646f3e4"
+      },
+      {
+        "id": 48,
+        "filename": "048 A Phantom's Boisterous Dance (Final Stage).vgz",
+        "gd3": [
+          "A Phantom's Boisterous Dance",
+          "東方封魔録 ～ 幽幻乱舞",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Final Stage. Music Room - Story of Eastern Wonderland No. 10. MD v1.3.1, XGM2 slot 0x2F."
+        ],
+        "sha256": "5371a649dab79dab65fe2d96a13957a7353cefeb33eeeb3bf397a8774f6487be"
+      },
+      {
+        "id": 49,
+        "filename": "049 Complete Darkness (Mima).vgz",
+        "gd3": [
+          "Complete Darkness",
+          "Complete Darkness",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Mima. Music Room - Story of Eastern Wonderland No. 11. MD v1.3.1, XGM2 slot 0x30."
+        ],
+        "sha256": "afa231a789bdd968b1e235c7ef1ab561b9c4fa0cd88d7524a881951fb330f1be"
+      },
+      {
+        "id": 50,
+        "filename": "050 Extra Love (Extra Stage).vgz",
+        "gd3": [
+          "Extra Love",
+          "エキストララブ",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Extra Stage. Music Room - Story of Eastern Wonderland No. 12. MD v1.3.1, XGM2 slot 0x31."
+        ],
+        "sha256": "e6c9c6bc01faf5aba105519ab15914e529d38b76d6ecad848078c44d85413615"
+      },
+      {
+        "id": 51,
+        "filename": "051 The Tank Girl's Dream (Evil Eye Sigma).vgz",
+        "gd3": [
+          "The Tank Girl's Dream",
+          "戦車むすめのみるゆめ",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Evil Eye Sigma. Music Room - Story of Eastern Wonderland No. 13. MD v1.3.1, XGM2 slot 0x32."
+        ],
+        "sha256": "70ecec03678c116c8de8ce0b0fbe68d9dde94ee0007a68b60e02aee34fa84cf1"
+      },
+      {
+        "id": 52,
+        "filename": "052 Forest of Tohno (Ending).vgz",
+        "gd3": [
+          "Forest of Tohno",
+          "遠野の森",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Ending. Music Room - Story of Eastern Wonderland No. 14. MD v1.3.1, XGM2 slot 0x33."
+        ],
+        "sha256": "b050569cd0c9117afcb865d38aa6511bff2559eae853a1d02ab8c6e7852d5fd0"
+      },
+      {
+        "id": 53,
+        "filename": "053 Legendary Wonderland (Staff Roll).vgz",
+        "gd3": [
+          "Legendary Wonderland",
+          "昔話わんだーらんど",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Staff Roll. Music Room - Story of Eastern Wonderland No. 15. MD v1.3.1, XGM2 slot 0x34."
+        ],
+        "sha256": "883f93e33bf3382e749455a6f45347dd701e933b66f7d977519a7cc26502ae85"
+      },
+      {
+        "id": 54,
+        "filename": "054 Hakurei Shrine Grounds (Unused).vgz",
+        "gd3": [
+          "Hakurei Shrine Grounds",
+          "博麗神社境内",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Unused. Music Room - Story of Eastern Wonderland No. 16. MD v1.3.1, XGM2 slot 0x35."
+        ],
+        "sha256": "82653f1b03dc86374a3dc5e07308f75f2d1bbdaa2af3edd859e3566e89021405"
+      },
+      {
+        "id": 55,
+        "filename": "055 Sunfall (Unused).vgz",
+        "gd3": [
+          "Sunfall",
+          "陽落ちて",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Unused. Music Room - Story of Eastern Wonderland No. 17. MD v1.3.1, XGM2 slot 0x36."
+        ],
+        "sha256": "dc0b94a2e372a9cef17a6fd44b43ff71f57e8fe8efd9f7eec66817eb382d178c"
+      },
+      {
+        "id": 56,
+        "filename": "056 Sealed Demon's Finale (Unused).vgz",
+        "gd3": [
+          "Sealed Demon's Finale",
+          "封魔終演",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Unused. Music Room - Story of Eastern Wonderland No. 18. MD v1.3.1, XGM2 slot 0x37."
+        ],
+        "sha256": "28800b9dce5316925a5f7283b66afd40dcabb018a335504464c99805a9527ae2"
+      },
+      {
+        "id": 57,
+        "filename": "057 A Dream Transcending Space-Time (Title).vgz",
+        "gd3": [
+          "A Dream Transcending Space-Time",
+          "夢は時空を越えて",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Title. Music Room - Phantasmagoria of Dim. Dream No. 01. MD v1.3.1, XGM2 slot 0x38."
+        ],
+        "sha256": "89220cfb4be2597125eda7e4e4bcf7365cdbd995142acf5f9ce1e09f3027176f"
+      },
+      {
+        "id": 58,
+        "filename": "058 Selection (Character Select).vgz",
+        "gd3": [
+          "Selection",
+          "Selection",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Character Select. Music Room - Phantasmagoria of Dim. Dream No. 02. MD v1.3.1, XGM2 slot 0x39."
+        ],
+        "sha256": "631082f4fa41ad9965019c92e3095b8553f717fc537434283dbb331109a763c0"
+      },
+      {
+        "id": 59,
+        "filename": "059 Mystic Oriental Love Consultation (Reimu).vgz",
+        "gd3": [
+          "Mystic Oriental Love Consultation",
+          "東方妖恋談",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Reimu. Music Room - Phantasmagoria of Dim. Dream No. 03. MD v1.3.1, XGM2 slot 0x3A."
+        ],
+        "sha256": "ba3c345b62e20a8564e9e6de14fd4f1708927bac8a1617dd830e76691013d5c0"
+      },
+      {
+        "id": 60,
+        "filename": "060 Reincarnation (Mima).vgz",
+        "gd3": [
+          "Reincarnation",
+          "Reincarnation",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Mima. Music Room - Phantasmagoria of Dim. Dream No. 04. MD v1.3.1, XGM2 slot 0x3B."
+        ],
+        "sha256": "6236428d9d74cc45709efd39d944b96461f32b3d2666e8d42930cbd8e4673c07"
+      },
+      {
+        "id": 61,
+        "filename": "061 Dim. Dream (Marisa).vgz",
+        "gd3": [
+          "Dim. Dream",
+          "Dim. Dream",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Marisa. Music Room - Phantasmagoria of Dim. Dream No. 05. MD v1.3.1, XGM2 slot 0x3C."
+        ],
+        "sha256": "c04b3c095cd3329653b558cfd0dfa66bd8dc8aa0042ae9c9267ffaaef7412436"
+      },
+      {
+        "id": 62,
+        "filename": "062 Tabula Rasa ~ The Empty Girl (Ellen).vgz",
+        "gd3": [
+          "Tabula Rasa ~ The Empty Girl",
+          "Tabula rasa ～ 空白少女",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Ellen. Music Room - Phantasmagoria of Dim. Dream No. 06. MD v1.3.1, XGM2 slot 0x3D."
+        ],
+        "sha256": "877310d53c2d15287d551f388fe9375d4ee2276e6dc293fc1c5fafce8ff3630d"
+      },
+      {
+        "id": 63,
+        "filename": "063 Maniacal Princess (Kotohime).vgz",
+        "gd3": [
+          "Maniacal Princess",
+          "Maniacal Princess",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Kotohime. Music Room - Phantasmagoria of Dim. Dream No. 07. MD v1.3.1, XGM2 slot 0x3E."
+        ],
+        "sha256": "251048fc0595d0dd2764dcc6b55124edeea4a00eee25032adda3e0ee397eb5a2"
+      },
+      {
+        "id": 64,
+        "filename": "064 Vanishing Dream ~ Lost Dream (Kana).vgz",
+        "gd3": [
+          "Vanishing Dream ~ Lost Dream",
+          "夢消失 ～ Lost Dream",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Kana. Music Room - Phantasmagoria of Dim. Dream No. 08. MD v1.3.1, XGM2 slot 0x3F."
+        ],
+        "sha256": "4c9a9f2b3de665efffb3a6031020e38ce8a24547dec3947d3bd53cc2382d243c"
+      },
+      {
+        "id": 65,
+        "filename": "065 Visionary Game ~ Dream War (Rikako).vgz",
+        "gd3": [
+          "Visionary Game ~ Dream War",
+          "夢幻遊戯 ～ Dream War",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Rikako. Music Room - Phantasmagoria of Dim. Dream No. 09. MD v1.3.1, XGM2 slot 0x40."
+        ],
+        "sha256": "ff8467b4faef32564490ff221dbd10e23428a79de47e9052c342ce89da72878e"
+      },
+      {
+        "id": 66,
+        "filename": "066 Decisive Magic Battle! ~ Fight It Out! (Seventh Opponent).vgz",
+        "gd3": [
+          "Decisive Magic Battle! ~ Fight It Out!",
+          "魔法決戦！ ～ Fight it out!",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Seventh Opponent. Music Room - Phantasmagoria of Dim. Dream No. 10. MD v1.3.1, XGM2 slot 0x41."
+        ],
+        "sha256": "482fe0810a0565ed97b5345b14882878d586ea59ea9bdcb64a9726c3ad58677c"
+      },
+      {
+        "id": 67,
+        "filename": "067 Sailor of Time (Chiyuri).vgz",
+        "gd3": [
+          "Sailor of Time",
+          "Sailor of Time",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Chiyuri. Music Room - Phantasmagoria of Dim. Dream No. 11. MD v1.3.1, XGM2 slot 0x42."
+        ],
+        "sha256": "7e4e4ac6d304d0af8e2a0ac32294a1d9577a23f9ba31694edb220b397bd3d1d1"
+      },
+      {
+        "id": 68,
+        "filename": "068 Strawberry Crisis!! (Yumemi).vgz",
+        "gd3": [
+          "Strawberry Crisis!!",
+          "Strawberry Crisis!!",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Yumemi. Music Room - Phantasmagoria of Dim. Dream No. 12. MD v1.3.1, XGM2 slot 0x43."
+        ],
+        "sha256": "1da88a45a7cb8e557abaa42d11970da83b78506a0491b1b43352a6fb5c3cac5a"
+      },
+      {
+        "id": 69,
+        "filename": "069 Non-Unified Magic World Theory (Midboss Demo).vgz",
+        "gd3": [
+          "Non-Unified Magic World Theory",
+          "非統一魔法世界論",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Midboss Demo. Music Room - Phantasmagoria of Dim. Dream No. 13. MD v1.3.1, XGM2 slot 0x44."
+        ],
+        "sha256": "7e52e41e46a96a4f025ffdd6f0cdf8631232fffc581ac877972841a5060cffdf"
+      },
+      {
+        "id": 70,
+        "filename": "070 Love of Magical Chimes (Yumemi Demo).vgz",
+        "gd3": [
+          "Love of Magical Chimes",
+          "魔法鐘愛",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Yumemi Demo. Music Room - Phantasmagoria of Dim. Dream No. 14. MD v1.3.1, XGM2 slot 0x45."
+        ],
+        "sha256": "caece7e5131a2e7129c1d8a7e72e9bbfb75923241ca214eaf7031ef0ea66d2ba"
+      },
+      {
+        "id": 71,
+        "filename": "071 Dream of Eternity (Ending).vgz",
+        "gd3": [
+          "Dream of Eternity",
+          "久遠の夢",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Ending. Music Room - Phantasmagoria of Dim. Dream No. 15. MD v1.3.1, XGM2 slot 0x46."
+        ],
+        "sha256": "d315119a27688cb86e7dfebd07968e5e39a2e87394e084658cd7e62f68865d77"
+      },
+      {
+        "id": 72,
+        "filename": "072 Eastern Blue Sky (Day Ending).vgz",
+        "gd3": [
+          "Eastern Blue Sky",
+          "東方の青い空",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Day Ending. Music Room - Phantasmagoria of Dim. Dream No. 16. MD v1.3.1, XGM2 slot 0x47."
+        ],
+        "sha256": "eea9b7c479a9260c51bd629c2045eefedc054c05bbc144564ee1159fcd73388e"
+      },
+      {
+        "id": 73,
+        "filename": "073 Eternal Full Moon (Night Ending).vgz",
+        "gd3": [
+          "Eternal Full Moon",
+          "永遠の満月",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Night Ending. Music Room - Phantasmagoria of Dim. Dream No. 17. MD v1.3.1, XGM2 slot 0x48."
+        ],
+        "sha256": "70be9a8c158447a629675783775c68ca799de154ad0912abf47411e98d9269f5"
+      },
+      {
+        "id": 74,
+        "filename": "074 Maple Dream... (Staff Roll).vgz",
+        "gd3": [
+          "Maple Dream...",
+          "Maple Dream...",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Staff Roll. Music Room - Phantasmagoria of Dim. Dream No. 18. MD v1.3.1, XGM2 slot 0x49."
+        ],
+        "sha256": "376c4579d6c07a95b427b85a848f75d25d33ce2d6760731ba9cacba734d9ec09"
+      },
+      {
+        "id": 75,
+        "filename": "075 Ghostly Person's Holiday (Name Entry).vgz",
+        "gd3": [
+          "Ghostly Person's Holiday",
+          "霊人の休日",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Name Entry. Music Room - Phantasmagoria of Dim. Dream No. 19. MD v1.3.1, XGM2 slot 0x4A."
+        ],
+        "sha256": "a36442c33934caffe37b34d5d5cff4519a9b78eef49f33458e6a3212848feacc"
+      },
+      {
+        "id": 76,
+        "filename": "076 Victory Demo.vgz",
+        "gd3": [
+          "Victory Demo",
+          "勝利デモ",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Victory. Music Room - Phantasmagoria of Dim. Dream No. 20. MD v1.3.1, XGM2 slot 0x4B."
+        ],
+        "sha256": "cef4d47469a591fdb2fcd2c72d30e60d669692a98d664af7e800735ed40ee11e"
+      },
+      {
+        "id": 77,
+        "filename": "077 Game Over.vgz",
+        "gd3": [
+          "Game Over",
+          "ゲームオーバー",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Game Over. Music Room - Phantasmagoria of Dim. Dream No. 21. MD v1.3.1, XGM2 slot 0x4C."
+        ],
+        "sha256": "bd8b3aab25018c14ca494cfad3a3a969d2d9af84f5589610379254cbdf12d60c"
+      },
+      {
+        "id": 78,
+        "filename": "078 Winds of Time (Unused).vgz",
+        "gd3": [
+          "Winds of Time",
+          "時の風",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Unused. Music Room - Phantasmagoria of Dim. Dream No. 22. MD v1.3.1, XGM2 slot 0x4D."
+        ],
+        "sha256": "05c1f25c46b27be001fa53b2a833e9e7e6dc1eb3b79e327151a4079e3946609b"
+      },
+      {
+        "id": 79,
+        "filename": "079 Starbow Dream (Unused).vgz",
+        "gd3": [
+          "Starbow Dream",
+          "スターボウドリーム",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Unused. Music Room - Phantasmagoria of Dim. Dream No. 23. MD v1.3.1, XGM2 slot 0x4E."
+        ],
+        "sha256": "360ec8bc7326d04385342d4fcdbf7e4f7bc9fd23be1ca46fe8bcf0e8176943e2"
+      },
+      {
+        "id": 80,
+        "filename": "080 Phantasmagoria (Unused).vgz",
+        "gd3": [
+          "Phantasmagoria",
+          "Phantasmagoria",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Unused. Music Room - Phantasmagoria of Dim. Dream No. 24. MD v1.3.1, XGM2 slot 0x4F."
+        ],
+        "sha256": "edfdf3221554adde582962c3a38c7313b2e9a62ceb075f3824b53bd4f38172b4"
+      },
+      {
+        "id": 81,
+        "filename": "081 Gensokyo ~ Lotus Land Story (Title).vgz",
+        "gd3": [
+          "Gensokyo ~ Lotus Land Story",
+          "幻想郷 ～ Lotus Land Story",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Title. Music Room - Lotus Land Story No. 01. MD v1.3.1, XGM2 slot 0x50."
+        ],
+        "sha256": "e1468c419cbafebd3debdb2b00a6c80818d8d1b917a6c122a43dfdc614e2e54b"
+      },
+      {
+        "id": 82,
+        "filename": "082 Witching Dream (Stage 1, Reimu).vgz",
+        "gd3": [
+          "Witching Dream",
+          "Witching Dream",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 1, Reimu. Music Room - Lotus Land Story No. 02. MD v1.3.1, XGM2 slot 0x51."
+        ],
+        "sha256": "73c40421d041bf88f80102537a2bd279535668e9f956540fbcb5c14458df0660"
+      },
+      {
+        "id": 83,
+        "filename": "083 Selene's Light (Stage 1, Marisa).vgz",
+        "gd3": [
+          "Selene's Light",
+          "Selene's light",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 1, Marisa. Music Room - Lotus Land Story No. 03. MD v1.3.1, XGM2 slot 0x52."
+        ],
+        "sha256": "760d6517369350cd8bb198f36dd0c8e00a874554aacf65cc2872b425ea3b3838"
+      },
+      {
+        "id": 84,
+        "filename": "084 Decoration Battle (Orange).vgz",
+        "gd3": [
+          "Decoration Battle",
+          "装飾戦 ～ Decoration Battle",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Orange. Music Room - Lotus Land Story No. 04. MD v1.3.1, XGM2 slot 0x53."
+        ],
+        "sha256": "271ff2a30fa4b17555c9e0fe5f6e806b8a57c44c4b4a61d50b598d337b050c65"
+      },
+      {
+        "id": 85,
+        "filename": "085 Break the Sabbath (Stage 2).vgz",
+        "gd3": [
+          "Break the Sabbath",
+          "Break the Sabbath",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 2. Music Room - Lotus Land Story No. 05. MD v1.3.1, XGM2 slot 0x54."
+        ],
+        "sha256": "62d957b91953db0a2f3cfe9fdaa65809e8802b01750961619d170eca67f70f54"
+      },
+      {
+        "id": 86,
+        "filename": "086 Scarlet Symphony ~ Scarlet Phoneme (Kurumi).vgz",
+        "gd3": [
+          "Scarlet Symphony ~ Scarlet Phoneme",
+          "紅響曲 ～ Scarlet Phoneme",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Kurumi. Music Room - Lotus Land Story No. 06. MD v1.3.1, XGM2 slot 0x55."
+        ],
+        "sha256": "60149a257cdd65e9f18d27d461b10bab6477d5cd205a6489d4179b22946e9488"
+      },
+      {
+        "id": 87,
+        "filename": "087 Bad Apple!! (Stage 3).vgz",
+        "gd3": [
+          "Bad Apple!!",
+          "Bad Apple!!",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 3. Music Room - Lotus Land Story No. 07. MD v1.3.1, XGM2 slot 0x56."
+        ],
+        "sha256": "614988b79dbe988f9ee09057b668a1b415610aa9905f7071b9ccb57587f2b594"
+      },
+      {
+        "id": 88,
+        "filename": "088 Spirit Battle ~ Perdition Crisis (Elly).vgz",
+        "gd3": [
+          "Spirit Battle ~ Perdition Crisis",
+          "霊戦 ～ Perdition crisis",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Elly. Music Room - Lotus Land Story No. 08. MD v1.3.1, XGM2 slot 0x57."
+        ],
+        "sha256": "a01003f6d02464314eff269e45aa41e61379368a06ad245d2dd51525c3090eab"
+      },
+      {
+        "id": 89,
+        "filename": "089 Alice Maestra (Stage 4).vgz",
+        "gd3": [
+          "Alice Maestra",
+          "アリスマエステラ",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 4. Music Room - Lotus Land Story No. 09. MD v1.3.1, XGM2 slot 0x58."
+        ],
+        "sha256": "e44f9b691c60288abc14cd9665c8e705c2fd162d60baf82c1ebbaa705b93f456"
+      },
+      {
+        "id": 90,
+        "filename": "090 Maiden's Capriccio (Reimu).vgz",
+        "gd3": [
+          "Maiden's Capriccio",
+          "少女綺想曲 ～ Capriccio",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Reimu. Music Room - Lotus Land Story No. 10. MD v1.3.1, XGM2 slot 0x59."
+        ],
+        "sha256": "915f196b66a1b592d12ca4bc57a18cf85d872f3c6aa877f9a38a311896481cb4"
+      },
+      {
+        "id": 91,
+        "filename": "091 Vessel of Stars ~ Casket of Star (Marisa).vgz",
+        "gd3": [
+          "Vessel of Stars ~ Casket of Star",
+          "星の器 ～ Casket of Star",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Marisa. Music Room - Lotus Land Story No. 11. MD v1.3.1, XGM2 slot 0x5A."
+        ],
+        "sha256": "7a7269d7dc7d378683c4abbfc7d17e04b2d71794d05046f47802ca1a24a92881"
+      },
+      {
+        "id": 92,
+        "filename": "092 Lotus Love (Stage 5).vgz",
+        "gd3": [
+          "Lotus Love",
+          "Lotus Love",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Stage 5. Music Room - Lotus Land Story No. 12. MD v1.3.1, XGM2 slot 0x5B."
+        ],
+        "sha256": "0d1f09d726b820fb360f7bf0d52a3107209ec73f2fc87a38de233cfb13b312f2"
+      },
+      {
+        "id": 93,
+        "filename": "093 Sleeping Terror (Yuuka, First Battle).vgz",
+        "gd3": [
+          "Sleeping Terror",
+          "眠れる恐怖 ～ Sleeping Terror",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Yuuka, First Battle. Music Room - Lotus Land Story No. 13. MD v1.3.1, XGM2 slot 0x5C."
+        ],
+        "sha256": "b6a75b491b9eb5c5a97d9f87909faea6df4c08fea788ad7c773d215a9e6b7360"
+      },
+      {
+        "id": 94,
+        "filename": "094 Dream Land (Final Stage).vgz",
+        "gd3": [
+          "Dream Land",
+          "Dream Land",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Final Stage. Music Room - Lotus Land Story No. 14. MD v1.3.1, XGM2 slot 0x5D."
+        ],
+        "sha256": "a485ad70cd5a11e2dcbc642c1c85e4084b31a96c9ba7b5a2fe0e2795899521ad"
+      },
+      {
+        "id": 95,
+        "filename": "095 Faint Dream ~ Inanimate Dream (Yuuka, Final Battle).vgz",
+        "gd3": [
+          "Faint Dream ~ Inanimate Dream",
+          "幽夢 ～ Inanimate Dream",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Yuuka, Final Battle. Music Room - Lotus Land Story No. 15. MD v1.3.1, XGM2 slot 0x5E."
+        ],
+        "sha256": "d8274c40f34febbeb3d7401a3cf78fbf82c7a4bed14ba91bde07500ba2bd42de"
+      },
+      {
+        "id": 96,
+        "filename": "096 The Inevitably Forbidden Game (Extra Stage).vgz",
+        "gd3": [
+          "The Inevitably Forbidden Game",
+          "禁じざるをえない遊戯",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Extra Stage. Music Room - Lotus Land Story No. 16. MD v1.3.1, XGM2 slot 0x5F."
+        ],
+        "sha256": "008f8b5276563eb685c12fea15a4cbcfcc1c3f18cb1e67d7df1feb0de91d60b2"
+      },
+      {
+        "id": 97,
+        "filename": "097 Illusion of Maid ~ Icemilk Magic (Mugetsu).vgz",
+        "gd3": [
+          "Illusion of Maid ~ Icemilk Magic",
+          "メイド幻想 ～ Icemilk Magic",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Mugetsu. Music Room - Lotus Land Story No. 17. MD v1.3.1, XGM2 slot 0x60."
+        ],
+        "sha256": "d61e991c45730608a53c130be63b4efe61a31b499a258156ca1e1e892a0e06e4"
+      },
+      {
+        "id": 98,
+        "filename": "098 Cute Devil ~ Innocence (Gengetsu).vgz",
+        "gd3": [
+          "Cute Devil ~ Innocence",
+          "かわいい悪魔 ～ Innocence",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Gengetsu. Music Room - Lotus Land Story No. 18. MD v1.3.1, XGM2 slot 0x61."
+        ],
+        "sha256": "13d0613b11316cee066cfcb88626a81644036716822e8388b032cd5bb7489f5b"
+      },
+      {
+        "id": 99,
+        "filename": "099 Days (Bad Ending).vgz",
+        "gd3": [
+          "Days",
+          "Days",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Bad Ending. Music Room - Lotus Land Story No. 19. MD v1.3.1, XGM2 slot 0x62."
+        ],
+        "sha256": "154563fc8527caf9469a78740efc6650a6991696e66669fa148f3412dda5a504"
+      },
+      {
+        "id": 100,
+        "filename": "100 Peaceful (Good Ending).vgz",
+        "gd3": [
+          "Peaceful",
+          "Peaceful",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Good Ending. Music Room - Lotus Land Story No. 20. MD v1.3.1, XGM2 slot 0x63."
+        ],
+        "sha256": "6b2a88553ad58ada701f64d40abc217ecd4fd538a7e93fff731cf316b1818fa3"
+      },
+      {
+        "id": 101,
+        "filename": "101 Arcadian Dream (Staff Roll).vgz",
+        "gd3": [
+          "Arcadian Dream",
+          "Arcadian Dream",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Staff Roll. Music Room - Lotus Land Story No. 21. MD v1.3.1, XGM2 slot 0x64."
+        ],
+        "sha256": "05754dc8d57de1d7009a9f17ef81e7184b4b7039108377cd79ed358600c364e7"
+      },
+      {
+        "id": 102,
+        "filename": "102 Those Who Live in Illusions (Name Entry).vgz",
+        "gd3": [
+          "Those Who Live in Illusions",
+          "幻想の住人",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Name Entry. Music Room - Lotus Land Story No. 22. MD v1.3.1, XGM2 slot 0x65."
+        ],
+        "sha256": "c9c470b1a8a0dc9b7df1ac090a156e05d8c62eb2120c6e669436825211fcf535"
+      },
+      {
+        "id": 103,
+        "filename": "103 Lotus Road (Unused).vgz",
+        "gd3": [
+          "Lotus Road",
+          "Lotus Road",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Unused. Music Room - Lotus Land Story No. 23. MD v1.3.1, XGM2 slot 0x66."
+        ],
+        "sha256": "9acfbf134f53df36b0bfe75440eabb3df36a2851d60ec7f40f746f81c8e1e1ca"
+      },
+      {
+        "id": 104,
+        "filename": "104 Dreamy Pilot (Unused).vgz",
+        "gd3": [
+          "Dreamy Pilot",
+          "Dreamy pilot",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Unused. Music Room - Lotus Land Story No. 24. MD v1.3.1, XGM2 slot 0x67."
+        ],
+        "sha256": "baede5e8947a3ecdb714b754511533e5731e77b0e28a99e5691221a597c6f0d7"
+      },
+      {
+        "id": 105,
+        "filename": "105 Incomplete Plot (Unused).vgz",
+        "gd3": [
+          "Incomplete Plot",
+          "Incomplete Plot",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Unused. Music Room - Lotus Land Story No. 25. MD v1.3.1, XGM2 slot 0x68."
+        ],
+        "sha256": "e94cb748e412648a6066e1347f167a5da8456eb9e93002952fe3f508d7dabfd4"
+      },
+      {
+        "id": 106,
+        "filename": "106 Border Land (Unused).vgz",
+        "gd3": [
+          "Border Land",
+          "Border Land",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Unused. Music Room - Lotus Land Story No. 26. MD v1.3.1, XGM2 slot 0x69."
+        ],
+        "sha256": "a2809d856acaf7c812a412f7e03d07a14719248b11856fd805dfc7d27c8958a1"
+      },
+      {
+        "id": 107,
+        "filename": "107 Magic Shop of Raspberry (Unused).vgz",
+        "gd3": [
+          "Magic Shop of Raspberry",
+          "Magic Shop of Raspberry",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Unused. Music Room - Lotus Land Story No. 27. MD v1.3.1, XGM2 slot 0x6A."
+        ],
+        "sha256": "cecd3b8c3989d15ddd88bdcec74d2a96adcf63b875d82f7acf2c7f5b07d972e7"
+      },
+      {
+        "id": 108,
+        "filename": "108 Crescent Dream (Unused).vgz",
+        "gd3": [
+          "Crescent Dream",
+          "Crescent Dream",
+          "Touhou 5 - Mystic Square MD",
+          "東方怪綺談 ～ Mystic Square MD",
+          "Sega Mega Drive / Genesis",
+          "メガドライブ",
+          "ZUN (Junya Ota), MADevil (MD port)",
+          "ZUN（太田順也）、MADevil（MD移植）",
+          "2026",
+          "denjhang",
+          "Unused. Music Room - Lotus Land Story No. 28. MD v1.3.1, XGM2 slot 0x6B."
+        ],
+        "sha256": "bdba6ca90c05bd1645850b742d9ca744699b9bc0f70fc3b586a9f244969af13f"
+      }
+    ],
+    "extras": {
+      "Touhou 5 - Mystic Square MD.m3u": "0d0b5a62c78ca6d881773ba0beb4423bf281139f3acd0de20ddc68b4018052e7",
+      "Touhou 5 - Mystic Square MD.png": "337e67db5d6fedfa21edab85fba111f5f1628a210bca1686ff17f51a38dada49",
+      "Touhou 5 - Mystic Square MD.txt": "01429842a28a8a6c1dca00df50a6d45dba7aadcb76f0ac330b9e88bbd54ea3f7"
+    }
   }
 }

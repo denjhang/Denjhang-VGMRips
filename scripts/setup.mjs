@@ -17,7 +17,7 @@ const modules = [
   ['s5b_audio.js', 'm666-v2', '0e862390db555b170ebae010049b7600d51bab7ebbe1611a00dcf18bddcbdb11'],
   ['vrc6_audio.js', 'smooth1', 'dfc36c5d27e390a61e543bedadf3992fad93fe0741bcc8a3b5ceb3147374e6cc'],
 ];
-for (const dir of ['reference', 'local/roms', 'local/reports']) mkdirSync(dir, { recursive: true });
+for (const dir of ['reference', 'local/roms/NES', 'local/reports']) mkdirSync(dir, { recursive: true });
 const sha = (data) => createHash('sha256').update(data).digest('hex');
 for (const [name, version, digest] of modules) {
   const path = join('reference', name);

@@ -1,0 +1,219 @@
+{
+  "If_FM_Towns_2025": {
+    "playlist": "If.m3u",
+    "count": 15,
+    "members": {
+      "01 Active Software Logo.vgz": "a8724bebbc80ab105fc533cafa8ec0192525c609114c92861309f201e506e3ff",
+      "02 Main Menu.vgz": "c8bb5569007dd7bd09904cea172670998547e714d39970bb860bc9fe6f0a6446",
+      "03 Scenario Intro.vgz": "1cb122438f63944b7871e6e9b8dac3fb8c7758a118eb8f64cbf67051734bc8af",
+      "04 BGM 1 [Kazuya's Gloomy Day].vgz": "421ba3ed21f186a7570a845294afb6964f033445ed7c7375440b95dd5e890e80",
+      "05 BGM 2 [Kazuya's Gloomy Day].vgz": "086ae87674f9d01fdd6e8aeeed04d27641fe8a1ca567deec1de7fcf22979f8d3",
+      "06 Ending [Kazuya's Gloomy Day].vgz": "9b56fd2f9ce8633746cc8a473e5c0cd837384d62462cae3d83865a65f9dcfe15",
+      "07 BGM 1 [TriAngle].vgz": "36270b23a9b8201b423f2f8231f4c11f00d63d8d3912d996c22200dade136c1b",
+      "08 BGM 2 [TriAngle].vgz": "2ba6d1a2de0961fd4ef5f3ce2a0c185770aa4e6fa24bb3c56db0e12863acd6a6",
+      "09 Ending [TriAngle].vgz": "a372eb28903e5fca86a710f44cece3fd95243b8ca85ff6629b5d11d8c609a923",
+      "10 BGM 1 [Kikyou's Flower].vgz": "9a16e34987028234e8f0535d0c29989e660582791142f1a8c8d0f99706ab9df1",
+      "11 BGM 2 [Kikyou's Flower].vgz": "a7be9034cd19460cd7bfd8cd3d40e01ce0c50b9fecd7b02d16d7bbdd0df7f675",
+      "12 Ending [Kikyou's Flower].vgz": "ae0df5f2e39f9c4773a952d4ed2c403fe85a451d67f0624bb7087b830cfc9f1d",
+      "13 BGM 1 [Muddy Rescue Operation].vgz": "396ddefd917f58bc75295603c8766cd94fa9be33b813663fa91faed6e4ba4336",
+      "14 BGM 2 [Muddy Rescue Operation].vgz": "1b45ef1e7ff21f4aabed675802037a7425a847d613d30396442a1d3ab97160ca",
+      "15 Ending [Muddy Rescue Operation].vgz": "b9a8e2083c56ae4e406184ae31991ee9a0dce8f96dfba0d7da39f61e4842fe45",
+      "If.m3u": "1c1aac2316fe8e214bbf17a6f7c5fb32df8d587708d05c977b3161466af4573e",
+      "If.png": "02ddab815f5524c54b3c97694d1aeb2bd3bbd23048f507fd47045fba421d08d0",
+      "If.txt": "508698a315aebc94d4e64d98296eadf3f0b11983c6a8794fce6fc9d32135c454"
+    }
+  },
+  "Planet_X3_IBM_PC_OPL2": {
+    "playlist": "Planet X3.m3u",
+    "count": 10,
+    "members": {
+      "01 Fight for the Future.vgz": "ff8ac2ccabc6ffdf37ee8355abb163c6b09b85a0b922cb9aab2df72c8c9af7cb",
+      "02 Jungle Vibes.vgz": "45be833c556c5afaa8936055544b042832731188057713027de71943deaec1fd",
+      "03 Klepackin' Heat.vgz": "e76b04cfb366a78296324a68f8f874b978710635bc651b6572d9a5bbde9de83a",
+      "04 Plan Ahead.vgz": "b41773abe51a23281215cf8c928117e2eda1b5b805f3b5f0371f848b647922fb",
+      "05 New Lands.vgz": "fc115fde3f1e3f4133eb37ea06ac6523db54a792306c587ee44107cc9ef1d2c0",
+      "06 Into Battle.vgz": "85b8fc26e105f13eb590d05383272cccffc5bf83ba2677fa2d5bdf2358bc6e75",
+      "07 Apprehension.vgz": "32ae18a20114ccc87447718bc80d0e50f8c1c155878d416dbaa55e92f829bc84",
+      "08 The X2 Anthem.vgz": "addbe549c1869ccc523efcee4c1e7fe4cad5c5390e70e9e60435b969bbb2df66",
+      "09 Valiant Fighters.vgz": "027aa95262c56b3f2cda2c86582417a04a5d616f9a88a524c7969202ce07b8b6",
+      "10 No More Fighting.vgz": "1ecaca7e9721f62350c166343bc095f2e1cd65c4bd166dc97ad45c2bfb3face8",
+      "Planet X3 (CGA 4 Color).png": "1e2605ef28f4f963c324dd55eb694f99339b71110018513fdae07e3fc322e1af",
+      "Planet X3 (CGA Composite).png": "0c46409f927a962fb48861517b22dc6e650ab2b5d67ed43cbaf8baf52a92a0e6",
+      "Planet X3 (CGA Hi Mono).png": "98ab1fa490ae6822aae864410d1bc11a3f287400bf19b18fcf6328e32d5cc3ef",
+      "Planet X3 (VGA).png": "df385173d578a64ff06d0004c0b463333a845a2f6b7d027158155cbe2e65f78e",
+      "Planet X3.m3u": "9cd96128b7d5411b3dcd469575097db3f893464597fa958858b83384de715c6a",
+      "Planet X3.txt": "98ceffa24502d5217bf89d5bc2b30c4b7020cce2cc691cd9e6401dc4bb91d5ac"
+    }
+  },
+  "Planet_X3_IBM_PC_XT_AT_PC-Speaker": {
+    "playlist": "Planet X3.m3u",
+    "count": 10,
+    "members": {
+      "01 Fight for the Future.vgz": "812f37b9b5791b66114a21d8e02d0422fd5f8b4ccf1c55a0949f1567955ee714",
+      "02 Jungle Vibes.vgz": "627bbffa13bb3e28a0c4f4e5190ff78053dce8af5590245cbfd1333fcc20920e",
+      "03 Klepackin' Heat.vgz": "1b417991f8daa45983b7d21ed622a39cdcaf55a426a15caa112ff63f3809755d",
+      "04 Plan Ahead.vgz": "a0abbfa7d728d962558f639d91c1954518eb92a09ebc954265a083e789193e32",
+      "05 New Lands.vgz": "26733b7c5e5ee87516257cfa31e948cd262bae87e20a5701f4105abeeee2ae40",
+      "06 Into Battle.vgz": "2ce65d66fe3cea83e792e4a08d9523ff1db2d9ea2d71ade866e4f70015049c5c",
+      "07 Apprehension.vgz": "1a6a96a322e0763b4c4efd9759e6b9036842fe4fd2cb1546d313db63227f888b",
+      "08 The X2 Anthem.vgz": "5b65f1645219dcce7d01333718f395199387e1805899a861201c5aa0a992cad9",
+      "09 Valiant Fighters.vgz": "304b578f9911e10aaf8fc7285e3519a9c7a972dd189231c1d1efe3ea84e492de",
+      "10 No More Fighting.vgz": "d30f4fd0d39570de42e0e5267c35efc01ea30a6187c1cfe17903a29d8479f79d",
+      "Planet X3.m3u": "9cd96128b7d5411b3dcd469575097db3f893464597fa958858b83384de715c6a",
+      "Planet X3.png": "98ab1fa490ae6822aae864410d1bc11a3f287400bf19b18fcf6328e32d5cc3ef",
+      "Planet X3.txt": "e1d1c46d72f09e52e3a9c5dfe6c68ed3cde8e022b0bd3bc7d8a2ecd46c443848"
+    }
+  },
+  "Planet_X3_Tandy_1000": {
+    "playlist": "Planet X3.m3u",
+    "count": 10,
+    "members": {
+      "01 Fight for the Future.vgz": "53427c46664ecf106a3f6a0a1071a2bd9de396feed75db35935174e350ffbc49",
+      "02 Jungle Vibes.vgz": "c82b79c0fb663b9fd4d51d2bb5513ee3cca721b2b3eb3723e0ef3bf626a6f057",
+      "03 Klepackin' Heat.vgz": "76c1d36a113dc4562f31deb059f2bebfaf7cdba1ad355a83335cc3e0b71ed15c",
+      "04 Plan Ahead.vgz": "36cfd0f568cb3bd1cf669f6db1c6cdefb3965629a9fd168dce1985eb491be1d6",
+      "05 New Lands.vgz": "c793bc2a273618875302d55fd9d92065b9cd44dde550faf3869224a31af7a305",
+      "06 Into Battle.vgz": "9314356911775abc3e72599272d65c7e6e9b0def86901c3ca323d72d07b276bb",
+      "07 Apprehension.vgz": "cccda8f54b94d2ba8e285928068574ed4df0964bc45144a4f99a9911af26187b",
+      "08 The X2 Anthem.vgz": "629383d95ca498096856592449e2044c4fd0c731f08cfb2fe060023a0cc332c1",
+      "09 Valiant Fighters.vgz": "f13d0d3916986f76870137ce5d2597974ebe97b54aed30237dc71d45946130fd",
+      "10 No More Fighting.vgz": "a565f78f1783b28f616336b3cc61d8202d5d2971594c882fd11d720752fe656d",
+      "Planet X3.m3u": "9cd96128b7d5411b3dcd469575097db3f893464597fa958858b83384de715c6a",
+      "Planet X3.png": "0c46409f927a962fb48861517b22dc6e650ab2b5d67ed43cbaf8baf52a92a0e6",
+      "Planet X3.txt": "e60df9bb38668839d403c597df4e970c0890b899797117c226bf26d75c3c4fc7"
+    }
+  },
+  "Shining_Crystal_MSX2_Plus": {
+    "playlist": "Shining Crystal.m3u",
+    "count": 12,
+    "members": {
+      "01 Opening.vgz": "0fedd0268b55cdb1e61346e542a3c6abe165c0fb8cf40b88f5fbcfc0ceef6620",
+      "02 Town.vgz": "24091bd57ec3135f7176dcc9b6364636490883628ed78bf2d2e9b19666110f2c",
+      "03 Field.vgz": "0916587899da1192fd0f9c4defa497a26d44c2d19143ad4aedae9b8549b63c8a",
+      "04 Cave.vgz": "c56ce8bda847c6fa2a16d49f7029bbe043c9485358e3a4d76bb2d329d08a3f33",
+      "05 Battle.vgz": "eba17d89ccbb12fd2732ebeb89e104f920de22ef1074a2e6158b6b95c56d410d",
+      "06 Castle.vgz": "b8e00a006142fe7ff1f3692c2563f443ec0b314b8f6f7e759874a06c7f905ddd",
+      "07 Spring Water.vgz": "682b8736269f360a82e7d3da04a73b657860db399a45fbcdc60ef8574aec38df",
+      "08 Ruins.vgz": "9dc2e9963396f73b576bd0c9a37403e575434be961ce65fbd05c56d501a8b96c",
+      "09 Reminiscence.vgz": "5655bd572e745373b48058a3414f8c3298b85b718777ec01ed59eb5522424350",
+      "10 Enemy Castle.vgz": "94a0c75e91af4e8ee76ca23fba307315dec3a35ddf0b4e51677d7fdb08dadadc",
+      "11 Final Battle.vgz": "73486c9a1544968ad2851aabfbffb6e07f595ffaef31bfb15eb00303959b1ade",
+      "12 Credits.vgz": "db9cd38ce34dddc1cd692fd5ed0df32e522e0024901a27c64fab6fdf889ef54c",
+      "Shining Crystal (Music Player).png": "ce1d88727e7b190ec5dd258505dd31a624201ee36143ad3eee0735f70ed4e2b0",
+      "Shining Crystal.m3u": "1c952edc746d543e0dc256945bd66e616655e9835c5fb48d2fe0b131c4845b59",
+      "Shining Crystal.png": "f28d77bfd751f8f88820f9021aefd80f6dc3747c63887b657b16e24675022de7",
+      "Shining Crystal.txt": "8380ef8b9c288a55bbf340735740fc4866868b18278cfb31a38c29858aa5a64d"
+    }
+  },
+  "SootSound_Demo_MSX2": {
+    "playlist": "SootSound Demo.m3u",
+    "count": 14,
+    "members": {
+      "01 moon rider.vgz": "cdf6d036996cbbe925358a08782a1e89b8c9132495b927b67662c723f2b85a9b",
+      "02 moon rider(slow).vgz": "792c1632e39047ec872b6beb198c454e3a75fa2ed7bfb562ee618c533b265afd",
+      "03 aekrus opl4.vgz": "a5fae148df86c97b19591249618963fafc8119b74595f9ae3a502f3b6cfcf685",
+      "04 guitar test 1.vgz": "922b499ca1c2e6ae877fd4f512a196926a1ee87a6550b9af32356873d714568e",
+      "05 guitar test 2.vgz": "e1f5e94d5cd8b739e789c8c10d4950265d6af3d1bc65451ddd097eb163964757",
+      "06 performance test 16c.vgz": "17dc853c6ef1b85d283ccfe83ea367482a4cdb7922f251995bd8f188801e95cd",
+      "07 Night Moon 1.vgz": "9663b6e9fcc730a0570d3f3f85d41353e2bf5be520d64b41698188f9396fae3e",
+      "08 Night Moon 2.vgz": "2ddb98a00efa441d0f29331ae5d642b6d712cafe60f971141659ceb838f22ded",
+      "09 Pumping string.vgz": "df0ef9053640d7551a66eabe6333af38bd004645dc48728531ac9f11280b1586",
+      "10 Slap Ballad.vgz": "39c5e64d7ec8887f005d743f6db768d7d64d9b19c91d2691024b22b134bec24e",
+      "11 piano.vgz": "978ab1c5f65e69f3839a6c3e2dcf923436fa13c90789070a2a9ad510c58d6b7a",
+      "12 syntest1.vgz": "eba82815476cd45fb19aac9e64755f1cc5b19878ac2556392e8ca87661225691",
+      "13 vibratotest.vgz": "1ccc334d43b7146e7cd2ae947631cc2874d16a084646ad4d991906091b0bf93b",
+      "14 volume test.vgz": "bba1efe1e5862b957c0b521eb6bcf48737abc84fd8c6fded807083822b091a9e",
+      "SootSound Demo.m3u": "ec1c7a09d8ab2f287586fee50a5bb401d044a3056bcdcc6438955d1ebbd57b24",
+      "SootSound Demo.png": "53a92255cf9f1d991aa478684ebd641b79076f0e1989d748831e5e1b8e97b515",
+      "SootSound Demo.txt": "9ae5a1de36e24d6ba191c68a18ed31d2b12873e80afce0ddc91a0213efe32817"
+    }
+  },
+  "Bare_Knuckle_FMP_Arranged_PC-9801": {
+    "playlist": "Bare Knuckle FMP Arranged.m3u",
+    "count": 16,
+    "members": {
+      "01 The Street of Rage.vgz": "e486652706be35882eaf23e32b8b3b35c0516144e6a72f5119cdbbd0e5f573de",
+      "02 Player Select.vgz": "69cd1c3eae51dfd7c68e7b40f183bd4defa900fb832692d6e026575d3fd46858",
+      "03 Fighting in the Street.vgz": "e531808514a163ce761b330a7e0ee42c1e283d4667480f1cd6b4efb8d8e6b103",
+      "04 Attack the Barbarian.vgz": "4d5b66a0f37b1aa5dae54dcc32c526232d4577f6b629259eab83052dad9880e6",
+      "05 Level Clear.vgz": "f2cc6c81be0f63fbc570e816a22d040ead77d3e7c2123f6eeab2fbd90e981c69",
+      "06 Dilapidated Town.vgz": "c0d64e923cf93b4c9bc1410bb48af9905a0ba4ca9363aaf006d84faefa606561",
+      "07 Moon Beach.vgz": "17bc0b708051f2d69ecc45299813f2b96a6cf40be912b91d42e2dd789f95b98e",
+      "08 Keep the Groovin'.vgz": "fc043b0938b202772897d1ac293b7057e310b96042eddc1f2c7f688ebb6bb970",
+      "09 Beatnik on the Ship.vgz": "846627e1989c52607355ef3f243cf015e773f7302b87c77336c6e86710fa2814",
+      "10 Stealthy Steps.vgz": "1047e6ffaf97a28d22b87e7c1908323f4567c5c7b5b53d4acd51168368d22da9",
+      "11 Violent Breathing.vgz": "121f7e10067ccd1f276ee977f0be0e58ffcc4af60998367ac5542d5c4d2ac6e5",
+      "12 The Last Soul.vgz": "0ab552a4696feab50443a8ae043be54967cc2d31995718b34dec66f7afb67dbd",
+      "13 Big Boss.vgz": "0f257be7fe08de0084ca0d34af22b875321952ef2c1d81bcc9bf0269add1f300",
+      "14 Good Ending.vgz": "4a243727d8c8003ae0af15ce5eb9bcf4eb7bb1414937e6159ad29e984e4a7b3d",
+      "15 You Became the Bad Guy!.vgz": "737ea4dc767415909143aa897ed72a9a85b8dc1e8d12aa2a083407b4660638b4",
+      "16 Game Over.vgz": "0ad3e46634277bd2c39531c6d8a325a403c0c9401c2a8eb5d9c246a3940f494b",
+      "Bare Knuckle FMP Arranged.BMP": "2df85548341d615b55e6444f2ef5f8778a849748539598445871770a71ae7b01",
+      "Bare Knuckle FMP Arranged.m3u": "c8a778301d5f36496fe8c967b45e37e977900c9a2e4e29407aac9640b8865632",
+      "Bare Knuckle FMP Arranged.txt": "57e947258c876f8345a419c44060aed823414662baa3aba04b3415d9b5537ca5"
+    }
+  },
+  "MoonDriver_Demo_MSX2_Plus": {
+    "playlist": "MoonDriver Demo.m3u",
+    "count": 6,
+    "members": {
+      "01 OPL3 Demo 001.vgz": "bc7738acb75a23aa77b15454d3b3b008e8720ff9b86704d0a28e6c9492fd0161",
+      "02 OPL3 Demo 002.vgz": "5f3f5385fc63347069f50e2444184e5bd45e11df0ac1cf5da4567f09aa62f8c0",
+      "03 OPL3 Demo 003.vgz": "58dc87bb06b915a7e78291701eb9200a836f96391dc0129a1d3c41f650c78b3d",
+      "04 OPL3 Demo 004.vgz": "9b9df10149d6f35e5c215b16568ddbd6f139b0307bc6018c23835d30ec251553",
+      "05 encounter the unknown environment.vgz": "f78b1b247ac65cb199de71385381f40a67ba23d5777d391b72b36525ccc1e536",
+      "06 TIME'S UP!.vgz": "0bc1b387d28515bdbe58d29d43129950eb09b8b4c849461e265c830ace9a4812",
+      "MoonDriver Demo.m3u": "d9d4f563e4e61faad5719cc0d7e30acbe9305ec70f9c13fdf3648cc95b6c5a44",
+      "MoonDriver Demo.png": "c6be56cb2ef23623f63faa93d5ad7025fa281734c8cc264befc7d5ed53b359f6",
+      "MoonDriver Demo.txt": "12b6810433f3ca32f9e3764be643ce8c0c295130d160ddea1081647bc6618dcb"
+    }
+  },
+  "NRTDRV_Demo_Song_PC-8801": {
+    "playlist": "NRTDRV_Demo_Song.m3u",
+    "count": 23,
+    "members": {
+      "01 NRTDRV Sample Music 01.vgz": "e2c9483ba3ac35fe653d61aed5d01272604a475d963a27a996b53cc08137a0cd",
+      "02 NRTDRV Sample Music 02.vgz": "b6f3a20edd014f3227f22cf8d6205c07ad49743c21e2b11a474105062e0b5cf9",
+      "03 NRTDRV Sample Music 03.vgz": "20ef05b67baff5afc3df913ce736b4fb38cae191c68349549ab69aa98b1c145c",
+      "04 Invisible place.vgz": "4a9aee6c1d0aae7f7900b8d4025bf106f5cd94ef485e12cec3aa0f0f7f2ef61b",
+      "05 IO electronic work department support song w.vgz": "668ffe867d9f7fd864983ff927f317fe9147d56d695baa52b2538d6f3a882d75",
+      "06 DragonSpirit Ending.vgz": "32832ab7f8fc5dbc4c63d3f4cfd3fa8a42d8163dc33b5e13f6a481f4f8994673",
+      "07 Tower of Druaga Ending Theme.vgz": "b381a31b9a4bc206b71451a8937c7233d823511f475afae4b3b71ce3f2da2874",
+      "08 Xanadu Scenario II Opening Theme.vgz": "448fb0dc6cd8bbcde095eefd800a1b2716b2d116173c6cd1da600b73d65255ae",
+      "09 Twinbee Main BGM.vgz": "d059419efeac0438469159b693763fab7dabae8f1557ebfc9242f72995441c6f",
+      "10 Space Harrier Main Theme.vgz": "8cf153b5e6d76221e705ff59466d19211fe03f2d366644ed68a8dd3bbd3a2fc4",
+      "11 Ys II - Stay With Me Forever.vgz": "a4a28e6b120e02dee1e59240dcef1b2b5f1b92c6795738c32bf73bbc7708d8e7",
+      "12 Bach - Toccata and Fugue in D Minor, BWV.565.vgz": "4ff9867fc1c0fce697bd0fb1f68d0b9d7d1383f07ee789312485b6b4d2466e85",
+      "13 Perfume - Polyrhythm.vgz": "47eacdf3f586f43579888b8e7916363ec722af02bc83257d1834c3450665de37",
+      "14 Perfume - Electro World.vgz": "990b0756823aec00c76d5603b4c18fc85ed40ba1d1b01dd673eefe3b21b00466",
+      "15 Y.M.O. - Music [ONGAKU].vgz": "0e8570832824062def7162b3805615b70aec7855ad6be8e22611a0d24c2109d8",
+      "16 Y.M.O. - Behind the Mask.vgz": "c86dc86dcdacd4cf03aac23fd9c042df54ce58107a1bafa92932c271a1fe6e38",
+      "17 Sakura High Light Club - Cagayake!GIRLS.vgz": "63cb63f0864e16aa7b8927651f709944301b11f07bd8a6f451b3d4d697593d54",
+      "18 supercell - Story you don't know.vgz": "9584c6f15dbec9cc46a18316f95ac4a0460fb9b5c3bbdfcc6bd568c2fbf58c20",
+      "19 Get it! Sailor Fuku.vgz": "285d0d8405e62ceb1c8391f1ec8f208eec182c997a361657f3b99e99f11462d9",
+      "20 Welcome to Japari Park.vgz": "ef7245cd03820d7371b21ed40b15cc1fbab3a56c129006a46b9c817aa6569879",
+      "21 Artificial Intelligence Bomb OPM x 2 ARRANGE VERSION.vgz": "7714623de324468dace7e11d623fc919715d0efcd38a57d8dea4c5d3648d5bff",
+      "22 Silpheed (MegaCD) - STAGE 01 SCRAMBLE.vgz": "f8c4a2cd0e2aae9f752b8d5d728dca6828fc1e45543fe8ec1cdefe07dfd61675",
+      "23 Silpheed (MegaCD) - Boss.vgz": "bcabab801d5979803f79683f30a8185a656935441bca3fdbca079b61461c8085",
+      "NRTDRV_Demo_Song.m3u": "9e730579a571d2319a5e0a944e7b881a6fd6cd377a6acbb5316eeea61b02a351",
+      "NRTDRV_Demo_Song.png": "4401d393e8fb10e9f285bf409985bd795618ac5562baa452f238760ed58a25d9",
+      "NRTDRV_Demo_Song.txt": "ad7fdad6a5fd464a8c6e2752548ea1837cfb5062e0a7122fd7084b3713c7c19e"
+    }
+  },
+  "OPLDRV_FM-BIOS_Little_Selection_MSX2_Plus": {
+    "playlist": "OPLDRV FM-BIOS Little Selection.m3u",
+    "count": 7,
+    "members": {
+      "01 [Patch Slide Test] 00.vgz": "f4666cc9e195217fa426390d25208d771a033a4a0c7528a0fbabb0725f2a0c8c",
+      "02 [Patch Slide Test] 01.vgz": "f5dd7af4640dfe05b96d64e5b936126afad46f5ecd3f89d659889b1842ae43af",
+      "03 [Patch Slide Test] 02.vgz": "69f37a5fa24749854b3e4089adaa66483377261c17956ab9ff5f81cfb6062063",
+      "04 [Patch Slide Test] 03.vgz": "6b6cba0e13cb0cc94da9df7499f521ee1391262ae5443c7a11ddeb1a1f5f4aef",
+      "05 [FV2] BGM1.vgz": "179919fba23b5854a7d9b44e27747901c65fa938e328ec3a6458d7b5d44d55d8",
+      "06 [FV2] BGM2.vgz": "98602121f4a402c1f229eed55f1883f633e0802eda74a93dbeffbb383152602e",
+      "07 [FV2] BGM3.vgz": "b0ac25b7f320f9c448c3607d6460d93c454625b754ea4dfb9ff8d72605fca09b",
+      "OPLDRV FM-BIOS Little Selection.m3u": "3a2c0b444f664893ca819c2cc16c1e2feb9053ce75baab5cf6d7edd3de06a365",
+      "OPLDRV FM-BIOS Little Selection.png": "62819c5ed84e6f7a1f036ecb8b8d297127485a162be8cd630153b65ca6a72f35",
+      "OPLDRV FM-BIOS Little Selection.txt": "8ddbda4ac7ddf243c5efe99a3ae40a08c22de750a833cf3bde4f61954a4b6d78"
+    }
+  }
+}

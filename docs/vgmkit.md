@@ -1,10 +1,28 @@
-# VGMKit 0.3.0
+# VGMKit
+
+## v0.4.0 新增的 Mega Drive 支持
+
+这三套使用本地 ROM 的 Z80 驱动。修改版 XGM2 按 YM2612 定时器 B 推进，记录器在歌曲计数器变化时定位循环。两作《东方》还会从多组曲库共用的采样区读取 DAC 数据。需要小端主机和 C99 编译器，默认使用 gcc，可通过环境变量 CC 指定。
+
+- [Flame Zapper Kotsujin](https://madevil666.itch.io/flame-zapper-kotsujin) 的 15 个槽位中，音测显示为 `-` 的第 7 项全程静音。其余 14 首按关卡和用途编排。[原作署名](https://www.mobygames.com/game/54104/flame-zapper-kotsujin/credits/pc98/)列出了两位作曲者，单曲分工尚未确认。
+- [东方幻想乡](https://madevil666.itch.io/touhou-4) 收录开机标志音乐和音乐室 22 首。
+- [东方怪绮谈](https://madevil666.itch.io/touhou-5-mystic-square-md) 收录开机标志音乐、本作 23 首和前四作 84 首。音乐室曲序来自镜像内的索引，日文名参考[旧作曲目表](https://w.atwiki.jp/toho_karaoke/pages/137.html)。
 
 ## 下载与播放
 
-从 [v0.3.0](https://github.com/denjhang/vgm_dump/releases/tag/v0.3.0) 选取所需 ZIP。解压后用支持 VGM 的播放器打开包内 M3U。TXT 记录版本、署名、曲序和已知限制。各版本的 SHA256SUMS.txt 提供附件校验值。
+从各版发布页选取所需 ZIP。解压后用支持 VGM 的播放器打开包内 M3U。TXT 记录版本、署名、曲序和已知限制。各版本的 SHA256SUMS.txt 提供附件校验值。
 
-### v0.3.0 新增 15 包，共 224 个条目
+### [v0.4.0](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.4.0) 的 13 包，共 268 个条目
+
+| 来源 | 作品 | 包数 | 条目 |
+|---|---|---:|---:|
+| Mega Drive | Flame Zapper Kotsujin MD、Lotus Land Story MD、Mystic Square MD | 3 | 145 |
+| 往年上架包 | If (FM Towns)、Planet X3（OPL2、PC Speaker、Tandy 1000）、Shining Crystal、SootSound Demo | 6 | 71 |
+| 往年本地包 | Bare Knuckle FMP Arranged、MoonDriver Demo、NRTDRV Demo Song、OPLDRV FM-BIOS Little Selection | 4 | 52 |
+
+6 个上架 ZIP 保留原文件。4 个本地包保留 TXT 和截图，VGM 无损压缩为 VGZ，歌单扩展名同步更新。2025 年《If》有 15 首，v0.3.0 中的扩展版有 27 首。历史包内的原始说明和署名保留当年写法。
+
+### [v0.3.0](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.3.0) 新增 15 包，共 224 个条目
 
 | 平台 | 作品 | 包数 | 条目 |
 |---|---|---:|---:|
@@ -17,7 +35,7 @@
 
 《金庸群侠传》片头用 YM2612 DAC 承载 PCM。Whale's Voyage 收录 OPL2 乐曲，独立 CD 音轨未包含在 VGM 包中。《If》收录全结局提示曲、FM Towns 扩展编曲和 PC-98 试玩版内嵌曲，MDX 和 OPLL 为改编集。Shikinjo 的 GG 版音乐作者和三首谜题曲的具体关卡尚未确认。Puzzle Bobble 两首约 19 秒的曲目依据循环周期和数据大小区分。
 
-### [v0.2.0](https://github.com/denjhang/vgm_dump/releases/tag/v0.2.0) 的 18 包，共 393 个条目
+### [v0.2.0](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.2.0) 的 18 包，共 393 个条目
 
 | 平台 | 作品 | 包数 | 条目 |
 |---|---|---:|---:|
@@ -48,6 +66,9 @@
 | cho-arranged | 同一 R37 镜像，改编模式 | 12 |
 | ct | ChronoTriggerGenesis 序章 testrom.bin 或含该文件的项目 ZIP | 27 |
 | ff | Final Fight MD 0.98b+，BIN | 22 |
+| kots | Flame Zapper Kotsujin MD v1.1.0，BIN | 14 |
+| touhou4 | Touhou 4 - Lotus Land Story MD v1.2.1，BIN | 23 |
+| touhou5 | Touhou 5 - Mystic Square MD v1.3.1，BIN | 108 |
 | ffs | Fatal Fury Special 美版 Game Gear，GG 或单一 GG 文件的 ZIP | 17 |
 | gga3 | GG Aleste 3 GG2SMS v1，SMS 或单一 SMS 文件的 ZIP | 17 |
 
@@ -58,6 +79,9 @@ python scripts/vgmkit extract cho-original ChoRenSha_MD_R37.bin out-original
 python scripts/vgmkit extract cho-arranged ChoRenSha_MD_R37.bin out-arranged
 python scripts/vgmkit extract ct ChronoTriggerGenesis-main.zip out-ct
 python scripts/vgmkit extract ff "Final Fight MD v098b+ Patreon test MauroXavier.bin" out-ff
+python scripts/vgmkit extract kots "local/roms/Mega Drive/kotsujin_md_v1.1.0.bin" out-kots
+python scripts/vgmkit extract touhou4 "local/roms/Mega Drive/touhou4_md_v1.2.1.bin" out-th4
+python scripts/vgmkit extract touhou5 "local/roms/Mega Drive/touhou5_md_v1.3.1.bin" out-th5
 python scripts/vgmkit extract ffs "Fatal Fury Special (USA).gg" out-ffs
 python scripts/vgmkit extract gga3 "GG Aleste 3 GG2SMS v1.sms" out-gga3
 ```
@@ -74,7 +98,9 @@ python scripts/vgmkit verify Lagrange_Point_Music_Player_MSX2.zip
 python scripts/vgmkit pack unpacked-release-folder rebuilt.zip
 ```
 
-inspect 接受含 GD3 的 VGM 或 VGZ。verify 检查发行 ZIP 的文件清单、播放顺序、GD3 和每首解压后的完整 VGM 摘要。v0.3.0 新增包还校验 M3U、TXT 和随包 PNG 的摘要。pack 的输入目录应包含完整发行包的文件，保留扁平目录结构。提取命令只生成音乐和歌单。验证整份 ZIP 请对照 SHA256SUMS.txt。
+inspect 接受含 GD3 的 VGM 或 VGZ。verify 对 36 套常规包检查文件清单、播放顺序、GD3 和每首解压后的完整 VGM 摘要。自 v0.3.0 起新增的常规包还校验 M3U、TXT 和随包 PNG 的摘要。10 套历史包按原有文件名和每个文件的完整 SHA-256 校验，保留原有截图数量、文本编码和歌单。pack 的输入目录应直接包含完整发行包的文件。验证整份 ZIP 请对照 SHA256SUMS.txt。
+
+提取命令生成音乐和歌单。kots、touhou4、touhou5 还会生成英文 TXT，驱动和移植说明放在 Notes 段。曲目表的 Total 和 Loop 分别是单次时长和循环段时长。末行两项分别是整包播一遍的时长，以及每首有循环的曲子再播一个循环后的总时长。截图随发行包提供。
 
 ## 署名参考
 

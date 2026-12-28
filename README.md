@@ -1,10 +1,14 @@
-# vgm_dump
+# Denjhang's VGMRips
 
-从本地游戏文件提取 VGM 和 NSF，检查芯片指令、曲目署名及循环。成品和便携源码工具可在 [GitHub Releases](https://github.com/denjhang/vgm_dump/releases) 分别下载。
+这里集中存放我制作的全部音乐提取包。有些自制游戏和音乐作品可能不会被 VGMRips 收录，我也会把它们保存在这里。
+
+在 [GitHub Releases](https://github.com/denjhang/Denjhang-VGMRips/releases) 可以按作品下载曲包，也可以下载从本地游戏文件提取 VGM、导出 NSF 和校验曲包的工具。
 
 ## VGM 曲包与工具
 
-[v0.3.0](https://github.com/denjhang/vgm_dump/releases/tag/v0.3.0) 新增 15 个曲包，共 224 个音乐与音效条目，涵盖 Game Gear、DOS、MSX2 和《If》的五种版本及改编。早期的 18 个曲包仍可从 [v0.2.0](https://github.com/denjhang/vgm_dump/releases/tag/v0.2.0) 下载。解压后用支持 VGM 的播放器打开 M3U。每包附英文说明，部分附截图。
+[v0.4.0](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.4.0) 收录 3 套 Mega Drive 新包和 10 套 2021 至 2025 年的存档，共 268 首。新包为《骨塵》《东方幻想乡》《东方怪绮谈》。旧包中有《Planet X3》的三种音源版本和 2025 年《If》的 15 首版。需要《If》的 27 首扩展版请下载 v0.3.0。
+
+[v0.3.0](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.3.0) 新增 15 个曲包，共 224 个音乐与音效条目，涵盖 Game Gear、DOS、MSX2 和《If》的五种版本及改编。早期的 18 个曲包仍可从 [v0.2.0](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.2.0) 下载。解压后用支持 VGM 的播放器打开 M3U。每包附英文说明，部分附截图。
 
 使用 Python 3.10 或更高版本。以下命令从仓库根目录运行。
 
@@ -14,7 +18,9 @@ python scripts/vgmkit verify Lagrange_Point_Music_Player_MSX2.zip
 python scripts/vgmkit extract lag LAGRANGEPOINT_MusicPlayer.dsk out-lag
 ```
 
-核对及重打包支持 33 套、617 个条目。独立提取支持 7 款游戏的 8 套输出，含 GG《饿狼传说 Special》和使用 GG2SMS v1 驱动的《GG Aleste 3》。详见 [工具说明与版本范围](docs/vgmkit.md)。
+工具可核对 46 套、885 个条目，独立提取支持 10 款游戏的 11 套输出。详见 [工具说明与版本范围](docs/vgmkit.md)。
+
+本地镜像按机种放在 `local/roms/` 下，例如 `NES/`、`Mega Drive/`、`Game Gear/`、`MSX/`、`DOS/`、`FM Towns/`、`PC-98/`、`X68000/` 和 `Super Famicom/`。补丁放在对应机种的 `Patches/` 目录。
 
 ## Mapper 666 与 NSF
 
@@ -34,10 +40,10 @@ npm test
 
 `setup` 从[项目的网页模拟器](https://sotn.thefirstboss.com/2026-12-24_16-20-40/) 获取六个 JavaScript 模块，逐个验证 SHA-256 后放入 `reference/`。缓存匹配时可以离线运行。单元测试使用合成的静音数据，无需游戏文件。
 
-将自备的 ROM 放到 `local/roms/SotN-Enhanced-40351EB5.nes`。也可以设置环境变量 `SOTN_ROM` 指向现有文件。检查器直接接收路径参数。
+将自备的 ROM 放到 `local/roms/NES/SotN-Enhanced-40351EB5.nes`。也可以设置环境变量 `SOTN_ROM` 指向现有文件。检查器直接接收路径参数。
 
 ```sh
-npm run probe -- local/roms/SotN-Enhanced-40351EB5.nes
+npm run probe -- local/roms/NES/SotN-Enhanced-40351EB5.nes
 npm run export
 ```
 

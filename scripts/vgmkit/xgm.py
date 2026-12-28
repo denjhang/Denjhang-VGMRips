@@ -9,6 +9,55 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
+# Z80 image, XGM2 bank base and 68000 bank-offset table (single bank if None).
+TIMER_CARTS = {
+    "kots": (0x3598F0, 0x1B7E00, None, 1),
+    "touhou4": (0x60A20, 0x2D6E00, 0x64A0C, 2),
+    "touhou5": (0x59A20, 0x296E00, 0x76B18, 6),
+}
+
+
+def timer_songs(kind, rom):
+    """Read MADevil's XGM2 banks in slot order, including non-menu cues."""
+    _, first, table, count = TIMER_CARTS[kind]
+    banks = struct.unpack_from(f">{count}I", rom, table) if table else [0]
+    rows = []
+    slot = 0
+    for offset in banks:
+        bank = first + offset
+        assert rom[bank:bank + 2] == b"\x10\x0a"
+        pcm, fm, psg = struct.unpack_from("<3H", rom, bank + 2)
+        start = bank + (4 + pcm) * 256
+        mid = start + fm * 256
+        end = mid + psg * 256
+        assert end <= len(rom)
+
+        def streams(pos, base, stop):
+            values = struct.unpack_from("<128H", rom, bank + pos)
+            points = [base + x * 256 for x in values if x != 65535] + [stop]
+            assert points[0] == base and points == sorted(set(points))
+            return points
+
+        f = streams(512, start, mid)
+        p = streams(768, mid, end)
+        assert len(f) == len(p)
+        for i in range(len(f) - 1):
+            slot += 1
+            if kind == "kots" and slot == 7:  # "-" in Sound Test, silence
+                continue
+            ft = timeline(rom[f[i]:f[i+1]], True)
+            pt = timeline(rom[p[i]:p[i+1]], False)
+            assert ft == pt and ft[0] >= 0
+            rows.append(dict(id=slot, bank=bank, offset=f[i], psgaddr=p[i],
+                             fm=ft, psg=pt, short=0))
+    return rows
+
+
+def one_shot(kind, slot):
+    # These drivers loop a short tail after a jingle or ending has finished.
+    return slot in {"kots": (1, 10, 12, 13), "touhou4": (23,),
+                    "touhou5": (17, 76, 77)}.get(kind, ())
+
 
 def timeline(packed, fm):
     d = bytearray()
@@ -136,12 +185,14 @@ def samples(cycles):
     return (cycles * 44100 + 1789772) // 3579545
 
 
-def track(t, base):
+def track(t, base, *, once=False):
     n = t["id"]
     assert t["fm"] == t["psg"]
     raw = (base / f"{n:03}.evt").read_bytes()
     loop, end = struct.unpack_from("<II", raw, len(raw) - 8)
     assert bool(loop) == (not t["short"])
+    if once:
+        loop = 0
     total = samples(end)
     buf = bytearray()
     dac = bytearray()
@@ -211,7 +262,7 @@ def dump(kind, rom):
                 os.environ.get("CC", "gcc"),
                 "-O2",
                 "-std=c99",
-                str(HERE / (kind + "_log.c")),
+                str(HERE / ("ct_log.c" if kind == "ct" else "ff_log.c")),
                 str(HERE / "z80/z80.c"),
                 "-o",
                 str(exe),
@@ -220,16 +271,20 @@ def dump(kind, rom):
             cwd=d,
         )
         offset = 0x32CA0 if kind == "ct" else 0xB1F18
+        if kind in TIMER_CARTS:
+            offset = TIMER_CARTS[kind][0]
         (work / "driver.bin").write_bytes(rom[offset : offset + 8192])
-        if kind == "ff":
+        if kind != "ct":
             (work / "game.bin").write_bytes(rom)
-            table = fight(rom)
+            table = fight(rom) if kind == "ff" else timer_songs(kind, rom)
         else:
             table = chrono(rom, work)
         for row in table:
             args = [row["id"], row["offset"], *row["fm"], row["short"]]
-            if kind == "ff":
+            if kind != "ct":
                 args.extend([row["psgaddr"], "game.bin"])
+                if kind in TIMER_CARTS:
+                    args.append(row["bank"])
             subprocess.run(
                 [str(exe), *map(str, args)],
                 check=True,
@@ -237,5 +292,5 @@ def dump(kind, rom):
                 timeout=180,
                 stdout=subprocess.DEVNULL,
             )
-            yield row["id"], track(row, work)
+            yield row["id"], track(row, work, once=one_shot(kind, row["id"]))
             (work / f"{row['id']:03}.evt").unlink()

@@ -11,7 +11,11 @@ import zipfile
 from pathlib import Path
 
 catalog = json.loads(Path(__file__).with_name("catalog.json").read_text("utf8"))
+historical = json.loads(Path(__file__).with_name("historical.json").read_text("utf8"))
 revisions = {
+    "kots": "400ddbca6a32320a40fb07a1aa504e26de1b07d1e9cafdbb77bdc3e68468a44c",
+    "touhou4": "6696a53f49d51bd7ad1e8ada95e249804b925da69564377542b0aa8c2daed740",
+    "touhou5": "b08a978aa6986c60b8d07844ab6f87d136aa6ef29b62576952b80e9bb0de9301",
     "lag": "b95c9fbaa2932c40e120ee35020897fd02528187a4a3bfe966e9e333e1776c0b",
     "lilly": "8a0bcad0f800f2fd309b4b68230abcd187f4842623b62238bb759d2253656e92",
     "cho": "61e12dd940b25a90c4fd06533358b8de5408696fda6de3eac467f4dc32a035f9",
@@ -41,7 +45,8 @@ def read_input(key, path):
                     i.filename.split("/")[-1] == "testrom.bin"
                     if key == "ct"
                     else i.filename.lower().endswith(
-                        {"ffs": ".gg", "gga3": ".sms"}.get(key, ".rom")
+                        ".bin" if key in ("ff", "kots", "touhou4", "touhou5")
+                        else {"ffs": ".gg", "gga3": ".sms"}.get(key, ".rom")
                     )
                 )
             ]
@@ -109,7 +114,7 @@ def extract(kind, path, out):
         import gamegear
 
         it = gamegear.dump(key, rom, catalog[key]["tracks"])
-    elif key in ("ct", "ff"):
+    elif key in ("ct", "ff", "kots", "touhou4", "touhou5"):
         import xgm
 
         it = xgm.dump(key, rom)
@@ -124,26 +129,51 @@ def extract(kind, path, out):
     songs = catalog[kind]["tracks"]
     byid = {t["id"]: t for t in songs}
     files = {}
+    headers = {}
     for i, b in it:
         tr = byid[i]
         files[tr["filename"]] = gzip.compress(write_track(b, tr), 9, mtime=0)
+        headers[i] = b[:64]
     require(len(files) == len(songs), "Missing tracks")
+    playlist = "".join(t["filename"] + "\r\n" for t in songs).encode("ascii")
+    stem = catalog[kind]["folder"]
+    if key in ("kots", "touhou4", "touhou5"):
+        import package_txt
+
+        stem = songs[0]["gd3"][2]
+        rows = [(t["filename"], headers[t["id"]]) for t in songs]
+        files[stem + ".txt"] = package_txt.render(key, stem, rows)
+        extras = catalog[kind]["extras"]
+        require(sha(files[stem + ".txt"]) == extras[stem + ".txt"], "TXT differs")
+        require(sha(playlist) == extras[stem + ".m3u"], "Playlist differs")
+    files[stem + ".m3u"] = playlist
     out.mkdir(parents=True)
     for name, b in files.items():
         (out / name).write_bytes(b)
-    playlist = "".join(t["filename"] + "\r\n" for t in songs)
-    (out / (catalog[kind]["folder"] + ".m3u")).write_bytes(playlist.encode("ascii"))
     print(f"{kind}: {len(songs)} verified VGZ files in {out}")
 
 
 def verify(z):
     names = z.namelist()
+    require(sum(x.file_size for x in z.infolist()) < 64 * 1024**2, "ZIP too large")
+    require(len(names) == len(set(names)), "Duplicate ZIP names")
+    # The 2025 If archive has a wrapper directory. Accept it only for that
+    # exact set. Historical packages can have multiple images and non-ASCII TXT.
+    for key, entry in historical.items():
+        prefix = "If (FM Towns)/" if key == "If_FM_Towns_2025" and "If (FM Towns)/" in names else ""
+        expected = {prefix + name for name in entry["members"]}
+        if prefix:
+            expected.add(prefix)
+        if expected == set(names) and all(
+            sha(z.read(prefix + name)) == digest for name, digest in entry["members"].items()
+        ):
+            if prefix:
+                require(not z.read(prefix), "Unexpected directory data")
+            return key, entry["count"]
     require(
-        len(names) == len(set(names))
-        and all("/" not in n and "\\" not in n and n.isascii() for n in names),
+        all("/" not in n and "\\" not in n and n.isascii() for n in names),
         "Invalid ZIP names",
     )
-    require(sum(x.file_size for x in z.infolist()) < 64 * 1024**2, "ZIP too large")
 
     def single(ext):
         hits = [n for n in names if n.lower().endswith(ext)]
@@ -187,7 +217,8 @@ def main():
     sub = parser.add_subparsers(required=True, dest="action")
     e = sub.add_parser("extract", help="Export a supported local game image")
     e.add_argument(
-        "kind", choices=["lag", "lilly", "cho-original", "cho-arranged", "ct", "ff", "ffs", "gga3"]
+        "kind", choices=["lag", "lilly", "cho-original", "cho-arranged", "ct", "ff", "ffs", "gga3",
+                         "kots", "touhou4", "touhou5"]
     )
     e.add_argument("image", type=Path)
     e.add_argument("output", type=Path)

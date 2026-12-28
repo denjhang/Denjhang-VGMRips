@@ -34,7 +34,7 @@ npm run export
 在仓库根目录执行，文件名换成本地实际文件。压缩包需先解压。
 
 ```powershell
-npm run probe -- local/roms/SotN-Enhanced-40351EB5.nes
+npm run probe -- local/roms/NES/SotN-Enhanced-40351EB5.nes
 npm run probe -- "NSF/Expansion/01 - PRAYER.nsf"
 npm test
 ```

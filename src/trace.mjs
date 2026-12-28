@@ -1,9 +1,11 @@
 import CPU from '../node_modules/jsnes/src/cpu.js';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { crc32 } from 'node:zlib';
 import assert from 'node:assert/strict';
 
-const romPath = process.env.SOTN_ROM || 'local/roms/SotN-Enhanced-40351EB5.nes';
+const image = 'SotN-Enhanced-40351EB5.nes';
+const nesPath = 'local/roms/NES/' + image;
+const romPath = process.env.SOTN_ROM || (existsSync(nesPath) ? nesPath : 'local/roms/' + image);
 export const rom = readFileSync(romPath);
 assert.equal(
   crc32(rom),
