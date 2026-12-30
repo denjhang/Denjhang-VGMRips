@@ -39,8 +39,8 @@ class PackageTests(unittest.TestCase):
 
     def test_catalog(self):
         sets = kit["catalog"]
-        self.assertEqual(len(sets), 36)
-        self.assertEqual(sum(len(p["tracks"]) for p in sets.values()), 762)
+        self.assertEqual(len(sets), 39)
+        self.assertEqual(sum(len(p["tracks"]) for p in sets.values()), 944)
         for key, item in sets.items():
             for i, tr in enumerate(item["tracks"], 1):
                 width = max(2, len(str(len(item["tracks"]))))
@@ -51,6 +51,48 @@ class PackageTests(unittest.TestCase):
                 self.assertRegex(tr["sha256"], "^[0-9a-f]{64}$")
         for t in sets["lag"]["tracks"]:
             self.assertIn("Tiny Yarou", t["gd3"][6])
+
+    def test_swordcraft_story_titles(self):
+        entries = [kit["catalog"]["gba-" + code] for code in ("ab4j", "bskj", "b3cj")]
+        self.assertEqual([len(e["tracks"]) for e in entries], [36, 35, 111])
+        for entry in entries:
+            tracks = entry["tracks"]
+            self.assertEqual(len({t["id"] for t in tracks}), len(tracks))
+            game = tracks[0]["gd3"][2]
+            self.assertEqual(set(entry["extras"]), {game + ext for ext in (".txt", ".m3u", ".png")})
+            m3u = "".join(t["filename"] + "\r\n" for t in tracks).encode("ascii")
+            self.assertEqual(kit["sha"](m3u), entry["extras"][game + ".m3u"])
+            for tr in tracks:
+                self.assertNotRegex(tr["filename"], r"BGM #|Jingle #")
+                self.assertTrue(all(tr["gd3"]))
+                self.assertEqual(tr["gd3"][9], "denjhang")
+        third = entries[2]["tracks"]
+        for start, count, offset, source in ((42, 31, 900, entries[0]), (73, 34, 950, entries[1])):
+            original = {t["id"]: t["gd3"] for t in source["tracks"]}
+            for i, track in enumerate(third[start:start + count], 1):
+                self.assertEqual(track["id"], offset + i)
+                self.assertTrue(track["gd3"][0].startswith(original[i][0] + " ("))
+                self.assertTrue(track["gd3"][1].startswith(original[i][1] + "（"))
+        self.assertTrue(all("Editorial title" in t["gd3"][10] for t in third[107:]))
+
+    def test_release_from_uncompressed_vgm(self):
+        cover = b"\x89PNG\r\n\x1a\nfixture"
+        files = {"test.png": cover, "test.txt": b"Test", "test.m3u": b"01 Test.vgm\r\n",
+                 "01 Test.vgm": self.blob}
+        track = dict(filename="01 Test.vgz", sha256=kit["sha"](self.blob), gd3=self.fields)
+        extras = {"test.png": kit["sha"](cover), "test.txt": kit["sha"](b"Test"),
+                  "test.m3u": kit["sha"](b"01 Test.vgz\r\n")}
+        kit["catalog"]["gba-test"] = dict(folder="Test", tracks=[track], extras=extras)
+        self.addCleanup(kit["catalog"].pop, "gba-test")
+        packed, result = kit["release_zip"](files)
+        self.assertEqual(result, ("Test", 1))
+        with zipfile.ZipFile(io.BytesIO(packed)) as z:
+            self.assertEqual(gzip.decompress(z.read("01 Test.vgz")), self.blob)
+            self.assertEqual(z.read("test.m3u"), b"01 Test.vgz\r\n")
+            self.assertEqual(z.read("test.png"), cover)
+        files["test.txt"] = b"Edited"
+        with self.assertRaises(ValueError):
+            kit["release_zip"](files)
 
     def test_timer_song_order(self):
         for game, count, startup in [("touhou4", 23, 23), ("touhou5", 108, 17)]:

@@ -18,13 +18,13 @@ python scripts/vgmkit verify Lagrange_Point_Music_Player_MSX2.zip
 python scripts/vgmkit extract lag LAGRANGEPOINT_MusicPlayer.dsk out-lag
 ```
 
-工具可核对 46 套、885 个条目，独立提取支持 10 款游戏的 11 套输出。详见 [工具说明与版本范围](docs/vgmkit.md)。
+工具可核对 49 套、1067 个条目，其中有 3 套本地 GBA 包。直接从游戏镜像提取支持 10 款游戏的 11 套输出。详见 [工具说明与版本范围](docs/vgmkit.md)。
 
 本地镜像按机种放在 `local/roms/` 下，例如 `NES/`、`Mega Drive/`、`Game Gear/`、`MSX/`、`DOS/`、`FM Towns/`、`PC-98/`、`X68000/` 和 `Super Famicom/`。补丁放在对应机种的 `Patches/` 目录。
 
 ## GBA 采样与 VGM
 
-本地工具 `python scripts/vgmkit gba` 支持《召唤之夜 铸剑物语》三作的指定 GSF 包。运行原 MP2K 驱动，导出独立乐器采样、YMZ280B 和 Game Boy PSG 的寄存器日志。见 [GBA 转换方法和回放差异](docs/gba.md)。
+本地工具 `python scripts/vgmkit gba` 支持《召唤之夜 铸剑物语》三作的指定 GSF 包。运行原 MP2K 驱动，导出独立乐器采样、YMZ280B 和 Game Boy PSG 的寄存器日志。用 `gba-pack` 生成带英日双语标签、歌单、英文说明和日版标题画面的 3 套曲包，共 182 首。见 [GBA 转换、打包与曲名来源](docs/gba.md)。
 
 ## Mapper 666 与 NSF
 

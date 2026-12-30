@@ -106,6 +106,83 @@ def write_track(b, track):
     return result
 
 
+def gba_files(source, entry, cover):
+    """Retag by MP2K song ID, preserving the complete chip log and loop header."""
+    import package_txt
+
+    code = entry["code"]
+    tracks = entry["tracks"]
+    rows = json.loads((source / "tracks.json").read_text("utf8"))
+    by_id = {row["song"]: row["file"] for row in rows}
+    require(len(by_id) == len(rows) == len(tracks) and set(by_id) == {t["id"] for t in tracks},
+            f"{code}: expected the complete, unmodified capture set")
+    files, songs = {}, []
+    game, date = tracks[0]["gd3"][2], tracks[0]["gd3"][8]
+    for tr in tracks:
+        src = by_id[tr["id"]]
+        require(Path(src).name == src and src.endswith(".vgz"), "Invalid capture filename")
+        raw, _ = decode((source / src).read_bytes())
+        gd3_offset = 20 + struct.unpack_from("<I", raw, 20)[0]
+        data = write_track(raw[:gd3_offset], tr)
+        number = tr["filename"].split(" ", 1)[0]
+        songs.append((number + " " + tr["gd3"][0] + ".vgz", data))
+        files[tr["filename"][:-4] + ".vgm"] = data
+    files[game + ".png"] = cover.read_bytes()
+    files[game + ".txt"] = package_txt.gba_notes(code, game, date, songs)
+    playlist = "".join(name + "\r\n" for name in files if name.endswith(".vgm"))
+    files[game + ".m3u"] = playlist.encode("ascii")
+    return files
+
+
+def release_zip(files):
+    """Accept an MD-style working directory or an already compressed pack."""
+    buf = io.BytesIO()
+    raw = any(name.endswith(".vgm") for name in files)
+    gba_release = any(key.startswith("gba-") and set(entry["extras"]) <= files.keys()
+                      for key, entry in catalog.items())
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, data in sorted(files.items()):
+            if name.endswith(".vgm"):
+                name = name[:-4] + ".vgz"
+                data = gzip.compress(data, 9, mtime=0)
+            elif raw and name.endswith(".m3u"):
+                data = data.replace(b".vgm\r\n", b".vgz\r\n").replace(b".vgm\n", b".vgz\n")
+            if gba_release:
+                # Store this edition's date instead of the time of each rebuild.
+                name = zipfile.ZipInfo(name, (2026, 12, 30, 0, 0, 0))
+            z.writestr(name, data, compress_type=zipfile.ZIP_DEFLATED)
+    with zipfile.ZipFile(buf) as z:
+        result = verify(z)
+    return buf.getvalue(), result
+
+
+def gba_pack(source, covers, root):
+    """Prepare loose VGM folders and flat VGZ archives for the supplied games."""
+    prepared = []
+    for code in ("AB4J", "BSKJ", "B3CJ"):
+        capture = source / code
+        if not capture.is_dir():
+            continue
+        entry = catalog["gba-" + code.lower()]
+        game = entry["tracks"][0]["gd3"][2]
+        folder = root / "Game Boy Advance" / game
+        archive = root / "ZIP" / "Game Boy Advance" / (entry["folder"].replace(" ", "_") + ".zip")
+        require(not folder.exists() and not archive.exists(), f"Output already exists for {code}")
+        files = gba_files(capture, entry, covers / (code + ".png"))
+        packed, result = release_zip(files)
+        require(result == (entry["folder"], len(entry["tracks"])), "Unexpected package identity")
+        prepared.append((folder, files, archive, packed))
+    require(prepared, "Expected one or more GBA capture directories under the source path")
+    for folder, files, archive, packed in prepared:
+        folder.mkdir(parents=True)
+        for name, data in files.items():
+            (folder / name).write_bytes(data)
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        with archive.open("xb") as f:
+            f.write(packed)
+        print(archive, sha(packed))
+
+
 def extract(kind, path, out):
     key = kind.split("-")[0]
     rom = read_input(key, path)
@@ -234,8 +311,14 @@ def main():
     g.add_argument("output", type=Path)
     g.add_argument("--jobs", type=int, default=1, help="Concurrent tracks")
     g.add_argument("--track", type=int, help="Only the numbered entry in the playlist")
+    gp = sub.add_parser("gba-pack", help="Build verified GBA working folders and release ZIPs")
+    gp.add_argument("source", type=Path, help="Parent of the complete GBA capture sets")
+    gp.add_argument("covers", type=Path, help="Folder of Japanese title screens named by game code")
+    gp.add_argument("root", type=Path, help="Parent of Game Boy Advance and ZIP folders")
     args = parser.parse_args()
-    if args.action == "gba":
+    if args.action == "gba-pack":
+        gba_pack(args.source, args.covers, args.root)
+    elif args.action == "gba":
         import gba
         gba.run(args.source, args.output, args.jobs, args.track)
     elif args.action == "extract":
@@ -246,15 +329,14 @@ def main():
             with zipfile.ZipFile(path) as z:
                 print(*verify(z))
     elif args.action == "pack":
-        buf = io.BytesIO()
-        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-            for path in sorted(args.folder.iterdir()):
-                require(path.is_file() and not path.is_symlink(), "Unexpected path")
-                z.write(path, path.name)
-        with zipfile.ZipFile(buf) as z:
-            print(*verify(z))
+        files = {}
+        for path in args.folder.iterdir():
+            require(path.is_file() and not path.is_symlink(), "Unexpected path")
+            files[path.name] = path.read_bytes()
+        packed, result = release_zip(files)
         with args.output.open("xb") as f:
-            f.write(buf.getvalue())
+            f.write(packed)
+        print(*result)
     else:
         b, fields = decode(args.file.read_bytes())
         names = [

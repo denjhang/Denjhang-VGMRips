@@ -1,5 +1,9 @@
 # VGMKit
 
+## 本地 GBA 包
+
+《召唤之夜 铸剑物语》三作共 182 首，使用日版 GSF 包。转换和打包分两步，见 [GBA 说明](gba.md)。这三套已加入当前代码的校验目录，未计入下面的历史发行数量。
+
 ## v0.4.0 新增的 Mega Drive 支持
 
 这三套使用本地 ROM 的 Z80 驱动。修改版 XGM2 按 YM2612 定时器 B 推进，记录器在歌曲计数器变化时定位循环。两作《东方》还会从多组曲库共用的采样区读取 DAC 数据。需要小端主机和 C99 编译器，默认使用 gcc，可通过环境变量 CC 指定。
@@ -98,7 +102,7 @@ python scripts/vgmkit verify Lagrange_Point_Music_Player_MSX2.zip
 python scripts/vgmkit pack unpacked-release-folder rebuilt.zip
 ```
 
-inspect 接受含 GD3 的 VGM 或 VGZ。verify 对 36 套常规包检查文件清单、播放顺序、GD3 和每首解压后的完整 VGM 摘要。自 v0.3.0 起新增的常规包还校验 M3U、TXT 和随包 PNG 的摘要。10 套历史包按原有文件名和每个文件的完整 SHA-256 校验，保留原有截图数量、文本编码和歌单。pack 的输入目录应直接包含完整发行包的文件。验证整份 ZIP 请对照 SHA256SUMS.txt。
+inspect 接受含 GD3 的 VGM 或 VGZ。verify 对 39 套常规包检查文件清单、播放顺序、GD3 和每首解压后的完整 VGM 摘要。自 v0.3.0 起新增的常规包还校验 M3U、TXT 和随包 PNG 的摘要。10 套历史包按原有文件名和每个文件的完整 SHA-256 校验，保留原有截图数量、文本编码和歌单。pack 接受完整发行包的文件目录，也支持将工作目录的 VGM 无损压缩为 VGZ 并同步更新包内歌单。验证整份 ZIP 请对照 SHA256SUMS.txt。
 
 提取命令生成音乐和歌单。kots、touhou4、touhou5 还会生成英文 TXT，驱动和移植说明放在 Notes 段。曲目表的 Total 和 Loop 分别是单次时长和循环段时长。末行两项分别是整包播一遍的时长，以及每首有循环的曲子再播一个循环后的总时长。截图随发行包提供。
 

@@ -1,4 +1,4 @@
-"""English VGMRips package text for the three timer-driven MD ports."""
+"""English VGMRips package notes and duration tables."""
 
 import struct
 import textwrap
@@ -45,6 +45,91 @@ def song_list(songs):
     lines.extend(["", "Total Length" + duration(total).rjust(stop - 12)
                   + full.rjust(47 - stop)])
     return lines
+
+
+def gba_notes(code, game, date, songs):
+    """Use the same column widths, length convention and CRLF as the MD sets."""
+    authors, page = {
+        "AB4J": (["Kiyohiro Sada", "Minako Adachi", "Kohei Matsuoka"], 1355),
+        "BSKJ": (["Kohei Matsuoka"], 1478),
+        "B3CJ": (["Minako Adachi", "Seiichi Kakehashi", "Kohei Matsuoka",
+                  "Kiyohiro Sada (reprises)"], 1520),
+    }[code]
+    lines = [
+        "*" * 47,
+        "* VGM music package                           *",
+        "* http://vgmrips.net/                         *",
+        "*" * 47,
+        "Game name:           " + game.replace(" - ", " -\r\n" + " " * 21),
+        "System:              Nintendo Game Boy Advance",
+        "Music hardware:      YMZ280B, Game Boy DMG",
+        "",
+        "Music author:        " + (",\r\n" + " " * 21).join(authors),
+        "Game developer:      Flight-Plan",
+        "Game publisher:      Banpresto",
+        "Game release date:   " + date,
+        "",
+        "Package created by:  denjhang",
+        "Package version:     1.00",
+        "",
+        "Song list, in GSF playlist order:",
+        *song_list(songs),
+        "", "", "Notes:", "",
+    ]
+    details = {
+        "AB4J": [
+            "The first game uses two PCM voices alongside the Game Boy PSG. "
+            "This pack follows Dais's sequence of in-game appearances. The four "
+            "fanfares numbered 91-94 in the GSF set are tracks 33-36 here.",
+            "The Japanese titles follow the third game's Sound Mode. Game Over "
+            "and the four fanfares use descriptive labels from the GSF set.",
+        ],
+        "BSKJ": [
+            "Kohei Matsuoka wrote the music for the second game. Tracks 01-34 "
+            "also appear in the third game's Sound Mode. The GSF set identifies "
+            "track 35 as the cue for completing a weapon.",
+            "English track names are based on the tags by SilvrDragn23112.",
+        ],
+        "B3CJ": [
+            "The third game includes music from the first two adventures in "
+            "its Sound Mode. The original driver's song IDs and voice events "
+            "identify the returning tracks.",
+            "001-042  Hajimari no Ishi\n043-073  Swordcraft Story\n"
+            "074-107  Swordcraft Story 2\n108-111  Short jingles",
+            "The English titles of the new pieces are translations. The four "
+            "jingles have descriptive titles chosen for this pack. Their uses "
+            "in the game have not been confirmed.",
+            "Music credits for the new pieces follow the composition credits "
+            "listed by MobyGames. Returning music retains the earlier games' "
+            "credits. Group credits apply where individual credits are unknown.",
+        ],
+    }
+    paragraphs = details[code] + [
+        "VGMKit ran the MP2K driver in the Japanese GSF set ripped by CaitSith2. "
+        "Each PCM instrument plays from the YMZ280B sample ROM. Game Boy DMG "
+        "registers control the pulse, wave and noise channels.",
+        "The chip clock varies by track to reduce pitch rounding. The player "
+        "must support the clocks in the VGM headers. The mix omits the "
+        "driver's software reverb.",
+    ]
+    if code != "AB4J":
+        paragraphs.append("PCM voices keep their stereo levels before the GBA "
+                          "driver combines them into a mono signal.")
+    paragraphs.append("Title screen from Libretro Thumbnails. Japanese track names "
+                      "follow the Sound Mode lists documented below.")
+    for paragraph in paragraphs:
+        for line in paragraph.splitlines():
+            lines.extend(textwrap.wrap(line, 47, replace_whitespace=False,
+                                       break_on_hyphens=False))
+        lines.append("")
+    for ref in ([1520, 1355, 1478] if code == "B3CJ" else [page]):
+        lines.append(f"https://w.atwiki.jp/gamemusicbest100/pages/{ref}.html")
+    if code == "B3CJ":
+        lines.append("https://www.mobygames.com/game/28500/summon-night-craft-sword-"
+                     "monogatari-hajimari-no-ishi/credits/gameboy-advance/")
+    lines.extend(["", "", "Package history:",
+                  "1.00 2026-12-30 denjhang: Initial release.", ""])
+    return "\r\n".join(lines).encode("ascii")
 
 
 def notes(kind, version):

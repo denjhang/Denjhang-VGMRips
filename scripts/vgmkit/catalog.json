@@ -14061,5 +14061,3314 @@
       "Touhou 5 - Mystic Square MD.png": "337e67db5d6fedfa21edab85fba111f5f1628a210bca1686ff17f51a38dada49",
       "Touhou 5 - Mystic Square MD.txt": "01429842a28a8a6c1dca00df50a6d45dba7aadcb76f0ac330b9e88bbd54ea3f7"
     }
+  },
+  "gba-ab4j": {
+    "folder": "Summon Night - Swordcraft Story (Game Boy Advance)",
+    "code": "AB4J",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Title Theme.vgz",
+        "gd3": [
+          "Title Theme",
+          "タイトルテーマ",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 1. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "d0e8995e9da94adb5f05e0624f9a375da751217d256cd0240b40ca47f3deeda4"
+      },
+      {
+        "id": 11,
+        "filename": "02 Feast of Gratitude.vgz",
+        "gd3": [
+          "Feast of Gratitude",
+          "感謝の宴",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 11. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "51abb7a685bf5dcd2de15df4cc52479c211715f5cf31c0addfdeea9dc718cd3b"
+      },
+      {
+        "id": 7,
+        "filename": "03 Sword & Water Capital.vgz",
+        "gd3": [
+          "Sword & Water Capital",
+          "剣と水の都",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 7. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "dccff31d321daad3238c771ce74a6dc530a246e38abd8e0b946de9ec4d3f3d71"
+      },
+      {
+        "id": 27,
+        "filename": "04 Not Gonna Make It in Time!.vgz",
+        "gd3": [
+          "Not Gonna Make It in Time!",
+          "間に合わない！",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 27. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "0d242c58bcc7e7c803bc1e263482b2ceaa30e5a07facaae4c182e61f1ff87640"
+      },
+      {
+        "id": 23,
+        "filename": "05 Warm Look.vgz",
+        "gd3": [
+          "Warm Look",
+          "暖かいまなざし",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 23. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "333809ba5f401e5a8f8e7ef946a1b6909b076ac13d6c90aa02294c3810f08287"
+      },
+      {
+        "id": 24,
+        "filename": "06 Glad! Happy!.vgz",
+        "gd3": [
+          "Glad! Happy!",
+          "うれしい！楽しい！",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 24. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "eaa8e0d002a2023b6fd81df6ec005e7420edc4d37199add7a6298e953b6c589a"
+      },
+      {
+        "id": 20,
+        "filename": "07 Central Craftsman Castle.vgz",
+        "gd3": [
+          "Central Craftsman Castle",
+          "中央工城",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 20. GBA MP2K conversion to Game Boy DMG."
+        ],
+        "sha256": "609b60d62cacec18b70213eb64a45f87824c5beac63ad452604088f2de7e3b03"
+      },
+      {
+        "id": 6,
+        "filename": "08 Let's Make It!.vgz",
+        "gd3": [
+          "Let's Make It!",
+          "作っちゃおう",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 6. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "8c500fcc85e0b3a5ae707ec05f9b5b352472dfa34d37f8dab038f31e203ece3c"
+      },
+      {
+        "id": 17,
+        "filename": "09 Last Bastion.vgz",
+        "gd3": [
+          "Last Bastion",
+          "最後の砦",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 17. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "b86698dc74be3a73e56c22e02d32f1d54055e707eb88daf8a372ee4e0e60bdef"
+      },
+      {
+        "id": 22,
+        "filename": "10 Together with You ~ A Certain Rookie Blacksmith.vgz",
+        "gd3": [
+          "Together with You ~ A Certain Rookie Blacksmith",
+          "君と二人で～ある新米鍛冶師の場合～",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 22. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "ea494c0b147bd41f4fd0349ed2da20aeccfa46ed94cf8ec1f939bcb7772dde34"
+      },
+      {
+        "id": 25,
+        "filename": "11 Lonesome Feeling.vgz",
+        "gd3": [
+          "Lonesome Feeling",
+          "寂しさの中に",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 25. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "f5490ef50582e907f95e2d48cec76a97c07f73b699796e3a58f85461a4a0eef4"
+      },
+      {
+        "id": 21,
+        "filename": "12 Welcome, We're Open!.vgz",
+        "gd3": [
+          "Welcome, We're Open!",
+          "ただいま商い中♪",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 21. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "131ea86eefe8d02fa397ed482efd2719f87f5c15184387c0614dd6ed1c5c91de"
+      },
+      {
+        "id": 26,
+        "filename": "13 Excited Rage!!.vgz",
+        "gd3": [
+          "Excited Rage!!",
+          "激昂！！",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 26. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "28c16301aafa82d76abe76973e9dff14b34808595b337151e98070ca64ce2023"
+      },
+      {
+        "id": 8,
+        "filename": "14 Sealed Labyrinth.vgz",
+        "gd3": [
+          "Sealed Labyrinth",
+          "封印の迷宮",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 8. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "671a618e00493b5c5364dc0674ab4cca65713e8fc40058ac77d7c3d976548dde"
+      },
+      {
+        "id": 3,
+        "filename": "15 A Deadly Swordfight!.vgz",
+        "gd3": [
+          "A Deadly Swordfight!",
+          "真剣勝負！",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 3. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "2a469706cfd475bc0c858ba4fe2dba3e9ccdad3f232fa8894f0fbd49f553823d"
+      },
+      {
+        "id": 146,
+        "filename": "16 Game Over.vgz",
+        "gd3": [
+          "Game Over",
+          "ゲームオーバー",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 146. GBA MP2K conversion to YMZ280B + Game Boy DMG. Descriptive title from the GSF set."
+        ],
+        "sha256": "07a8e5ef2864af6d2479f8c2c277c3cc237a41b241daa56e3b89d188711b75fd"
+      },
+      {
+        "id": 31,
+        "filename": "17 Proof of Victory.vgz",
+        "gd3": [
+          "Proof of Victory",
+          "勝利の証",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 31. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "a6d3b6e835e07f1dfe5fefaa6b598f75f3fae4ac18766fa934afcd602f065f86"
+      },
+      {
+        "id": 10,
+        "filename": "18 Infiltration Operation.vgz",
+        "gd3": [
+          "Infiltration Operation",
+          "潜入作戦",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 10. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "3e50fd98cb8fb0ca9d39574baff99cb8a4eebcc076212845e6cc3882dfd3349a"
+      },
+      {
+        "id": 28,
+        "filename": "19 Creeping Dread.vgz",
+        "gd3": [
+          "Creeping Dread",
+          "忍び寄る恐怖",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 28. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "6c41e476c5f0e50567511d859b6394510fd09b66fdee87d042ca2933a0e26ba0"
+      },
+      {
+        "id": 9,
+        "filename": "20 Sealed Labyrinth (Vision 2).vgz",
+        "gd3": [
+          "Sealed Labyrinth (Vision 2)",
+          "封印の迷宮vision2",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 9. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "eaa9725c4124d1b2c3dfc1db9ce0e67abf87a6fb77ccf46492f0b38cb3f5c7d2"
+      },
+      {
+        "id": 29,
+        "filename": "21 I Must Not Lose the Battle!.vgz",
+        "gd3": [
+          "I Must Not Lose the Battle!",
+          "負けられない戦い",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 29. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "149b9e34d7ec4b4904a9ddc30c645b6bfc57001ffe44bbd0f50e6164c490ca39"
+      },
+      {
+        "id": 15,
+        "filename": "22 Port Where Snow Flutters.vgz",
+        "gd3": [
+          "Port Where Snow Flutters",
+          "雪の舞う港町",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 15. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "820931af949556388ebd37e70dbb7c961e04c4e8c0d68e8c98f7d5b7feb92afd"
+      },
+      {
+        "id": 13,
+        "filename": "23 Volcanic Island Wharf.vgz",
+        "gd3": [
+          "Volcanic Island Wharf",
+          "火山島の波止場",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 13. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "66944f12644705a5ebae5a8dd4daf2f51c05d018d2ee4c401cc1358d8cf1d0d7"
+      },
+      {
+        "id": 4,
+        "filename": "24 A Formidable Enemy Appears!.vgz",
+        "gd3": [
+          "A Formidable Enemy Appears!",
+          "強敵現る！",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 4. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "90803ba5b0eb309a542374f60d09cab7142a068a67fd68eb4e20418693f300a9"
+      },
+      {
+        "id": 19,
+        "filename": "25 Curry Palace.vgz",
+        "gd3": [
+          "Curry Palace",
+          "カレーの殿堂",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 19. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "2e214046741645fafcbecd18267619144124fa154a4d38cf5f1b6deec2c0adc6"
+      },
+      {
+        "id": 12,
+        "filename": "26 Sea Bottom Cave.vgz",
+        "gd3": [
+          "Sea Bottom Cave",
+          "海底洞窟",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 12. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "e8682e0a04f5f25b8ff5a4bef8d6d628a4252b1023ff9455fbb353c9efcaddb7"
+      },
+      {
+        "id": 14,
+        "filename": "27 Fiery Pits of Hell.vgz",
+        "gd3": [
+          "Fiery Pits of Hell",
+          "炎獄の踊り",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 14. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "b2959f71c303cbc9a924d2c044b09e469b9e2e956bcbd0c3f2c3fbbf28052690"
+      },
+      {
+        "id": 16,
+        "filename": "28 Prison of Ice.vgz",
+        "gd3": [
+          "Prison of Ice",
+          "氷の牢獄",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 16. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "59137eb1d645623b36418d44a312c26ac6960d777ee66b4786fae3ccb6dcf90f"
+      },
+      {
+        "id": 5,
+        "filename": "29 Paristaparis ~ The Flame of Hatred.vgz",
+        "gd3": [
+          "Paristaparis ~ The Flame of Hatred",
+          "パリスタパリス",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 5. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "fc2a69d126bee973546a5e9bcf4481f4517d0e4752b2ef4c91607b1b48a4f0d6"
+      },
+      {
+        "id": 2,
+        "filename": "30 Ending Theme.vgz",
+        "gd3": [
+          "Ending Theme",
+          "エンディングテーマ",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 2. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "d47bf54e4cda415521abbe1805b85d7d0b477123382c167d7d2b11512bb0e393"
+      },
+      {
+        "id": 18,
+        "filename": "31 Next.vgz",
+        "gd3": [
+          "Next",
+          "Next",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 18. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "7b18bfc034b1806ae655087f1f7fa73b81bcacbaa362665b8df530622ef6ecb5"
+      },
+      {
+        "id": 30,
+        "filename": "32 A Deadly Swordfight! (Competition Ver.).vgz",
+        "gd3": [
+          "A Deadly Swordfight! (Competition Ver.)",
+          "真剣勝負！（対戦ver）",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 30. GBA MP2K conversion to Game Boy DMG."
+        ],
+        "sha256": "5336c6fffc18163a927c36b815d144d684839e42d025fd12139fe6eaabb1732e"
+      },
+      {
+        "id": 113,
+        "filename": "33 New Formula!.vgz",
+        "gd3": [
+          "New Formula!",
+          "新しい秘伝を入手",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 113. GBA MP2K conversion to Game Boy DMG. Descriptive title from the GSF set."
+        ],
+        "sha256": "2b40d6196f0986ddbc07c5cc86b7e64ba0e4a9a49eb1c5f6ab1b4be8d5331e9a"
+      },
+      {
+        "id": 145,
+        "filename": "34 Battle Won!.vgz",
+        "gd3": [
+          "Battle Won!",
+          "戦闘勝利",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 145. GBA MP2K conversion to YMZ280B + Game Boy DMG. Descriptive title from the GSF set."
+        ],
+        "sha256": "0043440991a70004abc5252a5f7567fb060de848aa280899e968a0cb6a592015"
+      },
+      {
+        "id": 118,
+        "filename": "35 Level Up!.vgz",
+        "gd3": [
+          "Level Up!",
+          "レベルアップ",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 118. GBA MP2K conversion to Game Boy DMG. Descriptive title from the GSF set."
+        ],
+        "sha256": "18cbbacf804596f67af155f37072150e1c2f6a83f769e0bc9f525c0317f0dc9b"
+      },
+      {
+        "id": 117,
+        "filename": "36 Weapon Forged!.vgz",
+        "gd3": [
+          "Weapon Forged!",
+          "武器完成",
+          "Summon Night - Swordcraft Story",
+          "サモンナイト クラフトソード物語",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2003-04-25",
+          "denjhang",
+          "AB4J song 117. GBA MP2K conversion to Game Boy DMG. Descriptive title from the GSF set."
+        ],
+        "sha256": "e1a94d9da5f1577220b02c47cd5a0f0dd0d721b4786853b4f2cf3aa1496dde67"
+      }
+    ],
+    "extras": {
+      "Summon Night - Swordcraft Story.m3u": "c84cdab2c2394f69a706f0a2ecdede231a9d7e8870cba1b512b84e6849bc832f",
+      "Summon Night - Swordcraft Story.png": "5df8b4f705e907fbc031bafc4fe10db736db101dba746a311753cc23509003d9",
+      "Summon Night - Swordcraft Story.txt": "42575fa95c43ccb2a4dd3ec020f7b0c04160b151ab5255d61b8d4b78b1b9949e"
+    }
+  },
+  "gba-bskj": {
+    "folder": "Summon Night - Swordcraft Story 2 (Game Boy Advance)",
+    "code": "BSKJ",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Title Theme.vgz",
+        "gd3": [
+          "Title Theme",
+          "タイトルテーマ",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 1. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "9df77ccd64779ec92e914b681cf8a771bed0f57214ac41ecebd7945737cdf921"
+      },
+      {
+        "id": 2,
+        "filename": "02 Opening Theme.vgz",
+        "gd3": [
+          "Opening Theme",
+          "オープニングテーマ",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 2. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "b3aa1846f8399c309e0b3ed8f0bd1837bc3f912add8b9a767ff9e188339ad498"
+      },
+      {
+        "id": 3,
+        "filename": "03 Ending Theme.vgz",
+        "gd3": [
+          "Ending Theme",
+          "エンドタイトル",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 3. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "37ce918bfaeeae3dd1e2a37715efe638b432a85e3fe9e01a3c3d474202ca8055"
+      },
+      {
+        "id": 4,
+        "filename": "04 On to Battle.vgz",
+        "gd3": [
+          "On to Battle",
+          "戦いに赴いて",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 4. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "a9539a66746e66d00db5f42dbd3cb6396005665e4fdc4e5ece0ed2890aa7f768"
+      },
+      {
+        "id": 5,
+        "filename": "05 Mono Shift!.vgz",
+        "gd3": [
+          "Mono Shift!",
+          "発動！モノシフト",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 5. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "d10c1f9c83d6c6e1ef1df2fe5f11ff08f6367a9bec1d70de0eb7bab8ffb016ac"
+      },
+      {
+        "id": 6,
+        "filename": "06 Evil Interference.vgz",
+        "gd3": [
+          "Evil Interference",
+          "行く手を阻む使者",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 6. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "0ad78445e70eab240980ec91ea2031427b16b30c62809b8123fbda3d6dbbb694"
+      },
+      {
+        "id": 7,
+        "filename": "07 Goura.vgz",
+        "gd3": [
+          "Goura",
+          "ゴウラ降臨",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 7. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "53698447ec53243b57b65b3599978bd149738abdcd5c3fa8ffa0829f595d86f6"
+      },
+      {
+        "id": 8,
+        "filename": "08 What's It Gonna Be.vgz",
+        "gd3": [
+          "What's It Gonna Be?",
+          "何が出来るかな？",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 8. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "d1b82e9f3a62e20a9b584bbd60678c275b6132c6c60aa25f7e426c5e8bb070e0"
+      },
+      {
+        "id": 9,
+        "filename": "09 The Song of Wind and Waterfall.vgz",
+        "gd3": [
+          "The Song of Wind and Waterfall",
+          "風と滝の唄",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 9. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "4646eb59d232a64e5a45186d529a0dd781629ca9ea9832763ac6f78fd00eaea4"
+      },
+      {
+        "id": 10,
+        "filename": "10 A Veil of Leaves.vgz",
+        "gd3": [
+          "A Veil of Leaves",
+          "未開の森をいく",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 10. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "415e9249402bec1b3ee76ce44497d2f1be64aeded8bf2d7813daa56b02c253df"
+      },
+      {
+        "id": 11,
+        "filename": "11 Hall of the Giants.vgz",
+        "gd3": [
+          "Hall of the Giants",
+          "巨獣の潜む洞穴",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 11. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "99cb258329f7796396a65e32244fbc91385e7ac5b0e51a298e9073a35a84d04d"
+      },
+      {
+        "id": 12,
+        "filename": "12 Ancient Machine Factory.vgz",
+        "gd3": [
+          "Ancient Machine Factory",
+          "古の機械工場",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 12. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "8ac5cbaa91ece6e32377e5d16adb39cacf1ed3933597615a5c5a267321f2ecfd"
+      },
+      {
+        "id": 13,
+        "filename": "13 Tropical Beach.vgz",
+        "gd3": [
+          "Tropical Beach",
+          "常夏の海岸",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 13. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "3f9d559d676a134b72d04671cb0a68bb9a59fc74cf10d59e55a5af8572442f86"
+      },
+      {
+        "id": 14,
+        "filename": "14 The Echoing Canyons of Ice.vgz",
+        "gd3": [
+          "The Echoing Canyons of Ice",
+          "木霊する氷の渓谷",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 14. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "a0a7cd120685b942cf1cdb1384ed2b1501be27e51b530d85a91aac87da7261f2"
+      },
+      {
+        "id": 15,
+        "filename": "15 Steamy Hot Springs.vgz",
+        "gd3": [
+          "Steamy Hot Springs",
+          "湧き上がる湯煙の温泉",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 15. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "773e518f97915c1299a9dd3694ce5d74788ba362f8b029f82685b6f5cfc1ff34"
+      },
+      {
+        "id": 16,
+        "filename": "16 Goura's Lair.vgz",
+        "gd3": [
+          "Goura's Lair",
+          "謎めくゴウラの迷宮",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 16. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "6eed67dd13fce14344b0b1ba6be8b110a66c47f4881d839f5c6c023c66bb2f63"
+      },
+      {
+        "id": 17,
+        "filename": "17 To a New Adventure.vgz",
+        "gd3": [
+          "To a New Adventure",
+          "新たな冒険へ",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 17. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "a897f6266fa9f18ee38b507b242717f15b5952706af1549bfe7d479f8bd41699"
+      },
+      {
+        "id": 18,
+        "filename": "18 Open for Business.vgz",
+        "gd3": [
+          "Open for Business",
+          "ただいま商い中♪",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 18. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "a0d74669ae522a2945eed67871e9f5b1deb420b8bde61632e71fcde2e452b05a"
+      },
+      {
+        "id": 19,
+        "filename": "19 Me and You - One Craftknight's Story.vgz",
+        "gd3": [
+          "Me and You - One Craftknight's Story",
+          "君と二人で～ある新米鍛冶師の場合～",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 19. GBA MP2K conversion to YMZ280B."
+        ],
+        "sha256": "1cc8c90ed61af83cd5b19c257bb5283beb53810188f5cfacc4c6306e93f58d0a"
+      },
+      {
+        "id": 20,
+        "filename": "20 Gentle Days.vgz",
+        "gd3": [
+          "Gentle Days",
+          "穏やかな日々",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 20. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "54c90eb33b1107c174a4c07278a4a400dc057ab143899ca32093b45a3c4f6a4c"
+      },
+      {
+        "id": 21,
+        "filename": "21 Blue Skies.vgz",
+        "gd3": [
+          "Blue Skies",
+          "A・O・ZO・RA",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 21. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "64fc80185942b6ec7e76cf3be1f24996c3d74de88d1d9027004260f7a9beb773"
+      },
+      {
+        "id": 22,
+        "filename": "22 Odes of Sorrow.vgz",
+        "gd3": [
+          "Odes of Sorrow",
+          "哀しみの調べ",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 22. GBA MP2K conversion to YMZ280B."
+        ],
+        "sha256": "382d45a8bdf4391082bb4c76b6436299d4f10510fd41ea88fea7c1875f81b5ed"
+      },
+      {
+        "id": 23,
+        "filename": "23 Now I'm Mad!.vgz",
+        "gd3": [
+          "Now I'm Mad!",
+          "怒り爆発！！",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 23. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "62ba0de96e0a55879a5ce6d3a100f2f4cf29d1c18f3d602b8fc8aff9dfb034be"
+      },
+      {
+        "id": 24,
+        "filename": "24 Emergency.vgz",
+        "gd3": [
+          "Emergency",
+          "緊急事態発生！",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 24. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "532d21de0123ae0ece3df7a6a86a56fdfbfd7cadc1f77e622f5582b43bcbcb25"
+      },
+      {
+        "id": 25,
+        "filename": "25 Diverging Hearts.vgz",
+        "gd3": [
+          "Diverging Hearts",
+          "すれ違う心",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 25. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "5018d6f0fdcff943627542176da3b7b778333cd692cad20e8281b921f642bc2d"
+      },
+      {
+        "id": 26,
+        "filename": "26 Lurking Evil.vgz",
+        "gd3": [
+          "Lurking Evil",
+          "悪意の渦",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 26. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "08011b41bdfe42d42a8ce2a3c000d9c94ac6b72c845802c46bfbfe39f4b84c18"
+      },
+      {
+        "id": 27,
+        "filename": "27 Here's the Plan.vgz",
+        "gd3": [
+          "Here's the Plan",
+          "作戦会議",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 27. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "ee5fb2b3ca8348cc955867ea1cf400cfdc9c4f7849f21f254b56acb424118568"
+      },
+      {
+        "id": 28,
+        "filename": "28 Enigma.vgz",
+        "gd3": [
+          "Enigma",
+          "神秘的",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 28. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "fa6c7fd68a69d658c8ac65246d2e4a91c442538d951f0d386483e57288be3426"
+      },
+      {
+        "id": 29,
+        "filename": "29 Bravery.vgz",
+        "gd3": [
+          "Bravery",
+          "負けないキモチ",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 29. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "20ca39bdb8af6c988a8d4b07ca02b3289df6928d50390ddaab7af447e178ab14"
+      },
+      {
+        "id": 30,
+        "filename": "30 Gunvald, Launch!.vgz",
+        "gd3": [
+          "Gunvald, Launch!",
+          "発進！！ガンヴァルド",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 30. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "bac3e40f2c60c1039a45378779dd5fa5d4f3966bc0427d87b01037a81473de97"
+      },
+      {
+        "id": 31,
+        "filename": "31 An Ode to Curry.vgz",
+        "gd3": [
+          "An Ode to Curry",
+          "カレーの殿堂",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 31. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "8196df426bf4f7a67e03b9379083af639c0dc9bdb27392381dc51687e355ef02"
+      },
+      {
+        "id": 32,
+        "filename": "32 Sign of Victory.vgz",
+        "gd3": [
+          "Sign of Victory",
+          "勝利の証",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 32. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "4300b172f8761c7eb359a503fee0aa0d598dfdae211c0ad0a5a20eccd83b12c2"
+      },
+      {
+        "id": 33,
+        "filename": "33 Requiem.vgz",
+        "gd3": [
+          "Requiem",
+          "敗者のレクイエム",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 33. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "fafe54068d9c1a942a560582f7d162d09255f9117e5960d1e0fd9c83ef0af037"
+      },
+      {
+        "id": 34,
+        "filename": "34 Gunvald, Launch! (Battle Ver.).vgz",
+        "gd3": [
+          "Gunvald, Launch! (Battle Ver.)",
+          "発進！！ガンヴァルド～戦闘中Ver",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 34. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "05546a64c1fe5904e3041c888148638b52c976b4a1ed6b3906913bb387e13269"
+      },
+      {
+        "id": 123,
+        "filename": "35 Weapon Completed.vgz",
+        "gd3": [
+          "Weapon Completed",
+          "武器完成",
+          "Summon Night - Swordcraft Story 2",
+          "サモンナイト クラフトソード物語2",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2004-08-20",
+          "denjhang",
+          "BSKJ song 123. GBA MP2K conversion to YMZ280B + Game Boy DMG. Descriptive title from the GSF set."
+        ],
+        "sha256": "eacd3ff47439cdb5d129e5871181d15b70db3f8f439e7228686dbae6dbae1746"
+      }
+    ],
+    "extras": {
+      "Summon Night - Swordcraft Story 2.m3u": "d5a2cab2106dc77afa0f7e37bd0343621726e45a90d1c91718c023e577a0a53a",
+      "Summon Night - Swordcraft Story 2.png": "fc94e48aed064a669ffe0c29033caa4fe2898f2a0592cdb006f60718bbcec603",
+      "Summon Night - Swordcraft Story 2.txt": "f7528c5f49358e686c0b7346e44ee87c994ca77c5d844208aa50a37015acd62b"
+    }
+  },
+  "gba-b3cj": {
+    "folder": "Summon Night - Craft Sword Monogatari - Hajimari no Ishi (Game Boy Advance)",
+    "code": "B3CJ",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "001 Prelude ~ The Stone of Beginnings.vgz",
+        "gd3": [
+          "Prelude ~ The Stone of Beginnings",
+          "プレリュード～はじまりの石",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 1. GBA MP2K conversion to YMZ280B."
+        ],
+        "sha256": "203853eb822b2298def7289a1e47cab1ca0d194a170f698aa65d5bcc598bf504"
+      },
+      {
+        "id": 2,
+        "filename": "002 Opening Theme ~ The Encounter.vgz",
+        "gd3": [
+          "Opening Theme ~ The Encounter",
+          "オープニングテーマ～出会い",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 2. GBA MP2K conversion to YMZ280B."
+        ],
+        "sha256": "a52a82efa104517a55399361257119235204b4204320babff5eef4a24706c07a"
+      },
+      {
+        "id": 3,
+        "filename": "003 Epilogue ~ The Two Miracles.vgz",
+        "gd3": [
+          "Epilogue ~ The Two Miracles",
+          "エピローグ～ふたつの奇跡",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 3. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "b5277b4df998ced059fa1a46d2ad186f275726f64013b3af90af401a24019aee"
+      },
+      {
+        "id": 4,
+        "filename": "004 Take Them Down!.vgz",
+        "gd3": [
+          "Take Them Down!",
+          "やっつけろ！",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 4. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "16569bfb7d4f1b8ebdd4e7218731f09e9e797f57c8af01a4124ba2b4c7afe1b8"
+      },
+      {
+        "id": 5,
+        "filename": "005 Proof of Friendship.vgz",
+        "gd3": [
+          "Proof of Friendship",
+          "友情の証",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 5. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "506e128b10f1b41afc0e83ea8ef5d42f7c2c8c6c550da6010a04a907d74d8150"
+      },
+      {
+        "id": 6,
+        "filename": "006 A Fierce Battle Awaits.vgz",
+        "gd3": [
+          "A Fierce Battle Awaits",
+          "激闘必至",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 6. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "d7ca99297df04037b3dba447463ad1962846c948f9820ebb50127b8ac239984f"
+      },
+      {
+        "id": 7,
+        "filename": "007 A Colossal Foe.vgz",
+        "gd3": [
+          "A Colossal Foe",
+          "巨大な強敵",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 7. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "62d7efc9879e9524b36684c6c21d490e645948fc360e128a3bcb74d56681193b"
+      },
+      {
+        "id": 8,
+        "filename": "008 Final Battle ~ Carrying Our Hopes.vgz",
+        "gd3": [
+          "Final Battle ~ Carrying Our Hopes",
+          "最終決戦～思いを乗せて",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 8. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "687fb81f4d53eedd6ea4c8e5efc65e41957772c758d58d581d2c51db2d1cb89e"
+      },
+      {
+        "id": 9,
+        "filename": "009 Azure and Scarlet Face Off.vgz",
+        "gd3": [
+          "Azure and Scarlet Face Off",
+          "蒼と朱の決戦",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 9. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "b2fc4532a3352bbf764b786fabf65f58bb201098659196892c0c2b2580353207"
+      },
+      {
+        "id": 10,
+        "filename": "010 Who Will Win!.vgz",
+        "gd3": [
+          "Who Will Win?!",
+          "勝つのはどっちだ！？",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 10. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "1eb9721220a26683dda1f28da77868f4b02ec7126a8cd34b8bb4243b1230365f"
+      },
+      {
+        "id": 11,
+        "filename": "011 Proof of Victory.vgz",
+        "gd3": [
+          "Proof of Victory",
+          "勝利の証",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 11. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "a84db14cf7d9eaa45145c612589644c08a373e5fb7ac852719fd2a8a2ab569cc"
+      },
+      {
+        "id": 12,
+        "filename": "012 Requiem for the Defeated.vgz",
+        "gd3": [
+          "Requiem for the Defeated",
+          "敗者のレクイエム",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 12. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "1130baa07c4be7dd8d7b762d8bc5ed1f2b179cd91e86a596bd0d275ca2d3e5ad"
+      },
+      {
+        "id": 13,
+        "filename": "013 Morning at the Mine.vgz",
+        "gd3": [
+          "Morning at the Mine",
+          "採掘場の朝",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 13. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "4bf1102255f2158a97bbd74439ee257f29318ef0fd1cd38cb5641a34c3b87242"
+      },
+      {
+        "id": 14,
+        "filename": "014 A Moment in Mernale.vgz",
+        "gd3": [
+          "A Moment in Mernale",
+          "マーネイルでのひととき",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 14. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "838ea02852fc3583d93113424b12764b9d852d2010171ea851fddd6262425587"
+      },
+      {
+        "id": 15,
+        "filename": "015 The Bustle of Prosban.vgz",
+        "gd3": [
+          "The Bustle of Prosban",
+          "プロスバンのにぎわい",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 15. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "c25f62acbbed6829b9baff5768f9273eea70906de87c8c20d49881ac6b6081ff"
+      },
+      {
+        "id": 16,
+        "filename": "016 The Louise Ruins.vgz",
+        "gd3": [
+          "The Louise Ruins",
+          "ルイーズ遺跡",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 16. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "3e12d4d12e19b244c277f0d2be5aefc695bd78b07e6629bdaa49ecb1a08f8377"
+      },
+      {
+        "id": 17,
+        "filename": "017 Song of a Lost Homeland.vgz",
+        "gd3": [
+          "Song of a Lost Homeland",
+          "亡郷の詩",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 17. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "d9d7d054fd9517581c537f4e558ceabc3da42b83bcbb75e03f81b65379f5669c"
+      },
+      {
+        "id": 18,
+        "filename": "018 Along the Rocky Trail.vgz",
+        "gd3": [
+          "Along the Rocky Trail",
+          "厳岩の道を往く",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 18. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "3ce3d4ae7c61062e84ea6152e1381f630e5347fe17c6b5c26a31cfcd0e85452f"
+      },
+      {
+        "id": 19,
+        "filename": "019 Forest of Calamity.vgz",
+        "gd3": [
+          "Forest of Calamity",
+          "災いの森",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 19. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "9ccde2fbadf0257d8f05ec3c42fc8d4ca2b4d154348aa145df21c9d03ca5710b"
+      },
+      {
+        "id": 20,
+        "filename": "020 The Damp Mine.vgz",
+        "gd3": [
+          "The Damp Mine",
+          "湿った採掘場",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 20. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "2639416a7673dabb878424cacda019bee993823c8f113b19d3d88e343ec1e0b3"
+      },
+      {
+        "id": 21,
+        "filename": "021 Azure Temple.vgz",
+        "gd3": [
+          "Azure Temple",
+          "蒼の神殿",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 21. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "e089e9af71fa2e2d5086493b512a022ab4027dcf7975f97d0f7cda38084a3221"
+      },
+      {
+        "id": 22,
+        "filename": "022 Scarlet Ruins.vgz",
+        "gd3": [
+          "Scarlet Ruins",
+          "朱の遺跡",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 22. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "de1c5a54e5f9bf56b59246ba3645478685fe8d39d6cf4836d2bfc69f6aa2b876"
+      },
+      {
+        "id": 23,
+        "filename": "023 Signpost in the Wind.vgz",
+        "gd3": [
+          "Signpost in the Wind",
+          "風の道標",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 23. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "4ab09fdfd12d8ec1609114dc5e7b188a2b4f03d567e40b8f477019bf21c97b83"
+      },
+      {
+        "id": 24,
+        "filename": "024 What Lurks in the Ruins.vgz",
+        "gd3": [
+          "What Lurks in the Ruins",
+          "廃墟に潜む物達",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 24. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "9f1bc2a73ae00ac349885910006c6edf74a206fb79181fd1408b63a0b13a6886"
+      },
+      {
+        "id": 25,
+        "filename": "025 On to the Final Battle.vgz",
+        "gd3": [
+          "On to the Final Battle",
+          "決戦の地へ",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 25. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "a61cb5e3d1b4dae0cc219bed3a9436502ed5fd5fb85bc5cff0bfc5fe593579ac"
+      },
+      {
+        "id": 26,
+        "filename": "026 A New Beginning at the End.vgz",
+        "gd3": [
+          "A New Beginning at the End",
+          "終わりからの始まり",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 26. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "2a1b1d7d35762099ac4a14d0639fcd73a07a5c599da073aa5c98a5f3a90f82c6"
+      },
+      {
+        "id": 27,
+        "filename": "027 Let's Try!.vgz",
+        "gd3": [
+          "Let's Try!",
+          "Let's Try！",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 27. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "51d1b8f70b83bbc9fcde2112affe866201c6173bbb0519eb256bde4ef3db3955"
+      },
+      {
+        "id": 28,
+        "filename": "028 What's in There.vgz",
+        "gd3": [
+          "What's in There?",
+          "何があるかな？",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 28. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "1baf9653f551fe2bec535c168b7abedcc6c77777b255d8e3ed0f875fc74e7ebe"
+      },
+      {
+        "id": 29,
+        "filename": "029 Looking Up at the Stars.vgz",
+        "gd3": [
+          "Looking Up at the Stars",
+          "星を見上げて",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 29. GBA MP2K conversion to YMZ280B."
+        ],
+        "sha256": "835524934aa354860fc5570d6a1cd10b4af548e32b1ba3f2dfa1708c17d7a811"
+      },
+      {
+        "id": 30,
+        "filename": "030 Strike It Rich!.vgz",
+        "gd3": [
+          "Strike It Rich?!",
+          "一獲千金！？",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 30. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "b2b2032b5c60cc825543025160656aa275eb80e546aab26b6b972af3136692f8"
+      },
+      {
+        "id": 31,
+        "filename": "031 A Quiet Moment.vgz",
+        "gd3": [
+          "A Quiet Moment",
+          "和やかな一時",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 31. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "5ea042e83eeb73a21030ea181a6380b501c5e38e3f85187962de2741613206ee"
+      },
+      {
+        "id": 32,
+        "filename": "032 Nothing Beats a Smile.vgz",
+        "gd3": [
+          "Nothing Beats a Smile",
+          "笑顔が一番",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 32. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "3e210f5b5af0c9349f352c53a8216ca1ba10b617145f6268ca8597b2880d543b"
+      },
+      {
+        "id": 33,
+        "filename": "033 At Sorrow's End.vgz",
+        "gd3": [
+          "At Sorrow's End",
+          "悲しみの果てに",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 33. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "0a5752b507644a524f2269a27ae80869860b0ece327653c3e8d149663670990a"
+      },
+      {
+        "id": 34,
+        "filename": "034 Unbridled Anger.vgz",
+        "gd3": [
+          "Unbridled Anger",
+          "抑えられない怒り",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 34. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "01b2e0e724aff700f97fd920540ad05b0eff3c972ab887ba3f048ab51084523c"
+      },
+      {
+        "id": 35,
+        "filename": "035 Hurry Up!!.vgz",
+        "gd3": [
+          "Hurry Up!!",
+          "hurry up！！",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 35. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "aea9abf51fe94ccd0ac7b7229df280a5b2fdb0c737dc5dd6a680447001c3d09c"
+      },
+      {
+        "id": 36,
+        "filename": "036 A Wavering Heart.vgz",
+        "gd3": [
+          "A Wavering Heart",
+          "揺れる心",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 36. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "b22ea50042f2594f0e5f43d681c222729def8986098f4e8e1c6ac280b7afe22e"
+      },
+      {
+        "id": 37,
+        "filename": "037 A Sinister Plot.vgz",
+        "gd3": [
+          "A Sinister Plot",
+          "凶悪な陰謀",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 37. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "aa4ccac7f3db258a506203eff4d1647b918b12e909ce06b1c65d94f98d884a0d"
+      },
+      {
+        "id": 38,
+        "filename": "038 Council in Session.vgz",
+        "gd3": [
+          "Council in Session",
+          "召集会議",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 38. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "9907af2c776e41c753d9bfec22b7924454e716dc6d34e706cc1ce5026d4540aa"
+      },
+      {
+        "id": 39,
+        "filename": "039 An Unseen Presence.vgz",
+        "gd3": [
+          "An Unseen Presence",
+          "見えない気配",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 39. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "9a3a6fbe09575d0f4e8466f3a910360d943856f00eb8d169be33d6c1424f291c"
+      },
+      {
+        "id": 40,
+        "filename": "040 On to Tomorrow!.vgz",
+        "gd3": [
+          "On to Tomorrow!",
+          "明日へ！",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 40. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "081026cbb78e8b66e438dbf743686029c3017f64b230616b6c8fe3d0fa449f44"
+      },
+      {
+        "id": 41,
+        "filename": "041 A Funny Story.vgz",
+        "gd3": [
+          "A Funny Story",
+          "おかし話し",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 41. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "9332f923c68d498d1b5aae0d4dd574938f7e7d0c5ed86b9db2945f96ea8c4516"
+      },
+      {
+        "id": 42,
+        "filename": "042 Melody of the End.vgz",
+        "gd3": [
+          "Melody of the End",
+          "終焉の調べ",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 42. GBA MP2K conversion to YMZ280B + Game Boy DMG."
+        ],
+        "sha256": "bbe4cfd4c0adca9dc1c9d40c97b6f3651dcce19d934b5ec2761a519bbc5fec92"
+      },
+      {
+        "id": 901,
+        "filename": "043 Title Theme (Swordcraft Story).vgz",
+        "gd3": [
+          "Title Theme (Swordcraft Story)",
+          "タイトルテーマ（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 901. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "5ddde093698728f216356398e0809d1a8bd50f3c0efcbb5cb3bd72bc4c2f3250"
+      },
+      {
+        "id": 902,
+        "filename": "044 Ending Theme (Swordcraft Story).vgz",
+        "gd3": [
+          "Ending Theme (Swordcraft Story)",
+          "エンディングテーマ（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 902. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "95e9ec0f3ff9f451f8f6484cfb824063b63b000c72d156cd34c5ed3f3b2ca1ea"
+      },
+      {
+        "id": 903,
+        "filename": "045 A Deadly Swordfight! (Swordcraft Story).vgz",
+        "gd3": [
+          "A Deadly Swordfight! (Swordcraft Story)",
+          "真剣勝負！（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 903. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "d651b644f725859d18b9a1433431daf05609f42b3e1aa34669a82a9072cc17e1"
+      },
+      {
+        "id": 904,
+        "filename": "046 A Formidable Enemy Appears! (Swordcraft Story).vgz",
+        "gd3": [
+          "A Formidable Enemy Appears! (Swordcraft Story)",
+          "強敵現る！（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 904. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "282e51e704881b9333c192fd3903d5bd6b8bf40466223c6ecf5a393650df2a6e"
+      },
+      {
+        "id": 905,
+        "filename": "047 Paristaparis ~ The Flame of Hatred (Swordcraft Story).vgz",
+        "gd3": [
+          "Paristaparis ~ The Flame of Hatred (Swordcraft Story)",
+          "パリスタパリス（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 905. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "ef33780acc05fc89a7f24c68598858d2d1911fab9f65d8ec6d06454ae7b18d92"
+      },
+      {
+        "id": 906,
+        "filename": "048 Let's Make It! (Swordcraft Story).vgz",
+        "gd3": [
+          "Let's Make It! (Swordcraft Story)",
+          "作っちゃおう（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 906. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "e8486628278a729c0d51eec1cf394fe9b3563688c11ed00f323ab671b7cb775a"
+      },
+      {
+        "id": 907,
+        "filename": "049 Sword & Water Capital (Swordcraft Story).vgz",
+        "gd3": [
+          "Sword & Water Capital (Swordcraft Story)",
+          "剣と水の都（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 907. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "613fc2335a5ed02889455ac8d726ca759852c8e13dd9d6ac840cb7f2cc1a6464"
+      },
+      {
+        "id": 908,
+        "filename": "050 Sealed Labyrinth (Swordcraft Story).vgz",
+        "gd3": [
+          "Sealed Labyrinth (Swordcraft Story)",
+          "封印の迷宮（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 908. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "a9397e03b077134a8311ca2412b3a4c1fb4a13b40802f93c3c5e81b83c1a1864"
+      },
+      {
+        "id": 909,
+        "filename": "051 Sealed Labyrinth (Vision 2) (Swordcraft Story).vgz",
+        "gd3": [
+          "Sealed Labyrinth (Vision 2) (Swordcraft Story)",
+          "封印の迷宮vision2（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 909. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "15f130f919f9906e437dac9aecf197df11d0e8031ab29a34cfc8f2bded5284a5"
+      },
+      {
+        "id": 910,
+        "filename": "052 Infiltration Operation (Swordcraft Story).vgz",
+        "gd3": [
+          "Infiltration Operation (Swordcraft Story)",
+          "潜入作戦（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 910. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "fe5f4eb5f8f11871ea5cc1e0f4624c5b5633ae38ce8f9e15e948aedd1104d51c"
+      },
+      {
+        "id": 911,
+        "filename": "053 Feast of Gratitude (Swordcraft Story).vgz",
+        "gd3": [
+          "Feast of Gratitude (Swordcraft Story)",
+          "感謝の宴（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 911. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "51d6855a38409758f87099fbcc64eccd4519277d0b33497576c0f8dd0fce8924"
+      },
+      {
+        "id": 912,
+        "filename": "054 Sea Bottom Cave (Swordcraft Story).vgz",
+        "gd3": [
+          "Sea Bottom Cave (Swordcraft Story)",
+          "海底洞窟（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 912. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "91ec1283802fbf7cca23385fc5b792d13704a3cce7d9c36f39436abf2d9d5f4f"
+      },
+      {
+        "id": 913,
+        "filename": "055 Volcanic Island Wharf (Swordcraft Story).vgz",
+        "gd3": [
+          "Volcanic Island Wharf (Swordcraft Story)",
+          "火山島の波止場（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 913. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "e6251e064176f96dde01b25ae38e99c4fc6a0e832693eb53903231629be290cd"
+      },
+      {
+        "id": 914,
+        "filename": "056 Fiery Pits of Hell (Swordcraft Story).vgz",
+        "gd3": [
+          "Fiery Pits of Hell (Swordcraft Story)",
+          "炎獄の踊り（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 914. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "126da753a0c6a9afd69acce8711b2c725d7b3e5d5ea64a57f630f78092fa1f18"
+      },
+      {
+        "id": 915,
+        "filename": "057 Port Where Snow Flutters (Swordcraft Story).vgz",
+        "gd3": [
+          "Port Where Snow Flutters (Swordcraft Story)",
+          "雪の舞う港町（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 915. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "2dc4e0dd7915e2c3bc29272ce842acc5ca91bcb07f182436339a53e573ac6926"
+      },
+      {
+        "id": 916,
+        "filename": "058 Prison of Ice (Swordcraft Story).vgz",
+        "gd3": [
+          "Prison of Ice (Swordcraft Story)",
+          "氷の牢獄（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 916. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "9ca176b3df611344d1eb207a0dcd75663ae8fb547ad171f24c76a5498b58f27d"
+      },
+      {
+        "id": 917,
+        "filename": "059 Last Bastion (Swordcraft Story).vgz",
+        "gd3": [
+          "Last Bastion (Swordcraft Story)",
+          "最後の砦（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 917. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "1266ca692c00af864e7acf2754cf5dac7660fef4632fa5536c8490317b3025a9"
+      },
+      {
+        "id": 918,
+        "filename": "060 Next (Swordcraft Story).vgz",
+        "gd3": [
+          "Next (Swordcraft Story)",
+          "Next（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 918. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "1f4dc6451f5cff92bee3081b88330dfa13e07cffa28ae643515944fdb14de1a6"
+      },
+      {
+        "id": 919,
+        "filename": "061 Curry Palace (Swordcraft Story).vgz",
+        "gd3": [
+          "Curry Palace (Swordcraft Story)",
+          "カレーの殿堂（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 919. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "e3de76d47237082c4c492659107c123c08379052c7b2427a063c84dcf28efc56"
+      },
+      {
+        "id": 920,
+        "filename": "062 Central Craftsman Castle (Swordcraft Story).vgz",
+        "gd3": [
+          "Central Craftsman Castle (Swordcraft Story)",
+          "中央工城（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 920. GBA MP2K conversion to Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "a6fd7d629e7085a519fdaca1126d91f36ce321a2905b4c42e9b1887780138070"
+      },
+      {
+        "id": 921,
+        "filename": "063 Welcome, We're Open! (Swordcraft Story).vgz",
+        "gd3": [
+          "Welcome, We're Open! (Swordcraft Story)",
+          "ただいま商い中♪（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 921. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "8674305c84740924bb83f54eea4a06b55e93d8beaeffb46c8dc661d944368520"
+      },
+      {
+        "id": 922,
+        "filename": "064 Together with You ~ A Certain Rookie Blacksmith (Swordcraft Story).vgz",
+        "gd3": [
+          "Together with You ~ A Certain Rookie Blacksmith (Swordcraft Story)",
+          "君と二人で～ある新米鍛冶師の場合～（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 922. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "d0f7a0c8fa482bec48ce7d808cf52ac07bf5c1535f45225bcaa8e24335a924a2"
+      },
+      {
+        "id": 923,
+        "filename": "065 Warm Look (Swordcraft Story).vgz",
+        "gd3": [
+          "Warm Look (Swordcraft Story)",
+          "暖かいまなざし（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 923. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "eb23e2f069ac6a8d3327413b005886ae5fd6ee98d7e8e26be61499889e986402"
+      },
+      {
+        "id": 924,
+        "filename": "066 Glad! Happy! (Swordcraft Story).vgz",
+        "gd3": [
+          "Glad! Happy! (Swordcraft Story)",
+          "うれしい！楽しい！（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 924. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "f6474d85132c1c4502ba9610bae427bc9f19acb3346d5c6b8be2d85ce1369186"
+      },
+      {
+        "id": 925,
+        "filename": "067 Lonesome Feeling (Swordcraft Story).vgz",
+        "gd3": [
+          "Lonesome Feeling (Swordcraft Story)",
+          "寂しさの中に（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 925. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "f6690ec2ad28b6cbf01624ed3e5a238d40546e94d8837a6e5021c5edbbca6938"
+      },
+      {
+        "id": 926,
+        "filename": "068 Excited Rage!! (Swordcraft Story).vgz",
+        "gd3": [
+          "Excited Rage!! (Swordcraft Story)",
+          "激昂！！（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 926. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "ccbcdc7779eb1af02589fff0973045d3f65887bf7f587c5e99e1c87c6d55e09a"
+      },
+      {
+        "id": 927,
+        "filename": "069 Not Gonna Make It in Time! (Swordcraft Story).vgz",
+        "gd3": [
+          "Not Gonna Make It in Time! (Swordcraft Story)",
+          "間に合わない！（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 927. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "0bc88bbcc4ce7c044917d69af2f2a3a970c775209968c54ffc7c0eab02bad86e"
+      },
+      {
+        "id": 928,
+        "filename": "070 Creeping Dread (Swordcraft Story).vgz",
+        "gd3": [
+          "Creeping Dread (Swordcraft Story)",
+          "忍び寄る恐怖（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 928. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "02ca0da8fdf4e9cd2ae6038427a8d85cb0ac2d93eb35d769c1df4e923c584346"
+      },
+      {
+        "id": 929,
+        "filename": "071 I Must Not Lose the Battle! (Swordcraft Story).vgz",
+        "gd3": [
+          "I Must Not Lose the Battle! (Swordcraft Story)",
+          "負けられない戦い（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 929. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "6d967042f7c75bce3c089879697aebcccb26ab14470417bb77acf5520486ebb3"
+      },
+      {
+        "id": 930,
+        "filename": "072 A Deadly Swordfight! (Competition Ver.) (Swordcraft Story).vgz",
+        "gd3": [
+          "A Deadly Swordfight! (Competition Ver.) (Swordcraft Story)",
+          "真剣勝負！（対戦ver）（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 930. GBA MP2K conversion to Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "fb6eec5144dc6762029c53f2175248e4ef7dca15ae9c4998489bf8ec7dc33a37"
+      },
+      {
+        "id": 931,
+        "filename": "073 Proof of Victory (Swordcraft Story).vgz",
+        "gd3": [
+          "Proof of Victory (Swordcraft Story)",
+          "勝利の証（クラフトソード物語）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kiyohiro Sada, Minako Adachi, Kohei Matsuoka",
+          "禎清宏、足立美奈子、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 931. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story."
+        ],
+        "sha256": "209126910a710a68f58616ab255d97c35e14dcb037d66f1012d3c99b92c08dd2"
+      },
+      {
+        "id": 951,
+        "filename": "074 Title Theme (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Title Theme (Swordcraft Story 2)",
+          "タイトルテーマ（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 951. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "fdf2ccd3a6a8423d9f6743c56acb4b696e7739a237f70343e4b3962ad0cbc8e5"
+      },
+      {
+        "id": 952,
+        "filename": "075 Opening Theme (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Opening Theme (Swordcraft Story 2)",
+          "オープニングテーマ（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 952. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "c648b0b0175d451b67da6d185deef30c8f6abf555bc5d222b8b39b140ec48732"
+      },
+      {
+        "id": 953,
+        "filename": "076 Ending Theme (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Ending Theme (Swordcraft Story 2)",
+          "エンドタイトル（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 953. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "4dce8a794aa5c3d64112b8ba7fdd752dc049a56ffaad53d20ad18fe976fc527e"
+      },
+      {
+        "id": 954,
+        "filename": "077 On to Battle (Swordcraft Story 2).vgz",
+        "gd3": [
+          "On to Battle (Swordcraft Story 2)",
+          "戦いに赴いて（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 954. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "b633364046458674abf9dd6a9f40bcdea208b510e9c9d4bb99329e6c26423ada"
+      },
+      {
+        "id": 955,
+        "filename": "078 Mono Shift! (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Mono Shift! (Swordcraft Story 2)",
+          "発動！モノシフト（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 955. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "9746ba3f0154ab2fd89884e109f0f77fc3ad18cec3420a45672eca19d71c3878"
+      },
+      {
+        "id": 956,
+        "filename": "079 Evil Interference (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Evil Interference (Swordcraft Story 2)",
+          "行く手を阻む使者（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 956. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "3ce261ee0feafae6bd184c4cb563aa42dafc9ee72f383a4a7b03607c57be80b5"
+      },
+      {
+        "id": 957,
+        "filename": "080 Goura (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Goura (Swordcraft Story 2)",
+          "ゴウラ降臨（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 957. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "e97375d2d56bee5dccc2b69fd19da3676c4972030ab2c646cef404b8edbcc121"
+      },
+      {
+        "id": 958,
+        "filename": "081 What's It Gonna Be (Swordcraft Story 2).vgz",
+        "gd3": [
+          "What's It Gonna Be? (Swordcraft Story 2)",
+          "何が出来るかな？（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 958. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "788474d6cab588312a77e3ad738120847f0d2f29150f033b9d0993b4f4a1b5d1"
+      },
+      {
+        "id": 959,
+        "filename": "082 The Song of Wind and Waterfall (Swordcraft Story 2).vgz",
+        "gd3": [
+          "The Song of Wind and Waterfall (Swordcraft Story 2)",
+          "風と滝の唄（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 959. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "718b19a6cbd04f06c5266f03540e90d2b431d61a995d531c65e03d462882d5ff"
+      },
+      {
+        "id": 960,
+        "filename": "083 A Veil of Leaves (Swordcraft Story 2).vgz",
+        "gd3": [
+          "A Veil of Leaves (Swordcraft Story 2)",
+          "未開の森をいく（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 960. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "4726b4e0f18348b15b0670d71527f30d80d5304e13fda9d11f6796d039f310e3"
+      },
+      {
+        "id": 961,
+        "filename": "084 Hall of the Giants (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Hall of the Giants (Swordcraft Story 2)",
+          "巨獣の潜む洞穴（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 961. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "af1dff8940ba25f12706838fd9abe556fa348fc9ed48e75af73b834cd80fe010"
+      },
+      {
+        "id": 962,
+        "filename": "085 Ancient Machine Factory (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Ancient Machine Factory (Swordcraft Story 2)",
+          "古の機械工場（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 962. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "f044b24010185fe5a7ed32988a6ef3a611e936c470e52ea74f82b3f1693c463e"
+      },
+      {
+        "id": 963,
+        "filename": "086 Tropical Beach (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Tropical Beach (Swordcraft Story 2)",
+          "常夏の海岸（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 963. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "ae73a56128e07d3a6e056179cbeabfb779f693fde8edbe49ac34ac43eb4353cb"
+      },
+      {
+        "id": 964,
+        "filename": "087 The Echoing Canyons of Ice (Swordcraft Story 2).vgz",
+        "gd3": [
+          "The Echoing Canyons of Ice (Swordcraft Story 2)",
+          "木霊する氷の渓谷（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 964. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "21f8d0dfeb17fc684d07d9d07519e42135ddb6c989e0488e2121b959384afdb8"
+      },
+      {
+        "id": 965,
+        "filename": "088 Steamy Hot Springs (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Steamy Hot Springs (Swordcraft Story 2)",
+          "湧き上がる湯煙の温泉（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 965. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "702020f2fd4ed986fb0e8995aaca4f155d796fb3f43f911a1cd2923a9ceb54e2"
+      },
+      {
+        "id": 966,
+        "filename": "089 Goura's Lair (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Goura's Lair (Swordcraft Story 2)",
+          "謎めくゴウラの迷宮（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 966. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "1d7c9204ba482857b4902e99174b89bcd462c3d55b9b3029075f823937d213e0"
+      },
+      {
+        "id": 967,
+        "filename": "090 To a New Adventure (Swordcraft Story 2).vgz",
+        "gd3": [
+          "To a New Adventure (Swordcraft Story 2)",
+          "新たな冒険へ（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 967. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "e51a6b19721a346a297a293c1ad77d90ab03e2bb75c8f2ad5145be9971942dda"
+      },
+      {
+        "id": 968,
+        "filename": "091 Open for Business (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Open for Business (Swordcraft Story 2)",
+          "ただいま商い中♪（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 968. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "1ef7a2b0e3690e07be81ba57f1c99d91e409238aa7bf589acc9a6e797e3305e7"
+      },
+      {
+        "id": 969,
+        "filename": "092 Me and You - One Craftknight's Story (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Me and You - One Craftknight's Story (Swordcraft Story 2)",
+          "君と二人で～ある新米鍛冶師の場合～（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 969. GBA MP2K conversion to YMZ280B. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "9d77ce15ff32ba6e185fd828c1c550e6b587ad02c3f632d6711100f7472a07ee"
+      },
+      {
+        "id": 970,
+        "filename": "093 Gentle Days (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Gentle Days (Swordcraft Story 2)",
+          "穏やかな日々（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 970. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "7ee44c7d323e89c76755669eeb64fbeaa37d6f36ecc51909df6c5063c45b4f8e"
+      },
+      {
+        "id": 971,
+        "filename": "094 Blue Skies (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Blue Skies (Swordcraft Story 2)",
+          "A・O・ZO・RA（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 971. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "f5007d272cd0f4330775d71974c294663bf4d1fb1348ab540b0b62c7ae1d2847"
+      },
+      {
+        "id": 972,
+        "filename": "095 Odes of Sorrow (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Odes of Sorrow (Swordcraft Story 2)",
+          "哀しみの調べ（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 972. GBA MP2K conversion to YMZ280B. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "fb5b3b6ad482159ca080f82b9ed222e3722233f88637eec39eb8d1a6d8bc9b85"
+      },
+      {
+        "id": 973,
+        "filename": "096 Now I'm Mad! (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Now I'm Mad! (Swordcraft Story 2)",
+          "怒り爆発！！（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 973. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "86a34b14223545533bc01607c630c6697a8e8e743b3d0b8e2ae909bf2f2c5292"
+      },
+      {
+        "id": 974,
+        "filename": "097 Emergency (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Emergency (Swordcraft Story 2)",
+          "緊急事態発生！（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 974. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "90645b4334bcd2455f08f50a754175d1a96d92039358cc29fb2d7a5fb336b964"
+      },
+      {
+        "id": 975,
+        "filename": "098 Diverging Hearts (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Diverging Hearts (Swordcraft Story 2)",
+          "すれ違う心（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 975. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "1db7211fdc71e6b82a38c8214195411d0b75f996cec6b1a931700b257a1cb285"
+      },
+      {
+        "id": 976,
+        "filename": "099 Lurking Evil (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Lurking Evil (Swordcraft Story 2)",
+          "悪意の渦（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 976. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "b01bf674b1ae4633cb9a98f28600c925cfff95968e857e7bb30451481d7dc775"
+      },
+      {
+        "id": 977,
+        "filename": "100 Here's the Plan (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Here's the Plan (Swordcraft Story 2)",
+          "作戦会議（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 977. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "6796d7539d0aefa34301a4606f758940e495aa4c5c0961ded2db9abe52edc707"
+      },
+      {
+        "id": 978,
+        "filename": "101 Enigma (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Enigma (Swordcraft Story 2)",
+          "神秘的（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 978. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "f06196458bc28fc726bd23d65324caab7800c3747b5c419f4127f4df94055e91"
+      },
+      {
+        "id": 979,
+        "filename": "102 Bravery (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Bravery (Swordcraft Story 2)",
+          "負けないキモチ（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 979. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "eb0897a8a0bebc2087e701262359d6f810978abf4a7534939a803acb410ba156"
+      },
+      {
+        "id": 980,
+        "filename": "103 Gunvald, Launch! (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Gunvald, Launch! (Swordcraft Story 2)",
+          "発進！！ガンヴァルド（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 980. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "c92475220d24a31670f6a4cfd188c55164f3541ca106c90b2106adb043b5915d"
+      },
+      {
+        "id": 981,
+        "filename": "104 An Ode to Curry (Swordcraft Story 2).vgz",
+        "gd3": [
+          "An Ode to Curry (Swordcraft Story 2)",
+          "カレーの殿堂（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 981. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "56d3488783dd04a9220928a0b2d813551dc8875c3f9cf9461442ec5eda5d8d08"
+      },
+      {
+        "id": 982,
+        "filename": "105 Sign of Victory (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Sign of Victory (Swordcraft Story 2)",
+          "勝利の証（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 982. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "2a7a72b2ef8b3b9876deb626fc7d84fe935a8868285be242b0209e834ca52071"
+      },
+      {
+        "id": 983,
+        "filename": "106 Requiem (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Requiem (Swordcraft Story 2)",
+          "敗者のレクイエム（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 983. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "e3949f7adfe31b0a46c5f208b94293e96333312fd52ae9b60506a1bb0692adca"
+      },
+      {
+        "id": 984,
+        "filename": "107 Gunvald, Launch! (Battle Ver.) (Swordcraft Story 2).vgz",
+        "gd3": [
+          "Gunvald, Launch! (Battle Ver.) (Swordcraft Story 2)",
+          "発進！！ガンヴァルド～戦闘中Ver（クラフトソード物語2）",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Kohei Matsuoka",
+          "松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 984. GBA MP2K conversion to YMZ280B + Game Boy DMG. Returning music from Summon Night - Swordcraft Story 2."
+        ],
+        "sha256": "6d6b5011840512ef7df82175a13eba16bf9576b78e093a99b4f09f0ac00d0590"
+      },
+      {
+        "id": 115,
+        "filename": "108 Falling Chimes.vgz",
+        "gd3": [
+          "Falling Chimes",
+          "降りそそぐ鐘の音",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 115. GBA MP2K conversion to YMZ280B + Game Boy DMG. Short jingle. Editorial title, game use unknown."
+        ],
+        "sha256": "2f9310cf28c44393f121fdfb55aa36598062aa9dc2a3d7b1cfad6c4e43fc5c9a"
+      },
+      {
+        "id": 123,
+        "filename": "109 Echoing Steps.vgz",
+        "gd3": [
+          "Echoing Steps",
+          "こだまする足音",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 123. GBA MP2K conversion to YMZ280B + Game Boy DMG. Short jingle. Editorial title, game use unknown."
+        ],
+        "sha256": "451433842b099e53ec45eb818e673f33e43acccb0eb541b4cd48b4f3070ddb9b"
+      },
+      {
+        "id": 267,
+        "filename": "110 Leaping Sparks.vgz",
+        "gd3": [
+          "Leaping Sparks",
+          "跳ねる火花",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 267. GBA MP2K conversion to YMZ280B + Game Boy DMG. Short jingle. Editorial title, game use unknown."
+        ],
+        "sha256": "ada70fe8aa55ea68a03aa00426778ee38ace3d5b60f001d5384abfc68ad9a113"
+      },
+      {
+        "id": 291,
+        "filename": "111 Octave Twinkle.vgz",
+        "gd3": [
+          "Octave Twinkle",
+          "オクターブのきらめき",
+          "Summon Night - Craft Sword Monogatari - Hajimari no Ishi",
+          "サモンナイト クラフトソード物語 ～はじまりの石～",
+          "Nintendo Game Boy Advance",
+          "ゲームボーイアドバンス",
+          "Minako Adachi, Seiichi Kakehashi, Kohei Matsuoka",
+          "足立美奈子、掛橋誠一、松岡耕平",
+          "2005-12-08",
+          "denjhang",
+          "B3CJ song 291. GBA MP2K conversion to YMZ280B + Game Boy DMG. Short jingle. Editorial title, game use unknown."
+        ],
+        "sha256": "37504b26c705f4a87d0cfeedeac43a2b9417151b794069d7a710616ff7ef149f"
+      }
+    ],
+    "extras": {
+      "Summon Night - Craft Sword Monogatari - Hajimari no Ishi.m3u": "4a47a77164ce5ee7f06561687c4a60d43b9788ea38ddd5aeaa892fb6970b774d",
+      "Summon Night - Craft Sword Monogatari - Hajimari no Ishi.png": "1b19dd7928b16dbf39db3db9225e3d58d73fdda015839a04db108704e86505d3",
+      "Summon Night - Craft Sword Monogatari - Hajimari no Ishi.txt": "ecc7fe2e43798277dda936a06c59b9956ec583dd334e18be16f6777c1f04f517"
+    }
   }
 }
