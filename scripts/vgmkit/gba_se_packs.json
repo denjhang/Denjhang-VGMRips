@@ -23,5 +23,200 @@
     "folder": "Summon Night - Craft Sword Monogatari - Hajimari no Ishi (Game Boy Advance, Voices)",
     "count": 686,
     "sha256": "8ffc02e6b013c0a3b4e5a5ec956d480fc372f727d1495eba195857afe751b846"
+  },
+  "Sword of Mana": {
+    "folder": "Sword of Mana (Game Boy Advance)",
+    "count": 43,
+    "sha256": "260471fa810788be780ae8426f89a88dacd58e8ecf9e770383d91c6733bfd38d"
+  },
+  "Sword of Mana (Sound Effects)": {
+    "folder": "Sword of Mana (Game Boy Advance, Sound Effects)",
+    "count": 3,
+    "sha256": "cead755ac1c26cedf855928164dcf928b46ec4ee351ca05d20c52d52cd8d1b8b"
+  },
+  "Riviera - The Promised Land": {
+    "folder": "Riviera - The Promised Land (Game Boy Advance)",
+    "count": 37,
+    "sha256": "2f328f11b479bd26af6f7e6abc2c3e2cf14d6aa6ae8e9a1e0474298bd11a9780"
+  },
+  "Yggdra Union - We'll Never Fight Alone": {
+    "folder": "Yggdra Union - We'll Never Fight Alone (Game Boy Advance)",
+    "count": 58,
+    "sha256": "4ccba300f7ce734ab5a99bf9bef44e99266dcdf1b1aad500fe667e2ef42f851d"
+  },
+  "Magical Vacation": {
+    "folder": "Magical Vacation (Game Boy Advance)",
+    "count": 40,
+    "sha256": "aa0ad62d907becbdfbabb31c122db16851f3d96e69a9a4997e0d2ed2c9a2e317"
+  },
+  "Magical Vacation (Sound Effects)": {
+    "folder": "Magical Vacation (Sound Effects) (Game Boy Advance)",
+    "count": 233,
+    "sha256": "b75047536780d3ee079e8a86270a6920f55a301be6b3122c93e64ff8582941b5"
+  },
+  "Golden Sun": {
+    "folder": "Golden Sun (Game Boy Advance)",
+    "count": 58,
+    "sha256": "21a244189d5008df1c395859d1cbde7b96fe7a0eb4d1da3dff6f6943c9dfaad1"
+  },
+  "Golden Sun - The Lost Age": {
+    "folder": "Golden Sun - The Lost Age (Game Boy Advance)",
+    "count": 110,
+    "sha256": "45fcdb34da9ac088472c072429be30b16d982b5b78e09fb930355439ee02664a"
+  },
+  "Castlevania - Aria of Sorrow": {
+    "folder": "Castlevania - Aria of Sorrow (Game Boy Advance)",
+    "count": 30,
+    "sha256": "163de0bb03db274d57e25ba52d4818262e1cc4dba3b7cf70d9745ad77b516c40"
+  },
+  "Castlevania - Circle of the Moon": {
+    "folder": "Castlevania - Circle of the Moon (Game Boy Advance)",
+    "count": 20,
+    "sha256": "33ca928c3f1e6c807da23c0fa7d15df3e22fa565fb72e9614ba95ee0d6b2a3b8"
+  },
+  "Mega Man Zero": {
+    "folder": "Mega Man Zero (Game Boy Advance)",
+    "count": 28,
+    "sha256": "54127894de64394519884398a8bf8689c71ba57d45e4538300c26e1bade4ec68"
+  },
+  "Mega Man Zero 2": {
+    "folder": "Mega Man Zero 2 (Game Boy Advance)",
+    "count": 39,
+    "sha256": "48bebb5dc0e8d3ffa36643f58c6f3c964581da4b8af22bf05fa30093ed8b45bf"
+  },
+  "Mega Man Zero 3": {
+    "folder": "Mega Man Zero 3 (Game Boy Advance)",
+    "count": 40,
+    "sha256": "0c97f11fe866e3025dba8f5ec397e1ddea706badfb450b5e16936d43e889456a"
+  },
+  "Mega Man Zero 4": {
+    "folder": "Mega Man Zero 4 (Game Boy Advance)",
+    "count": 35,
+    "sha256": "39591b1a0b3d56bb2b688be0c0ba219b356979feec6b5d2421086fcc6aa3ead9"
+  },
+  "Pokemon Mystery Dungeon - Red Rescue Team": {
+    "folder": "Pokemon Mystery Dungeon - Red Rescue Team (Game Boy Advance)",
+    "count": 91,
+    "sha256": "4ab5c88217d9419694d95de49ff9f323d310199eb875ad4c99f0cafb5469b945"
+  },
+  "Iridion II": {
+    "folder": "Iridion II (Game Boy Advance)",
+    "count": 27,
+    "sha256": "9679b3cb2d8e7acf113898b20991f749f22d7b5949e4130a792d788a9543a53f"
+  },
+  "Iridion II (Title Variations)": {
+    "folder": "Iridion II (Title Variations) (Game Boy Advance)",
+    "count": 255,
+    "sha256": "8d847a79594136b53823b8954202b9346f4147a87a7436b7d958457718aba37c"
+  },
+  "Mother 3": {
+    "folder": "Mother 3 (Game Boy Advance)",
+    "count": 276,
+    "sha256": "3023ec6871cf757a1bb0cecce1b2eb77620716f2207343cc0dd91b2da7027baf"
+  },
+  "Final Fantasy Tactics Advance": {
+    "folder": "Final Fantasy Tactics Advance (Game Boy Advance)",
+    "count": 47,
+    "sha256": "b61ce1b543d78eac2011605aceab868811bb820c3f2de815ff44bfd69c827365"
+  },
+  "Final Fantasy I & II - Dawn of Souls": {
+    "folder": "Final Fantasy I & II - Dawn of Souls (Game Boy Advance)",
+    "count": 62,
+    "sha256": "2d597688b61b5906b8d7f7174c4e5973e984aee5115240c72440993ff75caced"
+  },
+  "Final Fantasy IV Advance": {
+    "folder": "Final Fantasy IV Advance (Game Boy Advance)",
+    "count": 58,
+    "sha256": "2283e625c4dd9dc50a0bdbdce28ac17071f128fa22df6e1a50bb9ae507d2baa6"
+  },
+  "Final Fantasy V Advance": {
+    "folder": "Final Fantasy V Advance (Game Boy Advance)",
+    "count": 67,
+    "sha256": "3a354de5b432a1c741a2d8d13baa59f903d631c7889c84a95d6a6e953957e4a7"
+  },
+  "Final Fantasy VI Advance": {
+    "folder": "Final Fantasy VI Advance (Game Boy Advance)",
+    "count": 77,
+    "sha256": "a8a9a119e4e9fc99616c3114cd53784a9f5f64ad1491bf9955b6b4fdaf445d80"
+  },
+  "Mother 1+2": {
+    "folder": "Mother 1+2 (Game Boy Advance)",
+    "count": 199,
+    "sha256": "ad702d2d8574078ffd4586d81a362bc030e51e1593ccafc45978f81c5228d185"
+  },
+  "Castlevania - Harmony of Dissonance": {
+    "folder": "Castlevania - Harmony of Dissonance (Game Boy Advance)",
+    "count": 31,
+    "sha256": "c5ba91c3ea1c6aaea6b20a16421fadce573d8e1476feace54b18dc84539039f4"
+  },
+  "Iridion 3D": {
+    "folder": "Iridion 3D (Game Boy Advance)",
+    "count": 22,
+    "sha256": "17034989acde9392968059f85eecbd527b21fefcfa628d8d9a63ca056b1cce5a"
+  },
+  "Mega Man & Bass": {
+    "folder": "Mega Man & Bass (Game Boy Advance)",
+    "count": 28,
+    "sha256": "c9f3267c9ac2421b0dcbde057e7b65b4b6efe4cd08b0e0edbd0f91ce1a0c7286"
+  },
+  "Mega Man Battle Network": {
+    "folder": "Mega Man Battle Network (Game Boy Advance)",
+    "count": 22,
+    "sha256": "eff6e533d171b294ead47be50970b8ee7a0c4d093e354a6f6266fa831f057bd4"
+  },
+  "Mega Man Battle Network 3 White": {
+    "folder": "Mega Man Battle Network 3 White (Game Boy Advance)",
+    "count": 36,
+    "sha256": "dbf15ad8d1fc2f48d97a91a3a4732ea63b47efdca3d28b5e3398144490a74761"
+  },
+  "Mega Man Battle Network 4 - Red Sun": {
+    "folder": "Mega Man Battle Network 4 - Red Sun (Game Boy Advance)",
+    "count": 34,
+    "sha256": "950d8a8a1532d646cb6f1be3f7e31642bc0b8fe9c1ce43f848cd8fe52dc24b53"
+  },
+  "Mega Man Battle Network 5 - Team Proto Man": {
+    "folder": "Mega Man Battle Network 5 - Team Proto Man (Game Boy Advance)",
+    "count": 35,
+    "sha256": "73a39d984f342723552da06e8b4c6230117e558f90483accdee7b212ba8afcb3"
+  },
+  "Mega Man Battle Network 6 - Cybeast Gregar": {
+    "folder": "Mega Man Battle Network 6 - Cybeast Gregar (Game Boy Advance)",
+    "count": 37,
+    "sha256": "057976a4a66c61113caac47596ffdc47fbb3fe74f540892023f6a3ec4a1e3c4a"
+  },
+  "Mega Man Battle Chip Challenge": {
+    "folder": "Mega Man Battle Chip Challenge (Game Boy Advance)",
+    "count": 16,
+    "sha256": "e2a7c64fd5e3e8563c370625fe62ea55cc2775b3dfcb0574aa661c8838820dff"
+  },
+  "Final Fight One": {
+    "folder": "Final Fight One (Game Boy Advance)",
+    "count": 19,
+    "sha256": "36cfe6f211bb15915dbb58c4819e5f6dd0d71733f7f008a2e037ad1dfe3d04b2"
+  },
+  "Pokemon Sapphire": {
+    "folder": "Pokemon Sapphire (Game Boy Advance)",
+    "count": 118,
+    "sha256": "ea653e0a10a4f4d490ef75d023580158cfbebac4f42d905ee7347e0b2bbf5130"
+  },
+  "Pokemon LeafGreen": {
+    "folder": "Pokemon LeafGreen (Game Boy Advance)",
+    "count": 86,
+    "sha256": "a6e21eb64d4e8a31f86f726bf63c80a61b0ac9cab7c2a3993c33da1611fa0736"
+  },
+  "Pokemon Emerald": {
+    "folder": "Pokemon Emerald (Game Boy Advance)",
+    "count": 16,
+    "sha256": "8d4d470734b62263fbe5e3b111a4a15e35ee5be7d87938c84c9a34cee1c5ddae"
+  },
+  "Pokemon Pinball - Ruby & Sapphire": {
+    "folder": "Pokemon Pinball - Ruby & Sapphire (Game Boy Advance)",
+    "count": 38,
+    "sha256": "dad15e550b045a41ccd3cab54b0d2258c52ca739ba2d74e00c828785885f8e24"
+  },
+  "Mother 3 (Additional Tracks)": {
+    "folder": "Mother 3 (Additional Tracks) (Game Boy Advance)",
+    "count": 8,
+    "sha256": "80054ec350b54afcffe6e77c719ee7f320a4acec3f136353d7dd66b9561a7dc9"
   }
 }

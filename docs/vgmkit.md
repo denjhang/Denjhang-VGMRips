@@ -1,5 +1,13 @@
 # VGMKit
 
+## [v0.6.0](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.6.0) 的 39 个 GBA 包，共 2479 条
+
+包含[《新约·圣剑传说》](mana.md)的 43 首音乐和 3 条附加音效，以及 [GBA 选集](gba-selection.md)的 37 个包、2433 条。发行附件 [PACKS.csv](https://github.com/denjhang/Denjhang-VGMRips/releases/download/v0.6.0/PACKS.csv) 列出包名、条目数和下载地址。[SHA256SUMS.txt](https://github.com/denjhang/Denjhang-VGMRips/releases/download/v0.6.0/SHA256SUMS.txt) 可核对 39 个曲包、工具包和清单。
+
+每个 ZIP 请解压到独立目录，再用支持 YMZ280B、Game Boy DMG 和 Namco C352 的播放器打开包内 M3U。两作《黄金太阳》需要 C352，部分其他曲目需双 YMZ280B。单包使用 `python scripts/vgmkit verify 文件名.zip` 核验。普通 ZIP 解包上限为 64 MiB，已登记的 Mother 3 包为 160 MiB。每首 VGZ 解压后的 VGM 仍限 32 MiB。
+
+从自备 GSF 生成曲包时，`gba-mana` 读取 Brownie Brown 驱动的美版 GSF。`python scripts/vgmkit gba-selection VGM` 核对选集的 37 份 ZIP 和对应的未压缩 VGM 目录，再汇总其中 34 份主歌单。
+
 ## [v0.5.1](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.5.1) 署名修订
 
 GD3 的两个作者栏只列姓名或团队名，作曲在前，移植、改编在后。长名单可用姓氏或名字首字母缩写，完整署名和分工放在 TXT 的 Notes。《起始之石》音乐包更新到 1.01，保留对旧版的校验。

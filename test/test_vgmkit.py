@@ -91,7 +91,11 @@ class PackageTests(unittest.TestCase):
 
     def test_sound_pack_digest_guards_tags_and_attachments(self):
         sets = kit["gba_sounds"]
-        self.assertEqual(sorted(e["count"] for e in sets.values()), [139, 198, 228, 342, 686])
+        self.assertEqual(sorted(e["count"] for e in sets.values()), [
+            3, 8, 16, 16, 19, 20, 22, 22, 27, 28, 28, 30, 31, 34, 35, 35,
+            36, 37, 37, 38, 39, 40, 40, 43, 47, 58, 58, 58, 62, 67, 77, 86,
+            91, 110, 118, 139, 198, 199, 228, 233, 255, 276, 342, 686,
+        ])
         files = {"Fixture.png": b"\x89PNG\r\n\x1a\n", "Fixture.txt": b"OK",
                  "Fixture.m3u": b"001 Test.vgz\r\n", "001 Test.vgz": self.blob}
         digest = kit["sound_digest"](sorted(files.items()))

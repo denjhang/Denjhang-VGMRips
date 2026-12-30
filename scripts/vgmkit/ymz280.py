@@ -9,6 +9,19 @@ import math
 import struct
 
 
+def stretch(pcm, loop, factor):
+    """Oversample low-register instruments to reduce nine-bit pitch rounding."""
+    if factor == 1:
+        return pcm, loop
+    out = bytearray(len(pcm) * factor)
+    signed = memoryview(pcm).cast("b")
+    for i, a in enumerate(signed):
+        b = signed[i+1] if i+1 < len(pcm) else (signed[loop] if loop is not None else 0)
+        for j in range(factor):
+            out[i*factor+j] = (a + ((b-a)*j + factor//2)//factor) & 255
+    return bytes(out), loop * factor if loop is not None else None
+
+
 def _wait(out, ticks):
     while ticks:
         n = min(ticks, 65535)
@@ -82,17 +95,21 @@ class YmzWriter:
         self._write(ch, 3, pan)
         self._write(ch, 1, mode | (fnum >> 8))
 
-    def note_on(self, t, ch, pcm, loop, hz, left, right, *, pcm16=False):
-        """Start signed PCM8 or PCM16LE. Loop offsets are measured in bytes."""
+    def note_on(self, t, ch, pcm, loop, hz, left, right, *, pcm16=False, offset=0, end=None):
+        """Play a range of a shared instrument. All offsets are in bytes."""
         self._advance(t, ch)
+        if end is None:
+            end = len(pcm)
+        if not isinstance(offset, int) or not isinstance(end, int) or not 0 <= offset < end <= len(pcm):
+            raise ValueError("Invalid PCM sample range")
         if not pcm or (loop is not None and (
-            not isinstance(loop, int) or not 0 <= loop < len(pcm)
+            not isinstance(loop, int) or not 0 <= loop < end
         )):
             raise ValueError("Empty sample or invalid PCM loop")
         params = self._params(hz, left, right)
         pcm = bytes(pcm)
         if pcm16:
-            if len(pcm) % 2 or (loop or 0) % 2:
+            if len(pcm) % 2 or (loop or 0) % 2 or offset % 2 or end % 2:
                 raise ValueError("Unaligned PCM16 data or loop")
             # The chip reads the most significant byte first.
             swapped = bytearray(len(pcm))
@@ -107,9 +124,9 @@ class YmzWriter:
             starts[pcm] = len(rom)
             rom.extend(pcm)
         start = starts[pcm]
-        stop = start + len(pcm)
+        stop = start + end
         self.note_off(t, ch)
-        for i, addr in enumerate((start, start + (loop or 0), stop, stop)):
+        for i, addr in enumerate((start + offset, start + (loop or 0), stop, stop)):
             if loop is None and i in (1, 2):
                 continue
             for reg, shift in ((0x20, 16), (0x40, 8), (0x60, 0)):

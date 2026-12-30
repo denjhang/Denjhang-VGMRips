@@ -44,7 +44,7 @@ def _same_attacks(data, first, period):
     return True
 
 
-def loop_frames(data):
+def loop_frames(data, *, length_tolerance=300):
     """Find a repeated sequence across all tracks. Allow two VBlanks of jitter.
 
     The sets use approximate two-pass length tags. Use those as a sanity
@@ -65,7 +65,7 @@ def loop_frames(data):
         return None, n
     first = next((i for i in range(n - period)
                   if states[i] and states[i] == states[i + period]), None)
-    if first is None or abs(first + period * 2 - n) > 300:
+    if first is None or abs(first + period * 2 - n) > length_tolerance:
         return None, n
     matches = sum(s != 0 and s in states[j-2:j+3]
                   for j, s in enumerate(states[first:n-period], first+period))
@@ -144,12 +144,12 @@ def _pcm_events(rom, data, end, bank):
     return sorted(events, key=lambda event: event[0])
 
 
-def encode(rom, data, tags, *, bounds=None):
+def encode(rom, data, tags, *, bounds=None, clock=None):
     first, end = loop_frames(data) if bounds is None else bounds
     rate = data["rate"] / (1 << 23)
     rates = Counter(step * rate for t, _, addr, step, _, _ in data["pcm"]
                     if addr and t < end)
-    writer = YmzWriter(_clock(rates))
+    writer = YmzWriter(_clock(rates) if clock is None else clock)
     psg = GbaPsg(writer)
     bank = {}
     keys = 0

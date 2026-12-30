@@ -47,6 +47,58 @@ def song_list(songs):
     return lines
 
 
+def mana_notes(songs, effects):
+    """Format the two AVSE packs using the original playlist numbers."""
+    lines = [
+        "*" * 47,
+        "* VGM " + ("sound effects package" if effects else "music package").ljust(40) + "*",
+        "* http://vgmrips.net/                         *",
+        "*" * 47,
+        "Game name:           Sword of Mana",
+        "Japanese title:      Shinyaku Seiken Densetsu",
+        "System:              Nintendo Game Boy Advance",
+        "Sound hardware:      YMZ280B" + ("" if effects else ", Game Boy DMG"),
+        "",
+        "Sound effects:       Tsukasa Masuko" if effects else "Music author:        Kenji Ito",
+        "Sound program:       Tsukasa Masuko",
+        "Game developer:      Brownie Brown",
+        "Game publisher:      Square Enix",
+        "Game release date:   2003-08-29 (Japan)",
+        "",
+        "Package created by:  denjhang",
+        "Package version:     1.00",
+        "",
+        "Sounds in driver ID order" if effects else "Music in GSF playlist order",
+        *song_list(songs),
+        "", "", "Notes:", "",
+    ]
+    notes = [
+        "Source: US GSF set by CaitSith2, tagged by Kilu. The image shows the US title screen.",
+        "The original driver sequences individual instruments. YMZ280B plays the signed "
+        "samples at their original four playback rates. Each instrument keeps its loop points.",
+    ]
+    if effects:
+        notes += [
+            "These three sounds use a separate bank in the GSF library. The original playlist "
+            "does not list them. Their titles describe the patterns heard in the driver.",
+            "IDs 43 and 45 layer parts of different lengths. Each excerpt includes two passes "
+            "of the longest part. ID 44 loops a stereo pair without restarting either voice.",
+        ]
+    else:
+        notes += [
+            "Track numbers and English titles follow the original playlist. The Japanese titles "
+            "of bonus tracks 91 to 93 are editorial.",
+            "The prologue has five parts with different loop points. A full combined cycle "
+            "takes 12480 video frames. In tracks 06 and 16 one pulse part drifts by one frame "
+            "per cycle. The PCM parts set the VGM loop length.",
+            "Game Boy DMG plays the four PSG channels. The original output quantization "
+            "and analog filtering are omitted. Use a player that supports both chips.",
+        ]
+    for para in notes:
+        lines.extend(textwrap.wrap(para, 47) + [""])
+    return "\r\n".join(lines).encode("ascii")
+
+
 def gba_effects(code, game, date, kind, songs):
     """Use hundredths for effects too short to show up in whole seconds."""
     voice = kind == "Voices"

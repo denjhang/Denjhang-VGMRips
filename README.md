@@ -6,6 +6,8 @@
 
 ## VGM 曲包与工具
 
+[v0.6.0](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.6.0) 新增 39 个 GBA 曲包，共 2479 条。包括《新约·圣剑传说》音乐与音效，以及《黄金太阳》《最终幻想》《恶魔城》《洛克人》《MOTHER》《宝可梦》等作品。用[下载清单](https://github.com/denjhang/Denjhang-VGMRips/releases/download/v0.6.0/PACKS.csv)按作品选包。每个 ZIP 都附 VGZ、M3U、TXT 和标题图。
+
 [v0.5.1](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.5.1) 更新了 41 个 ZIP，涵盖 Game Gear 全部 6 套、MD、32X、MSX、PC-98 等。GD3 作者栏先列作曲者，再列移植或改编者，完整署名和分工见包内 TXT。《起始之石》采用[剧情曲序 1.01](docs/b3cj.md)。附件清单见发行页的 `PACKS.csv`。
 
 [v0.5.0](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.5.0) 收录 GBA《召唤之夜 铸剑物语》三作的 8 个包，共 182 首音乐、709 条音效和 884 条语音。按作品和类型分别下载，解压 ZIP 后用支持 YMZ280B 和 Game Boy DMG 的 VGM 播放器打开 M3U。语音包按游戏试听菜单排列，另附一条菜单外语音。
@@ -22,11 +24,15 @@ python scripts/vgmkit verify Lagrange_Point_Music_Player_MSX2.zip
 python scripts/vgmkit extract lag LAGRANGEPOINT_MusicPlayer.dsk out-lag
 ```
 
-工具可核对 54 套、2660 个条目，其中有 8 套 GBA 包。`extract` 支持 10 款游戏的 11 套输出，另可用 `gba-se` 从三作 GBA 镜像直接制作音效和语音包。详见 [工具说明与版本范围](docs/vgmkit.md)。
+工具可核对 93 套现行曲包、5139 个条目，其中有 47 套 GBA 包。另保留《铸剑物语 起始之石》1.00 的历史校验。详见 [工具说明与版本范围](docs/vgmkit.md)。
 
 本地镜像按机种放在 `local/roms/` 下，例如 `NES/`、`Mega Drive/`、`Game Gear/`、`MSX/`、`DOS/`、`FM Towns/`、`PC-98/`、`X68000/` 和 `Super Famicom/`。补丁放在对应机种的 `Patches/` 目录。
 
 ## GBA 采样与 VGM
+
+[本地 GBA 选集](docs/gba-selection.md)包含 34 份主歌单和 3 份补充包。用 `python scripts/vgmkit gba-selection VGM` 核对解压版与 ZIP，生成 1937 条的总歌单。两作《黄金太阳》用一颗 Namco C352 播放原始乐器和合成波表，分别最多分配 24、30 路，含两层延迟。其余作品按驱动分别使用一至两颗 YMZ280B 和需要的 Game Boy DMG 通道。
+
+`python scripts/vgmkit gba-mana` 支持[《新约·圣剑传说》美版 GSF](docs/mana.md)。43 首音乐沿用原歌单顺序、编号和英文曲名。库中另外 3 个可发声的编号单独制作成音效包。两包均有未压缩 VGM 目录和 VGZ 发行 ZIP。
 
 本地工具 `python scripts/vgmkit gba` 支持《召唤之夜 铸剑物语》三作的指定 GSF 包。运行原 MP2K 驱动，导出独立乐器采样、YMZ280B 和 Game Boy PSG 的寄存器日志。用 `gba-pack` 生成带英日双语标签、歌单、英文说明和日版标题画面的 3 套曲包，共 182 首。见 [GBA 转换、打包与曲名来源](docs/gba.md)。
 

@@ -8,6 +8,7 @@ import json
 import struct
 import sys
 import zipfile
+from importlib import import_module
 from pathlib import Path
 
 catalog = json.loads(Path(__file__).with_name("catalog.json").read_text("utf8"))
@@ -187,6 +188,28 @@ def gba_se_pack(source, covers, root, jobs):
         print(archive, count, sha(packed))
 
 
+def release_gba_sets(sets, root):
+    """Check every member and destination before writing any of the sets."""
+    prepared = []
+    for game, files in sets.items():
+        folder = root / "Game Boy Advance" / game
+        stem = gba_sounds[game]["folder"].replace(" ", "_")
+        archive = root / "ZIP" / "Game Boy Advance" / (stem + ".zip")
+        require(not folder.exists() and not archive.exists(), f"Output already exists for {game}")
+        packed, result = release_zip(files)
+        require(result[0] == gba_sounds[game]["folder"], "Unexpected package identity for " + game)
+        prepared.append((folder, files, archive, packed))
+    require(prepared, "No supported GBA sets")
+    write_gba_packages(prepared)
+
+
+def mana_pack(source, covers, root, jobs):
+    import gba_mana
+
+    cover = (covers / "AVSE.png").read_bytes()
+    release_gba_sets(gba_mana.build(source, cover, tag, jobs), root)
+
+
 def gba_pack(source, covers, root):
     """Prepare loose VGM folders and flat VGZ archives for the supplied games."""
     prepared = []
@@ -204,6 +227,10 @@ def gba_pack(source, covers, root):
         require(result == (entry["folder"], len(entry["tracks"])), "Unexpected package identity")
         prepared.append((folder, files, archive, packed))
     require(prepared, "Expected one or more GBA capture directories under the source path")
+    write_gba_packages(prepared)
+
+
+def write_gba_packages(prepared):
     for folder, files, archive, packed in prepared:
         folder.mkdir(parents=True)
         for name, data in files.items():
@@ -272,7 +299,8 @@ def sound_digest(files):
 
 def verify(z):
     names = z.namelist()
-    require(sum(x.file_size for x in z.infolist()) < 64 * 1024**2, "ZIP too large")
+    limit = 160 if "Mother 3.m3u" in names and "Mother 3" in gba_sounds else 64
+    require(sum(x.file_size for x in z.infolist()) < limit * 1024**2, "ZIP too large")
     require(len(names) == len(set(names)), "Duplicate ZIP names")
     # The 2025 If archive has a wrapper directory. Accept it only for that
     # exact set. Historical packages can have multiple images and non-ASCII TXT.
@@ -370,8 +398,51 @@ def main():
     se.add_argument("covers", type=Path, help="Folder of Japanese title screens named by game code")
     se.add_argument("root", type=Path, help="Parent of ZIP/Game Boy Advance")
     se.add_argument("--jobs", type=int, default=1)
+    mana = sub.add_parser("gba-mana", help="Build Sword of Mana music and extra sounds from AVSE GSF")
+    mana.add_argument("source", type=Path, help="US GSF archive or extracted folder including !playlist.m3u")
+    mana.add_argument("covers", type=Path, help="Directory containing the AVSE.png title screen")
+    mana.add_argument("root", type=Path, help="Parent of Game Boy Advance and ZIP folders")
+    mana.add_argument("--jobs", type=int, default=1)
+    selection = sub.add_parser("gba-selection", help="Check both editions and write the GBA selection playlist")
+    selection.add_argument("root", type=Path, help="Parent of Game Boy Advance and ZIP folders")
+    gba_sets = {
+        "golden": "Golden Sun and The Lost Age",
+        "sting": "Riviera and Yggdra Union",
+        "vacation": "Magical Vacation",
+        "castlevania": "Aria of Sorrow, Circle of the Moon and Harmony of Dissonance",
+        "zero": "Mega Man Zero 1-4",
+        "rescue": "Pokemon Mystery Dungeon - Red Rescue Team",
+        "iridion": "Iridion II and its title variations",
+        "mother": "Mother 3",
+        "ffta": "Final Fantasy Tactics Advance",
+        "capcom": "Final Fight One and seven Mega Man sets",
+        "ff": "Final Fantasy I & II, IV, V and VI Advance",
+        "pokemon": "Pokemon Emerald, LeafGreen, Sapphire and Pinball",
+        "mother12": "Mother 1+2",
+        "mother-extra": "Additional selections from the two Mother 3 sets",
+        "iridion3d": "Iridion 3D",
+    }
+    for action, label in gba_sets.items():
+        command = sub.add_parser("gba-" + action, help="Build " + label + " from GSF")
+        command.add_argument("source", type=Path, help="GSF input")
+        command.add_argument("covers", type=Path, help="Directory of title screens by game code")
+        command.add_argument("root", type=Path, help="Parent of Game Boy Advance and ZIP folders")
+        command.add_argument("--jobs", type=int, default=1)
     args = parser.parse_args()
-    if args.action == "gba-se":
+    if args.action == "gba-mana":
+        mana_pack(args.source, args.covers, args.root, args.jobs)
+    elif args.action == "gba-selection":
+        import gba_selection
+        gba_selection.assemble(args.root, gba_sounds, verify)
+    elif args.action in ("gba-sting", "gba-zero"):
+        module = import_module(args.action.replace("-", "_"))
+        module.run(args.source, args.covers, args.root, args.jobs, tag, release_zip, write_gba_packages)
+    elif args.action.startswith("gba-") and args.action[4:] in gba_sets:
+        module = import_module(args.action.replace("-", "_"))
+        cover = {"gba-vacation": "AMVJ.png", "gba-rescue": "B24J.png"}.get(args.action)
+        covers = (args.covers / cover).read_bytes() if cover else args.covers
+        release_gba_sets(module.build(args.source, covers, tag, args.jobs), args.root)
+    elif args.action == "gba-se":
         gba_se_pack(args.source, args.covers, args.root, args.jobs)
     elif args.action == "gba-pack":
         gba_pack(args.source, args.covers, args.root)

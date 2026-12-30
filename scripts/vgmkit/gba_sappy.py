@@ -146,7 +146,8 @@ class Player:
 
         u.hook_add(UC_HOOK_CODE, on_mix, begin=self.mixer, end=self.mixer)
         ptr = _word(info, 0x24)
-        for _ in range(16):
+        # Some Sting games register up to twenty music players.
+        for _ in range(32):
             player = u.mem_read(ptr, 64)
             if _word(player, 0) and not _word(player, 4) & 0x80000000:
                 self.player = ptr
@@ -218,8 +219,8 @@ def duration(tags):
     return time
 
 
-def trace(driver, rom, song, seconds, *, stop_on_idle=False):
-    player = Player(driver, rom, song)
+def trace(driver, rom, song, seconds, *, stop_on_idle=False, player_type=Player):
+    player = player_type(driver, rom, song)
     pcm, positions = [], []
     previous = [None] * player.channels
     peak = idle = 0
@@ -261,5 +262,8 @@ def trace(driver, rom, song, seconds, *, stop_on_idle=False):
                 break
         else:
             idle = 0
+    # Break the Unicorn -> Python callback -> Player -> Unicorn cycle.
+    # Otherwise a worker can retain several full cartridges between GC runs.
+    player.cpu = None
     return dict(pcm=pcm, psg=player.psg, rate=player.rate, reverb=player.reverb,
                 positions=positions, peak=peak, channels=player.channels)
