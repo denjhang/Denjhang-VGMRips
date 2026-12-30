@@ -39,8 +39,8 @@ class PackageTests(unittest.TestCase):
 
     def test_catalog(self):
         sets = kit["catalog"]
-        self.assertEqual(len(sets), 39)
-        self.assertEqual(sum(len(p["tracks"]) for p in sets.values()), 944)
+        self.assertEqual(len(sets), 53)
+        self.assertEqual(sum(len(p["tracks"]) for p in sets.values()), 1307)
         for key, item in sets.items():
             for i, tr in enumerate(item["tracks"], 1):
                 width = max(2, len(str(len(item["tracks"]))))
@@ -232,6 +232,40 @@ class PackageTests(unittest.TestCase):
                 else:
                     with self.assertRaises(ValueError):
                         kit["verify"](z)
+
+    def test_optional_cover_is_bound_to_the_pack(self):
+        catalog = kit["catalog"]
+        self.assertEqual(sorted(len(v["tracks"]) for v in catalog.values()
+                                if "cover_sha256" in v), [39, 84])
+        track = dict(filename="01 Fixture.vgz", sha256=kit["sha"](self.blob), gd3=self.fields)
+        cover = b"\xff\xd8cover\xff\xd9"
+        entry = dict(folder="Test", tracks=[track], cover_sha256=kit["sha"](cover))
+        catalog["cover-test"] = entry
+        self.addCleanup(catalog.pop, "cover-test")
+        files = {"test.png": b"\x89PNG\r\n\x1a\n", "test.txt": b"Test",
+                 "test.m3u": b"01 Fixture.vgz\n", track["filename"]: gzip.compress(self.blob)}
+        for extra in ({}, {"Cover.jpg": cover}):
+            packed, result = kit["release_zip"](files | extra)
+            self.assertEqual(result, ("Test", 1))
+            with zipfile.ZipFile(io.BytesIO(packed)) as z:
+                if extra:
+                    with self.assertRaisesRegex(ValueError, "Cover.jpg"):
+                        kit["verify"](z, forum=True)
+                else:
+                    self.assertEqual(kit["verify"](z, forum=True), result)
+        for extra in ({"Cover.jpg": cover + b"!"}, {"other.jpg": cover},
+                      {"Cover.jpg": cover, "extra.txt": b"x"}, {"test.png": b"bad"}):
+            with self.assertRaises(ValueError):
+                kit["release_zip"](files | extra)
+        personal = files | {"Cover.jpg": cover}
+        forum, _ = kit["release_zip"](personal, forum=True)
+        self.assertEqual(personal["Cover.jpg"], cover)
+        with zipfile.ZipFile(io.BytesIO(forum)) as z:
+            self.assertEqual({n: z.read(n) for n in z.namelist()}, files)
+            self.assertEqual(kit["verify"](z, forum=True), ("Test", 1))
+        del entry["cover_sha256"]
+        with self.assertRaisesRegex(ValueError, "No catalog entry"):
+            kit["release_zip"](personal, forum=True)
 
     def test_metadata_and_gzip(self):
         for data in (self.blob, gzip.compress(self.blob)):

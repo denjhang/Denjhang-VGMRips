@@ -136,8 +136,12 @@ def gba_files(source, entry, cover):
     return files
 
 
-def release_zip(files):
+def release_zip(files, *, forum=False):
     """Accept an MD-style working directory or an already compressed pack."""
+    if forum and "Cover.jpg" in files:
+        # Verify the original edition before dropping its optional artwork.
+        release_zip(files)
+        files = {name: data for name, data in files.items() if name != "Cover.jpg"}
     buf = io.BytesIO()
     raw = any(name.endswith(".vgm") for name in files)
     gba_release = (any(key.startswith("gba-") and set(entry["extras"]) <= files.keys()
@@ -155,7 +159,7 @@ def release_zip(files):
                 name = zipfile.ZipInfo(name, (2026, 12, 30, 0, 0, 0))
             z.writestr(name, data, compress_type=zipfile.ZIP_DEFLATED)
     with zipfile.ZipFile(buf) as z:
-        result = verify(z)
+        result = verify(z, forum=forum)
     return buf.getvalue(), result
 
 
@@ -297,11 +301,13 @@ def sound_digest(files):
     return digest.hexdigest()
 
 
-def verify(z):
+def verify(z, *, forum=False):
     names = z.namelist()
     limit = 160 if "Mother 3.m3u" in names and "Mother 3" in gba_sounds else 64
     require(sum(x.file_size for x in z.infolist()) < limit * 1024**2, "ZIP too large")
     require(len(names) == len(set(names)), "Duplicate ZIP names")
+    has_cover = "Cover.jpg" in names
+    require(not (forum and has_cover), "Remove Cover.jpg for the forum layout")
     # The 2025 If archive has a wrapper directory. Accept it only for that
     # exact set. Historical packages can have multiple images and non-ASCII TXT.
     for key, entry in historical.items():
@@ -335,7 +341,7 @@ def verify(z):
     playlist = single(".m3u").decode("ascii").splitlines()
     require(
         sorted(n for n in names if n.endswith(".vgz")) == playlist
-        and len(names) == len(playlist) + 2 + has_png,
+        and len(names) == len(playlist) + 2 + has_png + has_cover,
         "Unexpected files or playlist order",
     )
     for name, entry in gba_sounds.items():
@@ -345,15 +351,19 @@ def verify(z):
                                   for n in sorted(names))
             require(digest == entry["sha256"], "Unexpected GBA sound pack content")
             return entry["folder"], entry["count"]
+    # The optional booklet image is distinct from the required screenshot.
+    cover_digest = sha(z.read("Cover.jpg")) if has_cover else None
     candidates = [
         v for v in catalog.values()
         if v.get("screenshot", True) == has_png
+        and (not has_cover or v.get("cover_sha256") == cover_digest)
         and [t["filename"] for t in v["tracks"]] == playlist
         and all(
             name in names and sha(z.read(name)) == digest
             for name, digest in v.get("extras", {}).items()
         )
     ]
+    require(candidates, "No catalog entry matches the playlist and attachments")
     for n, name in enumerate(playlist):
         b, h = decode(z.read(name))
         dig = sha(b)
@@ -378,8 +388,10 @@ def main():
     e.add_argument("image", type=Path)
     e.add_argument("output", type=Path)
     v = sub.add_parser("verify", help="Check release packages against the catalog")
+    v.add_argument("--forum", action="store_true", help="Reject the optional Cover.jpg")
     v.add_argument("archives", type=Path, nargs="+")
     p = sub.add_parser("pack", help="Repack a verified release folder")
+    p.add_argument("--forum", action="store_true", help="Omit a registered Cover.jpg")
     p.add_argument("folder", type=Path)
     p.add_argument("output", type=Path)
     i = sub.add_parser("inspect", help="Print GD3 and sample counts as JSON")
@@ -455,13 +467,13 @@ def main():
     elif args.action == "verify":
         for path in args.archives:
             with zipfile.ZipFile(path) as z:
-                print(*verify(z))
+                print(*verify(z, forum=args.forum))
     elif args.action == "pack":
         files = {}
         for path in args.folder.iterdir():
             require(path.is_file() and not path.is_symlink(), "Unexpected path")
             files[path.name] = path.read_bytes()
-        packed, result = release_zip(files)
+        packed, result = release_zip(files, forum=args.forum)
         with args.output.open("xb") as f:
             f.write(packed)
         print(*result)

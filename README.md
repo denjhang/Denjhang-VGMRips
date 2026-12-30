@@ -6,9 +6,11 @@
 
 ## VGM 曲包与工具
 
+[VGMKit v0.6.1](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.6.1) 补齐了 14 套曲目表。GitHub 版保留 FMP 音乐磁盘的原版封面，向论坛投稿时可用 [`pack --forum`](docs/vgmkit.md) 单独生成去掉封面的 ZIP。
+
 [v0.6.0](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.6.0) 新增 39 个 GBA 曲包，共 2479 条。包括《新约·圣剑传说》音乐与音效，以及《黄金太阳》《最终幻想》《恶魔城》《洛克人》《MOTHER》《宝可梦》等作品。用[下载清单](https://github.com/denjhang/Denjhang-VGMRips/releases/download/v0.6.0/PACKS.csv)按作品选包。每个 ZIP 都附 VGZ、M3U、TXT 和标题图。
 
-[v0.5.1](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.5.1) 更新了 41 个 ZIP，涵盖 Game Gear 全部 6 套、MD、32X、MSX、PC-98 等。GD3 作者栏先列作曲者，再列移植或改编者，完整署名和分工见包内 TXT。《起始之石》采用[剧情曲序 1.01](docs/b3cj.md)。附件清单见发行页的 `PACKS.csv`。
+[v0.5.1](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.5.1) 去重后保留 38 个曲包，涵盖 Game Gear 全部 6 套、MD、32X、MSX、PC-98 等。GD3 作者栏先列作曲者，再列移植或改编者，完整署名和分工见包内 TXT。《起始之石》采用[剧情曲序 1.01](docs/b3cj.md)。附件清单见发行页的 `PACKS.csv`。
 
 [v0.5.0](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.5.0) 收录 GBA《召唤之夜 铸剑物语》三作的 8 个包，共 182 首音乐、709 条音效和 884 条语音。按作品和类型分别下载，解压 ZIP 后用支持 YMZ280B 和 Game Boy DMG 的 VGM 播放器打开 M3U。语音包按游戏试听菜单排列，另附一条菜单外语音。
 
@@ -24,7 +26,7 @@ python scripts/vgmkit verify Lagrange_Point_Music_Player_MSX2.zip
 python scripts/vgmkit extract lag LAGRANGEPOINT_MusicPlayer.dsk out-lag
 ```
 
-工具可核对 93 套现行曲包、5139 个条目，其中有 47 套 GBA 包。另保留《铸剑物语 起始之石》1.00 的历史校验。详见 [工具说明与版本范围](docs/vgmkit.md)。
+工具可核对 107 套现行曲包、5502 个条目，其中有 47 套 GBA 包。另保留《铸剑物语 起始之石》1.00 的历史校验。详见 [工具说明与版本范围](docs/vgmkit.md)。
 
 本地镜像按机种放在 `local/roms/` 下，例如 `NES/`、`Mega Drive/`、`Game Gear/`、`MSX/`、`DOS/`、`FM Towns/`、`PC-98/`、`X68000/` 和 `Super Famicom/`。补丁放在对应机种的 `Patches/` 目录。
 

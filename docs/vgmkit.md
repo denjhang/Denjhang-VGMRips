@@ -1,5 +1,18 @@
 # VGMKit
 
+## [v0.6.1](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.6.1) 的封面与投稿选项
+
+新版曲目表补入 32X、Mega Drive 和 PC-98 的 14 套、363 首。v0.5.1 的 38 个成品包均可用本版核验。《Chrono Trigger Genesis》《Final Fight MD》《PETSCII Robots》的未压缩工作包已撤下。前两作和《PETSCII Robots》MD 版取自 v0.5.1，后者的 DOS OPL2 与 PC 喇叭版在 [v0.2.0](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.2.0)。
+
+默认的 `verify` 和 `pack` 接受 FMP Music Disk 两卷各自登记的可选 `Cover.jpg`，逐包核对图片摘要。游戏截图 PNG 仍须保留。选定投稿曲包并解压后，从原目录生成单独的 ZIP 即可。
+
+```sh
+python scripts/vgmkit pack --forum "FMP Music Disk Vol. 2" FMP_Music_Disk_Vol_2_forum.zip
+python scripts/vgmkit verify --forum FMP_Music_Disk_Vol_2_forum.zip
+```
+
+`pack --forum` 先核验原包，再省去额外封面，保留音乐、歌单、TXT 和截图。源目录保持不变。`verify --forum` 会拒绝额外的 `Cover.jpg`。这项检查只针对包内布局，论坛是否收录由编辑决定。
+
 ## [v0.6.0](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.6.0) 的 39 个 GBA 包，共 2479 条
 
 包含[《新约·圣剑传说》](mana.md)的 43 首音乐和 3 条附加音效，以及 [GBA 选集](gba-selection.md)的 37 个包、2433 条。发行附件 [PACKS.csv](https://github.com/denjhang/Denjhang-VGMRips/releases/download/v0.6.0/PACKS.csv) 列出包名、条目数和下载地址。[SHA256SUMS.txt](https://github.com/denjhang/Denjhang-VGMRips/releases/download/v0.6.0/SHA256SUMS.txt) 可核对 39 个曲包、工具包和清单。
@@ -12,7 +25,7 @@
 
 GD3 的两个作者栏只列姓名或团队名，作曲在前，移植、改编在后。长名单可用姓氏或名字首字母缩写，完整署名和分工放在 TXT 的 Notes。《起始之石》音乐包更新到 1.01，保留对旧版的校验。
 
-发行附件 `PACKS.csv` 标明每个 ZIP 的机种、曲目数和校验方式。所有 ZIP 均可对照 `SHA256SUMS.txt`。标有 VGMKit 的包还可以使用 `python scripts/vgmkit verify`。历史包按完整版本校验，混用新旧版文件会导致校验失败。核对早期发行的常规包时请使用同版工具。
+发行附件 `PACKS.csv` 标明每个 ZIP 的机种、曲目数和校验方式。所有 ZIP 均可对照 `SHA256SUMS.txt`。请使用 v0.6.1 核验本批曲包。历史包按完整版本校验，混用新旧版文件会导致校验失败。
 
 ## [v0.5.0](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.5.0) 的 8 个 GBA 包，共 1775 个条目
 
@@ -124,7 +137,7 @@ python scripts/vgmkit verify Lagrange_Point_Music_Player_MSX2.zip
 python scripts/vgmkit pack unpacked-release-folder rebuilt.zip
 ```
 
-inspect 接受含 GD3 的 VGM 或 VGZ。verify 对 39 套常规包检查文件清单、播放顺序、GD3 和每首解压后的完整 VGM 摘要。自 v0.3.0 起新增的常规包还校验 M3U、TXT 和随包 PNG 的摘要。11 套历史包（含[《起始之石》1.00](b3cj.md)）按原有文件名和每个文件的完整 SHA-256 校验，保留原有截图数量、文本编码和歌单。pack 接受完整发行包的文件目录，也支持将工作目录的 VGM 无损压缩为 VGZ 并同步更新包内歌单。验证整份 ZIP 请对照 SHA256SUMS.txt。
+inspect 接受含 GD3 的 VGM 或 VGZ。verify 对 53 套常规包检查文件清单、播放顺序、GD3 和每首解压后的完整 VGM 摘要。自 v0.3.0 起新增的常规包还校验 M3U、TXT 和随包 PNG 的摘要。11 套历史包（含[《起始之石》1.00](b3cj.md)）按原有文件名和每个文件的完整 SHA-256 校验，保留原有截图数量、文本编码和歌单。pack 接受完整发行包的文件目录，也支持将工作目录的 VGM 无损压缩为 VGZ 并同步更新包内歌单。验证整份 ZIP 请对照 SHA256SUMS.txt。
 
 提取命令生成音乐和歌单。kots、touhou4、touhou5 还会生成英文 TXT，驱动和移植说明放在 Notes 段。曲目表的 Total 和 Loop 分别是单次时长和循环段时长。末行两项分别是整包播一遍的时长，以及每首有循环的曲子再播一个循环后的总时长。截图随发行包提供。
 
