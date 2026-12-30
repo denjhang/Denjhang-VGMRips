@@ -47,6 +47,20 @@ def parse(data):
 
 
 class YmzTests(unittest.TestCase):
+    def test_pcm16_endianness_mode_update_and_stop(self):
+        w = YmzWriter(15768 * 768)
+        pcm = struct.pack("<3h", -32768, 0x1234, -1)
+        w.note_on(0, 0, pcm, None, 15768, 0.75, 0.75, pcm16=True)
+        w.update(1, 0, 47304, 1, 1)
+        w.note_off(2, 0)
+        blocks, events, _, _, _ = parse(w.finish(3))
+        self.assertEqual(blocks[0], struct.pack(">3h", -32768, 0x1234, -1))
+        self.assertEqual([v for _, _, r, v in events if r == 1], [0xE0, 0xE1, 0x61])
+        self.assertIn((0, 0x5D, 0x63, 6), events)
+        for data, loop in [(pcm[:-1], None), (pcm, 1)]:
+            with self.assertRaisesRegex(ValueError, "Unaligned"):
+                w.note_on(3, 0, data, loop, 15768, 1, 1, pcm16=True)
+
     def test_pcm_loop_and_retrigger(self):
         w = YmzWriter()
         pcm = bytes([128, 255, 0, 127])

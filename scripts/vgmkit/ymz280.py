@@ -1,4 +1,4 @@
-"""Encode GBA instrument events as YMZ280B PCM8 voices in a VGM 1.71 log.
+"""Encode GBA instrument events as YMZ280B PCM voices in a VGM 1.71 log.
 
 Times are absolute 44,100 Hz ticks. A note owns a hardware voice until
 note_off or the next note_on on that channel. Each physical chip has its
@@ -76,14 +76,14 @@ class YmzWriter:
         pan = 8 if level == 0 else 8 + round(7 * (right - left) / level)
         return units - 1, round(level * 255), pan
 
-    def _voice(self, ch, looped, fnum, level, pan):
+    def _voice(self, ch, mode, fnum, level, pan):
         self._write(ch, 0, fnum & 255)
         self._write(ch, 2, level)
         self._write(ch, 3, pan)
-        self._write(ch, 1, 0xC0 | (0x10 if looped else 0) | (fnum >> 8))
+        self._write(ch, 1, mode | (fnum >> 8))
 
-    def note_on(self, t, ch, pcm, loop, hz, left, right):
-        """Start or retrigger a sample. The optional loop starts at a byte offset."""
+    def note_on(self, t, ch, pcm, loop, hz, left, right, *, pcm16=False):
+        """Start signed PCM8 or PCM16LE. Loop offsets are measured in bytes."""
         self._advance(t, ch)
         if not pcm or (loop is not None and (
             not isinstance(loop, int) or not 0 <= loop < len(pcm)
@@ -91,6 +91,13 @@ class YmzWriter:
             raise ValueError("Empty sample or invalid PCM loop")
         params = self._params(hz, left, right)
         pcm = bytes(pcm)
+        if pcm16:
+            if len(pcm) % 2 or (loop or 0) % 2:
+                raise ValueError("Unaligned PCM16 data or loop")
+            # The chip reads the most significant byte first.
+            swapped = bytearray(len(pcm))
+            swapped[::2], swapped[1::2] = pcm[1::2], pcm[::2]
+            pcm = bytes(swapped)
         chip = ch // 8
         rom, starts = self._rom[chip], self._starts[chip]
         if pcm not in starts:
@@ -107,14 +114,15 @@ class YmzWriter:
                 continue
             for reg, shift in ((0x20, 16), (0x40, 8), (0x60, 0)):
                 self._write(ch, reg + i, (addr >> shift) & 255)
-        self._voice(ch, loop is not None, *params)
+        mode = (0xE0 if pcm16 else 0xC0) | (0x10 if loop is not None else 0)
+        self._voice(ch, mode, *params)
 
     def update(self, t, ch, hz, left, right):
         """Change pitch or volume without restarting the sample."""
         self._advance(t, ch)
         control = self._regs[ch // 8].get(4 * (ch % 8) + 1, 0)
         if control & 0x80:
-            self._voice(ch, control & 0x10, *self._params(hz, left, right))
+            self._voice(ch, control & 0xF0, *self._params(hz, left, right))
 
     def note_off(self, t, ch):
         self._advance(t, ch)

@@ -17,6 +17,7 @@ class Driver:
     patch: int
     width: int
     mono: bool
+    routines: tuple[int, int, int, int] | None = None
 
 
 # SHA-256 of the decompressed cartridge, excluding the GSF load record.
@@ -101,16 +102,19 @@ class Player:
         self.psg = []
         self.frame = 0
         for addr, size in ((0x02000000, 0x40000), (0x03000000, 0x8000),
-                           (0x04000000, 0x1000), (ROM, len(rom))):
+                           (0x04000000, 0x1000), (ROM, (len(rom) + 4095) & ~4095)):
             u.mem_map(addr, size)
         u.mem_write(ROM, rom)
         u.reg_write(UC_ARM_REG_SP, 0x03007E00)
-        stub = 8 + (int.from_bytes(rom[:3], "little") << 2)
-        a, b, c, self.vsync = struct.unpack_from("<4I", rom, stub + 0xD8)
-        if driver.code == "B3CJ":
-            init, start, self.main = a, b, c
+        if driver.routines:
+            init, start, self.main, self.vsync = driver.routines
         else:
-            start, self.main, init = a, b, c
+            stub = 8 + (int.from_bytes(rom[:3], "little") << 2)
+            a, b, c, self.vsync = struct.unpack_from("<4I", rom, stub + 0xD8)
+            if driver.code == "B3CJ":
+                init, start, self.main = a, b, c
+            else:
+                start, self.main, init = a, b, c
 
         # SoundInit polls for the transition into scanline 159 to set timer 0.
         def video(cpu, access, addr, size, value, user):
@@ -135,6 +139,7 @@ class Player:
         self.div = _word(info, 24)
         self.master = info[7] + 1
         self.buffer = self.info + 0x50
+        self.cgb = _word(info, 0x1C)
 
         def on_mix(cpu, addr, size, user):
             self.before = cpu.mem_read(self.buffer, self.channels * 64)
@@ -213,11 +218,11 @@ def duration(tags):
     return time
 
 
-def trace(driver, rom, song, seconds):
+def trace(driver, rom, song, seconds, *, stop_on_idle=False):
     player = Player(driver, rom, song)
     pcm, positions = [], []
     previous = [None] * player.channels
-    peak = 0
+    peak = idle = 0
     for frame in range(round(seconds * FPS)):
         before, after = player.step()
         positions.append(zlib.crc32(player.position()))
@@ -249,5 +254,12 @@ def trace(driver, rom, song, seconds):
                 pcm.append((frame, ch, address if start or prev is None else -1, step, left, right))
                 previous[ch] = current
         peak = max(peak, count)
+        if stop_on_idle and not positions[-1] and not count:
+            psg = player.cpu.mem_read(player.cgb, 4 * 64)
+            idle = 0 if any(f & 0xC7 for f in psg[::64]) else idle + 1
+            if idle >= 8:
+                break
+        else:
+            idle = 0
     return dict(pcm=pcm, psg=player.psg, rate=player.rate, reverb=player.reverb,
                 positions=positions, peak=peak, channels=player.channels)

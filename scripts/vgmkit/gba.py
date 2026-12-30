@@ -144,8 +144,8 @@ def _pcm_events(rom, data, end, bank):
     return sorted(events, key=lambda event: event[0])
 
 
-def encode(rom, data, tags):
-    first, end = loop_frames(data)
+def encode(rom, data, tags, *, bounds=None):
+    first, end = loop_frames(data) if bounds is None else bounds
     rate = data["rate"] / (1 << 23)
     rates = Counter(step * rate for t, _, addr, step, _, _ in data["pcm"]
                     if addr and t < end)

@@ -47,6 +47,59 @@ def song_list(songs):
     return lines
 
 
+def gba_effects(code, game, date, kind, songs):
+    """Use hundredths for effects too short to show up in whole seconds."""
+    voice = kind == "Voices"
+    chips = "YMZ280B" if voice else "YMZ280B, Game Boy DMG"
+    lines = [
+        "*" * 47,
+        "* VGM " + (kind.lower() + " package").ljust(40) + "*",
+        "* http://vgmrips.net/                         *",
+        "*" * 47,
+        "Game name:           " + game.replace(" - ", " -\r\n" + " " * 21),
+        "Package:             " + kind,
+        "System:              Nintendo Game Boy Advance",
+        "Sound hardware:      " + chips,
+        "Game developer:      Flight-Plan",
+        "Game publisher:      Banpresto",
+        "Game release date:   " + date,
+        "",
+        "Package created by:  denjhang",
+        "Package version:     1.00",
+        "",
+        "Sound Mode order" if voice else "MP2K sound ID order",
+        "Track name                         Seconds Loop",
+    ]
+    total = 0
+    for name, data in songs:
+        length, _, loop = struct.unpack_from("<III", data, 0x18)
+        total += length
+        wrapped = textwrap.wrap(name, 34, subsequent_indent="    ", break_on_hyphens=False)
+        lines.extend(wrapped[:-1])
+        lines.append(f"{wrapped[-1]:34}{length/44100:8.2f}" + ("  Yes" if loop else "    -"))
+    lines.extend(["", "Total length (one pass) " + duration(total), "", "Notes:", ""])
+    notes = ["Extracted from a Chinese fan translation of the Japanese GBA release. "
+             "The PNG is the Japanese title screen."]
+    if voice:
+        notes.append("The number in parentheses is the original sound ID. Character names "
+                     "follow the voice menu. Each track plays the entire sample once at 15768 Hz.")
+        if code == "B3CJ":
+            notes.append("Tracks 001-685 cover Sound Mode, including 108 external ADPCM "
+                         "clips decoded to PCM16. ID 1254 is an extra voice outside the menu.")
+    else:
+        notes.append("The sound IDs are from the game. Descriptive names refer to the sound "
+                     "or instrument type. Known fanfares retain their music pack titles.")
+        if code == "AB4J":
+            notes.append("ID 117 has two phrases separated by nearly 25 seconds of silence. "
+                         "They are separate tracks here. ID 181 is an excerpt of two noise cycles "
+                         "with a pulse part of a different length.")
+        if code == "B3CJ":
+            notes.append("IDs 1792, 1793, 1797 and 1798 trigger pulse tones in the voice ID range.")
+    for paragraph in notes:
+        lines.extend(textwrap.wrap(paragraph, 47) + [""])
+    return "\r\n".join(lines).encode("ascii")
+
+
 def gba_notes(code, game, date, songs):
     """Use the same column widths, length convention and CRLF as the MD sets."""
     authors, page = {

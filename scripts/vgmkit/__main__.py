@@ -12,6 +12,7 @@ from pathlib import Path
 
 catalog = json.loads(Path(__file__).with_name("catalog.json").read_text("utf8"))
 historical = json.loads(Path(__file__).with_name("historical.json").read_text("utf8"))
+gba_sounds = json.loads(Path(__file__).with_name("gba_se_packs.json").read_text("utf8"))
 revisions = {
     "kots": "400ddbca6a32320a40fb07a1aa504e26de1b07d1e9cafdbb77bdc3e68468a44c",
     "touhou4": "6696a53f49d51bd7ad1e8ada95e249804b925da69564377542b0aa8c2daed740",
@@ -138,8 +139,9 @@ def release_zip(files):
     """Accept an MD-style working directory or an already compressed pack."""
     buf = io.BytesIO()
     raw = any(name.endswith(".vgm") for name in files)
-    gba_release = any(key.startswith("gba-") and set(entry["extras"]) <= files.keys()
-                      for key, entry in catalog.items())
+    gba_release = (any(key.startswith("gba-") and set(entry["extras"]) <= files.keys()
+                       for key, entry in catalog.items())
+                   or any(name + ".m3u" in files for name in gba_sounds))
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
         for name, data in sorted(files.items()):
             if name.endswith(".vgm"):
@@ -154,6 +156,35 @@ def release_zip(files):
     with zipfile.ZipFile(buf) as z:
         result = verify(z)
     return buf.getvalue(), result
+
+
+def gba_se_pack(source, covers, root, jobs):
+    import gba_se
+
+    require(1 <= jobs <= 32, "--jobs must be between 1 and 32")
+    image, rom = gba_se.read_image(source)
+    code = image.driver.code
+    entry = catalog["gba-" + code.lower()]
+    cover = (covers / (code + ".png")).read_bytes()
+    effects, voices = gba_se.banks(image, rom)
+    outputs = []
+    for speech in ([False, True] if voices else [False]):
+        kind = "Voices" if speech else "Sound Effects"
+        name = entry["tracks"][0]["gd3"][2] + " (" + kind + ")"
+        stem = gba_sounds[name]["folder"].replace(" ", "_")
+        archive = root / "ZIP" / "Game Boy Advance" / (stem + ".zip")
+        require(not archive.exists(), "Output already exists for " + name)
+        clips = (gba_se.dialogue(image, rom, voices) if speech else
+                 gba_se.effects(image, rom, effects, jobs))
+        files = gba_se.package(entry, clips, speech, cover, tag)
+        packed, result = release_zip(files)
+        require(result[0] == gba_sounds[name]["folder"], "Unexpected SE package identity")
+        outputs.append((archive, packed, result[1]))
+    for archive, packed, count in outputs:
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        with archive.open("xb") as f:
+            f.write(packed)
+        print(archive, count, sha(packed))
 
 
 def gba_pack(source, covers, root):
@@ -230,6 +261,15 @@ def extract(kind, path, out):
     print(f"{kind}: {len(songs)} verified VGZ files in {out}")
 
 
+def sound_digest(files):
+    """Bind every name, decoded VGM including GD3, and original attachment."""
+    digest = hashlib.sha256()
+    for name, content in files:
+        digest.update(name.encode("ascii") + b"\0")
+        digest.update(hashlib.sha256(content).digest())
+    return digest.hexdigest()
+
+
 def verify(z):
     names = z.namelist()
     require(sum(x.file_size for x in z.infolist()) < 64 * 1024**2, "ZIP too large")
@@ -267,6 +307,13 @@ def verify(z):
         and len(names) == len(playlist) + 2 + has_png,
         "Unexpected files or playlist order",
     )
+    for name, entry in gba_sounds.items():
+        if name + ".m3u" in names:
+            require(len(playlist) == entry["count"] and has_png, "Incomplete GBA sound pack")
+            digest = sound_digest((n, decode(z.read(n))[0] if n.endswith(".vgz") else z.read(n))
+                                  for n in sorted(names))
+            require(digest == entry["sha256"], "Unexpected GBA sound pack content")
+            return entry["folder"], entry["count"]
     candidates = [
         v for v in catalog.values()
         if v.get("screenshot", True) == has_png
@@ -315,8 +362,15 @@ def main():
     gp.add_argument("source", type=Path, help="Parent of the complete GBA capture sets")
     gp.add_argument("covers", type=Path, help="Folder of Japanese title screens named by game code")
     gp.add_argument("root", type=Path, help="Parent of Game Boy Advance and ZIP folders")
+    se = sub.add_parser("gba-se", help="Build verified GBA sound effect and voice ZIPs")
+    se.add_argument("source", type=Path, help="Supported full GBA cartridge image or ZIP")
+    se.add_argument("covers", type=Path, help="Folder of Japanese title screens named by game code")
+    se.add_argument("root", type=Path, help="Parent of ZIP/Game Boy Advance")
+    se.add_argument("--jobs", type=int, default=1)
     args = parser.parse_args()
-    if args.action == "gba-pack":
+    if args.action == "gba-se":
+        gba_se_pack(args.source, args.covers, args.root, args.jobs)
+    elif args.action == "gba-pack":
         gba_pack(args.source, args.covers, args.root)
     elif args.action == "gba":
         import gba

@@ -75,6 +75,26 @@ class PackageTests(unittest.TestCase):
                 self.assertTrue(track["gd3"][1].startswith(original[i][1] + "（"))
         self.assertTrue(all("Editorial title" in t["gd3"][10] for t in third[107:]))
 
+    def test_sound_pack_digest_guards_tags_and_attachments(self):
+        sets = kit["gba_sounds"]
+        self.assertEqual(sorted(e["count"] for e in sets.values()), [139, 198, 228, 342, 686])
+        files = {"Fixture.png": b"\x89PNG\r\n\x1a\n", "Fixture.txt": b"OK",
+                 "Fixture.m3u": b"001 Test.vgz\r\n", "001 Test.vgz": self.blob}
+        digest = kit["sound_digest"](sorted(files.items()))
+        sets["Fixture"] = dict(count=1, folder="Fixture", sha256=digest)
+        self.addCleanup(sets.pop, "Fixture")
+        files["001 Test.vgz"] = gzip.compress(self.blob)
+        _, result = kit["release_zip"](files)
+        self.assertEqual(result, ("Fixture", 1))
+        for name in ("Fixture.png", "Fixture.txt", "Fixture.m3u", "001 Test.vgz"):
+            bad = dict(files)
+            if name.endswith(".vgz"):
+                bad[name] = gzip.compress(kit["tag"](self.blob[:65], ["Other", *self.fields[1:]]))
+            else:
+                bad[name] += b"x"
+            with self.assertRaises(ValueError):
+                kit["release_zip"](bad)
+
     def test_release_from_uncompressed_vgm(self):
         cover = b"\x89PNG\r\n\x1a\nfixture"
         files = {"test.png": cover, "test.txt": b"Test", "test.m3u": b"01 Test.vgm\r\n",

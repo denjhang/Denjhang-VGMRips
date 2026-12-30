@@ -1,4 +1,26 @@
-# 《召唤之夜 铸剑物语》GSF 转 VGM
+# 《召唤之夜 铸剑物语》GBA 音乐、音效和语音
+
+## 音效和语音正式包
+
+本地 GSF 的非音乐槽位大多已清空。`gba-se` 读取完整的汉化版镜像，支持单个 GBA 文件或仅含一个 GBA 镜像的 ZIP。版本通过解压后镜像的 SHA-256 识别，见 `scripts/vgmkit/gba_se.py`。使用 Python 3.10 以上版本和 Unicorn 2.1.4。
+
+```powershell
+python scripts/vgmkit gba-se local/roms/GBA/game.gba local/archives/GBA-title-screens VGM --jobs 4
+```
+
+上面的 `game.gba` 代表本地输入路径。每次转换一作，直接在 `VGM/ZIP/Game Boy Advance` 写入正式 ZIP。转换和校验在内存中完成，不生成 WAV、中间包或散装目录。每包内有独立 VGZ、对应的 M3U、英文 TXT 和沿用音乐包的日版标题画面。
+
+| 代码 | 版本 | SE | 语音 | 语音顺序 |
+|---|---|---:|---:|---|
+| AB4J | 初代 1.0 修复版 | 139 | 0 | 未发现独立语音组 |
+| BSKJ | 二代 CHS 1.0 | 228 | 198 | 全部按声音测试菜单排列 |
+| B3CJ | 起始之石 CHT 1.1 | 342 | 686 | 菜单 685 条，另附 1254 号 |
+
+- 音效用游戏的 MP2K 驱动回放，保留选曲编号。已有标题的短曲沿用音乐包标题，其他条目按音色和触发方式描述。初代 117 号在近 25 秒的休止后还有一段，单独收录。181 号的脉冲与噪声周期分别为 236、254 帧，取两个噪声周期和原有起音，未强行设循环。三代语音区内 1792、1793、1797 和 1798 号均触发方波，归入 SE。
+- 语音按镜像中的菜单编号表和角色内序号排列。日文角色名和演员参考[二代演职表](https://raido.moe/staff/gba/gba_summon_night_csm_2.html)和[三代演职表](https://raido.moe/staff/gba/gba_summon_night_csm_3.html)。1254 号未列入菜单，保留原编号，未推定角色和演员。二代音效署名参考[二代制作人员表](https://www.mobygames.com/game/25123/summon-night-swordcraft-story-2/credits/gameboy-advance/)，初代和三代普通音效按声音制作单位署名。
+- 776 条 WaveData 语音使用完整的原生 PCM8。另有 108 条由三代 999 号播放程序读取的 ADPCM 语音，按游戏算法解码，保留 PCM16 精度。2021、2024、2059、2073 号各有一个采样点超出条目边界，按实际可用数据截断。所有语音均以独立采样装入 YMZ280B，使用 12109824 Hz 时钟和 FNUM 127 播放，采样率为 15768 Hz。
+
+## GSF 音乐包
 
 当前支持下列三套本地 GSF 包。转换器校验解压后的库数据和 miniGSF 的选曲补丁。其他版本的入口、内存布局和驱动可能不同。
 
@@ -7,6 +29,8 @@
 | AB4J | 铸剑物语 | 36 | 31 | 2 | 33 |
 | BSKJ | 铸剑物语 2 | 35 | 32 | 8 | 86 |
 | B3CJ | 铸剑物语 起始之石 | 111 | 102 | 8 | 190 |
+
+表中的峰值统计每帧混音前同时活跃的 PCM 声部，另计 Game Boy PSG。GBA 有两路 Direct Sound，软件可以先混合多个声部。[MP2K 的一种常见实现](https://github.com/pret/pokeemerald/blob/master/include/gba/m4a_internal.h#L156-L206)预留 12 个采样声部，游戏自行设置上限。例如[《星之卡比 镜之大迷宫》的驱动](https://github.com/jiangzhengwenjz/katam/blob/master/src/m4a.c#L59-L64)初始化为 10 路。转换器把第 1 至 8 路映射到第一颗 YMZ280B，第 9 至 12 路映射到第二颗。这里的三作均只需一颗。
 
 ## 运行
 

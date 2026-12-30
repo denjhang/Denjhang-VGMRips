@@ -6,6 +6,8 @@
 
 ## VGM 曲包与工具
 
+[v0.5.0](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.5.0) 收录 GBA《召唤之夜 铸剑物语》三作的 8 个包，共 182 首音乐、709 条音效和 884 条语音。按作品和类型分别下载，解压 ZIP 后用支持 YMZ280B 和 Game Boy DMG 的 VGM 播放器打开 M3U。语音包按游戏试听菜单排列，另附一条菜单外语音。
+
 [v0.4.0](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.4.0) 收录 3 套 Mega Drive 新包和 10 套 2021 至 2025 年的存档，共 268 首。新包为《骨塵》《东方幻想乡》《东方怪绮谈》。旧包中有《Planet X3》的三种音源版本和 2025 年《If》的 15 首版。需要《If》的 27 首扩展版请下载 v0.3.0。
 
 [v0.3.0](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.3.0) 新增 15 个曲包，共 224 个音乐与音效条目，涵盖 Game Gear、DOS、MSX2 和《If》的五种版本及改编。早期的 18 个曲包仍可从 [v0.2.0](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.2.0) 下载。解压后用支持 VGM 的播放器打开 M3U。每包附英文说明，部分附截图。
@@ -18,13 +20,15 @@ python scripts/vgmkit verify Lagrange_Point_Music_Player_MSX2.zip
 python scripts/vgmkit extract lag LAGRANGEPOINT_MusicPlayer.dsk out-lag
 ```
 
-工具可核对 49 套、1067 个条目，其中有 3 套本地 GBA 包。直接从游戏镜像提取支持 10 款游戏的 11 套输出。详见 [工具说明与版本范围](docs/vgmkit.md)。
+工具可核对 54 套、2660 个条目，其中有 8 套 GBA 包。`extract` 支持 10 款游戏的 11 套输出，另可用 `gba-se` 从三作 GBA 镜像直接制作音效和语音包。详见 [工具说明与版本范围](docs/vgmkit.md)。
 
 本地镜像按机种放在 `local/roms/` 下，例如 `NES/`、`Mega Drive/`、`Game Gear/`、`MSX/`、`DOS/`、`FM Towns/`、`PC-98/`、`X68000/` 和 `Super Famicom/`。补丁放在对应机种的 `Patches/` 目录。
 
 ## GBA 采样与 VGM
 
 本地工具 `python scripts/vgmkit gba` 支持《召唤之夜 铸剑物语》三作的指定 GSF 包。运行原 MP2K 驱动，导出独立乐器采样、YMZ280B 和 Game Boy PSG 的寄存器日志。用 `gba-pack` 生成带英日双语标签、歌单、英文说明和日版标题画面的 3 套曲包，共 182 首。见 [GBA 转换、打包与曲名来源](docs/gba.md)。
+
+`python scripts/vgmkit gba-se` 使用完整镜像，直接生成 3 套音效包和 2 套语音包，共 709 条音效、884 条语音。每包只含 VGZ、M3U、TXT 和 PNG。
 
 ## Mapper 666 与 NSF
 

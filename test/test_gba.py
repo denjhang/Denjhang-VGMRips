@@ -12,6 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/vgmkit"))
 import gba
 import gba_sappy as sappy
+import gba_se
 
 
 def gsf(address, data, tags):
@@ -22,6 +23,25 @@ def gsf(address, data, tags):
 
 
 class GbaTest(unittest.TestCase):
+    def test_effect_waits_and_silent_release(self):
+        data = dict(positions=[1, 1, 0], psg=[(0, 0, 0, 0)], pcm=[
+            (0, 0, sappy.ROM, 1, 90, 90),
+            (3, 0, -1, 1, 0, 0),
+            (50, 0, 0, 0, 0, 0),
+        ])
+        self.assertEqual(next(gba_se.parts("B3CJ", 100, data))[1], (None, 6))
+        data["positions"][-1] = 1
+        with self.assertRaisesRegex(ValueError, "did not finish"):
+            list(gba_se.parts("B3CJ", 100, data))
+
+    def test_voice_uses_one_original_sample(self):
+        for number, pcm, stored in [(400, b"\x80\x7F", b"\x80\x7F"),
+                                    (2001, b"\x34\x12", b"\x12\x34")]:
+            clip = gba_se.voice_clip(number, "Test", "", pcm)
+            self.assertEqual(clip.raw[0x10F:0x111], stored)
+            self.assertEqual(struct.unpack_from("<I", clip.raw, 0x68)[0], 15768 * 768)
+            self.assertEqual(clip.report["samples"], 1 if number == 2001 else 2)
+
     def test_gsf_patch_and_crc(self):
         d = sappy.Driver("test", sappy.ROM + 42, 2, False)
         with tempfile.TemporaryDirectory() as temp:
@@ -99,6 +119,18 @@ class GbaTest(unittest.TestCase):
     def test_timing_and_clock(self):
         self.assertEqual(sappy.ticks(262144), 44100 * 4389)
         self.assertGreaterEqual(gba._clock(gba.Counter({75000: 2})), 75000 * 192)
+
+    def test_twelve_pcm_voices_on_two_chips(self):
+        rom = struct.pack("<HHIII", 0, 0x4000, 15768 * 1024, 0, 4) + bytes([0, 1, 0, 255])
+        data = dict(positions=[1, 0], rate=15768, channels=12, peak=12, reverb=0, psg=[],
+                    pcm=[(0, ch, sappy.ROM, 1 << 23, 30, 30) for ch in range(12)])
+        packed, report = gba.encode(rom, data, {"game": "Test"})
+        raw = gzip.decompress(packed)
+        self.assertEqual((report["pcm_key_ons"], report["ymz_chips"]), (12, 2))
+        self.assertTrue(struct.unpack_from("<I", raw, 0x68)[0] & 0x40000000)
+        for ch in range(12):
+            # Key-on, looping PCM8, on either the primary or secondary chip.
+            self.assertIn(bytes([0x5D if ch < 8 else 0xAD, 4 * (ch % 8) + 1, 0xD0]), raw)
 
 
 if __name__ == "__main__":
