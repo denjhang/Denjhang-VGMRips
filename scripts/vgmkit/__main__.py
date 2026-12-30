@@ -229,8 +229,16 @@ def main():
     p.add_argument("output", type=Path)
     i = sub.add_parser("inspect", help="Print GD3 and sample counts as JSON")
     i.add_argument("file", type=Path)
+    g = sub.add_parser("gba", help="Convert supported Swordcraft Story GSF sets to YMZ280B + DMG")
+    g.add_argument("source", type=Path, help="GSF .7z, folder of .7z sets or extracted GSF folder")
+    g.add_argument("output", type=Path)
+    g.add_argument("--jobs", type=int, default=1, help="Concurrent tracks")
+    g.add_argument("--track", type=int, help="Only the numbered entry in the playlist")
     args = parser.parse_args()
-    if args.action == "extract":
+    if args.action == "gba":
+        import gba
+        gba.run(args.source, args.output, args.jobs, args.track)
+    elif args.action == "extract":
         require(__debug__, "Run Python without -O")
         extract(args.kind, args.image, args.output)
     elif args.action == "verify":

@@ -22,6 +22,10 @@ python scripts/vgmkit extract lag LAGRANGEPOINT_MusicPlayer.dsk out-lag
 
 本地镜像按机种放在 `local/roms/` 下，例如 `NES/`、`Mega Drive/`、`Game Gear/`、`MSX/`、`DOS/`、`FM Towns/`、`PC-98/`、`X68000/` 和 `Super Famicom/`。补丁放在对应机种的 `Patches/` 目录。
 
+## GBA 采样与 VGM
+
+本地工具 `python scripts/vgmkit gba` 支持《召唤之夜 铸剑物语》三作的指定 GSF 包。运行原 MP2K 驱动，导出独立乐器采样、YMZ280B 和 Game Boy PSG 的寄存器日志。见 [GBA 转换方法和回放差异](docs/gba.md)。
+
 ## Mapper 666 与 NSF
 
 用本地 NES ROM 分析 Mapper 666 音频驱动，导出可独立播放的 NSF，并对照原驱动检查声部与循环。
