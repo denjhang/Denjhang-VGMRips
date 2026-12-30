@@ -102,11 +102,12 @@ def gba_effects(code, game, date, kind, songs):
 
 def gba_notes(code, game, date, songs):
     """Use the same column widths, length convention and CRLF as the MD sets."""
+    story = code == "B3CJ"
     authors, page = {
         "AB4J": (["Kiyohiro Sada", "Minako Adachi", "Kohei Matsuoka"], 1355),
         "BSKJ": (["Kohei Matsuoka"], 1478),
         "B3CJ": (["Minako Adachi", "Seiichi Kakehashi", "Kohei Matsuoka",
-                  "Kiyohiro Sada (reprises)"], 1520),
+                  "Kiyohiro Sada"], 1520),
     }[code]
     lines = [
         "*" * 47,
@@ -123,9 +124,9 @@ def gba_notes(code, game, date, songs):
         "Game release date:   " + date,
         "",
         "Package created by:  denjhang",
-        "Package version:     1.00",
+        "Package version:     " + ("1.01" if story else "1.00"),
         "",
-        "Song list, in GSF playlist order:",
+        "First appearances and extras" if story else "Song list, in GSF playlist order:",
         *song_list(songs),
         "", "", "Notes:", "",
     ]
@@ -144,14 +145,36 @@ def gba_notes(code, game, date, songs):
             "English track names are based on the tags by SilvrDragn23112.",
         ],
         "B3CJ": [
+            "001-020  Title and Day 1 through the opening\n"
+            "021-025  Day 2\n026-027  Day 3\n028-029  Day 4\n"
+            "030-033  Days 5, 7, 8 and 10\n034-039  Final day and epilogue\n"
+            "040-042  Battle Mode, defeat, side activities\n"
+            "043-073  Swordcraft Story (Sound Mode)\n"
+            "074-107  Swordcraft Story 2 (Sound Mode)\n"
+            "108-111  Short jingles",
+            "Tracks 001-039 follow a new game with wins, no shop detours and "
+            "the hammer returned on Day 2. A playthrough of Day 1 and the "
+            "B3CJ event scripts establish this order. Repeats are omitted.",
+            "The first mine chase keeps Hurry Up!! over the map. Along the "
+            "Rocky Trail starts on the next visit. The Louise Ruins first "
+            "plays during the search for medicine, well before the ruins.",
+            "Entering the village shop early can move 021 into Day 1. "
+            "Declining to return the hammer moves 026 between 021 and 022. "
+            "Tracks 040-042 have no fixed story position.",
+            "Original driver IDs for tracks 001-042\n"
+            "01 31 09 06 11 32 36 29 13 38\n"
+            "27 34 35 39 04 41 40 37 05 02\n"
+            "28 18 20 16 26 33 19 14 17 15\n"
+            "21 22 23 24 25 42 07 08 03 10 12 30",
             "The third game includes music from the first two adventures in "
             "its Sound Mode. The original driver's song IDs and voice events "
-            "identify the returning tracks.",
-            "001-042  Hajimari no Ishi\n043-073  Swordcraft Story\n"
-            "074-107  Swordcraft Story 2\n108-111  Short jingles",
+            "identify the returning tracks. Kiyohiro Sada's credit applies "
+            "to returning music from Swordcraft Story.",
             "The English titles of the new pieces are translations. The four "
-            "jingles have descriptive titles chosen for this pack. Their uses "
-            "in the game have not been confirmed.",
+            "jingles use editorial titles. IDs 115 and 123 have conditional "
+            "calls in the workshop, and 267 in the lottery. The first uses "
+            "are uncertain. ID 291 remains unidentified. All tracks retain "
+            "their original GD3 notes and driver IDs.",
             "Music credits for the new pieces follow the composition credits "
             "listed by MobyGames. Returning music retains the earlier games' "
             "credits. Group credits apply where individual credits are unknown.",
@@ -178,10 +201,13 @@ def gba_notes(code, game, date, songs):
     for ref in ([1520, 1355, 1478] if code == "B3CJ" else [page]):
         lines.append(f"https://w.atwiki.jp/gamemusicbest100/pages/{ref}.html")
     if code == "B3CJ":
+        lines.append("https://w.atwiki.jp/wiki7_nakanohito/pages/4.html")
         lines.append("https://www.mobygames.com/game/28500/summon-night-craft-sword-"
                      "monogatari-hajimari-no-ishi/credits/gameboy-advance/")
-    lines.extend(["", "", "Package history:",
-                  "1.00 2026-12-30 denjhang: Initial release.", ""])
+    lines.extend(["", "", "Package history:", "1.00 2026-12-30 denjhang: Initial release."])
+    if story:
+        lines.append("1.01 2026-12-30 denjhang: Story order.")
+    lines.append("")
     return "\r\n".join(lines).encode("ascii")
 
 
@@ -201,6 +227,7 @@ def notes(kind, version):
         yield (f"This pack uses {version} of MADevil's Mega Drive port of "
                "the PC-98 game by ZUN Soft. The port converts the original "
                "PMD music and plays samples through the YM2612 DAC.")
+        yield ("ZUN is the pen name of Junya Ota. MADevil made the Mega Drive port.")
         yield ("The ZUN Soft logo music plays at startup. The remaining "
                "titles follow the Music Room, with abbreviations expanded.")
         if kind == "touhou5":
@@ -220,8 +247,8 @@ def notes(kind, version):
 
 def render(kind, game, songs):
     version, date, slug = PORTS[kind]
-    authors = (["Nobuhisa Shinoda", "Allex"] if kind == "kots" else ["ZUN (Junya Ota)"])
-    authors.append("MADevil (MD port)")
+    authors = (["Nobuhisa Shinoda", "Allex"] if kind == "kots" else ["ZUN"])
+    authors.append("MADevil")
     lines = [
         "*" * 47,
         "* VGM music package                           *",

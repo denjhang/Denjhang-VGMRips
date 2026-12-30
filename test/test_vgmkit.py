@@ -52,6 +52,20 @@ class PackageTests(unittest.TestCase):
         for t in sets["lag"]["tracks"]:
             self.assertIn("Tiny Yarou", t["gd3"][6])
 
+    def test_compact_music_credits(self):
+        for entry in kit["catalog"].values():
+            for track in entry["tracks"]:
+                for credit in track["gd3"][6:8]:
+                    self.assertNotRegex(credit, r"[()（）\x00-\x1f\x7f]")
+        for track in kit["catalog"]["Tempo Jr. (Game Gear)"]["tracks"]:
+            self.assertEqual(track["gd3"][6:8], ["Hiroyuki Hamada, Keisuke Nishino"] * 2)
+        for key in ("kots", "touhou4", "touhou5"):
+            text = package_txt["render"](key, "Fixture", [("01 Test.vgz", self.blob)])
+            header, notes = text.decode("ascii").split("Notes:", 1)
+            self.assertNotIn("(", header.split("Music author:", 1)[1].split("Game developer:", 1)[0])
+            self.assertIn("MADevil", notes)
+            self.assertIn("I.C.KaZe" if key == "kots" else "Junya Ota", notes)
+
     def test_swordcraft_story_titles(self):
         entries = [kit["catalog"]["gba-" + code] for code in ("ab4j", "bskj", "b3cj")]
         self.assertEqual([len(e["tracks"]) for e in entries], [36, 35, 111])
@@ -125,8 +139,8 @@ class PackageTests(unittest.TestCase):
 
     def test_historical_archives(self):
         sets = kit["historical"]
-        self.assertEqual(len(sets), 10)
-        self.assertEqual(sum(x["count"] for x in sets.values()), 123)
+        self.assertEqual(len(sets), 11)
+        self.assertEqual(sum(x["count"] for x in sets.values()), 234)
         for entry in sets.values():
             self.assertIn(entry["playlist"], entry["members"])
             self.assertEqual(sum(n.endswith(".vgz") for n in entry["members"]), entry["count"])
@@ -142,6 +156,26 @@ class PackageTests(unittest.TestCase):
                     z.writestr(name, b if valid or name != "game.txt" else b"other")
                 if valid:
                     self.assertEqual(kit["verify"](z), ("test", 1))
+                else:
+                    with self.assertRaises(ValueError):
+                        kit["verify"](z)
+
+    def test_historical_credit_revision_must_be_complete(self):
+        original = {"a.txt": b"original", "b.vgz": b"first"}
+        corrected = {"a.txt": b"updated", "b.vgz": b"second"}
+        sets = kit["historical"]
+        sets["fixture"] = dict(
+            count=1,
+            members={n: kit["sha"](b) for n, b in original.items()},
+            credit_revision={n: kit["sha"](b) for n, b in corrected.items()},
+        )
+        self.addCleanup(sets.pop, "fixture")
+        for files in (original, corrected, {**original, "a.txt": b"updated"}):
+            with zipfile.ZipFile(io.BytesIO(), "w") as z:
+                for n, b in files.items():
+                    z.writestr(n, b)
+                if files in (original, corrected):
+                    self.assertEqual(kit["verify"](z), ("fixture", 1))
                 else:
                     with self.assertRaises(ValueError):
                         kit["verify"](z)

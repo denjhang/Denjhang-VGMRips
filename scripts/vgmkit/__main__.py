@@ -281,9 +281,12 @@ def verify(z):
         expected = {prefix + name for name in entry["members"]}
         if prefix:
             expected.add(prefix)
-        if expected == set(names) and all(
-            sha(z.read(prefix + name)) == digest for name, digest in entry["members"].items()
-        ):
+        if expected != set(names):
+            continue
+        # Accept either complete edition. Mixing tracks from the two is invalid.
+        members = entry["members"]
+        actual = {name: sha(z.read(prefix + name)) for name in members}
+        if actual == members or actual == {**members, **entry.get("credit_revision", {})}:
             if prefix:
                 require(not z.read(prefix), "Unexpected directory data")
             return key, entry["count"]

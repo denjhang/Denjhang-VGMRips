@@ -49,7 +49,9 @@ python scripts/vgmkit gba local/roms/GBA local/gba-all --jobs 4
 - `tracks.json` 记录选曲号、时长和循环起点（以 44100 Hz 为单位）、PCM 启动次数、采样地址、音高误差和各 PSG 通道触发次数。
 - `Samples` 按 WaveData 地址导出 WAV。循环乐器有 RIFF `smpl` 循环标记，`samples.json` 另存原始参考采样率和循环起点。WAV 为单声道无符号 PCM8，VGZ 内保留原始有符号 PCM8。
 
-## 正式曲包 1.00
+## 正式曲包
+
+初代、二代沿用 1.00。第三作[《起始之石》1.01](b3cj.md) 按一条新游戏路线的首次播放顺序排列 001–039，另列对战、败北、选玩内容、前作回归曲和短曲。原版 GSF 提取编号不变。已发布的 1.00 仍可用 `verify` 校验。
 
 将完整导出目录和相应的日版标题画面交给打包命令。封面目录使用游戏代码命名的原始 PNG，分别为 [AB4J](https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy%20Advance/Named_Titles/Summon%20Night%20-%20Craft%20Sword%20Monogatari%20%28Japan%29.png)、[BSKJ](https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy%20Advance/Named_Titles/Summon%20Night%20-%20Craft%20Sword%20Monogatari%202%20%28Japan%29.png) 和 [B3CJ](https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy%20Advance/Named_Titles/Summon%20Night%20-%20Craft%20Sword%20Monogatari%20-%20Hajimari%20no%20Ishi%20%28Japan%29.png)。例如初代的文件名为 `AB4J.png`。
 
@@ -64,9 +66,9 @@ python scripts/vgmkit verify "local/gba-release/ZIP/Game Boy Advance/Summon_Nigh
 
 - [初代曲表](https://w.atwiki.jp/gamemusicbest100/pages/1355.html)按驱动编号对照原包中 Dais 编排的顺序。初代的四段短曲从 91–94 连续编为 33–36，另保留 Game Over。
 - [二代曲表](https://w.atwiki.jp/gamemusicbest100/pages/1478.html)对应前 34 首。第 35 首 Weapon Completed 使用 SilvrDragn23112 标注的游戏用途。
-- [《起始之石》曲表](https://w.atwiki.jp/gamemusicbest100/pages/1520.html)对应 001–042。043–073 的驱动编号 901–931 对应初代 1–31，074–107 的编号 951–984 对应二代 1–34。通过声部触发事件核对后，沿用前作名并加来源后缀。
-- 108–111 的原始选曲号为 115、123、267、291。未查到正式名称和使用场景，按音色和演奏特点拟名 Falling Chimes、Echoing Steps、Leaping Sparks、Octave Twinkle。英日文名均为编者命名，已在 TXT 和 GD3 注明。
-- [制作人员资料](https://w.atwiki.jp/gmcomposer/pages/168.html)和[MobyGames 的三代作曲人员表](https://www.mobygames.com/game/28500/summon-night-craft-sword-monogatari-hajimari-no-ishi/credits/gameboy-advance/)对三代的一位成员记载有出入。三代新曲采用明确列出作曲职务的名单，另有 [Bangumi](https://bangumi.tv/subject/38785) 支持，列足立美奈子、掛橋誠一、松岡耕平。第 008 首单独标注松岡耕平。初代回归曲沿用禎清宏、足立美奈子、松岡耕平的集体署名。集体署名表示作品级名单。
+- [《起始之石》曲表](https://w.atwiki.jp/gamemusicbest100/pages/1520.html)按原选曲 ID 1–42 查名。043–073 的驱动编号 901–931 对应初代 1–31，074–107 的编号 951–984 对应二代 1–34。通过声部触发事件核对后，沿用前作名并加来源后缀。
+- 108–111 的原始选曲号为 115、123、267、291。首播时点未定，沿用编者拟名 Falling Chimes、Echoing Steps、Leaping Sparks、Octave Twinkle。部分触发条件见[第三作曲序考证](b3cj.md)。
+- [制作人员资料](https://w.atwiki.jp/gmcomposer/pages/168.html)和[MobyGames 的三代作曲人员表](https://www.mobygames.com/game/28500/summon-night-craft-sword-monogatari-hajimari-no-ishi/credits/gameboy-advance/)对三代的一位成员记载有出入。三代新曲采用明确列出作曲职务的名单，另有 [Bangumi](https://bangumi.tv/subject/38785) 支持，列足立美奈子、掛橋誠一、松岡耕平。选曲 ID 8（1.01 第 038 首）单独标注松岡耕平。初代回归曲沿用禎清宏、足立美奈子、松岡耕平的集体署名。集体署名表示作品级名单。
 
 ## 转换方法
 

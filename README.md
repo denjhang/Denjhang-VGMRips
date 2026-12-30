@@ -6,6 +6,8 @@
 
 ## VGM 曲包与工具
 
+[v0.5.1](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.5.1) 更新了 41 个 ZIP，涵盖 Game Gear 全部 6 套、MD、32X、MSX、PC-98 等。GD3 作者栏先列作曲者，再列移植或改编者，完整署名和分工见包内 TXT。《起始之石》采用[剧情曲序 1.01](docs/b3cj.md)。附件清单见发行页的 `PACKS.csv`。
+
 [v0.5.0](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.5.0) 收录 GBA《召唤之夜 铸剑物语》三作的 8 个包，共 182 首音乐、709 条音效和 884 条语音。按作品和类型分别下载，解压 ZIP 后用支持 YMZ280B 和 Game Boy DMG 的 VGM 播放器打开 M3U。语音包按游戏试听菜单排列，另附一条菜单外语音。
 
 [v0.4.0](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.4.0) 收录 3 套 Mega Drive 新包和 10 套 2021 至 2025 年的存档，共 268 首。新包为《骨塵》《东方幻想乡》《东方怪绮谈》。旧包中有《Planet X3》的三种音源版本和 2025 年《If》的 15 首版。需要《If》的 27 首扩展版请下载 v0.3.0。
