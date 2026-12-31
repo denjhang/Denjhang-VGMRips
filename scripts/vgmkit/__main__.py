@@ -374,7 +374,17 @@ def verify(z, *, forum=False):
         ]
         require(candidates, "Unexpected order, title or content: " + name)
     require(len(candidates) == 1, "Unrecognized package")
-    return candidates[0]["folder"], len(playlist)
+    entry = candidates[0]
+    # Missing art in an old manifest must never make a Game Gear release complete.
+    if entry["folder"].endswith(" (Game Gear)"):
+        png = single(".png")
+        require(len(png) >= 33 and png[8:16] == b"\x00\x00\x00\rIHDR"
+                and struct.unpack_from(">II", png, 16) == (160, 144),
+                "Expected a native 160x144 Game Gear screenshot")
+        name = next(n for n in names if n.lower().endswith(".png"))
+        require(entry.get("extras", {}).get(name) == sha(png),
+                "Unverified Game Gear screenshot")
+    return entry["folder"], len(playlist)
 
 
 def main():

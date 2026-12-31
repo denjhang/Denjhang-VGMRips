@@ -38,8 +38,10 @@ def encode(n, tempo, h, l, frames):
     put(40, 0x00100009)
     put(44, 7670454)
     put(52, 12)
-    # Power-on and per-song key-off/mute, excluding driver timer/interrupt traffic.
-    v += bytes.fromhex("522b00")
+    # R37's Z80 writes $55 to $27 at startup and on each Timer A tick.
+    # The VGM waits replace the timer, but FM3 needs bit 6 for the
+    # independent operator frequencies in $A8-$AA and $AC-$AE.
+    v += bytes.fromhex("522b00 522740")
     for r in (0, 1, 2, 4, 5, 6):
         v += bytes((82, 40, r))
     for b in (159, 191, 223, 255):

@@ -1,5 +1,9 @@
 # VGMKit
 
+## [v0.6.2](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.6.2) 的修订包
+
+[超连射 MD](cho.md) 两版的 24 首恢复了 YM2612 第三通道特殊模式。另有 4 个 Game Gear 包更新了标题截图和说明，44 首 VGZ 保持原样。校验这 6 套时请使用本版工具和本版 ZIP。核对 v0.5.1 的原始附件时请使用 v0.6.1。
+
 ## [v0.6.1](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.6.1) 的封面与投稿选项
 
 新版曲目表补入 32X、Mega Drive 和 PC-98 的 14 套、363 首。v0.5.1 的 38 个成品包均可用本版核验。《Chrono Trigger Genesis》《Final Fight MD》《PETSCII Robots》的未压缩工作包已撤下。前两作和《PETSCII Robots》MD 版取自 v0.5.1，后者的 DOS OPL2 与 PC 喇叭版在 [v0.2.0](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.2.0)。
@@ -71,6 +75,8 @@ GD3 的两个作者栏只列姓名或团队名，作曲在前，移植、改编�
 | 多平台及改编 | If，FM Towns、PC-9801、DOS、X68000 MDX、OPLL | 5 | 92 |
 
 《饿狼传说 Special》按关卡表核对九名角色，坂崎良主题保留完整循环。《GG Aleste 3》采用 GG2SMS v1 的驱动，五个音乐数据区与对应 GG 镜像相同。两套编曲的曲目说明分别参考 [SMS Power](https://www.smspower.org/Music/FatalFurySpecial-GG) 和 [Aleste Collection 曲目表](https://w.atwiki.jp/gamemusicbest100/pages/9036.html)。
+
+Game Gear 曲包必须含一张经核对的 160×144 原始标题画面。1.02 修订使用 [Libretro Named_Titles](https://thumbnails.libretro.com/Sega%20-%20Game%20Gear/Named_Titles/) 的 Fatal Fury Special (USA)、GG Aleste 3 (Japan) (En) (Aleste Collection)、Paperboy (USA, Europe) 和 Shikinjou (Japan) (En)。前者替换了与美版 ROM 不符的日版截图，后三个补齐缺图。Puzzle Bobble 和 Tempo Jr. 保留已核验的 SMS Power 原图。六包的 VGZ 与播放列表均未改动。截图 SHA-256 记录在曲目表的 `extras` 中，本机原件和来源清单位于 `local/archives/GG-title-screens/`。
 
 《金庸群侠传》片头用 YM2612 DAC 承载 PCM。Whale's Voyage 收录 OPL2 乐曲，独立 CD 音轨未包含在 VGM 包中。《If》收录全结局提示曲、FM Towns 扩展编曲和 PC-98 试玩版内嵌曲，MDX 和 OPLL 为改编集。Shikinjo 的 GG 版音乐作者和三首谜题曲的具体关卡尚未确认。Puzzle Bobble 两首约 19 秒的曲目依据循环周期和数据大小区分。
 

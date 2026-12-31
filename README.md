@@ -6,6 +6,8 @@
 
 ## VGM 曲包与工具
 
+[v0.6.2](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.6.2) 修订 6 个曲包，共 68 首。[《超连射 MD》](docs/cho.md) Original 和 Arranged 1.05 恢复 FM 第三通道的独立算子频率。GG Aleste 3、Paperboy、Shikinjo 和 Fatal Fury Special 1.02 补齐或更正 Game Gear 标题截图。可在[在线档案馆](https://denjhang.github.io/Denjhang-VGMRips/)试听，或按[曲包清单](https://github.com/denjhang/Denjhang-VGMRips/releases/download/v0.6.2/PACKS.csv)下载。
+
 [VGMKit v0.6.1](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.6.1) 补齐了 14 套曲目表。GitHub 版保留 FMP 音乐磁盘的原版封面，向论坛投稿时可用 [`pack --forum`](docs/vgmkit.md) 单独生成去掉封面的 ZIP。
 
 [v0.6.0](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.6.0) 新增 39 个 GBA 曲包，共 2479 条。包括《新约·圣剑传说》音乐与音效，以及《黄金太阳》《最终幻想》《恶魔城》《洛克人》《MOTHER》《宝可梦》等作品。用[下载清单](https://github.com/denjhang/Denjhang-VGMRips/releases/download/v0.6.0/PACKS.csv)按作品选包。每个 ZIP 都附 VGZ、M3U、TXT 和标题图。
