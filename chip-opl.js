@@ -89,6 +89,8 @@ export function createOpl(chip,clock,options={}) {
   const rhythmReg=opll ? 0x0e : 0xbd
   // Index meters by hardware channel, independent of the visual row order.
   const attacks=new Float64Array(47).fill(-Infinity)
+  // Legato pitch updates refresh the level meter, but leave key-on time intact.
+  const starts=new Float64Array(47).fill(-1)
   let position=0
   function meter(index,level) {
     // One display step per 60 Hz tick, independent of read frequency or seeks.
@@ -101,18 +103,23 @@ export function createOpl(chip,clock,options={}) {
     const old=r[reg]
     r[reg]=value
     if (port===2) {
-      if (reg>=0x68 && reg<0x80 && (value&128)) attacks[23+reg-0x68]=sample
+      if (reg>=0x68 && reg<0x80 && (value&128)) {
+        attacks[23+reg-0x68]=sample
+        if (!(old&128)) starts[23+reg-0x68]=sample
+      }
+      // Loading a wave while the key is held also retriggers OPL4 PCM.
+      if (reg>=8 && reg<0x20 && (r[reg-8+0x68]&128)) starts[23+reg-8]=sample
       return
     }
     if (port===0 && reg===rhythmReg) {
       const prev=(old&32)?old:0
       const rising=(value&32)?value&~prev:0
-      for (let i=0;i<5;i++) if (rising&(16>>i)) attacks[18+i]=sample
+      for (let i=0;i<5;i++) if (rising&(16>>i)) attacks[18+i]=starts[18+i]=sample
       return
     }
     const high=opll ? 0x20 : 0xb0, gate=opll ? 16 : 32
     if (reg>=high && reg<high+9 && (value&gate) && !(old&gate)) {
-      attacks[port*9+reg-high]=sample
+      attacks[port*9+reg-high]=starts[port*9+reg-high]=sample
     } else if (stereo && old!==value && reg>=0xa0 && reg<=0xb8 && (reg&15)<9) {
       const ch=reg&15, hi=r[0xb0+ch]
       if (!(hi&32)) return
@@ -132,6 +139,7 @@ export function createOpl(chip,clock,options={}) {
     const sus=!!(hi&32)
     const op=patch ? opllEnvelope((options.flag?vrc7Eg:opllEg)[patch],vol,sus) :
       oplEnvelope(r[1],r[5],r[7],vol,true,sus)
+    op.start=starts[ch]
     return {label:'FM'+num(ch+1),...mono,key:on?fmKey(true,false,clock,fnum,block):-1,
       envelope:drums?null:{ops:[op]},
       left:level,right:level,freq:hex(fnum),detail:'I'+num(patch)+' V'+num(vol)+' B'+block+' S'+bit(hi,5),params}
@@ -160,6 +168,7 @@ export function createOpl(chip,clock,options={}) {
       (stereo?' NEW '+bit(ports[1][5],0)+' OUT ABCD '+(config>>4).toString(2).padStart(4,'0').split('').reverse().join(''):''))
     if (opl4) params.push(mixer(ports[2]))
     const envelopes=ops.map(id=>oplSlot(r,id))
+    for(const op of envelopes) op.start=starts[port*9+base]
     const preferred=outputs.find(i=>envelopes[i].tl===tl)
     return {label:'FM'+num(n+1),...(stereo?{panType:'binary',pan}:mono),
       envelope:drums||attached?null:{ops:envelopes,preferred},
@@ -174,6 +183,7 @@ export function createOpl(chip,clock,options={}) {
     const level=(flags&32)?meter(18+i,19-(opll?tl:tl>>2)):0
     const detail='RHY '+bit(flags,5)+' TL '+num(tl)
     const op=opll?opllEnvelope(drumEg[i],tl,false):oplSlot(r,drumTL[i]-0x40)
+    op.start=starts[18+i]
     return {label:rhythm[i],...mono,key:-1,left:level,right:level,freq:'',detail,
       envelope:flags&32?{ops:[op]}:null,
       params:[detail+' KON '+bit(flags,4-i)+(opll?'':' DA '+bit(flags,7)+' DV '+bit(flags,6))]}
@@ -192,7 +202,7 @@ export function createOpl(chip,clock,options={}) {
     const lfo=r[0x80+i], attack=r[0x98+i], decay=r[0xb0+i], release=r[0xc8+i]
     const dl=decay>>4
     return {label:'PCM'+num(i+1),panType:'steps',pan,panLeft:panStep(l),panRight:panStep(rr),
-      envelope:{ops:[{tl,maxRate:15,ar:attack>>4,dr:attack&15,d2r:decay&15,
+      envelope:{ops:[{tl,start:starts[23+i],maxRate:15,ar:attack>>4,dr:attack&15,d2r:decay&15,
         sl:dl,rr:release&15,knee:dl===15?1:dl*32/640}]},
       rawKey,key:rawKey<96?rawKey:84+rawKey%12,
       left:meter(23+i,(127-tl)*l/96),right:meter(23+i,(127-tl)*rr/96),

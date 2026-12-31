@@ -1,6 +1,6 @@
 // Register monitor. The keyboard follows chip pitch. Meters are MDPlayer-style
 // key-on peaks and level registers, not measurements of the mixed PCM output.
-import {volumeHistory} from './chip-envelope.js?v=mix-1'
+import {volumeHistory} from './chip-envelope.js?v=studio-2'
 const RATE = 44100
 const clocks = {YM2612:7670454, YM2203:3993600, YM2608:7987200, YM2151:3579545, 'AY-3-8910':1789773}
 const drums = ['BD', 'SD', 'TOP', 'HH', 'TOM', 'RIM']
@@ -113,7 +113,7 @@ function createAdpcm(regs, clock) {
   return {write, read, history}
 }
 
-function operator(regs, channel, op, opm) {
+function operator(regs, channel, op, opm, start) {
   const offset = channel + slots[op] * (opm ? 8 : 4)
   const register = i => regs[offset + (opm ? 0x40+i*32 : 0x30+i*16)]
   const dt = register(0), tl = register(1)&127, ar = register(2)
@@ -122,7 +122,7 @@ function operator(regs, channel, op, opm) {
     opm ? sr>>6 : register(6)&15]
   return {
     tl,
-    envelope:{tl,ar:ar&31,dr:dr&31,d2r:sr&31,rr:rr&15,sl:rr>>4},
+    envelope:{tl,ar:ar&31,dr:dr&31,d2r:sr&31,rr:rr&15,sl:rr>>4,start},
     text:'OP'+(op+1)+values.map((v,i) => String(v).padStart(i === 5 ? 4 : 3)).join('')
   }
 }
@@ -139,6 +139,7 @@ export function createFm(chip, clock, options={}) {
   const channels = opm ? 8 : opn ? 3 : 6
   const keys = new Uint8Array(channels)
   const hits = new Float64Array(channels * 4).fill(-Infinity)
+  const starts = new Float64Array(channels * 4).fill(-1)
   const rhythm = new Float64Array(6).fill(-Infinity)
   const drumVolumes=opna?drums.map(()=>volumeHistory()):[]
   const dacHistory=dac?volumeHistory():null
@@ -155,8 +156,13 @@ export function createFm(chip, clock, options={}) {
   const dacLevel = now => Math.max(0, dacPeak - (now - dacTime) * 190 / RATE)
 
   function trigger(ch, mask, now) {
-    const changed = ch === 2 && !opm && (a[0x27]&0xc0) ? mask & ~keys[ch] : mask
-    for (let i = 0; i < 4; i++) if (changed & 1 << i) hits[ch*4+i] = now
+    // Repeating a key mask can refresh a meter without restarting the EG.
+    const rising = mask & ~keys[ch]
+    const changed = ch === 2 && !opm && (a[0x27]&0xc0) ? rising : mask
+    for (let i = 0; i < 4; i++) {
+      if (rising & 1 << i) starts[ch*4+i] = now
+      if (changed & 1 << i) hits[ch*4+i] = now
+    }
     keys[ch] = mask
   }
 
@@ -203,7 +209,7 @@ export function createFm(chip, clock, options={}) {
     const ams = opm ? mod & 3 : mod >> 4 & 3
     const pms = opm ? mod >> 4 & 7 : mod & 7
     const mask = keys[ch], split = slot >= 0
-    const ops = slots.map((_, i) => operator(regs, c, i, opm))
+    const ops = slots.map((_, i) => operator(regs, c, i, opm, starts[ch*4+i]))
     let level = 0
     const enabled = mask & (split ? 1 << slot : carriers[alg])
     for (let i = 0; i < 4; i++) if (enabled & 1 << i) {

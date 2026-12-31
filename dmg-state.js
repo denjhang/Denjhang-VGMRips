@@ -1,6 +1,6 @@
 // Display state for the archive's single-DMG VGM streams. Time is in VGM
 // samples, independent of how much audio the worker has rendered ahead.
-import {volumeHistory} from './chip-envelope.js?v=mix-1'
+import {volumeHistory} from './chip-envelope.js?v=studio-2'
 const rate = 44100
 const bootWave = [0xac,0xdd,0xda,0x48,0x36,0x02,0xcf,0x16,0x2c,0x04,0xe5,0x2c,0xac,0xdd,0xda,0x48]
 

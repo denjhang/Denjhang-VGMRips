@@ -1,6 +1,6 @@
 // Register displays only. Advance from VGM timestamps (44.1 kHz), independently
 // of the audio worker's decode buffer. A backward seek replays into a new chip.
-import {volumeHistory} from './chip-envelope.js?v=mix-1'
+import {volumeHistory} from './chip-envelope.js?v=studio-2'
 const hex = (value, size = 4) => value.toString(16).toUpperCase().padStart(size, '0')
 const label = index => String(index + 1).padStart(2, '0')
 const meter = volume => Math.min(19, Math.floor(volume / 11.7))

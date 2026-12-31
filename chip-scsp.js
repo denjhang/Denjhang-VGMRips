@@ -1,6 +1,6 @@
 // The archive's two YMF292 captures use SDIR with software volume envelopes.
 // Keep the slot registers independent of live levels and of the post-DSP mix.
-import {volumeHistory} from './chip-envelope.js?v=mix-1'
+import {volumeHistory} from './chip-envelope.js?v=studio-2'
 const hex = (n, width = 2) => n.toString(16).toUpperCase().padStart(width, '0')
 const word = (r, offset) => (r[offset] << 8) | r[offset + 1]
 const octave = r => (((r[16] >> 3) & 15) ^ 8) - 8

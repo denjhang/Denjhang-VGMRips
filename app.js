@@ -1,7 +1,7 @@
 import {readTrack, readRangeTrack, readVgm} from './zip.js'
 import {aliases} from './aliases.js?v=ps1-1'
-import {createChipPanel} from './chip-panel.js?v=mix-1'
-import {chipOrder} from './chip-view.js?v=mix-1'
+import {createChipPanel} from './chip-panel.js?v=studio-2'
+import {chipOrder} from './chip-view.js?v=studio-2'
 import {createQueue} from './queue.js?v=ps1-1'
 import {currentPacks, latestPerGame, listedPacks, ownerRating, versionTree} from './editions.js?v=catalog-2'
 
@@ -623,7 +623,8 @@ function toolbar(entries) {
   let selected = 0
   const bar = el('section',null,'transport')
   let panel
-  const mount = ()=>createChipPanel(bar,getData('dmg.open',true)!==false,value=>save('dmg.open',value),entries[selected][1])
+  const mount = ()=>createChipPanel(bar,getData('dmg.open',true)!==false,value=>save('dmg.open',value),entries[selected][1],
+    signal=>loadSong(...entries[selected],{signal}))
   const top = el('div',null,'transport-top')
   const line = el('strong',entries[0][1].title)
   const hint = el('small','0:00 / '+duration(playLength(entries[0][1])))
@@ -917,7 +918,7 @@ function about() {
   page.append(el('h2','Channel keyboards'),
     el('p','Select a chip to inspect it, or choose All to compare devices. Registers shows the settings of each voice. PAN shows routing or left and right gain. VOL estimates activity from the channel controls. SCOPE shows each voice before the stereo mix, scaled to fit.'),
     el('p','Tap S to solo a channel, M to mute it, or Reset mix to restore the full mix. Oscilloscope shows the channels together. The envelope cursor follows the active phase where supported. Sample channels without an envelope show a short history of volume writes. Stereo recordings have a fixed mix.'),
-    el('p','Studio shows 16 steps at a time. Tap a channel to inspect its piano roll. The grid uses milliseconds per step and follows the playback clock. Bars estimate pitch and duration from register states sampled 60 times a second. Very short hits and repeated notes of the same pitch can merge or be missed.'),
+    el('p','Studio opens on the full arrangement. Tap a track, then Piano Roll to open its notes. Drag the divider to resize, drag either view to pan or use the zoom buttons. Follow returns to playback. Auto estimates tempo and beat alignment from note attacks. Set BPM or a fixed step to override it. Bars estimate pitch and duration from register states sampled 60 times a second. Very short hits and repeated notes of the same pitch can merge or be missed.'),
     el('p','Sample keys show relative playback speed. Noise keys indicate the clock setting. DAC and drum sounds without pitch controls have no note label. SCSP slots routed through the DSP show the input to the effect.'))
   if (db.webCore) section('Player & credits',[
     ['Channel keyboards','MDPlayer artwork and source credits','./mdplayer/NOTICE.txt'],

@@ -8,7 +8,7 @@ const rank=name=>{
 export const chipOrder=(a,b)=>rank(a)-rank(b)
 const dmgNames=['SQR1','SQR2','WAVE','NOISE']
 
-export function channelRows(d,frame) {
+export function channelRows(d,frame,showSplit=false) {
   const rows=frame.channels || frame
   const singleDigit=!rows.some(r=>/^FM[1-9]\d$/.test(r.label))
   const visible=[],extra=[]
@@ -20,7 +20,10 @@ export function channelRows(d,frame) {
     const entry={r,label,index,lane}
     if(/^EX[234]$/.test(label)) {
       // Only split-mode rows have their own operator registers.
-      if(r.params.length) extra.push(entry)
+      if(r.params.length || showSplit) {
+        if(!r.params.length) entry.inactive=true
+        extra.push(entry)
+      }
     } else visible.push(entry)
   }
   if(extra.length) visible.splice(3,0,...extra)

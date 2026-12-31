@@ -1,10 +1,10 @@
 import {readLayout,dataStart} from './chip-layout.js'
-import {createDmgDevice} from './dmg-state.js?v=mix-1'
-import {createFm} from './chip-fm.js?v=mix-1'
-import {createOpl} from './chip-opl.js?v=mix-1'
-import {createPcm} from './chip-pcm.js?v=mix-1'
-import {createPsg} from './chip-psg.js?v=mix-1'
-import {createScsp} from './chip-scsp.js?v=mix-1'
+import {createDmgDevice} from './dmg-state.js?v=studio-2'
+import {createFm} from './chip-fm.js?v=studio-2'
+import {createOpl} from './chip-opl.js?v=studio-2'
+import {createPcm} from './chip-pcm.js?v=studio-2'
+import {createPsg} from './chip-psg.js?v=studio-2'
+import {createScsp} from './chip-scsp.js?v=studio-2'
 
 function device(d,b) {
   switch(d.chip) {

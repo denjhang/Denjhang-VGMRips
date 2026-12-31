@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // DMG display adapted from kuma4649's MDPlayer STBL449 (frmDMG and DrawBuff).
 // The original PNG sheets and their license are in ./mdplayer/.
-import {createEnvelopePainter} from './chip-envelope.js?v=mix-1'
+import {createEnvelopePainter} from './chip-envelope.js?v=studio-2'
 
 const sheets = ['planeDMG','rFont_01','rFont_02','rFont_03','rKBD_01','rPan_01','rPan2_01',
   'rType_01','rVol_01','rWavGraph','rNESDMC']

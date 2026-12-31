@@ -42,7 +42,7 @@ The public site's 16 OPL4 stereo recordings use precomputed traces from
 the same local decoder used to make the recordings. Their channels cannot
 be muted or soloed separately. Live envelope data is unavailable for them.
 
-Studio adapts the channel rack and 16-step piano roll layout from
+Studio adapts the Arrangement and Piano Roll views from
 Denjhang's VGM Studio. This read-only view derives note bars from
 register snapshots on the playback clock at 60 frames per second.
 
@@ -57,6 +57,10 @@ The editable sources used by the browser are available directly at
 ../chip-view.js
 ../chip-modes.js
 ../chip-studio.js
+../studio-map.js
+../studio-score.js
+../studio-roll.js
+../studio-tempo.js
 ../chip-envelope.js
 ../chip-layout.js
 ../chip-worker.js
