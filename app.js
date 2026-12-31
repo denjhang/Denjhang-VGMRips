@@ -1,6 +1,6 @@
 import {readTrack, readRangeTrack, readVgm} from './zip.js'
 import {aliases} from './aliases.js'
-import {currentPacks, latestPerGame} from './editions.js'
+import {currentPacks, latestPerGame, listedPacks, ownerRating} from './editions.js?v=5'
 
 const $ = id => document.getElementById(id)
 const root = $('content')
@@ -148,7 +148,7 @@ function rating(a) {
   const box = el('div',null,'rating')
   const line = el('div')
   const label = el('small')
-  const preset = [3,4,4.5].includes(presets[a.id]) ? presets[a.id] : 3
+  const preset = ownerRating(a,presets)
   let ephemeral = false
   function draw(hover) {
     const mine = ratings[a.id]
@@ -279,12 +279,14 @@ function filtersFor(params={}) {
     label.append(choose)
     filters.append(label)
   }
-  if(Object.values(params).some(Boolean)) filters.append(link('Clear filters','#/latest'))
+  if(Object.keys(params).some(key=>key!=='sort' && key!=='page' && params[key])) {
+    filters.append(link('Clear filters',hash({sort:params.sort})))
+  }
   return filters
 }
 function listing(p) {
   const heading = p.q ? 'Search results for “'+p.q+'”' : p.games || p.composers || p.systems || p.chips ||
-    p.companies || p.authors || 'Recent releases'
+    p.companies || p.authors || (p.sort==='latest'?'Recent releases':'Top rated packs')
   root.append(el('h1',heading))
   const base = {...p,page:null}
   const active = Object.keys(sections).filter(k=>p[k])
@@ -295,8 +297,7 @@ function listing(p) {
     const exact = p.q.length<=2 && albums.some(a=>normalize(a.game)===normalize(p.q))
     albums = albums.filter(a=>exact ? normalize(a.game)===normalize(p.q) : findTracks(a,p.q).length)
   }
-  if (!(p.games && p.versions==='all')) albums = latestPerGame(albums,p.chips)
-  if (p.letter || p.q) albums.sort((a,b)=>sort(displayName(a),displayName(b)))
+  albums = listedPacks(albums,p,presets)
   const pages = Math.ceil(albums.length/pageSize)
   if (!pages) {
     root.append(el('p','No matching packs. Try another search or choose a different letter.','message'),link('View all packs','#/latest'))

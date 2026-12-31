@@ -2,6 +2,11 @@
 // arrangements and supplementary discs remain available as alternate packs.
 const replacements = new Map([['If_FM_Towns_2025','If_FM_Towns']])
 
+export function ownerRating(album, ratings) {
+  const score = ratings[album.id]
+  return [3,4,4.5].includes(score) ? score : 3
+}
+
 export function currentPacks(albums) {
   const ids = new Map(albums.map(a=>[a.id,a]))
   for (const a of albums) {
@@ -38,4 +43,12 @@ export function latestPerGame(matches,chip) {
   return [...selected.values()].sort((a,b)=>
     b.release.published_at.localeCompare(a.release.published_at) ||
     a.game.localeCompare(b.game,'en',{numeric:true,sensitivity:'base'}))
+}
+
+export function listedPacks(matches, params, ratings) {
+  // Pick the current edition before ranking so a high score never revives an old capture.
+  const packs = params.games && params.versions==='all' ? [...matches] : latestPerGame(matches,params.chips)
+  // Both inputs are newest-first. Stable sorting preserves that order on tied scores.
+  if (params.sort!=='latest') packs.sort((a,b)=>ownerRating(b,ratings)-ownerRating(a,ratings))
+  return packs
 }
