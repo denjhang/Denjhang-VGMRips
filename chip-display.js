@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // MDPlayer's binary direction icon and its paired, stepped pan glyphs
 // have different encodings. Neither one is derived from the live meters.
-import {buffer,keyboardKey,smallText,drawScope,stereoMeter,noteNames} from './dmg-panel.js?v=7'
+import {buffer,keyboardKey,smallText,drawScope,stereoMeter,noteNames} from './dmg-panel.js?v=mix-1'
+import {createEnvelopePainter} from './chip-envelope.js?v=mix-1'
 
 export function drawPan(ctx,img,row,x,y,scale=1,rear=false) {
   if(row.panType==='steps') {
@@ -15,9 +16,22 @@ export function drawPan(ctx,img,row,x,y,scale=1,rear=false) {
 }
 const hex=(n,len=4)=>n.toString(16).toUpperCase().padStart(len,'0')
 const pcmLabel=/^PCM\d+$/
+export function drawChannel(out,img,label,x,y,s=1) {
+  if(pcmLabel.test(label)) {
+    out.drawImage(img.rType_01,16,0,16,8,x,y,16*s,8*s)
+    smallText(out,img,label.slice(3),x+16*s,y,s)
+  } else if(/^(FM|EX)\d$/.test(label)) {
+    if(label.startsWith('FM')) out.drawImage(img.rType_01,0,0,16,8,x,y,16*s,8*s)
+    else smallText(out,img,'EX',x,y,s)
+    const offset=label.startsWith('FM')?16:8
+    const code=label.charCodeAt(2)-32
+    out.drawImage(img.rFont_01,(code%16)*8,(code>>4)*8,8,8,x+offset*s,y,8*s,8*s)
+  } else smallText(out,img,label,x,y,s)
+}
 export function voiceRenderer(canvas,img,d) {
   const out=canvas.getContext('2d',{alpha:false})
   const meter=stereoMeter(img)
+  const envelope=createEnvelopePainter()
   const key=keyboardKey(img)
   const white=buffer(420,8), keys=buffer(420,8)
   for(let i=0;i<180;i++) key(white,i,0,false,0)
@@ -40,19 +54,11 @@ export function voiceRenderer(canvas,img,d) {
     if(n>=0) key(keys,n,0,true,0)
     out.drawImage(keys.canvas,0,0,len,8,x,y,w,h)
   }
-  function channel(label,x,y,s) {
-    if(pcmLabel.test(label)) {
-      out.drawImage(img.rType_01,16,0,16,8,x,y,16*s,8*s)
-      text(label.slice(3),x+16*s,y,s)
-    } else text(label,x,y,s)
-  }
   function lamp(x,y,on) {
     out.drawImage(img.rNESDMC,on?36:32,0,4,8,x,y,4,8)
   }
-  return (rows,narrow,sample,scale,waves,base,displayScale=1)=>{
-    const width=narrow?336:448
-    const step=narrow?42:14
-    const height=(narrow?20:10)+step*rows.length
+  return (rows,narrow,sample,scale,waves,box,displayScale=1,eg)=>{
+    const {width,height}=box
     if(canvas.width!==width*scale || canvas.height!==height*scale) {
       canvas.width=width*scale
       canvas.height=height*scale
@@ -62,47 +68,51 @@ export function voiceRenderer(canvas,img,d) {
     out.fillStyle='#000'
     out.fillRect(0,0,width,height)
     const s=narrow?2:1
-    text('CH.',narrow?8:0,0,s)
-    if(rows.some(r=>r.panType!=='none')) text('PAN',narrow?59:25,0,s)
-    text(pwm?'DAC':'FREQ',narrow?108:272,0,s)
-    text(quad?'VOL F/R':'VOL',narrow?(quad?153:190):(quad?366:375),0,s)
-    text('SCOPE',narrow?226:400,0,s)
-    text('NOTE',narrow?282:427,0,s)
+    const px=narrow?108:73,fx=narrow?(quad?146:128):319
+    const ex=narrow?(quad?180:163):(quad?402:410)
+    const mx=narrow?(quad?216:206):(quad?437:451)
+    const sx=narrow?(quad?253:231):471
+    text('CH.',0,0,s)
+    if(rows.some(({r})=>r.panType!=='none')) text('PAN',narrow?104:px,0,s)
+    text(pwm?'DAC':'FREQ',narrow && !quad?132:fx,0,s)
+    text('ENV',ex+3,0,s)
+    text(quad?(narrow?'F/R':'VOL F/R'):'VOL',narrow && !quad?203:mx,0,s)
+    text(narrow && quad?'OSC':'SCOPE',sx,0,s)
+    text('NOTE',narrow?283:502,0,s)
     if(!narrow) {
-      if(!pwm) text('KEYBOARD',48,0)
-      text(quad?'FLAGS 15       0':ymz?'K MD L  TL  PAN':'REGISTERS',295,0)
+      if(!pwm) text('KEYBOARD',93,0)
+      text(quad?'FLAGS 15       0':ymz?'K MD L  TL  PAN':'REGISTERS',337,0)
     }
     for(let i=0;i<rows.length;i++) {
-      const r=rows[i],y=(narrow?22:12)+i*step
-      const px=narrow?60:26
-      channel((quad||ymz||d.type===32)?'PCM'+r.label:r.label,narrow?8:0,y,s)
+      const {r,index,lane,label}=rows[i],y=box.y(i)
+      drawChannel(out,img,label,0,y,s)
       drawPan(out,img,r,px,y,s)
       if(quad) drawPan(out,img,r,px+10*s,y,s,true)
-      text(r.freq??'',narrow?108:272,y,s)
-      const mx=narrow?(quad?153:191):(quad?366:375)
-      const mw=narrow?10:5
-      meter(out,i*2,r.left,r.right,mx,y-2,mw,narrow?20:12,sample,scale,displayScale)
-      if(quad) meter(out,i*2+1,r.rearLeft,r.rearRight,mx+(narrow?34:16),y-2,mw,narrow?20:12,sample,scale,displayScale)
-      drawScope(out,waves,base+i,narrow?221:398,y-2,narrow?50:24,narrow?20:12)
-      note(r.rawKey??r.key,narrow?278:424,y,s)
+      text(r.freq??'',fx,y,s)
+      const mw=narrow?(quad?6:8):5,top=y-(narrow?4:5),h=narrow?24:18
+      envelope(out,r,lane,sample,eg,ex,top+1,mx-ex-3,h-2)
+      meter(out,index*2,r.left,r.right,mx,top,mw,h,sample,scale,displayScale)
+      if(quad) meter(out,index*2+1,r.rearLeft,r.rearRight,mx+(narrow?18:16),top,mw,h,sample,scale,displayScale)
+      drawScope(out,waves,lane,sx,top,narrow?(quad?26:48):27,h)
+      note(r.rawKey??r.key,narrow?283:502,y,s)
       if(!pwm) {
-        if(narrow) keyboard(r,8,y+20,320,16)
-        else keyboard(r,46,y,224,8)
+        if(narrow) keyboard(r,0,y+26,336,16)
+        else keyboard(r,93,y,224,8)
       } else {
-        if(narrow) text(r.detail,8,y+20,2)
-        else drawScope(out,waves,base+i,46,y-2,220,12)
+        if(narrow) text(r.detail,8,y+26,2)
+        else drawScope(out,waves,lane,93,top,220,h)
       }
       if(narrow) continue
       if(quad) {
-        for(let b=0;b<16;b++) lamp(295+b*4,y,r.flags&(1<<(15-b)))
+        for(let b=0;b<16;b++) lamp(337+b*4,y,r.flags&(1<<(15-b)))
       } else if(ymz) {
-        lamp(295,y,r.keyOn)
-        lamp(303,y,r.mode&2)
-        lamp(307,y,r.mode&1)
-        lamp(315,y,r.loop)
-        text(hex(r.tl,2),327,y)
-        text(hex(r.pan,1),347,y)
-      } else text(r.detail.slice(0,17),295,y)
+        lamp(337,y,r.keyOn)
+        lamp(345,y,r.mode&2)
+        lamp(349,y,r.mode&1)
+        lamp(357,y,r.loop)
+        text(hex(r.tl,2),369,y)
+        text(hex(r.pan,1),389,y)
+      } else text(r.detail.slice(0,17),337,y)
     }
   }
 }

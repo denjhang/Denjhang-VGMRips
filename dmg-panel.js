@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // DMG display adapted from kuma4649's MDPlayer STBL449 (frmDMG and DrawBuff).
 // The original PNG sheets and their license are in ./mdplayer/.
-
+import {createEnvelopePainter} from './chip-envelope.js?v=mix-1'
 
 const sheets = ['planeDMG','rFont_01','rFont_02','rFont_03','rKBD_01','rPan_01','rPan2_01',
   'rType_01','rVol_01','rWavGraph','rNESDMC']
@@ -185,6 +185,7 @@ export function smallText(ctx,img,text,x,y,scale=1) {
 }
 
 export function dmgRenderer(canvas,img) {
+  const envelope=createEnvelopePainter()
   const master = buffer(336,72)
   const idle = buffer(336,72)
   idle.drawImage(img.planeDMG,0,0)
@@ -263,10 +264,9 @@ export function dmgRenderer(canvas,img) {
   }
   // Compose the narrow panel from the very same frame. Keep all 96 keys,
   // and give the two pairs of parameter groups their own rows.
-  function present(narrow,levels,sample,scale,waves,base,displayScale) {
-    const width = narrow?336:372
-    const height = narrow?328:96
-    if(canvas.width!==width*scale) {
+  function present(narrow,levels,sample,scale,waves,box,displayScale,rows,eg) {
+    const {width,height}=box
+    if(canvas.width!==width*scale || canvas.height!==height*scale) {
       canvas.width = width*scale
       canvas.height = height*scale
       out.setTransform(scale,0,0,scale,0,0)
@@ -276,44 +276,42 @@ export function dmgRenderer(canvas,img) {
     out.fillRect(0,0,width,height)
     const part = (x,y,w,h,dx,dy,dw=w,dh=h)=>
       out.drawImage(master.canvas,x,y,w,h,dx,dy,dw,dh)
+    const s=narrow?2:1,px=narrow?108:73,fx=narrow?128:316
+    const ex=narrow?163:334,mx=narrow?206:390,sx=narrow?231:408,nx=narrow?283:436
+    part(0,0,24,8,0,0,24*s,8*s)
+    part(24,0,12,8,narrow?104:px,0,12*s,8*s)
+    part(256,0,16,8,narrow?132:fx,0,16*s,8*s)
+    smallText(out,img,'ENV',ex+3,0,s)
+    smallText(out,img,'VOL',narrow?203:mx,0,s)
+    smallText(out,img,'SCOPE',sx,0,s)
+    part(312,0,24,8,nx,0,24*s,8*s)
+    for(let i=0;i<4;i++) {
+      const y=8+i*8,dest=box.y(i),top=dest-(narrow?4:5),h=narrow?24:18
+      const {r,lane}=rows[i]
+      part(0,y,24,8,0,dest,24*s,8*s)
+      part(24,y,8,8,px,dest,8*s,8*s)
+      part(256,y,16,8,fx,dest,16*s,8*s)
+      envelope(out,r,lane,sample,eg,ex,top+1,mx-ex-3,h-2)
+      meter(out,i,levels[i].left,levels[i].right,mx,top,narrow?8:5,h,sample,scale,displayScale)
+      drawScope(out,waves,lane,sx,top,narrow?48:26,h)
+      part(312,y,24,8,nx,dest,24*s,8*s)
+      if(narrow) part(32,y,224,8,0,dest+26,336,16)
+      else part(32,y,224,8,90,dest)
+    }
+    const ry=box.top+4*box.step+2
     if(!narrow) {
-      part(0,0,288,8,0,0)
-      smallText(out,img,'SCOPE',307,0)
-      part(312,0,24,8,348,0)
-      for(let i=0;i<4;i++) {
-        const y = 12+i*13
-        part(0,8+i*8,272,8,0,y)
-        meter(out,i,levels[i].left,levels[i].right,274,y-2,5,12,sample,scale,displayScale)
-        drawScope(out,waves,base+i,293,y-2,48,12)
-        part(312,8+i*8,24,8,348,y)
-      }
-      part(0,40,320,32,26,64)
-      for(const x of [93,157,233]) divider(26+x,65,1,30)
+      part(0,40,320,32,70,ry)
+      for(const x of [93,157,233]) divider(70+x,ry+1,1,30)
       return
     }
-    part(0,0,36,8,8,0,72,16)
-    part(256,0,16,8,108,0,32,16)
-    part(272,0,16,8,188,0,32,16)
-    smallText(out,img,'SCOPE',226,0,2)
-    part(312,0,24,8,278,0,48,16)
-    for(let i=0;i<4;i++) {
-      const y = 8+i*8
-      const dest = 22+i*42
-      part(0,y,32,8,8,dest,64,16)
-      part(256,y,16,8,108,dest,32,16)
-      meter(out,i,levels[i].left,levels[i].right,191,dest-2,10,20,sample,scale,displayScale)
-      drawScope(out,waves,base+i,221,dest-2,50,20)
-      part(312,y,24,8,278,dest,48,16)
-      part(32,y,224,8,8,dest+20,320,16)
-    }
-    part(0,40,160,32,8,192,320,64)
-    part(160,40,160,32,8,262,320,64)
+    part(0,40,160,32,8,ry,320,64)
+    part(160,40,160,32,8,ry+70,320,64)
     // The SQR 2 / WAVE boundary becomes horizontal in the two-row layout.
-    divider(8+93*2,194,2,60)
-    divider(8,258,320,2)
-    divider(8+(233-160)*2,264,2,60)
+    divider(8+93*2,ry+2,2,60)
+    divider(8,ry+66,320,2)
+    divider(8+(233-160)*2,ry+72,2,60)
   }
-  return (state,narrow,sample,scale,waves,base,displayScale=1)=>{
+  return (rows,narrow,sample,scale,waves,box,displayScale=1,eg,state)=>{
     master.drawImage(idle.canvas,0,0)
     const levels = state.channels.map(channel)
     for(let i=0;i<32;i++) {
@@ -321,7 +319,7 @@ export function dmgRenderer(canvas,img) {
       tile(img.rWavGraph,Math.min(v,8),0,1,8,168+i,58)
       tile(img.rWavGraph,Math.max(v-8,0),0,1,8,168+i,50)
     }
-    present(narrow,levels,sample,scale,waves,base,displayScale)
+    present(narrow,levels,sample,scale,waves,box,displayScale,rows,eg)
   }
 }
 

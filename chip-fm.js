@@ -1,5 +1,6 @@
 // Register monitor. The keyboard follows chip pitch. Meters are MDPlayer-style
 // key-on peaks and level registers, not measurements of the mixed PCM output.
+import {volumeHistory} from './chip-envelope.js?v=mix-1'
 const RATE = 44100
 const clocks = {YM2612:7670454, YM2203:3993600, YM2608:7987200, YM2151:3579545, 'AY-3-8910':1789773}
 const drums = ['BD', 'SD', 'TOP', 'HH', 'TOM', 'RIM']
@@ -27,6 +28,7 @@ function row(label, note, volume, pan, freq, detail, params) {
 // Integrate at period/clock changes so repeated reads never advance time.
 function createSsg(regs, yamaha, getClock, standalone) {
   const steps = yamaha ? 32 : 16
+  const history = Array.from({length:3},()=>volumeHistory())
   let start = 0, phase = 0
   function position(now) {
     const period = word(regs, 11)
@@ -39,7 +41,7 @@ function createSsg(regs, yamaha, getClock, standalone) {
   }
   function read(now) {
     const shape = regs[13] & 15
-    const count = Math.floor(position(now))
+    const step = position(now), count = Math.floor(step)
     const cycle = Math.floor(count / steps)
     const attack = !!(shape & 4)
     let env
@@ -58,20 +60,24 @@ function createSsg(regs, yamaha, getClock, standalone) {
       const period = word(regs, i*2) & 4095
       const hz = getClock() / (16 * Math.max(1, period))
       const note = toneOn && vol ? pitch(hz) : -1
-      return row((standalone ? 'AY' : 'SSG') + (i+1), note, toneOn || noiseOn ? level*19 : 0,
+      const result = row((standalone ? 'AY' : 'SSG') + (i+1), note, toneOn || noiseOn ? level*19 : 0,
         null, hex(period,3), mix+' V'+hex(vol)+' N'+hex(noise), [
           'TONE '+hex(period,3)+' '+hz.toFixed(1)+'Hz MIX '+hex(regs[7])+' NOISE '+hex(noise),
           'VOL '+hex(vol)+' ENV '+(useEnv ? 'ON' : 'OFF')+' PERIOD '+hex(word(regs,11),4)+
             ' SHAPE '+hex(shape,1)+' STEP '+env
         ])
+      if(useEnv) result.envelope={type:'ssg',shape,position:step/steps,level}
+      else result.history=history[i].read(now)
+      return result
     })
   }
-  return {change, read}
+  return {change, read, history}
 }
 
 // YM2608 Delta-T plays two nibbles per byte. Keep the consumed nibble count
 // across delta-N changes so an unrepeated sample can expire without a stop.
 function createAdpcm(regs, clock) {
+  const history=volumeHistory()
   let active = false, origin = 0, consumed = 0
   const delta = () => word(regs, 9)
   const speed = () => clock * delta() / (144 * 65536)
@@ -94,15 +100,17 @@ function createAdpcm(regs, clock) {
     const length = ((end - start + unit*65536) % (unit*65536) || unit*65536) * 2
     const playing = active && delta() && (repeat || !external || position(now) < length)
     const note = playing && pan ? key(36 + 12 * Math.log2(speed() / (9447*7987200/(144*65536)))) : -1
-    return row('ADPCM', note, playing ? 19*volume/255 : 0, pan, hex(delta(),4),
+    const result=row('ADPCM', note, playing ? 19*volume/255 : 0, pan, hex(delta(),4),
       'D'+hex(delta(),4)+' V'+hex(volume)+(repeat ? ' LOOP' : ''), [
         'CTRL '+hex(ctl)+' MODE '+hex(regs[1])+' '+(external ? 'MEM' : 'CPU')+
           ' DELTA-N '+hex(delta(),4)+' '+speed().toFixed(1)+'Hz',
         'START '+hex(start,6)+' END '+hex(end-1,6)+' LIMIT '+hex(word(regs,12)*unit,6),
         'LEVEL '+hex(volume)+' DATA '+hex(regs[8])+' PRESCALE '+hex(word(regs,6)&0x7ff,3)
       ])
+    result.history=history.read(now)
+    return result
   }
-  return {write, read}
+  return {write, read, history}
 }
 
 function operator(regs, channel, op, opm) {
@@ -114,6 +122,7 @@ function operator(regs, channel, op, opm) {
     opm ? sr>>6 : register(6)&15]
   return {
     tl,
+    envelope:{tl,ar:ar&31,dr:dr&31,d2r:sr&31,rr:rr&15,sl:rr>>4},
     text:'OP'+(op+1)+values.map((v,i) => String(v).padStart(i === 5 ? 4 : 3)).join('')
   }
 }
@@ -131,6 +140,8 @@ export function createFm(chip, clock, options={}) {
   const keys = new Uint8Array(channels)
   const hits = new Float64Array(channels * 4).fill(-Infinity)
   const rhythm = new Float64Array(6).fill(-Infinity)
+  const drumVolumes=opna?drums.map(()=>volumeHistory()):[]
+  const dacHistory=dac?volumeHistory():null
   let pmd = 0, amd = 0, prescaler = 2
   let dacTime = -Infinity, dacPeak = 0
   const fmRate = () => clock / ((opn ? 12 : 24) * [2,2,6,3][prescaler])
@@ -155,6 +166,10 @@ export function createFm(chip, clock, options={}) {
     if (!port && ssg && (prescale || reg >= 11 && reg <= 13)) ssg.change(sample, reg === 13)
     if (port && adpcm && reg <= 13) adpcm.write(reg, value, sample)
     banks[port][reg] = value
+    if(!port && ssg && reg>=8 && reg<=10) ssg.history[reg-8].write(sample,(value&16)?0:(value&15)/15)
+    if(port && adpcm && reg===11) adpcm.history.write(sample,value/255)
+    if(!port && opna && (reg===0x11 || (reg>=0x18 && reg<=0x1d)))
+      drumVolumes.forEach((h,i)=>h.write(sample,(a[0x11]&63)*(a[0x18+i]&31)/(63*31)))
     if (port || ay) return
     if (opm) {
       if (reg === 8) trigger(value & 7, value >> 3 & 15, sample)
@@ -168,10 +183,12 @@ export function createFm(chip, clock, options={}) {
       if (reg === 0x2f) prescaler = 0
       else prescaler |= reg === 0x2d ? 2 : 1
     } else if (dac && reg === 0x2a && (a[0x2b] & 128)) {
+      dacHistory.write(sample,Math.abs(value-128)/128)
       dacPeak = Math.max(dacLevel(sample), 19 * Math.abs(value - 128) / 127)
       dacTime = sample
     } else if (dac && reg === 0x2b && !(value & 128)) {
       dacPeak = 0
+      dacHistory.write(sample,0)
     } else if (opna && reg === 0x10) {
       for (let i = 0; i < 6; i++) if (value & 1 << i) rhythm[i] = value & 128 ? -Infinity : sample
     }
@@ -221,9 +238,17 @@ export function createFm(chip, clock, options={}) {
     const detail = freq+' A'+alg+' F'+fb+' S'+hex(mask,1)
     if (dac && ch === 5 && (a[0x2b] & 128)) {
       params.unshift('DAC ENABLE '+hex(a[0x2b])+' DATA '+hex(a[0x2a])+' FM06 OFF')
-      return row('DAC', -1, dacLevel(now), pan, hex(a[0x2a]), 'DAC '+hex(a[0x2a]), params)
+      const result=row('DAC', -1, dacLevel(now), pan, hex(a[0x2a]), 'DAC '+hex(a[0x2a]), params)
+      result.history=dacHistory.read(now)
+      return result
     }
-    return row(label, (split ? enabled : mask) ? note : -1, level, pan, freq, detail, params)
+    const result=row(label, (split ? enabled : mask) ? note : -1, level, pan, freq, detail, params)
+    const outputs=enabled||carriers[alg]
+    let preferred=3
+    for(let i=0;i<3;i++) if((outputs & 1<<i) &&
+      (!(outputs & 1<<preferred) || ops[i].tl<ops[preferred].tl)) preferred=i
+    result.envelope={ops:ops.map(op=>op.envelope),preferred,slot:split?slot:null}
+    return result
   }
 
   function read(sample) {
@@ -241,8 +266,10 @@ export function createFm(chip, clock, options={}) {
         const reg = a[0x18+i], il = reg&31
         const length = drumSizes[i] * 2 * (i<4 ? 3 : 6) * RATE / fmRate()
         const volume = sample-rhythm[i] < length ? peak(sample, rhythm[i]) * ((tl*il)>>4) / 127 / 80 : 0
-        rows.push(row(label, -1, volume, reg>>6, hex(il), 'TL'+hex(tl)+' IL'+hex(il),
-          ['RHYTHM '+label+' TOTAL '+hex(tl)+' LEVEL '+hex(il)+' REG '+hex(0x18+i)+'='+hex(reg)]))
+        const result=row(label, -1, volume, reg>>6, hex(il), 'TL'+hex(tl)+' IL'+hex(il),
+          ['RHYTHM '+label+' TOTAL '+hex(tl)+' LEVEL '+hex(il)+' REG '+hex(0x18+i)+'='+hex(reg)])
+        result.history=drumVolumes[i].read(sample)
+        rows.push(result)
       })
     }
     return rows

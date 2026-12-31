@@ -1,6 +1,7 @@
 import {readTrack, readRangeTrack, readVgm} from './zip.js'
 import {aliases} from './aliases.js?v=ps1-1'
-import {createChipPanel} from './chip-panel.js?v=3'
+import {createChipPanel} from './chip-panel.js?v=mix-1'
+import {chipOrder} from './chip-view.js?v=mix-1'
 import {createQueue} from './queue.js?v=ps1-1'
 import {currentPacks, latestPerGame, listedPacks, ownerRating, versionTree} from './editions.js?v=catalog-2'
 
@@ -92,7 +93,7 @@ function prepare(a) {
   const people = unique(a.tracks.flatMap(t=>t.creditRole ? [] : credits(t.credit)))
   a.musicians = credits(a.credit)
   if (!a.musicians.length) a.musicians = people
-  a.devices = unique(a.tracks.flatMap(t=>t.chips))
+  a.devices = unique(a.tracks.flatMap(t=>t.chips)).sort(chipOrder)
   a.groups = {
     games:[a.game], systems:[a.platform], chips:unique(a.devices.map(chipName)),
     composers:unique([...a.musicians,...people]),
@@ -271,7 +272,7 @@ function directory(key,p) {
   const entries = [...counts]
   if (entries.length>30) root.append(alphabet(p.letter,letter=>'#/'+key+'?'+new URLSearchParams({letter})))
   const grid = el('div',null,'directory')
-  entries.sort(([a,x],[b,y])=>['systems','chips','authors'].includes(key)? y-x || sort(a,b) : sort(a,b))
+  entries.sort(([a,x],[b,y])=>key==='chips'?chipOrder(a,b):['systems','authors'].includes(key)? y-x || sort(a,b) : sort(a,b))
   for (const [value,count] of entries) {
     if (!starts(value,p.letter)) continue
     const item = link(value,group(key,value))
@@ -286,7 +287,7 @@ function filtersFor(params={}) {
     const choose = el('select')
     choose.setAttribute('aria-label',sections[key])
     choose.add(new Option('All '+sections[key].toLowerCase(),''))
-    for (const v of unique(available.flatMap(a=>a.groups[key])).sort(sort)) choose.add(new Option(v,v))
+    for (const v of unique(available.flatMap(a=>a.groups[key])).sort(key==='chips'?chipOrder:sort)) choose.add(new Option(v,v))
     choose.value = params[key] || ''
     choose.onchange = ()=>{location.hash=hash({...params,page:null,[key]:choose.value})}
     const label = el('label',key==='systems'?'System':'Sound chip')
@@ -486,7 +487,7 @@ async function playTrack(cursor,automatic=false,local=file) {
       registers=()=>loadSong(a,t,{signal},local)
     } else {
       const [{createStream},bytes] = await Promise.all([
-        import('./wasm/stream.js?v=4'),loadSong(a,t,{signal},local)
+        import('./wasm/stream.js?v=mix-1'),loadSong(a,t,{signal},local)
       ])
       signal.throwIfAborted()
       registers=bytes
@@ -563,7 +564,7 @@ function tracks(items, inPlaylist=false) {
     if (inPlaylist) title.append(link(a.game,packUrl(a),'source'))
     const track = play.disabled ? el('span',t.title) : action(t.title,()=>play.click())
     const by = (t.creditRole ? t.creditRole+' · ' : '')+t.credit
-    track.title = [t.titleJa,by,t.creditJa,t.chips.map(chipText).join(' + ')].filter(Boolean).join(' • ')
+    track.title = [t.titleJa,by,t.creditJa,[...t.chips].sort(chipOrder).map(chipText).join(' + ')].filter(Boolean).join(' • ')
     title.append(track)
     if (!inPlaylist && t.titleJa && t.titleJa!==t.title) title.append(el('small',t.titleJa,'native-title'))
     const times = el('span',null,'time')
@@ -915,6 +916,8 @@ function about() {
     el('p','Original packs are available from GitHub Releases. Track order follows each pack’s M3U playlist. Credits come from the pack notes and GD3 tags.'))
   page.append(el('h2','Channel keyboards'),
     el('p','Select a chip to inspect it, or choose All to compare devices. Registers shows the settings of each voice. PAN shows routing or left and right gain. VOL estimates activity from the channel controls. SCOPE shows each voice before the stereo mix, scaled to fit.'),
+    el('p','Tap S to solo a channel, M to mute it, or Reset mix to restore the full mix. Oscilloscope shows the channels together. The envelope cursor follows the active phase where supported. Sample channels without an envelope show a short history of volume writes. Stereo recordings have a fixed mix.'),
+    el('p','Studio shows 16 steps at a time. Tap a channel to inspect its piano roll. The grid uses milliseconds per step and follows the playback clock. Bars estimate pitch and duration from register states sampled 60 times a second. Very short hits and repeated notes of the same pitch can merge or be missed.'),
     el('p','Sample keys show relative playback speed. Noise keys indicate the clock setting. DAC and drum sounds without pitch controls have no note label. SCSP slots routed through the DSP show the input to the effect.'))
   if (db.webCore) section('Player & credits',[
     ['Channel keyboards','MDPlayer artwork and source credits','./mdplayer/NOTICE.txt'],

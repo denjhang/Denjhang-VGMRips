@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import {artworkSheets,dmgRenderer} from './dmg-panel.js?v=7'
-import {voiceRenderer} from './chip-display.js?v=3'
+import {artworkSheets,dmgRenderer} from './dmg-panel.js?v=mix-1'
+import {voiceRenderer} from './chip-display.js?v=mix-1'
+import {channelRows,chipOrder,keyboardBox,mixer,toggleChannel,channelMask} from './chip-view.js?v=mix-1'
+import {registerView,scopeGrid,scopeView} from './chip-modes.js?v=mix-1'
 import {idleLayout,scopeStep,scopeWidth} from './chip-layout.js'
-import {idleFrames} from './chip-state.js'
+import {createStudio} from './chip-studio.js?v=mix-1'
+import {idleFrames} from './chip-state.js?v=mix-1'
 
 function element(tag,cls,text) {
   const el=document.createElement(tag)
@@ -34,20 +37,26 @@ export async function recordingScopes(track,signal) {
   }
 }
 
-function registerRows(list,rows) {
-  if(!list.childElementCount) for(const r of rows) {
-    const line=element('div')
-    line.append(element('strong'),element('pre'))
-    list.append(line)
+const mixes=new WeakMap()
+function mixControls(p,entry,click) {
+  const group=element('div','channel-switches')
+  for(const name of ['Solo','Mute']) {
+    const button=element('button',name.toLowerCase())
+    button.type='button'
+    button.setAttribute('aria-label',button.title=name+' '+p.d.title+' '+entry.label)
+    button.append(element('span'))
+    button.onclick=()=>click(entry.lane,name==='Solo')
+    group.append(button)
   }
-  for(let i=0;i<rows.length;i++) {
-    const row=rows[i],line=list.children[i]
-    const pan=row.panType==='steps' ? '  PAN '+row.panLeft+'/'+row.panRight+
-      (row.rearPanLeft!=null ? '  REAR '+row.rearPanLeft+'/'+row.rearPanRight : '') : ''
-    const text=[row.detail+pan,...row.params].join('\n')
-    if(line.firstChild.textContent!==row.label) line.firstChild.textContent=row.label
-    if(line.lastChild.textContent!==text) line.lastChild.textContent=text
-  }
+  return group
+}
+function positionControls(parent,control,[x,y,w,h],width,height) {
+  const style=control.style
+  style.left=x*100/width+'%'
+  style.top=y*100/height+'%'
+  style.width=w*100/width+'%'
+  style.height=h*100/height+'%'
+  if(control.parentNode!==parent) parent.append(control)
 }
 
 export function createChipPanel(bar,open,remember,initial) {
@@ -64,20 +73,27 @@ export function createChipPanel(bar,open,remember,initial) {
     </div>
     <div id="dmg-screen">
       <div class="chip-tools"><div class="chip-tabs"></div>
-        <button type="button" class="chip-reg" aria-pressed="false">Registers</button>
+        <div class="chip-modes">
+          <button type="button" class="chip-reg" aria-pressed="false">Registers</button>
+          <button type="button" class="chip-osc" aria-pressed="false">Oscilloscope</button>
+          <button type="button" class="chip-seq" aria-pressed="false">Studio</button>
+        </div>
       </div>
       <div class="chip-views"></div>
-      <div class="dmg-caption"><span></span><a href="./mdplayer/NOTICE.txt" target="_blank" rel="noopener">MDPlayer</a></div>
+      <div class="dmg-caption"><span></span><button type="button" hidden>Reset mix</button><a href="./mdplayer/NOTICE.txt" target="_blank" rel="noopener">MDPlayer</a></div>
     </div>`
   const $=sel=>panel.querySelector(sel)
   const screen=$('#dmg-screen'),views=$('.chip-views'),tabs=$('.chip-tabs')
   const toggle=$('.dmg-toggle'),zoom=$('.dmg-zoom'),status=$('.dmg-status'),reg=$('.chip-reg')
+  const osc=$('.chip-osc'),reset=$('.dmg-caption button')
+  const seq=$('.chip-seq'),studio=createStudio()
   const dialog=element('dialog','dmg-dialog')
   dialog.setAttribute('aria-label','Chip player')
   const marker=document.createComment('player')
   let track=initial,audio=null,source=null,worker=null,epoch=0,frame=0,previous=-1
   let layout,panes=[],loaded=null,busy=false,requested=false,disposed=false,failed=false
-  let selected=-1,details=false,lastFrames,at=-1,controller=null,recording=null
+  let selected=-1,mode='keyboard',lastFrames,at=-1,controller=null,recording=null
+  let mix=mixer(),idleRegisters
 
   function visible() { return !disposed && open && !document.hidden && !failed }
   function labels() {
@@ -91,78 +107,201 @@ export function createChipPanel(bar,open,remember,initial) {
     worker?.terminate()
     worker=null
   }
+  function refreshControls(p) {
+    for(const [lane,group] of p.buttons) {
+      group.firstChild.setAttribute('aria-pressed',String(mix.solo===lane))
+      group.lastChild.setAttribute('aria-pressed',String(mix.muted.has(lane)))
+      group.classList.toggle('excluded',mix.solo>=0 && mix.solo!==lane)
+      for(const b of group.children) b.disabled=!!track.rendered
+    }
+  }
+  function applyMix() {
+    if(audio) {
+      mixes.set(audio,mix)
+      audio.setChannelMask?.(...channelMask(mix))
+    }
+    reset.hidden=mix.solo===-1 && !mix.muted.size
+    for(const p of panes) refreshControls(p)
+  }
+  // An extended operator cannot remain solo after leaving split mode.
+  // Stop the temporary solo when we can no longer follow mode changes.
+  function releaseOperatorSolo() {
+    if(mix.solo<0 || at<0 || !lastFrames) return
+    for(const p of panes) {
+      const row=lastFrames[p.sourceIndex]?.[mix.solo-p.d.base]
+      if(row?.label?.startsWith('EX')) {
+        mix.solo=-1
+        applyMix()
+        return
+      }
+    }
+  }
+  function click(lane,solo) {
+    if(track.rendered) return
+    toggleChannel(mix,lane,solo)
+    applyMix()
+    paint()
+  }
+  reset.onclick=()=>{mix=mixer();applyMix();paint()}
+  function prepareRows(p,rows) {
+    const key=mode+' '+rows.map(row=>row.label).join('|')
+    if(p.rowKey===key) return
+    p.rowKey=key
+    for(const group of p.buttons.values()) group.remove()
+    p.buttons.clear()
+    p.list.replaceChildren()
+    for(const row of rows) {
+      p.buttons.set(row.lane,mixControls(p,row,click))
+      if(mode==='registers') {
+        const line=element('div','channel-surface')
+        const tile=element('canvas')
+        tile.setAttribute('role','img')
+        line.append(tile)
+        p.list.append(line)
+      }
+    }
+    const title=p.d.title+' '+(mode==='scope'?'oscilloscopes':'keyboards')+' · '+rows.map(row=>row.label).join(', ')
+    p.canvas.setAttribute('aria-label',title)
+    p.plot.setAttribute('aria-label',title)
+    if(panes.length===1) tabs.firstChild.textContent=rows.length+(rows.length===1?' channel':' channels')
+    refreshControls(p)
+  }
   function paint() {
     if(!visible() || !loaded || !lastFrames) return
     const waves=at<0 ? null : recording?.(at) ?? audio?.scopeAt?.(at)
-    const narrow=views.clientWidth<525
+    const eg=at<0 ? null : audio?.envelopeAt?.(at)
+    const width=views.clientWidth,narrow=width<590
+    if(!width) return
+    const availableHeight=Math.max(170,Math.min(770,window.innerHeight*0.64))
+    const frames=at<0 && mode==='registers'?idleRegisters:lastFrames
+    const tracks=[]
     for(const [i,p] of panes.entries()) {
-      if(p.wrap.hidden) continue
-      const rows=lastFrames[i]
-      if(details && !p.dmg) {
-        registerRows(p.list,rows)
+      const state=frames[p.sourceIndex]
+      const rows=channelRows(p.d,state)
+      if(at>=0 && mix.solo>=p.d.base && mix.solo<p.d.base+p.d.count && !rows.some(r=>r.lane===mix.solo)) {
+        mix.solo=-1
+        applyMix()
+      }
+      if(selected>=0 && i!==selected) continue
+      const before=p.rowKey
+      prepareRows(p,rows)
+      if(mode==='studio') {
+        for(const row of rows) tracks.push({p,row})
         continue
       }
-      const width=narrow?336:p.dmg?372:448
-      const displayScale=p.canvas.getBoundingClientRect().width/width
-      if(!displayScale) continue
+      const dirty=p.width!==width || before!==p.rowKey || p.availableHeight!==availableHeight
+      p.width=width
+      p.availableHeight=availableHeight
+      if(mode==='registers') {
+        for(const [n,row] of rows.entries()) {
+          const line=p.list.children[n]
+          const cell=p.register(line,row,width)
+          if(line.lastBox!==cell.h || dirty) {
+            positionControls(line,p.buttons.get(row.lane),cell.buttons,cell.w,cell.h)
+            line.lastBox=cell.h
+          }
+        }
+        continue
+      }
+      if(mode==='scope') {
+        if(dirty) {
+          p.grid=scopeGrid(rows.length,width,availableHeight,rows[3]?.label==='EX2')
+          const {cells,width:w,height:h}=p.grid
+          rows.forEach((row,n)=>{
+            const {x,y}=cells[n]
+            positionControls(p.surface,p.buttons.get(row.lane),[x+56,y+3,66,32],w,h)
+          })
+        }
+        p.scopes(rows,waves,p.grid,i,mix)
+        continue
+      }
+      const box=keyboardBox(narrow,p.dmg,rows.length)
+      if(dirty) rows.forEach((row,n)=>
+        positionControls(p.surface,p.buttons.get(row.lane),box.buttons(n),box.width,box.height))
+      const displayScale=width/box.width
       const scale=Math.max(1,Math.min(narrow?3:4,Math.floor(displayScale*window.devicePixelRatio)))
-      p.paint(rows,narrow,at,scale,waves,p.d.base,displayScale)
+      p.paint(rows,narrow,at,scale,waves,box,displayScale,eg,state)
     }
+    if(mode==='studio') studio.draw(tracks,at,mix,paint)
   }
   function choose(index) {
     selected=index
+    studio.root.hidden=mode!=='studio'
     for(const [i,p] of panes.entries()) {
-      p.wrap.hidden=selected>=0 && selected!==i
-      p.list.hidden=!details || p.dmg
-      p.canvas.hidden=details && !p.dmg
+      p.wrap.hidden=mode==='studio' || selected>=0 && selected!==i
+      p.list.hidden=mode!=='registers'
+      p.surface.hidden=mode==='registers'
+      p.canvas.hidden=mode!=='keyboard'
+      p.plot.hidden=mode!=='scope'
     }
-    reg.hidden=panes.every(p=>p.dmg || p.wrap.hidden)
     for(const [i,b] of Array.from(tabs.querySelectorAll('button')).entries())
       b.setAttribute('aria-pressed',String(selected===i-1))
-    reg.setAttribute('aria-pressed',String(details))
-    reg.textContent=details?'Keyboards':'Registers'
+    reg.setAttribute('aria-pressed',String(mode==='registers'))
+    osc.setAttribute('aria-pressed',String(mode==='scope'))
+    reg.textContent=mode==='registers'?'Keyboards':'Registers'
+    osc.textContent=mode==='scope'?'Keyboards':'Oscilloscope'
+    seq.setAttribute('aria-pressed',String(mode==='studio'))
+    seq.textContent=mode==='studio'?'Keyboards':'Studio'
+    panel.classList.toggle('studio-mode',mode==='studio')
+    panel.classList.toggle('scope-mode',mode==='scope')
+    const title=mode==='studio'?'Studio':mode==='scope'?'Oscilloscope':mode==='registers'?'Registers':'Keyboard'
+    $('.chip-title').textContent=(panes.length===1?panes[0].d.title:'Chip')+' '+title
+    $('.dmg-caption span').textContent=track.rendered?'Stereo recording · channel mix unavailable':
+      'S · Solo    M · Mute'+(mode==='studio'?'    Tap a channel to inspect':mode==='keyboard'?(panes[0].d.type===39?'    F/R · Front/rear':
+      panes[0].dmg?'    NOISE · NR43 clock':'    ENV · Envelope'):'')
     views.scrollTop=0
     paint()
   }
-  reg.onclick=()=>{details=!details;choose(selected)}
+  for(const [button,name] of [[reg,'registers'],[osc,'scope'],[seq,'studio']]) {
+    button.onclick=()=>{
+      mode=mode===name?'keyboard':name
+      choose(selected)
+      previous=-1
+      update()
+    }
+  }
+  studio.select.onchange=()=>{previous=-1;paint();update()}
+  const span=()=>mode==='studio'?studio.span():0
 
   function setup() {
     const next=idleLayout(track.chips)
     const same=layout && next.length===layout.length && next.every((d,i)=>d.title===layout[i].title)
     layout=next
+    studio.reset()
     lastFrames=idleFrames(layout)
-    if(same) { paint();return }
+    idleRegisters=idleFrames(layout,true)
+    if(same) { applyMix();choose(selected);return }
     panes=[]
     tabs.replaceChildren()
-    views.replaceChildren()
-    details=false
+    views.replaceChildren(studio.root)
     const solo=layout.length===1
     const dmgOnly=solo && layout[0].type===19
-    $('.chip-title').textContent=solo?layout[0].title+' Keyboard':'Chip keyboards'
-    $('.chip-tools').hidden=dmgOnly
-    $('.dmg-caption span').textContent=dmgOnly?'NOISE keys follow the NR43 clock':
-      layout[0]?.type===39?'F / R · Front and rear stereo pairs':
-      'PAN · Routing     VOL · Level     SCOPE · Voice'
     panel.classList.toggle('single-dmg',dmgOnly)
-    if(!solo) for(const [i,title] of ['All',...layout.map(d=>d.title)].entries()) {
+    const display=layout.map((d,sourceIndex)=>({d,sourceIndex})).sort((a,b)=>chipOrder(a.d.chip,b.d.chip))
+    if(!solo) for(const [i,title] of ['All',...display.map(p=>p.d.title)].entries()) {
       const b=element('button',null,title)
       b.type='button'
       b.onclick=()=>choose(i-1)
       tabs.append(b)
     }
-    for(const d of layout) {
+    for(const {d,sourceIndex} of display) {
       const dmg=d.type===19
       const wrap=element('section','chip-unit')
       const canvas=element('canvas')
       canvas.setAttribute('role','img')
-      canvas.setAttribute('aria-label',d.title+' channel keyboards, pan, levels and oscilloscopes')
+      const plot=element('canvas','scope-grid'),surface=element('div','channel-surface')
+      plot.setAttribute('role','img')
+      surface.append(canvas,plot)
       const list=element('div','chip-registers')
       if(!solo) wrap.append(element('h3',null,d.title))
-      else if(!dmg) tabs.append(element('span',null,d.count+(d.count===1?' channel':' channels')))
-      wrap.append(canvas,list)
+      else tabs.append(element('span'))
+      wrap.append(surface,list)
       views.append(wrap)
-      panes.push({d,dmg,wrap,canvas,list,paint:(dmg?dmgRenderer:voiceRenderer)(canvas,loaded,d)})
+      panes.push({d,dmg,wrap,canvas,list,plot,surface,sourceIndex,buttons:new Map(),
+        register:registerView(loaded,dmg),scopes:scopeView(plot,loaded),
+        paint:(dmg?dmgRenderer:voiceRenderer)(canvas,loaded,d)})
     }
+    applyMix()
     choose(-1)
   }
 
@@ -171,9 +310,10 @@ export function createChipPanel(bar,open,remember,initial) {
     if(!visible() || !audio || !worker) return
     const sample=Math.max(0,Math.floor(audio.currentTime*44100))
     if(!busy && sample!==previous) {
+      const forcePage=previous===-1
       previous=sample
       busy=true
-      worker.postMessage({sample})
+      worker.postMessage({sample,span:span(),forcePage})
     }
     if(!audio.paused) frame=requestAnimationFrame(request)
   }
@@ -193,12 +333,13 @@ export function createChipPanel(bar,open,remember,initial) {
           if(id===epoch && !disposed) { recording=fn;paint() }
         }).catch(()=>{ if(id===epoch && !disposed) $('.dmg-caption span').textContent='Recording traces unavailable' })
       }
-      worker=new Worker(new URL('./chip-worker.js',import.meta.url),{type:'module'})
+      worker=new Worker(new URL('./chip-worker.js?v=mix-1',import.meta.url),{type:'module'})
       worker.onerror=()=>fail(id)
       worker.onmessage=({data})=>{
         if(id!==epoch || disposed) return
         if(data.error) return fail(id)
         busy=false
+        if(data.page) studio.page(data.page)
         lastFrames=data.frames
         at=data.sample
         if(Math.abs(at-audio.currentTime*44100)<11025 || audio.paused) paint()
@@ -206,7 +347,7 @@ export function createChipPanel(bar,open,remember,initial) {
       }
       previous=Math.floor(audio.currentTime*44100)
       busy=true
-      worker.postMessage({bytes:data,sample:previous})
+      worker.postMessage({bytes:data,sample:previous,span:span()})
       if(!frame && !audio.paused) frame=requestAnimationFrame(request)
     } catch { fail(id) }
   }
@@ -215,7 +356,7 @@ export function createChipPanel(bar,open,remember,initial) {
     frame=0
     if(disposed) return
     labels()
-    if(!visible()) return
+    if(!visible()) {releaseOperatorSolo();return}
     if(!requested) start()
     else request()
   }
@@ -278,9 +419,12 @@ export function createChipPanel(bar,open,remember,initial) {
   setOpen(open)
   return {
     bind(player,vgm,currentTrack) {
+      const armed=player && !audio && currentTrack===track
+      mix=mixes.get(player) || (armed?mix:mixer())
       release()
       if(currentTrack) track=currentTrack
       audio=player
+      if(audio) applyMix()
       source=vgm
       if(audio) audio.onscope=paint
       update()
@@ -289,6 +433,7 @@ export function createChipPanel(bar,open,remember,initial) {
     },
     sync:update,
     dispose() {
+      releaseOperatorSolo()
       disposed=true
       release()
       resize.disconnect()

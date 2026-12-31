@@ -1,5 +1,6 @@
 // Display state for the archive's single-DMG VGM streams. Time is in VGM
 // samples, independent of how much audio the worker has rendered ahead.
+import {volumeHistory} from './chip-envelope.js?v=mix-1'
 const rate = 44100
 const bootWave = [0xac,0xdd,0xda,0x48,0x36,0x02,0xcf,0x16,0x2c,0x04,0xe5,0x2c,0xac,0xdd,0xda,0x48]
 
@@ -50,7 +51,7 @@ function channel(len=0) {
 }
 
 function clone(s) {
-  return {...s,reg:s.reg.slice(),ch:s.ch.map(c=>({...c}))}
+  return {...s,reg:s.reg.slice(),ch:s.ch.map(c=>({...c})),waveLevels:s.waveLevels.copy()}
 }
 
 // gb_mame exposes the raw, upward-counting length, not the remaining ticks.
@@ -124,6 +125,7 @@ function write(s,addr,v,sample) {
     s.origin=sample
     s.ticks=0
     if (!power) {
+      s.waveLevels.write(sample,0)
       r.fill(0,0,0x20)
       s.ch=s.ch.map(c=>channel(s.cgb ? 0 : c.len))
       s.sweeping=s.negated=false
@@ -143,6 +145,9 @@ function write(s,addr,v,sample) {
   } else if (k===1) {
     c.len=v&(i===2 ? 255 : 63)
     c.counting=true
+    if (i!==2) c.duration=64-c.len
+  } else if (k===2 && i===2) {
+    s.waveLevels.write(sample,[0,1,0.5,0.25][(v>>5)&3])
   } else if (k===2 && i!==2) {
     c.vol=v>>4
     if (!(v&0xf8)) c.on=false
@@ -157,6 +162,8 @@ function write(s,addr,v,sample) {
     c.on=i===2 ? !!(r[10]&128) : !!(r[base+2]&0xf8)
     if (i!==2) {
       c.env=true
+      c.start=sample
+      c.duration=64-c.len
       c.vol=r[base+2]>>4
       c.envCount=r[base+2]&7
     }
@@ -171,11 +178,14 @@ function write(s,addr,v,sample) {
   }
 }
 
-function display(s) {
+function display(s,sample) {
   const r=s.reg
   const channels=s.ch.map((c,i)=>{
     const base=i*5, hi=r[base+4], env=i===2 ? 0 : r[base+2]
     return {
+      ...(i===2 ? {history:s.waveLevels.read(sample)} : {
+        envelope:{type:'dmg',initial:env>>4,start:c.start??-1,length:(hi&64)?c.duration??64:null}
+      }),
       on:c.on, pan:((r[21]>>i)&1)|((r[21]>>(i+3))&2),
       freq:i===3 ? r[18]&7 : c.freq, cc:!!(hi&64), ini:!!(hi&128),
       envDir:!!(env&8), envSpd:env&7, envVol:c.vol, len:c.len,
@@ -195,7 +205,7 @@ function display(s) {
 function initialState(cgb) {
   const reg=new Uint8Array(48)
   for (let i=0;i<16;i++) reg[32+i]=cgb ? (i&1)*255 : bootWave[i]
-  return {reg,cgb,ch:Array.from({length:4},()=>channel()),power:false,origin:0,ticks:0,
+  return {reg,cgb,ch:Array.from({length:4},()=>channel()),waveLevels:volumeHistory(),power:false,origin:0,ticks:0,
     sweeping:false,negated:false,sweepCount:0,shadow:0,pos:0,next:0}
 }
 
@@ -211,7 +221,7 @@ export function createDmgDevice(cgb) {
     },
     read(sample) {
       advance(state,sample)
-      return display(state)
+      return display(state,sample)
     }
   }
 }
@@ -241,7 +251,7 @@ export function createDmgState(bytes,loopCount=1) {
         saved.push(clone(s))
       }
       move(target)
-      return display(s)
+      return display(s,target)
     }
   }
 }

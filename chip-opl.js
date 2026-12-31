@@ -46,6 +46,29 @@ function oplOperator(r,index,carrier,stereo) {
     level>>6,level&63,r[0xe0+index]&(stereo?7:3))
 }
 
+// Carrier envelope settings only, in the active libvgm MAME instrument
+// order (ym2413.c instable / opll_vrc7tone.h). The top bit is EGT,
+// followed by four nibbles AR DR SL RR. Patch zero is always writable.
+const opllEg=[0,0x17817,0xf713,0xf423,0x16427,0x17518,0x17113,0x18017,
+  0x17007,0x16517,0x1f007,0xa422,0xf812,0xf444,0x92f3,0xf413]
+const vrc7Eg=[0,0x18127,0xf612,0xb212,0x16427,0x17628,0xe2f4,0x18107,
+  0x17217,0x7301,0xa502,0xf812,0x17416,0x9502,0x1c0f6,0x1d506]
+const drumEg=[0xf86d,0xd8f8,0xf849,0xba55,0xd8f9]
+
+function oplEnvelope(mode,ad,sr,tl,opll=false,sustain=false) {
+  const sl=sr>>4, rr=sr&15
+  return {tl,maxTl:opll?15:63,maxRate:15,ar:ad>>4,dr:ad&15,sl,hold:!!(mode&32),
+    d2r:rr*2,rr:sustain?5:rr,knee:opll?sl*8/255:(sl===15?1:sl/32)}
+}
+
+function opllEnvelope(preset,tl,sustain) {
+  return oplEnvelope(preset>>11,preset>>8&255,preset&255,tl,true,sustain)
+}
+
+function oplSlot(r,id) {
+  return oplEnvelope(r[0x20+id],r[0x60+id],r[0x80+id],r[0x40+id]&63)
+}
+
 function userPatch(r) {
   return [
     'USER TL'+(r[2]&63)+' FB'+(r[3]&7)+' DM'+bit(r[3],3)+' DC'+bit(r[3],4),
@@ -106,7 +129,11 @@ export function createOpl(chip,clock,options={}) {
     const level=drums?0:meter(ch,19-vol)
     const params=['INST '+patch+' SUS '+bit(hi,5)+' KON '+bit(hi,4)+' VOL '+vol+' BL '+block+' FNUM '+hex(fnum)]
     if (!ch || !patch) params.push(...userPatch(r))
+    const sus=!!(hi&32)
+    const op=patch ? opllEnvelope((options.flag?vrc7Eg:opllEg)[patch],vol,sus) :
+      oplEnvelope(r[1],r[5],r[7],vol,true,sus)
     return {label:'FM'+num(ch+1),...mono,key:on?fmKey(true,false,clock,fnum,block):-1,
+      envelope:drums?null:{ops:[op]},
       left:level,right:level,freq:hex(fnum),detail:'I'+num(patch)+' V'+num(vol)+' B'+block+' S'+bit(hi,5),params}
   }
 
@@ -132,7 +159,10 @@ export function createOpl(chip,clock,options={}) {
     params.push('DA '+bit(flags,7)+' DV '+bit(flags,6)+' RHY '+bit(flags,5)+
       (stereo?' NEW '+bit(ports[1][5],0)+' OUT ABCD '+(config>>4).toString(2).padStart(4,'0').split('').reverse().join(''):''))
     if (opl4) params.push(mixer(ports[2]))
+    const envelopes=ops.map(id=>oplSlot(r,id))
+    const preferred=outputs.find(i=>envelopes[i].tl===tl)
     return {label:'FM'+num(n+1),...(stereo?{panType:'binary',pan}:mono),
+      envelope:drums||attached?null:{ops:envelopes,preferred},
       key:on?fmKey(false,stereo,clock||3579545,fnum,block):-1,
       left:(pan&2)?level:0,right:(pan&1)?level:0,freq:hex(fnum),
       detail:'B'+block+' C'+cn+' F'+fb+' T'+num(tl)+(four?' 4OP':''),params}
@@ -143,7 +173,9 @@ export function createOpl(chip,clock,options={}) {
     const tl=opll ? (r[drumVol[i]]>>((i===2 || i===4)?4:0))&15 : r[drumTL[i]]&63
     const level=(flags&32)?meter(18+i,19-(opll?tl:tl>>2)):0
     const detail='RHY '+bit(flags,5)+' TL '+num(tl)
+    const op=opll?opllEnvelope(drumEg[i],tl,false):oplSlot(r,drumTL[i]-0x40)
     return {label:rhythm[i],...mono,key:-1,left:level,right:level,freq:'',detail,
+      envelope:flags&32?{ops:[op]}:null,
       params:[detail+' KON '+bit(flags,4-i)+(opll?'':' DA '+bit(flags,7)+' DV '+bit(flags,6))]}
   }
 
@@ -158,7 +190,10 @@ export function createOpl(chip,clock,options={}) {
     const note=(((oct+7)&15)*12)+nearest(pcmPitches,fnum)-5
     const rawKey=(ctrl&128) && note>=0 && note<180 ? note : -1
     const lfo=r[0x80+i], attack=r[0x98+i], decay=r[0xb0+i], release=r[0xc8+i]
+    const dl=decay>>4
     return {label:'PCM'+num(i+1),panType:'steps',pan,panLeft:panStep(l),panRight:panStep(rr),
+      envelope:{ops:[{tl,maxRate:15,ar:attack>>4,dr:attack&15,d2r:decay&15,
+        sl:dl,rr:release&15,knee:dl===15?1:dl*32/640}]},
       rawKey,key:rawKey<96?rawKey:84+rawKey%12,
       left:meter(23+i,(127-tl)*l/96),right:meter(23+i,(127-tl)*rr/96),
       freq:hex(fnum),detail:'W'+String(wave).padStart(3,'0')+' O'+num(oct)+' T'+String(tl).padStart(3,'0'),

@@ -1,6 +1,8 @@
-import {scopeStep} from '../chip-layout.js'
+import {scopeStep,scopeWidth} from '../chip-layout.js'
 const rate = 44100
-const limit = 8 // Eight half-second buffers, about 1.35 MiB of stereo float PCM.
+// Three 1/30 s blocks bound the old mix to 100 ms of PCM. A channel
+// change can leave the decoder and its sample transfers running in place.
+const limit = 3
 
 export function createStream(context, bytes, {onended, onerror, onstatus} = {}) {
   if (!(bytes instanceof Uint8Array) || bytes.length < 64 || bytes.length > 32 * 1024 * 1024) {
@@ -10,13 +12,14 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
   if (header.getUint32(0, true) !== 0x206d6756) throw new Error('Invalid VGM file')
   let total = header.getUint32(0x18, true)
   if (header.getUint32(0x1c,true)) total += header.getUint32(0x20,true)
-  const worker = new Worker(new URL('./stream-worker.js?v=4', import.meta.url), {type: 'module'})
+  const worker = new Worker(new URL('./stream-worker.js?v=mix-1', import.meta.url), {type: 'module'})
   const gain = context.createGain()
   gain.connect(context.destination)
   const queue = []
   let ready = false, closed = false, paused = true, muted = false, volume = 1
   let mark = 0, origin = null, serial = 0, pending = false, status = ''
   let timer, starting, wantFrame=false
+  let maskLo = 0, maskHi = 0
 
   function report(text) {
     if (text === status) return
@@ -105,19 +108,24 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
     gain.gain.value = muted ? 0 : volume
   }
 
+  // Match both traces to the audible buffer, not the prefetched chip state.
+  function frameAt(sample, envelope) {
+    const item=queue.find(b=>sample>=b.start && sample<b.end)
+    if (!item) {
+      if (!closed && !queue.length && sample>=0 && sample<total) { wantFrame=true;fill() }
+      return null
+    }
+    const data = envelope ? item.eg : item.waves
+    if (!item.stride || !data) return null
+    const stride = envelope ? item.stride / scopeWidth * 2 : item.stride
+    const offset = Math.floor((sample-item.start)/scopeStep)*stride
+    return data.subarray(offset,offset+stride)
+  }
+
   const audio = {
     onended, onerror,
-    // Match the audible buffer, not the worker's current (prefetched) state.
-    scopeAt(sample) {
-      const item=queue.find(b=>sample>=b.start && sample<b.end)
-      if (!item) {
-        if (!closed && !queue.length && sample<total) { wantFrame=true;fill() }
-        return null
-      }
-      if (!item.stride) return null
-      const offset=Math.floor((sample-item.start)/scopeStep)*item.stride
-      return item.waves.subarray(offset,offset+item.stride)
-    },
+    scopeAt(sample) { return frameAt(sample, false) },
+    envelopeAt(sample) { return frameAt(sample, true) },
     get paused() { return paused },
     get duration() { return total / rate },
     get currentTime() { return position() / rate },
@@ -136,6 +144,15 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
     },
     get muted() { return muted },
     set muted(value) { muted = Boolean(value); setGain() },
+    // Original scope lane numbers, independent of visual chip/channel order.
+    setChannelMask(lo, hi) {
+      lo >>>= 0
+      hi >>>= 0
+      if (closed || (lo === maskLo && hi === maskHi)) return
+      maskLo = lo
+      maskHi = hi
+      worker.postMessage({mask: [lo, hi]})
+    },
     get volume() { return volume },
     set volume(value) {
       if (Number.isFinite(value)) volume = Math.max(0, Math.min(1, value))
@@ -205,11 +222,11 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
     if (data.id !== serial) return
     pending = false
     try {
-      const {start,left,right,waves,stride} = data
+      const {start,left,right,waves,stride,eg} = data
       const buffer = context.createBuffer(2, left.length, rate)
       buffer.copyToChannel(left, 0)
       buffer.copyToChannel(right, 1)
-      const item = {start,end:start+left.length,buffer,waves,stride}
+      const item = {start,end:start+left.length,buffer,waves,stride,eg}
       queue.push(item)
       wantFrame=false
       audio.onscope?.()

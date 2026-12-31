@@ -1,10 +1,16 @@
-import createLibVgm from './libvgm.js?v=4'
-import {configureScopes,scopeStep} from '../chip-layout.js'
+import createLibVgm from './libvgm.js?v=mix-1'
+import {configureScopes,scopeStep,scopeWidth} from '../chip-layout.js'
 
 // libvgm borrows the input for the life of this track's worker. Only the
-// requested half-second of PCM crosses the worker boundary at a time.
-const block = 22050
+// requested pair of 60 Hz scope frames and matching PCM leave the worker.
+const block = scopeStep * 2
 let lib, input, size, total, cursor, request, stride
+let mask = [0, 0]
+
+function applyMask() {
+  if (lib._scope_mute) lib._scope_mute(...mask)
+  else if (mask[0] || mask[1]) throw new Error('This decoder lacks channel controls')
+}
 
 function rewind() {
   cursor = 0
@@ -12,6 +18,7 @@ function rewind() {
   total = lib._song_open(input, size, 2)
   if (total <= 0) throw new Error('Could not open the VGM stream')
   stride=configureScopes(lib,lib.HEAPU8.subarray(input,input+size))
+  applyMask()
 }
 
 function render(count) {
@@ -28,7 +35,8 @@ async function read(id, start) {
   if (start < cursor) rewind()
   while (cursor < start) {
     const until = performance.now() + 25
-    do { render(start - cursor) } while (cursor < start && performance.now() < until)
+    // Preserve the same chip/resampler block boundaries as normal playback.
+    do { render(Math.min(start - cursor,scopeStep)) } while (cursor < start && performance.now() < until)
     if (cursor < start) {
       await new Promise(resolve => setTimeout(resolve, 0))
       if (id !== request) return
@@ -37,14 +45,24 @@ async function read(id, start) {
   const count = Math.min(block, total - start)
   const left = new Float32Array(count)
   const right = new Float32Array(count)
-  const waves = new Int8Array(Math.ceil(count/scopeStep)*stride)
+  const frames = Math.ceil(count/scopeStep)
+  const waves = new Int8Array(frames*stride)
+  const egStride = stride / scopeWidth * 2
+  let eg = null
   const pcm = lib._song_pcm() >>> 1
   for (let i = 0; i < count;) {
     if (stride) lib._scope_start()
     const n = render(Math.min(count-i,scopeStep))
     if (stride) {
       const ptr=lib._scope_end()
-      waves.set(lib.HEAPU8.subarray(ptr,ptr+stride),Math.floor(i/scopeStep)*stride)
+      const frame = Math.floor(i/scopeStep)
+      waves.set(lib.HEAPU8.subarray(ptr,ptr+stride),frame*stride)
+      const env = lib._scope_eg?.()
+      if (env) {
+        // One phase/level pair per scope lane. Copy before the next render.
+        eg ??= new Uint8Array(frames*egStride)
+        eg.set(lib.HEAPU8.subarray(env,env+egStride),frame*egStride)
+      }
     }
     // Sample uploads can replace the WASM heap view during render.
     const samples = lib.HEAP16
@@ -53,14 +71,22 @@ async function read(id, start) {
       right[i] = samples[pcm + j * 2 + 1] / 32768
     }
   }
-  self.postMessage({id,start,left,right,waves,stride},[left.buffer,right.buffer,waves.buffer])
+  const buffers = [left.buffer,right.buffer,waves.buffer]
+  if (eg) buffers.push(eg.buffer)
+  self.postMessage({id,start,left,right,waves,stride,eg},buffers)
 }
 
 self.onmessage = async ({data}) => {
   try {
-    if (data.bytes) {
+    if (data.mask) {
+      // Masks can arrive while the module loads or a seek yields. They do
+      // not replace the pending read request or reset the playback clock.
+      mask = data.mask
+      if (lib) applyMask()
+    } else if (data.bytes) {
+      mask = [0, 0]
       lib = await createLibVgm(import.meta.url.startsWith('file:') ? {} : {
-        locateFile: file => new URL(file+'?v=4',import.meta.url).href
+        locateFile: file => new URL(file+'?v=mix-1',import.meta.url).href
       })
       size = data.bytes.length
       input = lib._malloc(size)

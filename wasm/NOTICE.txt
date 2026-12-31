@@ -14,6 +14,8 @@ libvgm by Valley Bell and contributors
 https://github.com/ValleyBell/libvgm/tree/faa326bbf6818a435eddf328ca1f9e5cc34d1a42
 This build modifies libvgm to capture individual voices in the chip
 cores and select the corresponding device and instance in VGMPlayer.
+A further change on 2026-12-31 adds independent channel mix masks and
+exports chip envelope phases and levels for the browser display.
 An adapted VGM Studio interface supplies memory playback, device
 enumeration and detection of requests for external sample data.
 

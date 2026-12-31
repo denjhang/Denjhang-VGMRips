@@ -1,5 +1,6 @@
 // Register displays only. Advance from VGM timestamps (44.1 kHz), independently
 // of the audio worker's decode buffer. A backward seek replays into a new chip.
+import {volumeHistory} from './chip-envelope.js?v=mix-1'
 const hex = (value, size = 4) => value.toString(16).toUpperCase().padStart(size, '0')
 const label = index => String(index + 1).padStart(2, '0')
 const meter = volume => Math.min(19, Math.floor(volume / 11.7))
@@ -67,7 +68,7 @@ function fetchC352(v, count) {
 function createC352(clock, options) {
   const rate = Math.floor(clock / (4 * (options.divider || 72)))
   const voices = Array.from({length:32}, () => ({
-    r:new Uint16Array(8), written:0, pos:0, phase:0, tick:0
+    r:new Uint16Array(8), written:0, pos:0, phase:0, tick:0, levels:volumeHistory()
   }))
   let control = 0
 
@@ -86,6 +87,10 @@ function createC352(clock, options) {
       const v = voices[reg >> 3]
       advance(v, sample)
       v.r[reg & 7] = value
+      if((reg & 7)<2) {
+        const front=v.r[0], rear=options.muteRear?0:v.r[1]
+        v.levels.write(sample,Math.max(front>>8,front&255,rear>>8,rear&255)/255)
+      }
       if ((reg & 7) === 3) v.written = value
     } else if (reg === 0x200) {
       control = value
@@ -117,7 +122,7 @@ function createC352(clock, options) {
       // Like frmC352, show programmed levels, not ROM amplitude or DAC ramps.
       const f = playing ? front : 0, b = playing && !options.muteRear ? rear : 0
       return {
-        label:label(index), playing, flags, freq:hex(step), addresses,
+        label:label(index), playing, flags, freq:hex(step), addresses,history:v.levels.read(sample),
         key:playing && !(flags & NOISE) ? speedKey(hz) : -1,
         left:meter(f >> 8), right:meter(f & 255), rearLeft:meter(b >> 8), rearRight:meter(b & 255),
         panType:'steps', pan, panLeft:tile(pan & 15), panRight:tile(pan >> 4),
@@ -139,7 +144,7 @@ function createYMZ(clock) {
   let control = 0
   const voices = Array.from({length:8}, () => ({
     addresses:[0,0,0,0], fnum:0, mode:0, raw:0, pan:0, tl:0,
-    keyOn:false, loop:false, playing:false, tick:0, phase:0, pos:0
+    keyOn:false, loop:false, playing:false, tick:0, phase:0, pos:0, levels:volumeHistory()
   }))
   const units = v => 1 + (v.fnum & (v.mode === 1 ? 255 : 511))
 
@@ -204,7 +209,10 @@ function createYMZ(clock) {
       }
       if (!keyOn) v.playing = false
       v.keyOn = keyOn
-    } else if (field === 2) v.tl = value
+    } else if (field === 2) {
+      v.tl = value
+      v.levels.write(sample,value/255)
+    }
     else v.pan = value & 15
   }
 
@@ -221,6 +229,7 @@ function createYMZ(clock) {
       return {
         label:label(index), key:playing ? speedKey(hz) : -1,
         playing, keyOn, mode, loop, freq:hex(fnum, 3), tl, addresses:[...v.addresses],
+        history:v.levels.read(sample),
         left:playing ? meter(Math.floor(tl * l / 7)) : 0,
         right:playing ? meter(Math.floor(tl * r / 7)) : 0,
         panType:'steps', pan, panLeft:tile(Math.floor(l * 15 / 7)), panRight:tile(Math.floor(r * 15 / 7)),
@@ -237,6 +246,7 @@ function createYMZ(clock) {
 }
 
 function createPWM(clock) {
+  const levels=volumeHistory(), instantaneous=[0,0]
   let ctrl = 0, cycle = 0, midpoint = 2048, offset = midpoint, calibrated = false
   const data = [0, 0], peakUntil = [0, 0]
   // PWM is a stereo DAC, with no note register. A linear peak envelope keeps
@@ -247,6 +257,8 @@ function createPWM(clock) {
     data[side] = value
     const signed = value & 0x800 ? value - 4096 : value
     const level = value ? Math.min(1, Math.abs(signed - offset) / midpoint) : 0
+    instantaneous[side]=level
+    levels.write(sample,Math.max(...instantaneous))
     peakUntil[side] = Math.max(peakUntil[side], sample + level * decay)
   }
   function write(port, reg, value, sample) {
@@ -267,7 +279,7 @@ function createPWM(clock) {
   function read(sample) {
     const [left, right] = peakUntil.map(end => Math.max(0, Math.round((end - sample) * 19 / decay)))
     return [{
-      label:'01', key:-1, left, right, pan:0, panType:'none',
+      label:'01', key:-1, left, right, pan:0, panType:'none',history:levels.read(sample),
       detail:`L ${hex(data[0],3)} R ${hex(data[1],3)}`,
       params:[`CTRL ${hex(ctrl,3)}  CYCLE ${hex(cycle,3)}  OFFSET ${hex(offset,3)}  CLOCK ${clock} HZ`]
     }]

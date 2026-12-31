@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // MDPlayer STBL449 Tables.PsgFNum, frmSN76489.SearchPSGNote and Game Gear pan.
+import {volumeHistory} from './chip-envelope.js?v=mix-1'
 const periods=[
   0x6ae,0x64e,0x5f4,0x59e,0x54e,0x502,0x4ba,0x476,0x436,0x3f8,0x3c0,0x38a,
   0x357,0x327,0x2fa,0x2cf,0x2a7,0x281,0x25d,0x23b,0x21b,0x1fc,0x1e0,0x1c5,
@@ -21,17 +22,21 @@ const hex=(v,n)=>v.toString(16).toUpperCase().padStart(n,'0')
 
 export function createPsg() {
   const reg=new Uint16Array([0,15,0,15,0,15,0,15])
+  const levels=Array.from({length:4},()=>volumeHistory())
   let latch=0, stereo=255
   return {
-    write(port,addr,value) {
+    write(port,addr,value,sample=0) {
       if(port===1) { stereo=value;return }
       if(value&128) latch=(value>>4)&7
-      if(latch&1) reg[latch]=value&15
+      if(latch&1) {
+        reg[latch]=value&15
+        levels[latch>>1].write(sample,1-reg[latch]/15)
+      }
       else if(latch===6) reg[6]=value&7
       else if(value&128) reg[latch]=(reg[latch]&0x3f0)|(value&15)
       else reg[latch]=(reg[latch]&15)|((value&63)<<4)
     },
-    read() {
+    read(sample=0) {
       return [0,1,2,3].map(i=>{
         const pan=(stereo>>i&1)|(stereo>>(i+3)&2)
         const vol=15-reg[2*i+1]
@@ -42,6 +47,7 @@ export function createPsg() {
         const freq=hex(period,3)
         const mode=reg[6]&4?'WHITE':'PERIODIC'
         return {
+          history:levels[i].read(sample),
           label:noise?'NOISE':'PSG'+(i+1),pan,panType:'binary',
           left:pan&2?level:0,right:pan&1?level:0,
           key:level && pan && period ? keyFor[period] : -1,

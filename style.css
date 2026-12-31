@@ -308,17 +308,30 @@ body:has(#now:not([hidden])) footer{padding-bottom:100px}
 .chip-tabs span{padding-left:4px}
 .chip-tools button{color:#c3d7ef;background:#162334;border:1px solid #334963;border-radius:3px;padding:4px 8px;font-size:12px}
 .chip-tools button:hover,.chip-tools button[aria-pressed=true]{color:#fff;background:#385d85;border-color:#517eaf;text-decoration:none}
-.chip-tools .chip-reg{margin-left:auto}
+.chip-modes{margin-left:auto;display:flex;gap:5px}
+.chip-tools button{min-height:32px;touch-action:manipulation}
 .chip-views{max-height:min(65dvh,780px);overflow:auto;scrollbar-color:#466887 #12161d;scrollbar-width:thin}
 .single-dmg .chip-views{max-height:none;overflow:visible}
 .chip-unit h3{font-size:12px;margin:0 0 6px;background:#121e33;color:#cedfff;padding:3px 7px;border-left:3px solid #7994ff}
 .chip-unit+.chip-unit{margin-top:10px}
-.chip-registers{font:12px/1.45 Consolas,monospace}
-.chip-registers>div{display:flex;align-items:baseline;gap:8px;border-bottom:1px solid #394379;padding:5px}
-.chip-registers>div:last-child{border:0}
-.chip-registers strong{min-width:5ch;color:#95b5ff}
-.chip-registers pre{font:inherit;color:#edefff;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
-.chip-registers pre::first-line{color:#ff92a1}
+.channel-surface{position:relative}
+.chip-registers>.channel-surface+.channel-surface{border-top:1px solid #394379}
+.channel-switches{position:absolute;display:flex;gap:2px;padding:1px;align-items:stretch}
+.channel-switches button{display:grid;place-items:center;flex:1;min-width:0;touch-action:manipulation;
+ border-radius:3px;box-shadow:inset 0 0 0 1px #344777;background:#10172b;user-select:none}
+.channel-switches span{display:block;pointer-events:none;width:16px;height:16px;image-rendering:pixelated;
+ background-image:url('./mdplayer/rFont_01.png');background-size:256px auto}
+.channel-switches .solo span{background-position:-48px -48px}
+.channel-switches .mute span{background-position:-208px -32px}
+.channel-switches button:hover{box-shadow:inset 0 0 0 1px #91bcff}
+.channel-switches button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #70f7fc;background:#085369}
+.channel-switches .mute[aria-pressed=true]{box-shadow:inset 0 0 0 2px #ff647e;background:#64172d}
+.channel-switches .mute[aria-pressed=true] span{background-image:url('./mdplayer/rFont_02.png')}
+.channel-switches.excluded .solo{opacity:.54}
+.channel-switches button:disabled{opacity:.35}
+.dmg-caption span{white-space:pre-wrap}
+.dmg-caption button{min-height:30px;color:#b9d9ff;white-space:nowrap}
+#dmg-screen .scope-grid{image-rendering:auto}
 .dmg-dialog .chip-views{max-height:max(120px,calc(100dvh - 242px))}
 .dmg-dialog .single-dmg .chip-views{max-height:none}
 .dmg-caption{font-size:11px;line-height:1.3;color:#aaa;justify-content:space-between;gap:4px;padding:8px 3px}
@@ -357,4 +370,46 @@ body:has(.dmg-dialog[open]){overflow:hidden}
  .dmg-dialog .chip-views{max-height:max(115px,calc(100dvh - 180px))}
  .dmg-dialog .single-dmg .chip-views{max-height:none}
  .dmg-dialog .dmg-caption{padding:3px 5px}
+}
+
+/* VGM Studio — channel rack above the 16-step piano roll. */
+.chip-modes{flex-wrap:wrap;justify-content:flex-end}
+.chip-studio{background:#101114;--play:0%;color:#c8cdd6;font:12px Consolas,monospace}
+.studio-rack{overflow:auto;max-height:clamp(105px,24dvh,250px);scrollbar-color:#535d69 #17191d;scrollbar-width:thin}
+.studio-channel{position:relative;border-bottom:1px solid #303642;background:#1b1e23}
+.studio-channel>button{display:grid;grid-template-columns:60px 64px minmax(0,1fr);align-items:center;
+ width:100%;padding:0;height:35px;text-align:left;font:inherit;color:#bdc7d4;touch-action:manipulation;border-left:3px solid transparent}
+.studio-channel>button:hover,.studio-channel>button[aria-pressed=true]{background:#2b333b;border-left-color:var(--voice);text-decoration:none}
+.studio-channel>button strong{color:var(--voice);padding-left:5px}
+.studio-channel>button small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left}
+@container (width < 560px){
+ .studio-channel>button{grid-template-rows:19px 15px}
+ .studio-channel>button strong{grid-area:1/1;align-self:end}
+ .studio-channel>button small{grid-area:2/1;padding-left:5px;font-size:9px;color:#afbac6;align-self:start}
+ .studio-channel>button span{grid-row:1/3}
+}
+.studio-channel .channel-switches{width:63px;left:63px;top:1px;height:33px}
+.studio-channel>button span{position:relative;display:block;grid-column:-2;height:27px;overflow:hidden;margin:0 2px;
+ background:linear-gradient(90deg,#3e444d 1px,transparent 1px) 0 0/25% 100%,
+ linear-gradient(90deg,#282f37 1px,transparent 1px) 0 0/6.25% 100%,#12161a}
+.studio-channel i{position:absolute;min-width:1px;top:4px;line-height:19px;height:19px;font:11px/19px Consolas,monospace;
+ color:#132124;text-align:center;overflow:hidden;background:var(--voice);box-shadow:inset -1px 0 #12161a}
+.studio-channel.quiet i{opacity:.34}
+.studio-legend{display:flex;align-items:center;gap:10px;height:36px;padding:0 5px;background:#252a30}
+.studio-legend select{margin-left:auto;color:#e4e9f0;font:12px Consolas,monospace;border:1px solid #464f59;border-radius:3px;
+ background:#191e23;height:29px;width:auto;padding:0 3px}
+.studio-roll{position:relative}
+#dmg-screen .studio-roll canvas,.dmg-dialog .single-dmg #dmg-screen .studio-roll canvas{display:block;width:100%;
+ max-width:none;height:clamp(228px,31dvh,320px);image-rendering:auto}
+.studio-line{position:absolute;inset:0 0 0 var(--keys,56px);pointer-events:none;overflow:hidden}
+.running .studio-line::after,.running .studio-channel>button span::after{content:'';position:absolute;left:var(--play);
+ top:0;bottom:0;width:2px;background:#ffdc87;box-shadow:0 0 4px #251500}
+@container (min-width:560px){
+ .studio-channel>button{grid-template-columns:60px 64px 114px minmax(0,1fr)}
+ .studio-channel>button small{grid-column:3;padding-left:7px}
+}
+.chip-studio{container-type:inline-size}
+@media(orientation:landscape) and (max-height:540px){
+ .studio-rack{max-height:108px}
+ .studio-mode.single-dmg .chip-views,.dmg-dialog .studio-mode.single-dmg .chip-views{max-height:60dvh;overflow:auto}
 }

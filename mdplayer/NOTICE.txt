@@ -12,16 +12,40 @@ The browser display adapts the DMG window (frmDMG.cs), DrawBuff and Tables
 to Canvas. On 2026-12-31 the web version added responsive layouts, a fourth
 keyboard for the noise channel, vertical stereo meters and a seekable
 register display. The original sprites are assembled at display time.
+The mix-1 update uses MDPlayer's blue 4 x 8 glyphs from rFont_03.png for
+register values and labels, with blue 8 x 8 digits from rFont_01.png and
+red 8 x 8 note names from rFont_02.png. The sheets contain the glow.
 The vertical LED meters use both horizontal stereo tiles in rVol_01.png
 (DrawBuff.Volume). Levels 18 and 19 light the red zone above the blue LEDs.
 The web version keeps black gaps, dims inactive cells and holds peaks using
 the timing from frmMixer2.cs. Small displays show fewer segments.
 The other chip views adapt the keyboard, binary pan and paired pan levels
 from MDPlayer's chip windows. Each side uses a separate 4 x 8 sprite.
-The SCSP slot view uses libvgm register definitions. Independent, normalized
-oscilloscope traces are based on the per-voice capture approach used by
-Modizer (https://github.com/yoyofr/modizer). The OPL4 recording traces are
-precomputed from the same local decoder used to make those recordings.
+The SCSP slot view uses libvgm register definitions.
+
+The mix-1 channel view groups EX2, EX3 and EX4 below FM3 when the chip
+enables special channel 3 mode. Chip display order is independent of the
+decoder's channel numbers. Solo and Mute use those original numbers in
+the keyboard, register and oscilloscope views.
+
+The envelope diagrams adapt drawFMEnv, drawGBEnv and drawSSGEnv from
+src/gui/insEdit.cpp in Furnace Tracker, copyright (C) 2021-2025 tildearrow
+and contributors, GNU GPL version 2 or later.
+https://github.com/tildearrow/furnace
+The browser adds a playback cursor from live envelope data or register
+timing. Voices without a hardware envelope show recent level writes.
+
+Independent, normalized traces and the multi-channel oscilloscope layout
+follow Modizer's per-voice capture and DrawOscilloMultiple approach.
+https://github.com/yoyofr/modizer
+The public site's 16 OPL4 stereo recordings use precomputed traces from
+the same local decoder used to make the recordings. Their channels cannot
+be muted or soloed separately. Live envelope data is unavailable for them.
+
+Studio adapts the channel rack and 16-step piano roll layout from
+Denjhang's VGM Studio. This read-only view derives note bars from
+register snapshots on the playback clock at 60 frames per second.
+
 The panel and artwork are provided under the GNU General Public License
 version 3, without warranty. See LICENSE.txt in this directory.
 
@@ -30,6 +54,10 @@ The editable sources used by the browser are available directly at
 ../dmg-state.js
 ../chip-panel.js
 ../chip-display.js
+../chip-view.js
+../chip-modes.js
+../chip-studio.js
+../chip-envelope.js
 ../chip-layout.js
 ../chip-worker.js
 ../chip-state.js

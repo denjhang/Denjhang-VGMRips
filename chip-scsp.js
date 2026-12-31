@@ -1,5 +1,6 @@
 // The archive's two YMF292 captures use SDIR with software volume envelopes.
 // Keep the slot registers independent of live levels and of the post-DSP mix.
+import {volumeHistory} from './chip-envelope.js?v=mix-1'
 const hex = (n, width = 2) => n.toString(16).toUpperCase().padStart(width, '0')
 const word = (r, offset) => (r[offset] << 8) | r[offset + 1]
 const octave = r => (((r[16] >> 3) & 15) ^ 8) - 8
@@ -43,7 +44,7 @@ export function createScsp(clock) {
   const rate = Math.floor(clock / 512)
   const slots = Array.from({length:32}, (_, i) => ({
     label:String(i + 1).padStart(2, '0'), r:new Uint8Array(32),
-    tick:0, position:0, step:4096, running:false, released:true
+    tick:0, position:0, step:4096, running:false, released:true, levels:volumeHistory()
   }))
 
   function execute(tick) {
@@ -72,6 +73,12 @@ export function createScsp(clock) {
     advance(slot, tick)
     const r = slot.r
     r[offset] = value
+    if(offset===13 || offset===21 || offset===22) {
+      // SCSP SDIR bypasses the envelope generator. Keep even DSP-only
+      // sends, and follow programmed attenuation rather than waveform peaks.
+      const send=Math.max(r[21]&7,r[22]>>5)
+      slot.levels.write(sample,send && r[13]<255?Math.max(0,1-(tlDb[r[13]]+(7-send)*6)/96):0)
+    }
     if (offset < 2 && (r[0] & 16)) {
       execute(tick)
       r[0] &= ~16
@@ -103,10 +110,16 @@ export function createScsp(clock) {
         ? Math.max(0, Math.min(95, Math.ceil(12 * Math.log2(hz / 4000)) - 1)) : -1
       const freq = hex(word(r, 16), 4)
       const route = disdl ? (imxl ? 'DIR+DSP' : 'DIRECT') : imxl ? 'DSP' : 'OFF'
+      const rates=word(r,8), release=word(r,10)
+      const sl=(release>>5)&31
       return {
         label:slot.label, key, playing, keyOn:!!(r[0] & 8), left, right,
         panType:'steps', pan, panLeft:tile(l), panRight:tile(rAtt),
         freq, tl, disdl, imxl, isel, dsp, addresses:[sa, lsa, lea],
+        ...(r[12]&1 ? {history:slot.levels.read(sample)} : {
+          envelope:{ops:[{tl,maxTl:255,ar:rates&31,dr:(rates>>6)&31,d2r:rates>>11,
+            rr:release&31,maxRr:31,sl:sl*15/31,knee:sl/31}]}
+        }),
         detail:`${route} TL${hex(tl)} P${hex(pan)}`,
         params:[
           `${format}  SA ${hex(sa,5)}  LSA ${hex(lsa,4)}  LEA ${hex(lea,4)}  ${loopName[loop]}`,

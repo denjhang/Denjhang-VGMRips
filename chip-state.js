@@ -1,10 +1,10 @@
 import {readLayout,dataStart} from './chip-layout.js'
-import {createDmgDevice} from './dmg-state.js?v=3'
-import {createFm} from './chip-fm.js'
-import {createOpl} from './chip-opl.js'
-import {createPcm} from './chip-pcm.js'
-import {createPsg} from './chip-psg.js'
-import {createScsp} from './chip-scsp.js'
+import {createDmgDevice} from './dmg-state.js?v=mix-1'
+import {createFm} from './chip-fm.js?v=mix-1'
+import {createOpl} from './chip-opl.js?v=mix-1'
+import {createPcm} from './chip-pcm.js?v=mix-1'
+import {createPsg} from './chip-psg.js?v=mix-1'
+import {createScsp} from './chip-scsp.js?v=mix-1'
 
 function device(d,b) {
   switch(d.chip) {
@@ -20,10 +20,10 @@ function device(d,b) {
   }
 }
 
-export function idleFrames(layout) {
+export function idleFrames(layout,registers=false) {
   return layout.map(d=>{
     const state=device({...d,clock:4194304},[]).read(0)
-    if(!Array.isArray(state)) return state
+    if(registers || !Array.isArray(state)) return state
     return state.map(row=>({...row,params:[],detail:'',freq:'',key:-1,pan:0,panLeft:0,
       panRight:0,rearPanLeft:0,rearPanRight:0,left:0,right:0,rearLeft:0,rearRight:0}))
   })
