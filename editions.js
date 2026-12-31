@@ -15,8 +15,42 @@ export function currentPacks(albums) {
   }
   for (const a of albums) if (a.replacedBy) a.replacedBy.archived.push(a)
   const current = albums.filter(a=>!a.replacedBy)
-  for (const a of albums) a.siblings = current.filter(b=>b.game===a.game && b.part===a.part)
+  for (const a of albums) {
+    a.family = current.filter(b=>b.game===a.game)
+    a.siblings = a.family.filter(b=>b.part===a.part)
+  }
   return current
+}
+
+// The pack version, release tag and edition are independent. In particular,
+// different ZIPs may carry the same version, even within one edition.
+export function versionTree(album) {
+  const platforms = new Map()
+  const selected = album.replacedBy || album
+  const order = [...album.family].sort((a,b)=>
+    (b.platform===selected.platform)-(a.platform===selected.platform) ||
+    a.platform.localeCompare(b.platform,'en') || (a.part||0)-(b.part||0) ||
+    priority(a)-priority(b) || a.variant.localeCompare(b.variant,'en'))
+  let total=0
+  for (const pack of order) {
+    if (!platforms.has(pack.platform)) platforms.set(pack.platform,[])
+    const revisions=[]
+    for (const a of [pack,...pack.archived]) {
+      revisions.push({asset:a.release,version:a.version,author:a.creator,role:a.creatorRole,
+        status:a===pack?'Current':'Archived',recording:a})
+      for (const asset of a.history) {
+        const info = a.revisionInfo[asset.id]
+        revisions.push({asset,version:info.version,author:info.creator,role:info.creatorRole,
+          recordingCredit:info.recording,
+          status:'Previous'})
+      }
+    }
+    revisions.sort((a,b)=>(b.recording===pack)-(a.recording===pack) ||
+      b.asset.published_at.localeCompare(a.asset.published_at))
+    platforms.get(pack.platform).push({pack,revisions})
+    total+=revisions.length
+  }
+  return {platforms,total}
 }
 
 function priority(a,chip) {

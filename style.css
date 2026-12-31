@@ -120,7 +120,7 @@ footer.container{padding:26px 10px 58px;margin-top:25px;border-top:1px solid #3b
 .primary .metadata dt{display:none}
 .primary .metadata dd:nth-child(2){grid-column:1;grid-row:1}
 .primary .metadata dd:nth-child(4){grid-column:1;grid-row:2}
-.primary .metadata dd:nth-child(6){grid-column:2;grid-row:1/4}
+.primary .metadata dd:nth-child(6){grid-column:2;grid-row:1/5}
 .primary .metadata dd:nth-child(n+8){grid-column:3;text-align:right}
 .primary .metadata dd::before{content:attr(data-label);margin-right:4px}
 .primary .metadata .tag{margin-bottom:2px}
@@ -164,9 +164,44 @@ aside .rating small,aside .stats{color:#eee;font-size:14px}
 .pack-links{justify-content:center;gap:5px;margin:9px 0 16px}
 .qr img{display:block;width:159px;max-width:100%;margin:0 auto 10px;image-rendering:pixelated}
 .notes,.changes{font:12px/1.43 Consolas,"Courier New",monospace;white-space:pre-wrap;text-align:left;overflow-wrap:anywhere;background:#303030;border-radius:4px;padding:8px;margin-top:10px}
-.history td,.history th{padding:7px 6px;border-bottom:1px solid #444}
-.history small{display:block;white-space:nowrap}
-.history .tag{margin:2px 2px 0 0}
+.track-credit{display:block;font-size:12px;line-height:16px;color:#bfc8d1;margin:0 0 3px}
+.catalogue-notes{margin:0 0 14px;padding:0 10px;border-left:3px solid var(--blue);color:#ddd;font-size:13px;line-height:1.5}
+.catalogue-notes p{margin:0 0 4px}
+.references{display:flex;gap:2px 12px;flex-wrap:wrap}
+.references a{color:#a8d2fc}
+.version-tree{background:#272a2d;border:1px solid #46505a;border-radius:4px;margin:0 0 14px;
+ scroll-margin-top:65px;font-size:13px;overflow-wrap:anywhere}
+.version-tree summary{padding:10px 12px;background:#2d4156;font-weight:bold;border-radius:3px}
+.version-tree summary span{float:right;color:#d1e3f3;font-weight:400}
+.version-tree h2{font-size:16px;margin:14px 14px 0;line-height:1.3}
+.tree-help{font-size:12px;color:#bcc8d4;margin:3px 14px 9px}
+.tree-platform{margin:10px 14px 16px}
+.tree-platform h3{font-size:14px;color:#bedfff;margin:0;line-height:22px}
+.tree-branch{margin-left:4px;padding:5px 0 2px 16px;border-left:1px solid #61778b;position:relative}
+.tree-branch:before,.revision:before{content:"";position:absolute;left:0;top:16px;width:11px;border-top:1px solid #61778b}
+.tree-branch h4{font-size:14px;line-height:22px;margin:0}
+.tree-branch small{font-size:12px;color:#c4cad1;margin-left:8px;font-weight:400}
+.tree-branch ol{list-style:none;margin:0 0 0 4px;padding:0;border-left:1px solid #61778b}
+.revision{display:grid;grid-template-columns:minmax(0,1fr) 120px 118px;gap:4px;align-items:center;
+ padding:7px 5px 7px 16px;position:relative;line-height:19px}
+.revision+.revision{border-top:1px solid #40454a}
+.revision[aria-current]{background:#233b37}
+.revision-state{font-size:11px;display:inline-block;line-height:16px;color:#ddd;background:#454b50;
+ border-radius:3px;margin-left:7px;padding:0 5px}
+.revision-state.current{background:#136752;color:white}
+.revision-state.archived{color:#ffdfaf;background:#674623}
+.revision-by,.revision-batch time{display:block;font-size:12px;color:#c3c8ca}
+.revision-batch{font-size:12px}
+.revision-zip{justify-self:end;font-weight:bold;font-size:12px;white-space:nowrap}
+.revision-zip svg{margin-right:4px}
+@media(max-width:991px){
+ .revision{grid-template-columns:1fr auto}
+ .revision>div:first-child{grid-column:1/-1}
+ .tree-platform{margin:9px}
+ .tree-branch,.revision{padding-left:11px}
+ .tree-branch:before,.revision:before{width:7px}
+ .revision-zip{padding:8px 0}
+}
 .verification{overflow-wrap:anywhere;color:var(--soft);font-size:13px;margin:18px 0}
 .verification summary{color:var(--green);margin-bottom:12px}
 #now{position:fixed;bottom:0;left:0;right:0;background:#375a7f;z-index:4}
@@ -231,7 +266,7 @@ body:has(#now:not([hidden])) footer{padding-bottom:100px}
  .tracks{margin:0}.tracks .title{font-size:13px}.tracks td{padding-inline:1px}
  .player{display:none}.tools button{margin:0;min-width:20px}
  .tools svg{width:14px}.tools{width:43px}
- .history{font-size:12px}.history td,.history th{padding:5px 2px}
+ .primary .catalogue-notes,.primary .version-tree{order:3;margin:0}
  .local-files{margin:0}
  .directory{grid-template-columns:minmax(0,1fr)}
  .pagination{gap:6px}.pagination select{font-size:12px;max-width:103px;padding:2px}
