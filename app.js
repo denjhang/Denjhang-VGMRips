@@ -1,6 +1,6 @@
 import {readTrack, readRangeTrack, readVgm} from './zip.js'
 import {aliases} from './aliases.js?v=gbc1'
-import {createDmgPanel} from './dmg-panel.js?v=1'
+import {createDmgPanel} from './dmg-panel.js?v=2'
 import {currentPacks, latestPerGame, listedPacks, ownerRating} from './editions.js?v=5'
 
 const $ = id => document.getElementById(id)

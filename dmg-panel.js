@@ -144,6 +144,16 @@ function renderer(canvas,img) {
     return v
   }
   const out = canvas.getContext('2d',{alpha:false})
+  // Keep the dividers on the pixel grid, in the blank columns between
+  // register groups. Use the LED blue and a small ice-blue cap at each end.
+  function divider(x,y,w,h) {
+    const cap = Math.min(w,h)
+    out.fillStyle = '#3b2dee'
+    out.fillRect(x,y,w,h)
+    out.fillStyle = '#a3adff'
+    out.fillRect(x,y,cap,cap)
+    out.fillRect(x+w-cap,y+h-cap,cap,cap)
+  }
   // Compose the narrow panel from the very same frame. Keep all 96 keys,
   // and give the two pairs of parameter groups their own rows.
   function present(narrow,levels) {
@@ -174,6 +184,7 @@ function renderer(canvas,img) {
         part(312,8+i*8,24,8,296,y)
       }
       part(0,40,320,32,0,64)
+      for(const x of [93,157,233]) divider(x,65,1,30)
       return
     }
     part(0,0,36,8,8,0,72,16)
@@ -191,6 +202,10 @@ function renderer(canvas,img) {
     }
     part(0,40,160,32,8,192,320,64)
     part(160,40,160,32,8,262,320,64)
+    // The SQR 2 / WAVE boundary becomes horizontal in the two-row layout.
+    divider(8+93*2,194,2,60)
+    divider(8,258,320,2)
+    divider(8+(233-160)*2,264,2,60)
   }
   return (state,narrow)=>{
     master.drawImage(idle.canvas,0,0)
