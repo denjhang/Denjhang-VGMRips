@@ -22,7 +22,7 @@ const companies = s => (s || '').replaceAll('\u00a0',' ').split(/,\s*(?!LLC\b|In
 const trackKey = (a,t) => a.id + '/' + t.sha256
 const packUrl = a => '#/pack/' + encodeURIComponent(a.id)
 const systemName = a => a.platform + (a.variant === 'Music' ? '' : ' • ' + a.variant)
-const displayName = a => a.part ? a.title : a.game + (a.variant !== 'Music' ? ' ('+a.variant+')' :
+const displayName = a => a.part ? a.title : a.game + (a.variant !== 'Music' && !a.game.endsWith(' '+a.variant) ? ' ('+a.variant+')' :
   a.siblings.length>1 ? ' ('+a.platform+')' : '')
 const canPlay = (a,t) => db.player && (t.rendered || db.embeddedRoms || !t.chips.includes('YMF278B'))
 const downloadCount = n => fmt(n)+' download'+(n===1?'':'s')
@@ -115,7 +115,7 @@ function bodyImage(a, url = a.images[0]) {
   if (!url) return el('div','No screenshot','empty-art')
   const img = el('img')
   img.src = url
-  img.alt = a.game + (url.endsWith('.png')?' screenshot':' cover')
+  img.alt = a.screenCredit?.caption || a.game + (url.endsWith('.png')?' screenshot':' cover')
   img.loading = 'lazy'
   return img
 }
@@ -197,6 +197,10 @@ function summary(a) {
   const side = el('div',null,'pack-art')
   const cover = link('',packUrl(a),'thumbnail')
   cover.append(bodyImage(a))
+  if(a.screenCredit) {
+    cover.append(el('span',a.screenCredit.label,'screen-label'))
+    cover.title=a.screenCredit.caption
+  }
   side.append(cover,rating(a))
   const main = el('div',null,'pack-info')
   const title = el('h2',null,'pack-title')
@@ -204,7 +208,7 @@ function summary(a) {
   name.prepend(icon('play'))
   const download = link(countLabel(a)+' • '+size(a.release.size),a.release.url,'mini-download')
   download.append(icon('download'))
-  download.title = 'Download ZIP • ' + a.release.name
+  download.title = 'Download pack '+a.version+' • '+a.release.tag+' • '+a.release.name
   title.append(name,download)
   const stats = el('small',null,'stats')
   const downloads = a.release.download_count
@@ -704,14 +708,26 @@ function images(a) {
     if(a.images.length>1) photo.setAttribute('aria-label','View '+(a.images[i].endsWith('.png')?'screenshot':'cover')+' '+(i+1)+' of '+a.images.length)
   }
   photo.onclick=()=>{
-    $('gallery').querySelector('img').src=a.images[i]
+    const enlarged=$('gallery').querySelector('img')
+    enlarged.alt=photo.querySelector('img').alt
+    enlarged.src=a.images[i]
     $('gallery').showModal()
   }
   const prev=action('Previous image',()=>{i--;show()},'up')
   const next=action('Next image',()=>{i++;show()},'down')
   if (a.images.length) {
     show()
-    pane.append(prev,photo,next)
+    if(a.images.length>1) pane.append(prev,photo,next)
+    else {
+      pane.classList.add('single-slide')
+      pane.append(photo)
+      if(a.screenCredit) {
+        const {source,caption}=a.screenCredit
+        const label=source ? link(caption,source) : el('span',caption)
+        label.className='screen-credit'
+        pane.append(label)
+      }
+    }
   } else pane.append(bodyImage(a))
   return pane
 }
@@ -721,9 +737,9 @@ function sidebar(a) {
   const downs = a.release.download_count
   side.append(el('div',(downs!=null ? downloadCount(downs)+' • ' : '')+countLabel(a)+' • '+size(a.release.size),'stats'))
   const buttons=el('div',null,'pack-links')
-  const zip=link('Download',a.release.url,'btn')
+  const zip=link(a.replacedBy?'Archived ZIP':'Download',a.release.url,'btn')
   zip.prepend(icon('download'))
-  zip.title = 'Download ZIP • '+a.release.name
+  zip.title = 'Download pack '+a.version+' • '+a.release.tag+' • '+a.release.name
   const version=link(a.release.tag,repo+'/releases/tag/'+a.release.tag,'btn')
   version.title='View GitHub release'
   buttons.append(zip,version,action('Copy link', async e=>{
@@ -777,7 +793,8 @@ function pack(a,p) {
   const body=history.createTBody()
   for(const asset of [a.release,...a.history]) {
     const row=body.insertRow()
-    row.insertCell().textContent = asset===a.release ? a.version : 'Earlier ZIP'
+    row.insertCell().textContent = asset===a.release ?
+      a.version+(a.replacedBy?' (archived)':' (current)') : 'Earlier ZIP'
     const authors=row.insertCell()
     if(asset===a.release) addTags(authors,'authors',a.groups.authors)
     else authors.textContent='—'
@@ -881,7 +898,7 @@ function route() {
   window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=ps1-1')
+  const r=await fetch('./index.json?v=art-1')
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))
