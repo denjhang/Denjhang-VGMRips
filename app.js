@@ -1,5 +1,5 @@
 import {readTrack, readRangeTrack, readVgm} from './zip.js'
-import {aliases} from './aliases.js'
+import {aliases} from './aliases.js?v=gbc1'
 import {currentPacks, latestPerGame, listedPacks, ownerRating} from './editions.js?v=5'
 
 const $ = id => document.getElementById(id)
@@ -787,10 +787,10 @@ function route() {
   window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=full1')
+  const r=await fetch('./index.json?v=gbc1')
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
-  presets=await fetch('./ratings.json?v=4').then(response=>response.json()).catch(()=>({}))
+  presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))
   ratings=readRatings()
   db.albums.forEach(prepare)
   db.albums.sort((a,b)=>b.release.published_at.localeCompare(a.release.published_at)||sort(a.game,b.game))
