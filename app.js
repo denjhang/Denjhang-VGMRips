@@ -1,6 +1,7 @@
 import {readTrack, readRangeTrack, readVgm} from './zip.js'
 import {aliases} from './aliases.js?v=gbc1'
-import {createDmgPanel} from './dmg-panel.js?v=2'
+import {createDmgPanel} from './dmg-panel.js?v=3'
+import {createQueue} from './queue.js?v=1'
 import {currentPacks, latestPerGame, listedPacks, ownerRating} from './editions.js?v=5'
 
 const $ = id => document.getElementById(id)
@@ -72,6 +73,8 @@ function save(name, value) {
 }
 let db, available, current, file, playing, generation = 0
 let presets = {}
+let nextCursor, muted = false
+const playLength = t => t.samples + t.loop
 const validScore = n => Number.isInteger(n) && n>=1 && n<=5
 function readRatings() {
   const map = getData('ratings',{})
@@ -328,30 +331,26 @@ function listing(p) {
 
 function stop() {
   generation++
-  if (playing) {
-    playing.controller.abort()
-    if (playing.audio) {
-      playing.audio.pause()
-      if (playing.audio.close) playing.audio.close()
-      else {
-        playing.audio.removeAttribute('src')
-        playing.audio.load()
-        playing.audio.remove()
-      }
+  const old = playing
+  playing = null
+  if (old) {
+    clearTimeout(old.retry)
+    old.controller.abort()
+    old.audio?.close()
+    if (old.button) {
+      old.button.replaceChildren(icon('play'))
+      old.button.closest('tr')?.classList.remove('active')
+      transport?.sync(null)
+      transport?.reset()
     }
-    playing.button.replaceChildren(icon('play'))
-    playing.button.closest('tr')?.classList.remove('active')
-    playing = null
   }
-  transport?.sync(null)
-  transport?.reset()
   $('now').hidden = true
 }
-async function loadSong(a, t, options) {
-  if (file) {
-    if (/\.zip$/i.test(file.name)) return readTrack(file,t.member,t.sha256,options)
-    const bytes = await readVgm(file,t.sha256)
-    return options.original ? new Uint8Array(await file.arrayBuffer()) : bytes
+async function loadSong(a, t, options, fileOverride=file) {
+  if (fileOverride) {
+    if (/\.zip$/i.test(fileOverride.name)) return readTrack(fileOverride,t.member,t.sha256,options)
+    const bytes = await readVgm(fileOverride,t.sha256)
+    return options.original ? new Uint8Array(await fileOverride.arrayBuffer()) : bytes
   }
   if (db.audio==='zip') return readRangeTrack('./audio/'+a.release.sha256+'.zip',a.release.size,t.member,t.sha256,options)
   if (db.audio==='vgz') {
@@ -363,13 +362,39 @@ async function loadSong(a, t, options) {
   }
   throw new Error('Choose a local ZIP, VGM or VGZ for this pack first.')
 }
-function status(a,t,text) {
-  if (transport) return transport.status(t,text)
+// Keep the playback cursor independent of the current page. Browsing the
+// catalogue detaches the controls, but leaves the decoder and queue running.
+function status(text) {
+  const {album:a,track:t,button,cursor}=playing
+  playing.message=text
+  if (button) return transport.status(t,text)
   const bar = $('now')
   bar.hidden = false
   bar.querySelector('img').src = a.images[0] || './mark.svg'
+  bar.querySelector('a').href = cursor.url
   bar.querySelector('strong').textContent = a.game + ' • ' + t.title
   bar.querySelector('span').textContent = text
+}
+function syncPlayback() {
+  if (!playing) return
+  const {audio,button}=playing
+  if (button) transport.sync(audio)
+  else status(audio.paused ? 'Paused' : 'Now playing')
+}
+function attach() {
+  if (!playing) return
+  const {cursor,track,audio,registers,message}=playing
+  const index=transport?.entries.findIndex(([,t])=>t===track) ?? -1
+  const button=cursor.url===location.hash && index>=0 && root.querySelectorAll('tbody .listen:enabled')[index]
+  playing.button=button || null
+  if (button) {
+    $('now').hidden=true
+    button.closest('tr').classList.add('active')
+    button.replaceChildren(icon('stop'))
+    transport.status(track,message)
+    if (audio) transport.bind(audio,registers)
+  } else if (audio && !playing.retry) syncPlayback()
+  else status(message)
 }
 async function downloadTrack(a,t,button) {
   button.disabled = true
@@ -383,8 +408,8 @@ async function downloadTrack(a,t,button) {
     anchor.click()
     setTimeout(()=>URL.revokeObjectURL(url),30000)
   } catch (e) {
-    stop()
-    status(a,t,e.message)
+    button.title=e.message
+    if (!playing) transport?.status(t,e.message)
   } finally { button.disabled = false }
 }
 let context
@@ -392,51 +417,84 @@ function toggleAudio(audio) {
   if (!audio.paused) return audio.pause()
   if (context?.state==='suspended') context.resume().catch(()=>{})
   audio.play().catch(e=>{
-    if (e.name!=='AbortError' && playing?.audio===audio) transport?.status(null,'Press play to resume')
+    if (e.name!=='AbortError' && playing?.audio===audio) status('Press play to resume')
   })
 }
-async function playTrack(a,t,button) {
-  if (playing?.track === t && playing.audio) return toggleAudio(playing.audio)
+function advance(cursor,direction=1,follow=true) {
+  const next=nextCursor(cursor,direction)
+  const local=playing && playing.cursor===cursor ? playing.local : file
+  const sameList=next.entries===cursor.entries
+  if (db.audio==='none' && (!sameList || !local || !/\.zip$/i.test(local.name))) return stop()
+  if (follow && next.url!==location.hash) {
+    stop()
+    // Avoid filling up browser history on long radio sessions.
+    history.replaceState(history.state,'',next.url)
+    route()
+  }
+  playTrack(next,true,sameList && local && /\.zip$/i.test(local.name) ? local : null)
+}
+async function playTrack(cursor,automatic=false,local=file) {
+  const [a,t]=cursor.entries[cursor.index]
+  if (!automatic && playing?.track===t && playing.button && playing.audio && !playing.retry) return toggleAudio(playing.audio)
   stop()
   const id = generation
   const controller = new AbortController()
   const {signal} = controller
-  playing = {track:t,controller,button}
-  status(a,t,'Loading track…')
-  button.replaceChildren(icon('stop'))
-  button.closest('tr').classList.add('active')
+  playing = {album:a,track:t,cursor,controller,local,message:'Loading track…'}
+  attach()
   const failed = error=>{
-    if (generation!==id || error?.name==='AbortError') return
-    stop()
-    status(a,t,error?.message || 'Unable to play track')
+    if (generation!==id || error?.name==='AbortError' || playing.retry) return
+    const message=error?.message || 'Unable to play track'
+    if (automatic && db.audio!=='none' && !local) {
+      playing.retry=setTimeout(()=>{
+        if (generation===id) advance(cursor,1,!!playing.button)
+      },3000)
+      status(message+' • Skipping…')
+    } else {
+      const attached=playing.button
+      stop()
+      if (attached) transport.status(t,message)
+    }
   }
   try {
     let audio, registers
+    // Unlock audio during the first click and reuse it across all packs.
+    if (!context || context.state==='closed') context = new AudioContext()
+    if (context.state==='suspended') context.resume().catch(()=>{})
     if (t.rendered) {
-      audio = new Audio('./rendered/'+t.sha256+'.mp3')
-      audio.onerror = ()=>failed(new Error('Could not load the OPL4 recording'))
+      const {createRecording}=await import('./rendered.js?v=1')
+      signal.throwIfAborted()
+      audio=await createRecording(context,'./rendered/'+t.sha256+'.mp3',t,signal)
+      if (signal.aborted) return audio.close()
+      audio.onerror=failed
     } else {
-      // Unlock the audio output during the click, before module and VGZ requests.
-      if (!context || context.state==='closed') context = new AudioContext()
-      if (context.state==='suspended') context.resume().catch(()=>{})
       const [{createStream},bytes] = await Promise.all([
-        import('./wasm/stream.js'),loadSong(a,t,{signal})
+        import('./wasm/stream.js?v=2'),loadSong(a,t,{signal},local)
       ])
       signal.throwIfAborted()
       if(a.platform==='Game Boy Color' && t.chips.includes('DMG')) registers=bytes
       audio = createStream(context,bytes,{
         onerror:failed,
-        onstatus:message=>{if(generation===id && message) status(a,t,message)}
+        onstatus:message=>{if(generation===id && message) status(message)}
       })
     }
     playing.audio = audio
+    playing.registers = registers
     audio.volume = 0.65
-    transport.bind(audio,registers)
-    audio.onended = ()=>{if (generation===id) stop()}
-    audio.onplaying = ()=>{if (generation===id) transport.sync(audio)}
+    audio.muted = muted
+    audio.onended = ()=>{
+      if (generation===id && playing?.audio===audio) advance(cursor,1,!!playing.button)
+    }
+    audio.onplay = audio.onpause = audio.onplaying = ()=>{
+      if (generation===id) syncPlayback()
+    }
+    audio.ontimeupdate = ()=>{
+      if (generation===id && playing.button) transport.sync(audio)
+    }
+    if (playing.button) transport.bind(audio,registers)
     await audio.play().catch(e=>{
       if (e.name !== 'NotAllowedError') throw e
-      if (generation===id) status(a,t,'Press play to listen')
+      if (generation===id) status('Press play to listen')
     })
   } catch (e) { failed(e) }
 }
@@ -479,7 +537,7 @@ function tracks(items, inPlaylist=false) {
     loops += t.loop
     const row = body.insertRow()
     const cell = style=>{ const c=row.insertCell(); c.className=style; return c }
-    const play = action('Play '+t.title,e=>playTrack(a,t,e.currentTarget),'play','listen')
+    const play = action('Play '+t.title,()=>transport.play(t),'play','listen')
     play.disabled = !canPlay(a,t)
     if (play.disabled) play.hidden=true
     cell('player').append(play)
@@ -531,7 +589,7 @@ function playlist() {
   const list = [...saved].map(key=>library.get(key)).filter(Boolean)
   if (list.length) {
     root.append(el('p',list.length+(list.length===1?' track':' tracks')+' saved on this device.','muted'))
-    const playable = list.filter(([a,t])=>canPlay(a,t)).map(([,t])=>t)
+    const playable = list.filter(([a,t])=>canPlay(a,t))
     if (playable.length) root.append(toolbar(playable))
     root.append(tracks(list,true))
     if (db.audio==='none') root.append(el('p','Open the pack to choose your local audio files.'))
@@ -542,13 +600,13 @@ function playlist() {
 
 let transport
 function toolbar(entries,gbc=false) {
-  let selected = 0, muted = false
+  let selected = 0
   const bar = el('section',null,'transport')
   let panel
   const mount = ()=>createDmgPanel(bar,getData('dmg.open',true)!==false,value=>save('dmg.open',value))
   const top = el('div',null,'transport-top')
-  const line = el('strong',entries[0].title)
-  const hint = el('small','0:00 / '+duration(entries[0].samples))
+  const line = el('strong',entries[0][1].title)
+  const hint = el('small','0:00 / '+duration(playLength(entries[0][1])))
   const seek = el('input')
   seek.type='range'
   seek.min = '0'
@@ -556,26 +614,28 @@ function toolbar(entries,gbc=false) {
   seek.value = '0'
   seek.setAttribute('aria-label','Seek in track')
   seek.oninput = ()=>{
-    if (playing?.audio?.duration) playing.audio.currentTime = playing.audio.duration * seek.value/1000
+    if (playing?.button && playing.audio?.duration) playing.audio.currentTime = playing.audio.duration * seek.value/1000
   }
-  const change = delta=>{
-    selected = (selected+delta+entries.length)%entries.length
-    const play = root.querySelectorAll('tbody .listen:enabled')[selected]
-    if (play) play.click()
-  }
+  const cursor=()=>({entries,index:selected,url:location.hash})
+  const change = delta=>advance(cursor(),delta)
   const toggle = action('Play track',()=>{
-    if (!playing?.audio) return change(0)
-    toggleAudio(playing.audio)
+    if (playing?.button && playing.audio && !playing.retry) return toggleAudio(playing.audio)
+    playTrack(cursor())
   },'play','btn')
   const controls=el('div',null,'controls')
-  const sound = action('Mute',()=>{
-    muted = !muted
-    if (playing?.audio) playing.audio.muted=muted
+  function showMute() {
     sound.setAttribute('aria-pressed',String(muted))
     sound.title = muted ? 'Unmute' : 'Mute'
     sound.setAttribute('aria-label',sound.title)
+  }
+  const sound = action('Mute',()=>{
+    muted = !muted
+    if (playing?.audio) playing.audio.muted=muted
+    showMute()
   },'sound','btn')
-  controls.append(sound,action('Previous track',()=>change(-1),'prev','btn'),action('Next track',()=>change(1),'next','btn'))
+  showMute()
+  controls.append(sound,action('Stop',stop,'stop','btn'),
+    action('Previous track',()=>change(-1),'prev','btn'),action('Next track',()=>change(1),'next','btn'))
   function sync(audio) {
     panel?.sync()
     const moving = audio && !audio.paused
@@ -587,22 +647,26 @@ function toolbar(entries,gbc=false) {
     seek.style.setProperty('--pct',(pct*100)+'%')
     if (audio) {
       const clock = duration(Math.floor(audio.currentTime||0)*44100)+' / '+
-        duration(audio.duration ? audio.duration*44100 : entries[selected].samples)
+        duration(audio.duration ? audio.duration*44100 : playLength(entries[selected][1]))
       hint.textContent = clock
       seek.setAttribute('aria-valuetext',clock)
       playing?.button.replaceChildren(icon(moving?'pause':'play'))
     }
   }
   transport={
-    sync,
+    sync, entries,
+    play(track) {
+      const index=entries.findIndex(([,t])=>t===track)
+      if (index>=0) playTrack({entries,index,url:location.hash})
+    },
     dispose() { panel?.dispose() },
     reset() {
       panel?.bind(null,null)
-      hint.textContent='0:00 / '+duration(entries[selected].samples)
+      hint.textContent='0:00 / '+duration(playLength(entries[selected][1]))
     },
     status(t,text) {
       if (t) {
-        selected = Math.max(0,entries.indexOf(t))
+        selected = Math.max(0,entries.findIndex(([,entry])=>entry===t))
         line.textContent=t.title
       }
       hint.textContent=text
@@ -615,8 +679,6 @@ function toolbar(entries,gbc=false) {
         panel.dispose()
         panel=null
       }
-      audio.muted = muted
-      audio.ontimeupdate = audio.onplay = audio.onpause = ()=>{ if(playing?.audio===audio) sync(audio) }
       sync(audio)
     }
   }
@@ -685,7 +747,7 @@ function pack(a,p) {
   left.append(heading)
   const matched = p.q ? findTracks(a,p.q) : []
   const entries = matched.length ? matched : a.tracks
-  const playable = entries.filter(t=>canPlay(a,t))
+  const playable = entries.filter(t=>canPlay(a,t)).map(t=>[a,t])
   const gbc=a.platform==='Game Boy Color' && a.devices.includes('DMG')
   if(gbc) view.classList.add('with-dmg')
   if(playable.length) left.append(toolbar(playable,gbc))
@@ -767,6 +829,7 @@ function about() {
     ['Big Cartel',"Denjhang's Retro Hardware",'https://denjhang.bigcartel.com/products']
   ])
   page.append(el('h2','About the archive'),
+    el('p','The player plays each intro once and each marked loop twice. Tracks without loops play once. After the last track, playback continues with the next top-rated pack and wraps back to the first pack. Press Stop to end playback.'),
     el('p',"The initial scores are Denjhang's ratings. Your own ratings and playlist are saved in this browser. No account is required. Select your current score again to remove it."),
     el('p','Original packs are available from GitHub Releases. Track order follows each pack’s M3U playlist. Credits come from the pack notes and GD3 tags.'))
   if (db.webCore) section('Player & credits',[
@@ -780,7 +843,7 @@ function about() {
   root.append(page)
 }
 function route() {
-  stop()
+  if (playing) playing.button=null
   transport?.dispose()
   current=null
   file=null
@@ -805,6 +868,7 @@ function route() {
   } catch(e) {
     root.replaceChildren(el('p',e.message,'message'),link('Back to latest packs','#/latest'))
   }
+  attach()
   window.scrollTo(0,0)
 }
 async function start() {
@@ -816,6 +880,7 @@ async function start() {
   db.albums.forEach(prepare)
   db.albums.sort((a,b)=>b.release.published_at.localeCompare(a.release.published_at)||sort(a.game,b.game))
   available=currentPacks(db.albums)
+  nextCursor=createQueue(listedPacks(available,{},presets),canPlay)
   for(const key of saved) if(!library.has(key)) saved.delete(key)
   $('totals').textContent=unique(db.albums.map(a=>a.game)).length+' games • '+db.albums.length+' packs • '+
     fmt(library.size)+' tracks • '+unique(db.albums.map(a=>a.platform)).length+' systems'

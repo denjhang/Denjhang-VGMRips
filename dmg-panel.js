@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // DMG display adapted from kuma4649's MDPlayer STBL449 (frmDMG and DrawBuff).
 // The original PNG sheets and their license are in ./mdplayer/.
-import {createDmgState} from './dmg-state.js?v=1'
+import {createDmgState} from './dmg-state.js?v=2'
 
 const sheets = ['planeDMG','rFont_01','rFont_02','rFont_03','rKBD_01','rPan_01',
   'rType_01','rVol_01','rWavGraph','rNESDMC']
@@ -263,7 +263,7 @@ export function createDmgPanel(bar,open,remember) {
     const sample = audio ? Math.round(audio.currentTime*44100) : 0
     if(sample!==previous) {
       try {
-        if(bytes && !source) source = createDmgState(bytes)
+        if(bytes && !source) source = createDmgState(bytes,2)
         paint(source ? source.at(sample) : silence,narrow)
         previous=sample
       } catch {

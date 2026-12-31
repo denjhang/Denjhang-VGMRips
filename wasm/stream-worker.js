@@ -7,7 +7,8 @@ let lib, input, size, total, cursor, request
 
 function rewind() {
   cursor = 0
-  total = lib._song_open(input, size)
+  // libvgm follows the VGM loop offset without resetting the chip or intro.
+  total = lib._song_open(input, size, 2)
   if (total <= 0) throw new Error('Could not open the VGM stream')
 }
 
@@ -50,7 +51,9 @@ async function read(id, start) {
 self.onmessage = async ({data}) => {
   try {
     if (data.bytes) {
-      lib = await createLibVgm()
+      lib = await createLibVgm(import.meta.url.startsWith('file:') ? {} : {
+        locateFile: file => new URL(file+'?v=2',import.meta.url).href
+      })
       size = data.bytes.length
       input = lib._malloc(size)
       if (!input) throw new Error('Not enough memory to play this track')

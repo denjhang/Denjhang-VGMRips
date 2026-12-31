@@ -3,7 +3,7 @@
 const rate = 44100
 const bootWave = [0xac,0xdd,0xda,0x48,0x36,0x02,0xcf,0x16,0x2c,0x04,0xe5,0x2c,0xac,0xdd,0xda,0x48]
 
-function parse(bytes) {
+function parse(bytes,loopCount) {
   const view = new DataView(bytes.buffer,bytes.byteOffset,bytes.length)
   const u32 = offset => view.getUint32(offset,true)
   if (bytes.length<0x84 || u32(0)!==0x206d6756) throw new Error('Invalid VGM header')
@@ -13,12 +13,22 @@ function parse(bytes) {
   if (start<0x84 || start>=end || end>bytes.length || (clock&0x7fffffff)!==4194304)
     throw new Error('Expected a single 4.194304 MHz Game Boy APU')
   // Compact index of writes. Never look for B3 bytes inside arguments or GD3.
-  const capacity = Math.floor((end-start)/3)
+  const loopStart = 0x1c + u32(0x1c)
+  let repeat = loopCount===2 && loopStart>=start && loopStart<end && u32(0x20)>0
+  const capacity = Math.floor((end-start+(repeat ? end-loopStart : 0))/3)
   const time = new Uint32Array(capacity), writes = new Uint16Array(capacity)
   let total=0, count=0
   for (let p=start; p<end;) {
     const cmd=bytes[p++]
-    if (cmd===0x66) return {time,writes,count,total,cgb:!!(clock&0x80000000)}
+    if (cmd===0x66) {
+      // Continue the APU state and the sequencer clock across the loop.
+      if (repeat) {
+        repeat=false
+        p=loopStart
+        continue
+      }
+      return {time,writes,count,total,cgb:!!(clock&0x80000000)}
+    }
     if (cmd===0xb3 && p+2<=end && bytes[p]<0x30) {
       time[count]=total
       writes[count++]=(bytes[p]<<8)|bytes[p+1]
@@ -182,8 +192,8 @@ function display(s) {
   return {channels,wave}
 }
 
-export function createDmgState(bytes) {
-  const {time,writes,count,total,cgb}=parse(bytes)
+export function createDmgState(bytes,loopCount=1) {
+  const {time,writes,count,total,cgb}=parse(bytes,loopCount)
   const reg=new Uint8Array(48)
   for (let i=0;i<16;i++) reg[32+i]=cgb ? (i&1)*255 : bootWave[i]
   let s={reg,cgb,ch:Array.from({length:4},()=>channel()),power:false,origin:0,ticks:0,

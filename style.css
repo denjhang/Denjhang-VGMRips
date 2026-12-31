@@ -107,7 +107,7 @@ footer.container{padding:26px 10px 58px;margin-top:25px;border-top:1px solid #3b
 .transport-top{gap:10px}
 .transport-top strong{font-size:14px;overflow-wrap:anywhere}
 .transport-top small{font-size:11px}
-.controls{margin-left:auto}
+.controls{margin-left:auto;flex-shrink:0}
 .controls button{border-radius:0}
 .controls button:first-child{border-radius:4px 0 0 4px}
 .controls button:last-child{border-radius:0 4px 4px 0}
@@ -170,8 +170,9 @@ aside .rating small,aside .stats{color:#eee;font-size:14px}
 #now img{width:56px;height:40px;object-fit:contain}
 #now strong,#now span{display:block;overflow-wrap:anywhere}
 #now span{font-size:12px}
-#now button{margin-left:auto;color:white}
-#now audio{max-width:45%;height:36px}
+#now a{color:#fff}
+#now button{margin-left:auto;color:white;padding:10px}
+body:has(#now:not([hidden])) footer{padding-bottom:100px}
 #gallery{padding:0;border:0;background:#111}
 #gallery::backdrop{background:#000c}
 #gallery button{position:absolute;top:0;right:0;background:#111b;padding:8px;color:white}
@@ -183,7 +184,7 @@ aside .rating small,aside .stats{color:#eee;font-size:14px}
  .pack-row{grid-template-columns:22% minmax(0,1fr)}.releases-link{display:none}
  .brand{font-size:12px}
  .about-link span{display:none}
- .transport-top{flex-wrap:wrap;gap:5px}.transport-top small{order:4;width:100%}.transport-top strong{max-width:calc(100% - 138px)}
+ .transport-top{flex-wrap:wrap;gap:5px}.transport-top small{order:4;width:100%}.transport-top strong{max-width:calc(100% - 150px)}
  .directory{grid-template-columns:repeat(2,minmax(0,1fr))}
  .slides{height:240px}.photo img{max-height:180px}
  .pixel{font-size:19px}.primary .metadata{display:grid;grid-template-columns:105px minmax(0,1fr);gap:3px}
@@ -229,8 +230,9 @@ aside .rating small,aside .stats{color:#eee;font-size:14px}
  .local-files{margin:0}
  .directory{grid-template-columns:minmax(0,1fr)}
  .pagination{gap:6px}.pagination select{font-size:12px;max-width:103px;padding:2px}
- #now .container{flex-wrap:wrap}#now img{display:none}#now audio{order:3;width:100%;max-width:100%}
- #now div[role=status]{max-width:86%}
+ #now img{display:none}
+ #now div[role=status]{min-width:0}
+ #now strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 @media(max-width:520px){
  .brand{font-size:10px;line-height:15px;width:10em;white-space:normal;text-align:center}
