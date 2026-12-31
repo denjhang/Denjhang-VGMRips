@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import {artworkSheets,dmgRenderer} from './dmg-panel.js?v=5'
-import {voiceRenderer} from './chip-display.js'
+import {artworkSheets,dmgRenderer} from './dmg-panel.js?v=6'
+import {voiceRenderer} from './chip-display.js?v=2'
 import {idleLayout,scopeStep,scopeWidth} from './chip-layout.js'
 import {idleFrames} from './chip-state.js'
 
@@ -103,9 +103,10 @@ export function createChipPanel(bar,open,remember,initial) {
         continue
       }
       const width=narrow?336:p.dmg?372:448
-      const pixels=p.canvas.getBoundingClientRect().width*window.devicePixelRatio
-      const scale=Math.max(1,Math.min(narrow?3:4,Math.floor(pixels/width)))
-      p.paint(rows,narrow,at,scale,waves,p.d.base)
+      const displayScale=p.canvas.getBoundingClientRect().width/width
+      if(!displayScale) continue
+      const scale=Math.max(1,Math.min(narrow?3:4,Math.floor(displayScale*window.devicePixelRatio)))
+      p.paint(rows,narrow,at,scale,waves,p.d.base,displayScale)
     }
   }
   function choose(index) {

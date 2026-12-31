@@ -12,8 +12,10 @@ The browser display adapts the DMG window (frmDMG.cs), DrawBuff and Tables
 to Canvas. On 2026-12-31 the web version added responsive layouts, a fourth
 keyboard for the noise channel, vertical stereo meters and a seekable
 register display. The original sprites are assembled at display time.
-The vertical meters use the original rFader.png lights from DrawBuff.MixerVolume
-and the peak hold from frmMixer2.cs. Small displays show fewer lamp pairs.
+The vertical LED meters use the blue face and cyan edge from the horizontal
+stereo tile in rVol_01.png (DrawBuff.Volume). The web version stacks the
+lights with black gaps, dims inactive segments and uses a cyan peak with
+the hold timing from frmMixer2.cs. Small displays show fewer segments.
 The other chip views adapt the keyboard, binary pan and paired pan levels
 from MDPlayer's chip windows. Each side uses a separate 4 x 8 sprite.
 The SCSP slot view uses libvgm register definitions. Independent, normalized

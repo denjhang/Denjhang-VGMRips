@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // MDPlayer's binary direction icon and its paired, stepped pan glyphs
 // have different encodings. Neither one is derived from the live meters.
-import {buffer,keyboardKey,smallText,drawScope,stereoMeter,noteNames} from './dmg-panel.js?v=5'
+import {buffer,keyboardKey,smallText,drawScope,stereoMeter,noteNames} from './dmg-panel.js?v=6'
 
 export function drawPan(ctx,img,row,x,y,scale=1,rear=false) {
   if(row.panType==='steps') {
@@ -49,7 +49,7 @@ export function voiceRenderer(canvas,img,d) {
   function lamp(x,y,on) {
     out.drawImage(img.rNESDMC,on?36:32,0,4,8,x,y,4,8)
   }
-  return (rows,narrow,sample,scale,waves,base)=>{
+  return (rows,narrow,sample,scale,waves,base,displayScale=1)=>{
     const width=narrow?336:448
     const step=narrow?42:14
     const height=(narrow?20:10)+step*rows.length
@@ -81,8 +81,8 @@ export function voiceRenderer(canvas,img,d) {
       text(r.freq??'',narrow?108:272,y,s)
       const mx=narrow?(quad?153:191):(quad?366:375)
       const mw=narrow?10:5
-      meter(out,i*2,r.left,r.right,mx,y-2,mw,narrow?20:12,sample,scale)
-      if(quad) meter(out,i*2+1,r.rearLeft,r.rearRight,mx+(narrow?34:16),y-2,mw,narrow?20:12,sample,scale)
+      meter(out,i*2,r.left,r.right,mx,y-2,mw,narrow?20:12,sample,scale,displayScale)
+      if(quad) meter(out,i*2+1,r.rearLeft,r.rearRight,mx+(narrow?34:16),y-2,mw,narrow?20:12,sample,scale,displayScale)
       drawScope(out,waves,base+i,narrow?221:398,y-2,narrow?50:24,narrow?20:12)
       note(r.rawKey??r.key,narrow?278:424,y,s)
       if(!pwm) {

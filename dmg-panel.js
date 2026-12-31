@@ -4,7 +4,7 @@
 
 
 const sheets = ['planeDMG','rFont_01','rFont_02','rFont_03','rKBD_01','rPan_01','rPan2_01',
-  'rType_01','rFader','rWavGraph','rNESDMC']
+  'rType_01','rVol_01','rWavGraph','rNESDMC']
 let loading
 async function artwork() {
   const images = await Promise.all(sheets.map(async name=>{
@@ -46,17 +46,25 @@ export function channelReadout(c,index) {
   return {left,right,key,note:key<0?'   ':noteNames[key%12]+(1+Math.floor(key/12))}
 }
 
-// MDPlayer STBL449, DrawBuff.MixerVolume / drawMixerVolumeP. Each light
-// is a 2x1 sprite at x=24. Keep whole light/gap pairs on small displays.
+// Keep peak timing independent of the number of LEDs that fit the panel.
 const mixerLevel = level => Math.round(level*44/19)
-export function mixerRows(level, height=44) {
-  const rows=new Uint8Array(height).fill(10)
-  const lit=level ? Math.max(1,Math.floor(mixerLevel(level)*height/88)) : 0
-  for(let y=height-2; y>=height-2*lit; y-=2) {
-    rows[y]=y*44<8*height ? 8 : 9
-  }
-  return rows
+
+// Work in whole backing pixels. A black separator must still occupy at least
+// one CSS pixel after the canvas is resized, including on high-DPI phones.
+export function ledLayout(height,visibleHeight) {
+  const ratio=height/Math.max(1,visibleHeight)
+  const minGap=Math.max(1,Math.ceil(ratio))
+  const minFace=Math.max(2,Math.ceil(2*ratio))
+  const count=Math.max(1,Math.min(19,Math.floor((visibleHeight+1)/4),
+    Math.floor((height+minGap)/(minFace+minGap))))
+  const pitch=Math.floor((height+minGap)/count)
+  const gap=Math.max(minGap,Math.round(pitch/4))
+  const face=pitch-gap
+  const top=Math.floor((height-(count*pitch-gap))/2)
+  return {count,pitch,face,top}
 }
+
+export const litLeds=(ticks,count)=>ticks>0 ? Math.min(count,Math.max(1,Math.round(ticks*count/44))) : 0
 
 // frmMixer2 holds each peak for 30 frames, then drops one step per frame.
 // Use the audio clock so refresh rate, pauses and seeks don't change the hold.
@@ -101,27 +109,42 @@ export function keyboardKey(img) {
 
 export function stereoMeter(img) {
   const peaks=[]
-  function meterStrip(height) {
-    const strip=buffer(2,height*20)
-    for(let level=0;level<20;level++) {
-      const rows=mixerRows(level,height)
-      for(let y=0;y<height;y++)
-        strip.drawImage(img.rFader,24,rows[y],2,1,0,level*height+y,2,1)
+  // STBL449 DrawBuff.Volume uses the stereo tile at (8,0) in rVol_01.
+  // Stack its cyan edge and blue face vertically, leaving the gap black.
+  function meterStrip(width,height,visible) {
+    const grid=ledLayout(height,visible)
+    const {count,pitch,face,top}=grid
+    const strip=buffer(width,height*(count+1))
+    const cap=Math.max(1,Math.round(face/3))
+    for(let lit=0;lit<=count;lit++) {
+      for(let i=0;i<count;i++) {
+        const y=lit*height+top+i*pitch
+        const on=i>=count-lit
+        strip.globalAlpha=on?1:0.44
+        strip.drawImage(img.rVol_01,9,1,1,1,0,y,width,face)
+        if(on) {
+          strip.globalAlpha=face===2?0.72:1
+          strip.drawImage(img.rVol_01,8,1,1,1,0,y,width,cap)
+        }
+      }
     }
-    return strip.canvas
+    return {...grid,canvas:strip.canvas,width,height,visible}
   }
   let meters
-  return (out,index,left,right,x,y,w,h,sample,scale)=>{
-    const rows=Math.min(44,h*scale)
-    if(!meters || meters.height!==rows*20) meters=meterStrip(rows)
+  return (out,index,left,right,x,y,w,h,sample,scale,displayScale)=>{
+    const width=w*scale,height=h*scale,visible=Math.floor(h*displayScale)
+    if(!meters || meters.height!==height || meters.width!==width || meters.visible!==visible)
+      meters=meterStrip(width,height,visible)
+    const {count,pitch,face,top}=meters
     let side=index*2
     for(const level of [left,right]) {
-      out.drawImage(meters,0,level*rows,2,rows,x,y,w,h)
+      const lit=litLeds(mixerLevel(level),count)
+      out.drawImage(meters.canvas,0,lit*height,width,height,x,y,w,h)
       const trackPeak=peaks[side++]??=mixerPeak()
-      const peak=trackPeak(level,sample)
-      if(peak && (rows===44 || peak>mixerLevel(level))) {
-        const top=rows===44 ? 44-peak : Math.min(rows-2,Math.round((44-peak)*rows/88)*2)
-        out.drawImage(img.rFader,24,peak>36?8:9,2,1,x,y+top*h/rows,w,h/rows)
+      const peak=litLeds(trackPeak(level,sample),count)
+      if(peak>lit) {
+        const py=top+(count-peak)*pitch
+        out.drawImage(img.rVol_01,8,1,1,1,x,y+py/scale,w,face/scale)
       }
       x+=w+Math.ceil(w/2)
     }
@@ -231,7 +254,7 @@ export function dmgRenderer(canvas,img) {
   }
   // Compose the narrow panel from the very same frame. Keep all 96 keys,
   // and give the two pairs of parameter groups their own rows.
-  function present(narrow,levels,sample,scale,waves,base) {
+  function present(narrow,levels,sample,scale,waves,base,displayScale) {
     const width = narrow?336:372
     const height = narrow?328:96
     if(canvas.width!==width*scale) {
@@ -251,7 +274,7 @@ export function dmgRenderer(canvas,img) {
       for(let i=0;i<4;i++) {
         const y = 12+i*13
         part(0,8+i*8,272,8,0,y)
-        meter(out,i,levels[i].left,levels[i].right,274,y-2,5,12,sample,scale)
+        meter(out,i,levels[i].left,levels[i].right,274,y-2,5,12,sample,scale,displayScale)
         drawScope(out,waves,base+i,293,y-2,48,12)
         part(312,8+i*8,24,8,348,y)
       }
@@ -269,7 +292,7 @@ export function dmgRenderer(canvas,img) {
       const dest = 22+i*42
       part(0,y,32,8,8,dest,64,16)
       part(256,y,16,8,108,dest,32,16)
-      meter(out,i,levels[i].left,levels[i].right,191,dest-2,10,20,sample,scale)
+      meter(out,i,levels[i].left,levels[i].right,191,dest-2,10,20,sample,scale,displayScale)
       drawScope(out,waves,base+i,221,dest-2,50,20)
       part(312,y,24,8,278,dest,48,16)
       part(32,y,224,8,8,dest+20,320,16)
@@ -281,7 +304,7 @@ export function dmgRenderer(canvas,img) {
     divider(8,258,320,2)
     divider(8+(233-160)*2,264,2,60)
   }
-  return (state,narrow,sample,scale,waves,base)=>{
+  return (state,narrow,sample,scale,waves,base,displayScale=1)=>{
     master.drawImage(idle.canvas,0,0)
     const levels = state.channels.map(channel)
     for(let i=0;i<32;i++) {
@@ -289,7 +312,7 @@ export function dmgRenderer(canvas,img) {
       tile(img.rWavGraph,Math.min(v,8),0,1,8,168+i,58)
       tile(img.rWavGraph,Math.max(v-8,0),0,1,8,168+i,50)
     }
-    present(narrow,levels,sample,scale,waves,base)
+    present(narrow,levels,sample,scale,waves,base,displayScale)
   }
 }
 

@@ -1,6 +1,6 @@
 import {readTrack, readRangeTrack, readVgm} from './zip.js'
 import {aliases} from './aliases.js?v=ps1-1'
-import {createChipPanel} from './chip-panel.js'
+import {createChipPanel} from './chip-panel.js?v=2'
 import {createQueue} from './queue.js?v=ps1-1'
 import {currentPacks, latestPerGame, listedPacks, ownerRating} from './editions.js?v=ps1-1'
 
