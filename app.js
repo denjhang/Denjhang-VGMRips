@@ -1,5 +1,6 @@
 import {readTrack, readRangeTrack, readVgm} from './zip.js'
 import {aliases} from './aliases.js'
+import {currentPacks, latestPerGame} from './editions.js'
 
 const $ = id => document.getElementById(id)
 const root = $('content')
@@ -68,7 +69,7 @@ function getData(name, defaultValue) {
 function save(name, value) {
   try { localStorage.setItem('vgm.'+name,JSON.stringify(value)) } catch { /* memory-only in private browsing */ }
 }
-let db, current, file, playing, generation = 0
+let db, available, current, file, playing, generation = 0
 let presets = {}
 const validScore = n => Number.isInteger(n) && n>=1 && n<=5
 function readRatings() {
@@ -204,7 +205,7 @@ function summary(a) {
   if (downloads != null) stats.append(downloadCount(downloads)+' • ')
   stats.append('released ' + date(a.release.published_at) + ' • pack ' + a.version + ' • ',
     link(a.release.tag,repo+'/releases/tag/'+a.release.tag))
-  if (a.siblings.length>1) stats.append(' • ',link(a.siblings.length+' versions',group('games',a.game)))
+  if (a.siblings.length>1) stats.append(' • ',link(a.siblings.length+' versions',hash({games:a.game,versions:'all'})))
   main.append(title,metadata(a),stats)
   row.append(side,main)
   return row
@@ -252,7 +253,7 @@ function directory(key,p) {
     systems:'Browse by system',companies:'Browse by company',authors:'Browse by pack author'}[key]
   root.append(el('h1',heading))
   const counts = new Map()
-  for (const a of db.albums) for (const v of a.groups[key]) counts.set(v,(counts.get(v)||0)+1)
+  for (const a of available) for (const v of a.groups[key]) counts.set(v,(counts.get(v)||0)+1)
   const entries = [...counts]
   if (entries.length>30) root.append(alphabet(p.letter,letter=>'#/'+key+'?'+new URLSearchParams({letter})))
   const grid = el('div',null,'directory')
@@ -271,7 +272,7 @@ function filtersFor(params={}) {
     const choose = el('select')
     choose.setAttribute('aria-label',sections[key])
     choose.add(new Option('All '+sections[key].toLowerCase(),''))
-    for (const v of unique(db.albums.flatMap(a=>a.groups[key])).sort(sort)) choose.add(new Option(v,v))
+    for (const v of unique(available.flatMap(a=>a.groups[key])).sort(sort)) choose.add(new Option(v,v))
     choose.value = params[key] || ''
     choose.onchange = ()=>{location.hash=hash({...params,page:null,[key]:choose.value})}
     const label = el('label',key==='systems'?'System':'Sound chip')
@@ -289,12 +290,13 @@ function listing(p) {
   const active = Object.keys(sections).filter(k=>p[k])
   root.append(filtersFor(p))
   root.append(alphabet(p.letter,letter=>hash({...base,letter})))
-  let albums = db.albums.filter(a=>starts(a.game,p.letter) && active.every(k=>a.groups[k].includes(p[k])))
+  let albums = available.filter(a=>starts(a.game,p.letter) && active.every(k=>a.groups[k].includes(p[k])))
   if (p.q) {
     const exact = p.q.length<=2 && albums.some(a=>normalize(a.game)===normalize(p.q))
     albums = albums.filter(a=>exact ? normalize(a.game)===normalize(p.q) : findTracks(a,p.q).length)
   }
-  if (p.letter || p.games || p.q) albums.sort((a,b)=>sort(displayName(a),displayName(b)))
+  if (!(p.games && p.versions==='all')) albums = latestPerGame(albums,p.chips)
+  if (p.letter || p.q) albums.sort((a,b)=>sort(displayName(a),displayName(b)))
   const pages = Math.ceil(albums.length/pageSize)
   if (!pages) {
     root.append(el('p','No matching packs. Try another search or choose a different letter.','message'),link('View all packs','#/latest'))
@@ -302,7 +304,7 @@ function listing(p) {
   }
   const page = Math.min(pages,Math.max(1,parseInt(p.page,10)||1))
   const start = (page-1)*pageSize, end = Math.min(albums.length,start+pageSize)
-  const count = 'Packs '+(start+1)+' to '+end+' of '+albums.length+' total'
+  const count = (p.games && p.versions==='all'?'Packs ':'Games ')+(start+1)+' to '+end+' of '+albums.length+' total'
   root.append(el('p',count,'result-count'))
   if (pages>1) root.append(pagination(page,pages,base))
   const rows = el('div',null,'rows')
@@ -669,7 +671,9 @@ function pack(a,p) {
   if(playable.length) left.append(toolbar(playable))
   else if(db.player) left.append(el('p','This build requires the YRW801 sample ROM.'))
   left.append(metadata(a,true))
-  if(a.siblings.length>1) {
+  if(a.replacedBy) {
+    left.append(link('Archived recording • Open the latest pack',packUrl(a.replacedBy),'matches'))
+  } else if(a.siblings.length>1) {
     const versions = el('nav',null,'versions')
     versions.append('Other versions ')
     for(const b of a.siblings) if(b!==a) versions.append(link(systemName(b),packUrl(b),'tag'))
@@ -693,6 +697,13 @@ function pack(a,p) {
     row.insertCell().append(link('ZIP • '+size(asset.size),asset.url))
   }
   left.append(history)
+  if (a.archived.length) {
+    const older=el('details',null,'verification')
+    older.append(el('summary','Archived recordings'))
+    for (const old of a.archived) older.append(link(displayName(old)+' • v'+old.version,
+      packUrl(old)+'?archive=1','matches'))
+    left.append(older)
+  }
   if(a.packageHistory) left.append(el('pre',a.packageHistory,'changes'))
   const data=el('details',null,'verification')
   data.append(el('summary','Pack information and checksum'),el('p',a.release.name),
@@ -766,7 +777,7 @@ function route() {
     else if (key==='pack'||(path && !path.startsWith('/'))) {
       const album=db.albums.find(a=>a.id===decodeURIComponent(id||path))
       if (!album) throw new Error('No matching pack.')
-      pack(album,p)
+      pack(p.archive==='1' ? album : (album.replacedBy || album),p)
     } else listing(p)
     document.title = root.querySelector('h1').textContent+" • Denjhang's VGMRIPS"
   } catch(e) {
@@ -778,11 +789,11 @@ async function start() {
   const r=await fetch('./index.json?v=full1')
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
-  presets=await fetch('./ratings.json').then(response=>response.json()).catch(()=>({}))
+  presets=await fetch('./ratings.json?v=4').then(response=>response.json()).catch(()=>({}))
   ratings=readRatings()
   db.albums.forEach(prepare)
   db.albums.sort((a,b)=>b.release.published_at.localeCompare(a.release.published_at)||sort(a.game,b.game))
-  for(const a of db.albums) a.siblings=db.albums.filter(b=>b.game===a.game)
+  available=currentPacks(db.albums)
   for(const key of saved) if(!library.has(key)) saved.delete(key)
   $('totals').textContent=unique(db.albums.map(a=>a.game)).length+' games • '+db.albums.length+' packs • '+
     fmt(library.size)+' tracks • '+unique(db.albums.map(a=>a.platform)).length+' systems'
@@ -792,7 +803,7 @@ async function start() {
     location.hash=hash({q:$('query').value.trim()})
   }
   $('random').onclick=()=>{
-    const choices=db.albums.filter(a=>a!==current)
+    const choices=latestPerGame(available).filter(a=>a.game!==current?.game)
     location.hash=packUrl(choices[Math.floor(Math.random()*choices.length)])
   }
   $('now').querySelector('button').onclick=stop
