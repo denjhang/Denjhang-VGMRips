@@ -21,11 +21,9 @@ header{height:41px;background:var(--blue);border-bottom:1px solid #294359;positi
 header .container{height:40px;display:flex;align-items:center;gap:0;white-space:nowrap}
 header a,header button,header summary{color:#fff}
 header a:hover,header button:hover,header summary:hover,header details[open] summary{background:#294661;text-decoration:none}
-.brand{display:flex;gap:9px;align-items:center;padding-right:15px;margin-left:-5px}
+.brand{padding-right:15px;margin-left:-5px;font-size:14px;flex:none}
 .brand:hover{background:transparent}
-.brand span{font-size:13px;font-weight:bold}
-.brand strong,.pixel{font-family:Pixel,"Courier New",monospace;font-weight:400;color:var(--green);text-shadow:-2px -2px #030503,0 -2px #030503,2px -2px #030503,-2px 0 #030503,2px 0 #030503,-2px 2px #030503,0 2px #030503,2px 2px #030503,3px 3px #030503}
-.brand strong{font-size:14px;text-transform:uppercase}
+.brand,.pixel{font-family:Pixel,"Courier New",monospace;font-weight:400;color:var(--green);text-shadow:-2px -2px #030503,0 -2px #030503,2px -2px #030503,-2px 0 #030503,2px 0 #030503,-2px 2px #030503,0 2px #030503,2px 2px #030503,3px 3px #030503}
 header details{position:relative}
 header summary,#random,.playlist-link,.releases-link{padding:10px 15px;line-height:20px}
 header summary{list-style:none}
@@ -169,7 +167,9 @@ aside .rating small,aside .stats{color:#eee;font-size:14px}
 @media(max-width:1199px){.container{max-width:970px}.primary .metadata{gap:2px 7px}.pixel{font-size:21px}}
 @media(max-width:991px){
  .container{max-width:750px}.pack-page{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px}
- .pack-row{grid-template-columns:22% minmax(0,1fr)}.brand span,.releases-link{display:none}
+ .pack-row{grid-template-columns:22% minmax(0,1fr)}.releases-link{display:none}
+ .brand{font-size:12px}
+ #searchForm{min-width:0}#query{max-width:100%}
  .transport-top{flex-wrap:wrap;gap:5px}.transport-top small{order:4;width:100%}.transport-top strong{max-width:calc(100% - 138px)}
  .directory{grid-template-columns:repeat(2,minmax(0,1fr))}
  .slides{height:240px}.photo img{max-height:180px}
@@ -181,7 +181,7 @@ aside .rating small,aside .stats{color:#eee;font-size:14px}
 }
 @media(max-width:767px){
  header .container{gap:10px;padding:0 12px;justify-content:space-between}
- .brand{margin:0;padding:0}.brand strong{font-size:12px}
+ .brand{margin:0;padding:0}
  header summary,#random{padding:10px 3px}
  .playlist-link{display:none}
  #searchForm{flex:1;margin:0;min-width:0}#query{width:100%;padding-left:7px;font-size:13px}
@@ -214,6 +214,7 @@ aside .rating small,aside .stats{color:#eee;font-size:14px}
  #now div[role=status]{max-width:86%}
 }
 @media(max-width:520px){
+ .brand{font-size:10px;line-height:15px;width:10em;white-space:normal;text-align:center}
  #random{font-size:0;line-height:20px}#random svg{vertical-align:middle}
  .alphabet a{font-size:13px}.menu{left:-60px}
 }
