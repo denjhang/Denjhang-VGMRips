@@ -1,15 +1,17 @@
-import createLibVgm from './libvgm.js?v=3'
+import createLibVgm from './libvgm.js?v=4'
+import {configureScopes,scopeStep} from '../chip-layout.js'
 
 // libvgm borrows the input for the life of this track's worker. Only the
 // requested half-second of PCM crosses the worker boundary at a time.
 const block = 22050
-let lib, input, size, total, cursor, request
+let lib, input, size, total, cursor, request, stride
 
 function rewind() {
   cursor = 0
   // libvgm follows the VGM loop offset without resetting the chip or intro.
   total = lib._song_open(input, size, 2)
   if (total <= 0) throw new Error('Could not open the VGM stream')
+  stride=configureScopes(lib,lib.HEAPU8.subarray(input,input+size))
 }
 
 function render(count) {
@@ -35,9 +37,15 @@ async function read(id, start) {
   const count = Math.min(block, total - start)
   const left = new Float32Array(count)
   const right = new Float32Array(count)
+  const waves = new Int8Array(Math.ceil(count/scopeStep)*stride)
   const pcm = lib._song_pcm() >>> 1
   for (let i = 0; i < count;) {
-    const n = render(count - i)
+    if (stride) lib._scope_start()
+    const n = render(Math.min(count-i,scopeStep))
+    if (stride) {
+      const ptr=lib._scope_end()
+      waves.set(lib.HEAPU8.subarray(ptr,ptr+stride),Math.floor(i/scopeStep)*stride)
+    }
     // Sample uploads can replace the WASM heap view during render.
     const samples = lib.HEAP16
     for (let j = 0; j < n; j++, i++) {
@@ -45,14 +53,14 @@ async function read(id, start) {
       right[i] = samples[pcm + j * 2 + 1] / 32768
     }
   }
-  self.postMessage({id, start, left, right}, [left.buffer, right.buffer])
+  self.postMessage({id,start,left,right,waves,stride},[left.buffer,right.buffer,waves.buffer])
 }
 
 self.onmessage = async ({data}) => {
   try {
     if (data.bytes) {
       lib = await createLibVgm(import.meta.url.startsWith('file:') ? {} : {
-        locateFile: file => new URL(file+'?v=3',import.meta.url).href
+        locateFile: file => new URL(file+'?v=4',import.meta.url).href
       })
       size = data.bytes.length
       input = lib._malloc(size)

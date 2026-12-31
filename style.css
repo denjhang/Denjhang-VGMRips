@@ -262,6 +262,25 @@ body:has(#now:not([hidden])) footer{padding-bottom:100px}
 .dmg-status.is-live::before{background:#45f9a9;box-shadow:0 0 6px #45f9a98c}
 #dmg-screen{background:#000;padding:10px 8px 0}
 #dmg-screen canvas{display:block;margin:auto;width:100%;height:auto;image-rendering:pixelated}
+.chip-tools,.chip-tabs{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px}
+.chip-tools{justify-content:space-between;margin:-2px 0 8px;gap:6px}
+.chip-tabs{color:#b7cce1;font-size:12px}
+.chip-tabs span{padding-left:4px}
+.chip-tools button{color:#c3d7ef;background:#162334;border:1px solid #334963;border-radius:3px;padding:4px 8px;font-size:12px}
+.chip-tools button:hover,.chip-tools button[aria-pressed=true]{color:#fff;background:#385d85;border-color:#517eaf;text-decoration:none}
+.chip-tools .chip-reg{margin-left:auto}
+.chip-views{max-height:min(65dvh,780px);overflow:auto;scrollbar-color:#466887 #12161d;scrollbar-width:thin}
+.single-dmg .chip-views{max-height:none;overflow:visible}
+.chip-unit h3{font-size:12px;margin:0 0 6px;background:#121e33;color:#cedfff;padding:3px 7px;border-left:3px solid #7994ff}
+.chip-unit+.chip-unit{margin-top:10px}
+.chip-registers{font:12px/1.45 Consolas,monospace}
+.chip-registers>div{display:flex;align-items:baseline;gap:8px;border-bottom:1px solid #394379;padding:5px}
+.chip-registers>div:last-child{border:0}
+.chip-registers strong{min-width:5ch;color:#95b5ff}
+.chip-registers pre{font:inherit;color:#edefff;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.chip-registers pre::first-line{color:#ff92a1}
+.dmg-dialog .chip-views{max-height:max(120px,calc(100dvh - 242px))}
+.dmg-dialog .single-dmg .chip-views{max-height:none}
 .dmg-caption{font-size:11px;line-height:1.3;color:#aaa;justify-content:space-between;gap:4px;padding:8px 3px}
 .dmg-caption a{color:#afc8e6}
 .dmg-dialog{color:#fff;background:#171b20;padding:12px;border:1px solid #42556c;border-radius:6px;
@@ -293,6 +312,9 @@ body:has(.dmg-dialog[open]){overflow:hidden}
  .dmg-dialog .transport input{margin:6px 0;height:15px}
  .dmg-dialog .dmg-head button{min-height:32px}
  .dmg-dialog #dmg-screen{padding:4px 3px}
- .dmg-dialog #dmg-screen canvas{max-width:calc((100dvh - 132px) * 3.333)}
+ .dmg-dialog .single-dmg #dmg-screen canvas{max-width:calc((100dvh - 132px) * 3.875)}
+ .dmg-dialog .chip-tools{margin:0 0 4px}
+ .dmg-dialog .chip-views{max-height:max(115px,calc(100dvh - 180px))}
+ .dmg-dialog .single-dmg .chip-views{max-height:none}
  .dmg-dialog .dmg-caption{padding:3px 5px}
 }

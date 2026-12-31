@@ -1,6 +1,6 @@
 import {readTrack, readRangeTrack, readVgm} from './zip.js'
 import {aliases} from './aliases.js?v=n64-1'
-import {createDmgPanel} from './dmg-panel.js?v=4'
+import {createChipPanel} from './chip-panel.js'
 import {createQueue} from './queue.js?v=1'
 import {currentPacks, latestPerGame, listedPacks, ownerRating} from './editions.js?v=5'
 
@@ -469,12 +469,15 @@ async function playTrack(cursor,automatic=false,local=file) {
       audio=await createRecording(context,'./rendered/'+t.sha256+'.mp3',t,signal)
       if (signal.aborted) return audio.close()
       audio.onerror=failed
+      // The recording uses an external wavetable. Read original register
+      // commands only when its keyboard is opened.
+      registers=()=>loadSong(a,t,{signal},local)
     } else {
       const [{createStream},bytes] = await Promise.all([
-        import('./wasm/stream.js?v=3'),loadSong(a,t,{signal},local)
+        import('./wasm/stream.js?v=4'),loadSong(a,t,{signal},local)
       ])
       signal.throwIfAborted()
-      if(a.platform==='Game Boy Color' && t.chips.includes('DMG')) registers=bytes
+      registers=bytes
       audio = createStream(context,bytes,{
         onerror:failed,
         onstatus:message=>{if(generation===id && message) status(message)}
@@ -601,11 +604,11 @@ function playlist() {
 }
 
 let transport
-function toolbar(entries,gbc=false) {
+function toolbar(entries) {
   let selected = 0
   const bar = el('section',null,'transport')
   let panel
-  const mount = ()=>createDmgPanel(bar,getData('dmg.open',true)!==false,value=>save('dmg.open',value))
+  const mount = ()=>createChipPanel(bar,getData('dmg.open',true)!==false,value=>save('dmg.open',value),entries[selected][1])
   const top = el('div',null,'transport-top')
   const line = el('strong',entries[0][1].title)
   const hint = el('small','0:00 / '+duration(playLength(entries[0][1])))
@@ -676,7 +679,7 @@ function toolbar(entries,gbc=false) {
     bind(audio,registers) {
       if(registers) {
         panel ??= mount()
-        panel.bind(audio,registers)
+        panel.bind(audio,registers,entries[selected][1])
       } else if(panel) {
         panel.dispose()
         panel=null
@@ -686,7 +689,7 @@ function toolbar(entries,gbc=false) {
   }
   top.append(toggle,line,hint,controls)
   bar.append(top,seek)
-  if(gbc && db.audio!=='preview') panel=mount()
+  if(db.audio!=='preview') panel=mount()
   return bar
 }
 function images(a) {
@@ -750,9 +753,10 @@ function pack(a,p) {
   const matched = p.q ? findTracks(a,p.q) : []
   const entries = matched.length ? matched : a.tracks
   const playable = entries.filter(t=>canPlay(a,t)).map(t=>[a,t])
-  const gbc=a.platform==='Game Boy Color' && a.devices.includes('DMG')
-  if(gbc) view.classList.add('with-dmg')
-  if(playable.length) left.append(toolbar(playable,gbc))
+  if(playable.length) {
+    view.classList.add('with-dmg')
+    left.append(toolbar(playable))
+  }
   else if(db.player) left.append(el('p','This build requires the YRW801 sample ROM.'))
   left.append(metadata(a,true))
   if(a.replacedBy) {
@@ -834,8 +838,11 @@ function about() {
     el('p','The player plays each intro once and each marked loop twice. Tracks without loops play once. After the last track, playback continues with the next top-rated pack and wraps back to the first pack. Press Stop to end playback.'),
     el('p',"The initial scores are Denjhang's ratings. Your own ratings and playlist are saved in this browser. No account is required. Select your current score again to remove it."),
     el('p','Original packs are available from GitHub Releases. Track order follows each pack’s M3U playlist. Credits come from the pack notes and GD3 tags.'))
+  page.append(el('h2','Channel keyboards'),
+    el('p','Select a chip to inspect it, or choose All to compare devices. Registers shows the settings of each voice. PAN shows routing or left and right gain. VOL estimates activity from the channel controls. SCOPE shows each voice before the stereo mix, scaled to fit.'),
+    el('p','Sample keys show relative playback speed. Noise keys indicate the clock setting. DAC and drum sounds without pitch controls have no note label. SCSP slots routed through the DSP show the input to the effect.'))
   if (db.webCore) section('Player & credits',[
-    ['DMG keyboard','MDPlayer artwork and source credits','./mdplayer/NOTICE.txt'],
+    ['Channel keyboards','MDPlayer artwork and source credits','./mdplayer/NOTICE.txt'],
     ['libvgm','Source code and build instructions','./wasm/source.zip'],
     ['Licenses','Player and emulation cores','./wasm/NOTICE.txt'],
     ['Player wrapper','MIT license','./wasm/LICENSE.txt'],

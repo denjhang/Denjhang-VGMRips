@@ -192,12 +192,33 @@ function display(s) {
   return {channels,wave}
 }
 
-export function createDmgState(bytes,loopCount=1) {
-  const {time,writes,count,total,cgb}=parse(bytes,loopCount)
+function initialState(cgb) {
   const reg=new Uint8Array(48)
   for (let i=0;i<16;i++) reg[32+i]=cgb ? (i&1)*255 : bootWave[i]
-  let s={reg,cgb,ch:Array.from({length:4},()=>channel()),power:false,origin:0,ticks:0,
+  return {reg,cgb,ch:Array.from({length:4},()=>channel()),power:false,origin:0,ticks:0,
     sweeping:false,negated:false,sweepCount:0,shadow:0,pos:0,next:0}
+}
+
+// Mixed GBA streams interleave DMG writes and PCM commands. The shared VGM
+// cursor handles waits, loops and mutually synchronized seeks in those files.
+export function createDmgDevice(cgb) {
+  const state=initialState(cgb)
+  return {
+    write:(_port,reg,value,sample)=>{
+      if(reg>=48) return
+      advance(state,sample)
+      write(state,reg,value,sample)
+    },
+    read(sample) {
+      advance(state,sample)
+      return display(state)
+    }
+  }
+}
+
+export function createDmgState(bytes,loopCount=1) {
+  const {time,writes,count,total,cgb}=parse(bytes,loopCount)
+  let s=initialState(cgb)
   // Save at most 128 intermediate states on demand, including sequencer phase.
   const stride=Math.max(rate*2,Math.ceil(total/128))
   const saved=[clone(s)]

@@ -1,3 +1,4 @@
+import {scopeStep} from '../chip-layout.js'
 const rate = 44100
 const limit = 8 // Eight half-second buffers, about 1.35 MiB of stereo float PCM.
 
@@ -9,13 +10,13 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
   if (header.getUint32(0, true) !== 0x206d6756) throw new Error('Invalid VGM file')
   let total = header.getUint32(0x18, true)
   if (header.getUint32(0x1c,true)) total += header.getUint32(0x20,true)
-  const worker = new Worker(new URL('./stream-worker.js?v=3', import.meta.url), {type: 'module'})
+  const worker = new Worker(new URL('./stream-worker.js?v=4', import.meta.url), {type: 'module'})
   const gain = context.createGain()
   gain.connect(context.destination)
   const queue = []
   let ready = false, closed = false, paused = true, muted = false, volume = 1
   let mark = 0, origin = null, serial = 0, pending = false, status = ''
-  let timer, starting
+  let timer, starting, wantFrame=false
 
   function report(text) {
     if (text === status) return
@@ -30,7 +31,7 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
   }
 
   function fill() {
-    if (closed || paused || !ready || pending || queue.length >= limit) return
+    if (closed || (paused && !wantFrame) || !ready || pending || queue.length >= limit) return
     const start = queue.length ? queue.at(-1).end : mark
     if (start >= total) return
     pending = true
@@ -106,6 +107,17 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
 
   const audio = {
     onended, onerror,
+    // Match the audible buffer, not the worker's current (prefetched) state.
+    scopeAt(sample) {
+      const item=queue.find(b=>sample>=b.start && sample<b.end)
+      if (!item) {
+        if (!closed && !queue.length && sample<total) { wantFrame=true;fill() }
+        return null
+      }
+      if (!item.stride) return null
+      const offset=Math.floor((sample-item.start)/scopeStep)*item.stride
+      return item.waves.subarray(offset,offset+item.stride)
+    },
     get paused() { return paused },
     get duration() { return total / rate },
     get currentTime() { return position() / rate },
@@ -193,12 +205,14 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
     if (data.id !== serial) return
     pending = false
     try {
-      const {start, left, right} = data
+      const {start,left,right,waves,stride} = data
       const buffer = context.createBuffer(2, left.length, rate)
       buffer.copyToChannel(left, 0)
       buffer.copyToChannel(right, 1)
-      const item = {start, end: start + left.length, buffer}
+      const item = {start,end:start+left.length,buffer,waves,stride}
       queue.push(item)
+      wantFrame=false
+      audio.onscope?.()
       if (!paused) {
         schedule(item)
         if (queue.length === 1) playing()

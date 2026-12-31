@@ -12,9 +12,15 @@ script and rebuild instructions for this version of the player.
 
 libvgm by Valley Bell and contributors
 https://github.com/ValleyBell/libvgm/tree/faa326bbf6818a435eddf328ca1f9e5cc34d1a42
-This build uses unmodified libvgm source files with an adapted
-VGM Studio interface for memory playback, device enumeration and
-detection of requests for external sample data.
+This build modifies libvgm to capture individual voices in the chip
+cores and select the corresponding device and instance in VGMPlayer.
+An adapted VGM Studio interface supplies memory playback, device
+enumeration and detection of requests for external sample data.
+
+The design of the per-voice traces was informed by the libvgm changes
+in Modizer by yoyofr and contributors. The WASM tap buffers,
+display sampling and browser interface are specific to this player.
+https://github.com/yoyofr/modizer
 
 Music and artwork are separate from the playback engine. The player
 contains no bundled YRW801 wavetable. YM2608 rhythm data comes from
