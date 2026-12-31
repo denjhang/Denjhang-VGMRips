@@ -1,5 +1,5 @@
-import createLibVgm from './libvgm.js?v=mix-1'
-import {configureScopes,scopeStep,scopeWidth} from '../chip-layout.js'
+import createLibVgm from './libvgm.js?v=ps2-101'
+import {configureScopes,scopeStep,scopeWidth} from '../chip-layout.js?v=ps2-101'
 
 // libvgm borrows the input for the life of this track's worker. Only the
 // requested pair of 60 Hz scope frames and matching PCM leave the worker.
@@ -86,7 +86,7 @@ self.onmessage = async ({data}) => {
     } else if (data.bytes) {
       mask = [0, 0]
       lib = await createLibVgm(import.meta.url.startsWith('file:') ? {} : {
-        locateFile: file => new URL(file+'?v=mix-1',import.meta.url).href
+        locateFile: file => new URL(file+'?v=ps2-101',import.meta.url).href
       })
       size = data.bytes.length
       input = lib._malloc(size)

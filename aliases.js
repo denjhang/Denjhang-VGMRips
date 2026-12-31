@@ -1,5 +1,10 @@
 // Input aliases only. Original GD3 strings remain available to the search index.
 export const aliases = {
+  'Sony PlayStation 2': 'PS2 PlayStation2 プレイステーション2 索尼PS2',
+  'Summon Night 3': '召唤之夜3 召喚之夜3',
+  'Summon Night 4': '召唤之夜4 召喚之夜4',
+  'Summon Night EX-Thesis': '召唤之夜 破晓之翼 EX Exthese',
+  'Summon Night Gran-Thesis': '召唤之夜 毁灭之剑与约束的骑士 Granthese',
   'Sony PlayStation': 'PS1 PSX PSone プレイステーション 索尼PS1',
   'Summon Night 2': 'Summon Night II サモンナイト2 サモンナイト２ 召唤之夜2 召喚之夜2 召唤夜响曲2 召喚夜響曲2',
   'Nintendo 64': 'N64 任天堂64',

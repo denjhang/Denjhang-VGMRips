@@ -1,5 +1,5 @@
 import {readTrack, readRangeTrack, readVgm} from './zip.js'
-import {aliases} from './aliases.js?v=ps1-1'
+import {aliases} from './aliases.js?v=ps2-101'
 import {createChipPanel} from './chip-panel.js?v=studio-2'
 import {chipOrder} from './chip-view.js?v=studio-2'
 import {createQueue} from './queue.js?v=ps1-1'
@@ -107,7 +107,7 @@ function prepare(a) {
   for (const [i,t] of a.tracks.entries()) {
     t.search = normalize([t.title,t.titleJa,t.credit,t.creditJa,...t.chips].join(' '))
     // N64 and PlayStation playlists retain source numbers across gaps and split packs.
-    const sourceNumber = ['Nintendo 64','Sony PlayStation'].includes(a.platform) && /^(\d+) /.exec(t.member)
+    const sourceNumber = ['Nintendo 64','Sony PlayStation','Sony PlayStation 2'].includes(a.platform) && /^(\d+) /.exec(t.member)
     t.number = sourceNumber ? sourceNumber[1] : String(i+1).padStart(a.tracks.length>=100?3:2,'0')
     library.set(trackKey(a,t),[a,t])
   }
@@ -365,7 +365,10 @@ async function loadSong(a, t, options, fileOverride=file) {
   }
   if (db.audio==='zip') return readRangeTrack('./audio/'+a.release.sha256+'.zip',a.release.size,t.member,t.sha256,options)
   if (db.audio==='vgz') {
-    const r = await fetch('./audio/'+t.sha256+'.vgz',{mode:'same-origin',redirect:'error',signal:options.signal})
+    const ps2 = a.release.tag==='ps2-v1.01'
+    if (ps2 && (!/^[a-f0-9]{40}$/.test(db.ps2Revision) || !/^[a-f0-9]{64}$/.test(t.sha256))) throw Error('Invalid PS2 playback reference')
+    const root = ps2 ? 'https://raw.githubusercontent.com/denjhang/Denjhang-VGMRips/'+db.ps2Revision+'/audio/' : './audio/'
+    const r = await fetch(root+t.sha256+'.vgz',{mode:ps2?'cors':'same-origin',credentials:'omit',redirect:'error',signal:options.signal})
     if (!r.ok) throw new Error('VGZ file not available')
     const blob = await r.blob()
     const bytes = await readVgm(blob,t.sha256)
@@ -487,7 +490,7 @@ async function playTrack(cursor,automatic=false,local=file) {
       registers=()=>loadSong(a,t,{signal},local)
     } else {
       const [{createStream},bytes] = await Promise.all([
-        import('./wasm/stream.js?v=mix-1'),loadSong(a,t,{signal},local)
+        import('./wasm/stream.js?v=ps2-101'),loadSong(a,t,{signal},local)
       ])
       signal.throwIfAborted()
       registers=bytes
@@ -962,7 +965,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=catalog-2')
+  const r=await fetch('./index.json?v=ps2-101')
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))

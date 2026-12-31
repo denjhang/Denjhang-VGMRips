@@ -48,7 +48,7 @@ export function configureScopes(lib,bytes) {
   if (!lib._scope_config) return 0
   const list=readLayout(bytes)
   const n=list.reduce((sum,d)=>sum+d.count,0)
-  if (n>48) return 0
+  if (n>64) return 0
   for (const d of list) lib._scope_config(d.type,d.index,d.base,d.count)
   return n*scopeWidth
 }
