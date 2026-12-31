@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // MDPlayer's binary direction icon and its paired, stepped pan glyphs
 // have different encodings. Neither one is derived from the live meters.
-import {buffer,keyboardKey,smallText,drawScope,stereoMeter,noteNames} from './dmg-panel.js?v=6'
+import {buffer,keyboardKey,smallText,drawScope,stereoMeter,noteNames} from './dmg-panel.js?v=7'
 
 export function drawPan(ctx,img,row,x,y,scale=1,rear=false) {
   if(row.panType==='steps') {

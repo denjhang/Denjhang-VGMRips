@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import {artworkSheets,dmgRenderer} from './dmg-panel.js?v=6'
-import {voiceRenderer} from './chip-display.js?v=2'
+import {artworkSheets,dmgRenderer} from './dmg-panel.js?v=7'
+import {voiceRenderer} from './chip-display.js?v=3'
 import {idleLayout,scopeStep,scopeWidth} from './chip-layout.js'
 import {idleFrames} from './chip-state.js'
 

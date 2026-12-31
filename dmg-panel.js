@@ -64,7 +64,15 @@ export function ledLayout(height,visibleHeight) {
   return {count,pitch,face,top}
 }
 
-export const litLeds=(ticks,count)=>ticks>0 ? Math.min(count,Math.max(1,Math.round(ticks*count/44))) : 0
+// DrawBuff.Volume switches from blue to red at steps 18 and 19 of 0..19.
+// Reserve a red cell on short meters without rounding level 17 into it.
+const redCells=count=>Math.max(1,Math.round(count/10))
+export function litLeds(ticks,count) {
+  if(ticks<=0) return 0
+  const blue=count-redCells(count)
+  if(ticks>=mixerLevel(18)) return ticks>=44 ? count : blue+1
+  return Math.min(blue,Math.max(1,Math.round(ticks*blue/mixerLevel(17))))
+}
 
 // frmMixer2 holds each peak for 30 frames, then drops one step per frame.
 // Use the audio clock so refresh rate, pauses and seeks don't change the hold.
@@ -109,8 +117,7 @@ export function keyboardKey(img) {
 
 export function stereoMeter(img) {
   const peaks=[]
-  // STBL449 DrawBuff.Volume uses the stereo tile at (8,0) in rVol_01.
-  // Stack its cyan edge and blue face vertically, leaving the gap black.
+  // STBL449 rVol_01 stereo tiles start at x=8 (blue) and x=12 (red).
   function meterStrip(width,height,visible) {
     const grid=ledLayout(height,visible)
     const {count,pitch,face,top}=grid
@@ -120,11 +127,12 @@ export function stereoMeter(img) {
       for(let i=0;i<count;i++) {
         const y=lit*height+top+i*pitch
         const on=i>=count-lit
+        const tile=on && i<redCells(count)?12:8
         strip.globalAlpha=on?1:0.44
-        strip.drawImage(img.rVol_01,9,1,1,1,0,y,width,face)
+        strip.drawImage(img.rVol_01,tile+1,1,1,1,0,y,width,face)
         if(on) {
           strip.globalAlpha=face===2?0.72:1
-          strip.drawImage(img.rVol_01,8,1,1,1,0,y,width,cap)
+          strip.drawImage(img.rVol_01,tile,1,1,1,0,y,width,cap)
         }
       }
     }
@@ -144,7 +152,8 @@ export function stereoMeter(img) {
       const peak=litLeds(trackPeak(level,sample),count)
       if(peak>lit) {
         const py=top+(count-peak)*pitch
-        out.drawImage(img.rVol_01,8,1,1,1,x,y+py/scale,w,face/scale)
+        const color=peak>count-redCells(count)?13:8
+        out.drawImage(img.rVol_01,color,1,1,1,x,y+py/scale,w,face/scale)
       }
       x+=w+Math.ceil(w/2)
     }
