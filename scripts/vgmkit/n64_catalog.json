@@ -1,0 +1,1338 @@
+{
+  "Ogre Battle 64 - Person of Lordly Caliber": {
+    "folder": "Ogre Battle 64 - Person of Lordly Caliber",
+    "require_gzip": true,
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Overture.vgz",
+        "gd3": [
+          "Overture",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hitoshi Sakimoto",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "1e3a3da24d6eac3fe96276e6c4a64f9b859f73b833e64b856cb58d2e227855d2"
+      },
+      {
+        "id": 2,
+        "filename": "02 Premonition.vgz",
+        "gd3": [
+          "Premonition",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "cb1a0dc85003fbdd7b70d6bfc76739f1217eeac5fe74cc97aaee55b0c9991418"
+      },
+      {
+        "id": 3,
+        "filename": "03 Entrance Parade.vgz",
+        "gd3": [
+          "Entrance Parade",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Masaharu Iwata",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "b7f759c7d018fa95f9a59bb164ae4f776984ee3c7acd92c9bf30c2572498bfaf"
+      },
+      {
+        "id": 4,
+        "filename": "04 Blessed Memory.vgz",
+        "gd3": [
+          "Blessed Memory",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hitoshi Sakimoto",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "750777d6dbc9bc3f86ecf3211576d9ba2c247b2be6a41300e88b4a3b5cfd05d9"
+      },
+      {
+        "id": 5,
+        "filename": "05 Fortune Teller 2.vgz",
+        "gd3": [
+          "Fortune Teller 2",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hitoshi Sakimoto",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "009a1a3d0de0bf3ee76957ab49dd7f9877ac0f37bea2118cf23e5d913672f991"
+      },
+      {
+        "id": 6,
+        "filename": "06 Sally Forth.vgz",
+        "gd3": [
+          "Sally Forth",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "e2aac4d41aed7394e36a5ff341bad673e5718217406fba6bf4cb06498b619b3c"
+      },
+      {
+        "id": 7,
+        "filename": "07 Island Atlas.vgz",
+        "gd3": [
+          "Island Atlas",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Masaharu Iwata",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "5500d05414d6d1d72a428b2a1de5cc03c141684b11b5c1548230d17e9f5c11d0"
+      },
+      {
+        "id": 8,
+        "filename": "08 Warren Report.vgz",
+        "gd3": [
+          "Warren Report",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hitoshi Sakimoto",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "e46125e233c98390fa8843fa17ff9f70e48f8ebb77f6127c27e3fd5c1a688373"
+      },
+      {
+        "id": 9,
+        "filename": "09 Overhang.vgz",
+        "gd3": [
+          "Overhang",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Masaharu Iwata",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "03d088f2872b85fcf1eae688297b44cd2f015b9a6d23d8c614197e5fffaff5b8"
+      },
+      {
+        "id": 10,
+        "filename": "10 Stepping.vgz",
+        "gd3": [
+          "Stepping",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Masaharu Iwata",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "3c59a10000ea617f28fdb1b473a99f1a19f88a2cbe97f83f9f1d252147dd422d"
+      },
+      {
+        "id": 11,
+        "filename": "11 Glory.vgz",
+        "gd3": [
+          "Glory",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Masaharu Iwata",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "3a73769fc8cf581e1b49098732fc4dd8f5c0eb7613fbf3461c1e54fca7ced6ec"
+      },
+      {
+        "id": 12,
+        "filename": "12 A Color of Chaos.vgz",
+        "gd3": [
+          "A Color of Chaos",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Masaharu Iwata",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "6d55668f93d45b8bc697555c47739b91c1fd5f34f962138a8c66144cfdd4f201"
+      },
+      {
+        "id": 13,
+        "filename": "13 War Situation.vgz",
+        "gd3": [
+          "War Situation",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hitoshi Sakimoto",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "2ed64204a531c3bd738ec98abe969bd04f8831418ddfc04a71e51f2ecb6341be"
+      },
+      {
+        "id": 14,
+        "filename": "14 Revolt.vgz",
+        "gd3": [
+          "Revolt",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hitoshi Sakimoto",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "678e80b57b8895276326114e775f4f17e70cd4ce3e9e1c34924ea9c54f95f33a"
+      },
+      {
+        "id": 15,
+        "filename": "15 Accretion Disk.vgz",
+        "gd3": [
+          "Accretion Disk",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "8119541175fc29f87ac8abc7c16a6c652a9c07a809d5e2303f3e5c37dd073b73"
+      },
+      {
+        "id": 16,
+        "filename": "16 The Sensational World.vgz",
+        "gd3": [
+          "The Sensational World",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "be6cfd4f87a02fdf7404fb2ef580200fa21c0f3a0b9e5f3322675354a06b2152"
+      },
+      {
+        "id": 17,
+        "filename": "17 Over the World.vgz",
+        "gd3": [
+          "Over the World",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "ea2ad4416092077e46e60bb83d8ec0e0a8863b10a0a1179103c64f702512395d"
+      },
+      {
+        "id": 18,
+        "filename": "18 The World of Today.vgz",
+        "gd3": [
+          "The World of Today",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "79eb9c9df9282cdbf9f8e59e8ad6c3a6d126208300ae247a8b2dbd35dfe8b4b1"
+      },
+      {
+        "id": 19,
+        "filename": "19 Under the World.vgz",
+        "gd3": [
+          "Under the World",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "b0d570b605a012116b125f419d55b6ba0b2230717e35ea53633bd896c0e67cd7"
+      },
+      {
+        "id": 20,
+        "filename": "20 The Bloody World.vgz",
+        "gd3": [
+          "The Bloody World",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "778f83fec3eff7c05c0fd2d0a2f89042e1cf785c90e3e1782a47f4ebbd413903"
+      },
+      {
+        "id": 21,
+        "filename": "21 The World for the People.vgz",
+        "gd3": [
+          "The World for the People",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "003e001323a6b957162a81805ff8e28f9a757994f655dc7aebd3ba108b77305b"
+      },
+      {
+        "id": 22,
+        "filename": "22 Decisive.vgz",
+        "gd3": [
+          "Decisive",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Masaharu Iwata",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "641ed68ff58b37e83ad02d5fafb772dc62401441aae7f3d05bce1a6bf60d25c6"
+      },
+      {
+        "id": 23,
+        "filename": "23 Deliverance.vgz",
+        "gd3": [
+          "Deliverance",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Masaharu Iwata",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "9736ee12980109921b9116b9f77a97a3ea56551272be84ee69cc76e9b0acb442"
+      },
+      {
+        "id": 24,
+        "filename": "24 Rrrowf.vgz",
+        "gd3": [
+          "Rrrowf",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "79de5cdaaf726dbcd06faf47132d3bfc5902deba97b07d180956201bdc9a38c8"
+      },
+      {
+        "id": 25,
+        "filename": "25 Billow of the Dark.vgz",
+        "gd3": [
+          "Billow of the Dark",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Masaharu Iwata",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "939027cc91dbc714d97b6259d364abbf3689deaa77f5428c6a6c0803c66f5e8d"
+      },
+      {
+        "id": 26,
+        "filename": "26 Distortion.vgz",
+        "gd3": [
+          "Distortion",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "389a8c0f4311c5773152f36bcaa7fdd537c827af46faabeacac602838b2724d8"
+      },
+      {
+        "id": 27,
+        "filename": "27 Courageous.vgz",
+        "gd3": [
+          "Courageous",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Masaharu Iwata",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "7d3704188f613b61117287bad64236e9c1003c1f6a0e552d4613940c1de39494"
+      },
+      {
+        "id": 28,
+        "filename": "28 Gracious.vgz",
+        "gd3": [
+          "Gracious",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Masaharu Iwata",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "fe51ee6127e04d91eabb95e32f9920bd3adfe8a971ace808f1f751e367421b3d"
+      },
+      {
+        "id": 29,
+        "filename": "29 Hopeful Future.vgz",
+        "gd3": [
+          "Hopeful Future",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Masaharu Iwata",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "6b6ef2ba91310d9700bf0d9febb4dce78573c5388eeb924dda63a8f82227fa1e"
+      },
+      {
+        "id": 30,
+        "filename": "30 Winter Morning.vgz",
+        "gd3": [
+          "Winter Morning",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "77c07adfe0a3a0587592503c37e79361e264b7bc4777ca813a824cacd4f1867c"
+      },
+      {
+        "id": 31,
+        "filename": "31 Vague.vgz",
+        "gd3": [
+          "Vague",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Masaharu Iwata",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "dce32d403bbf191e19c0159d5ae181b497d52001e91c9e3a4b163f87053e4f68"
+      },
+      {
+        "id": 32,
+        "filename": "32 Thrilling.vgz",
+        "gd3": [
+          "Thrilling",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "20f40b356058617d68bb2fc6c4cb1fba917d6b5f2f144599ce3e83f2e2984457"
+      },
+      {
+        "id": 33,
+        "filename": "33 Fact of Shock.vgz",
+        "gd3": [
+          "Fact of Shock",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Masaharu Iwata",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "a22a060bd07ecf54b61348b46ace5bc18c87d42a95684d6a2cac48a5b8253e9f"
+      },
+      {
+        "id": 34,
+        "filename": "34 Notice of Death.vgz",
+        "gd3": [
+          "Notice of Death",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hitoshi Sakimoto",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "e85bf838790ae2b8abeffd994ffb92fcf747874e3a79c1a63cde1848afae3c3a"
+      },
+      {
+        "id": 35,
+        "filename": "35 Diana.vgz",
+        "gd3": [
+          "Diana",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "334badd0e85880153e5f003a380560064f5b19a6c5c9c822f51d6486921d2a60"
+      },
+      {
+        "id": 36,
+        "filename": "36 Will.vgz",
+        "gd3": [
+          "Will",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "265bb649954de4853b5c8e1bd4d38e64808f3516a593b827212cb5f98cc29ea1"
+      },
+      {
+        "id": 37,
+        "filename": "37 The Funeral.vgz",
+        "gd3": [
+          "The Funeral",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "3aa1f0d7cc8f839e78fc1324641ed2a8d66aa6e8b1bd08bd6308e9df09bba131"
+      },
+      {
+        "id": 38,
+        "filename": "38 The Fatty Rat.vgz",
+        "gd3": [
+          "The Fatty Rat",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Masaharu Iwata",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "c273e98835a1fe099a74d9a2ec8c1c2d8a002d6e7a242d0eaeb483c90d293e2f"
+      },
+      {
+        "id": 39,
+        "filename": "39 Wobble.vgz",
+        "gd3": [
+          "Wobble",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "35c5c4b87ff1104bd57d8391093ccee14cc47ed5d264b496f1a792bc638d99be"
+      },
+      {
+        "id": 40,
+        "filename": "40 Deathrattle.vgz",
+        "gd3": [
+          "Deathrattle",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Masaharu Iwata",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "f2c168f6f77c6b979ce8b7344755f18e880a44323007b3c0f9974c7be5445874"
+      },
+      {
+        "id": 41,
+        "filename": "41 Amazing Grace.vgz",
+        "gd3": [
+          "Amazing Grace",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "34691c3a579dc583aba2492aa7af1cd28b826e7b4e5cbb81a8f9ecab66e5b00a"
+      },
+      {
+        "id": 42,
+        "filename": "42 Revolted.vgz",
+        "gd3": [
+          "Revolted",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "0a4601ed0f40f5663976f0267354fbd9d1376d07ae0c1305d04a52a9e3d74284"
+      },
+      {
+        "id": 43,
+        "filename": "43 Far Away.vgz",
+        "gd3": [
+          "Far Away",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "ccaf050460ea36ab2e3924490700682ebcb5221a04cc97183aa428254fd4d9ae"
+      },
+      {
+        "id": 44,
+        "filename": "44 Theme of the Priest.vgz",
+        "gd3": [
+          "Theme of the Priest",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hitoshi Sakimoto",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "7e4ba2b9617f70e2ce396f49cd1ceca9e8da5ce1e116e329b05b5291e5a29193"
+      },
+      {
+        "id": 45,
+        "filename": "45 Prayer.vgz",
+        "gd3": [
+          "Prayer",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hitoshi Sakimoto",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "0e96364fad8f78d5f5c81adfa54e104a5c4d4eff544d167540934a1a2e284ffd"
+      },
+      {
+        "id": 46,
+        "filename": "46 Agitation.vgz",
+        "gd3": [
+          "Agitation",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hitoshi Sakimoto",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "d5e086766c26c7c49cba3345077110b3cce50bd3901e32c7aa515d3d45d9c663"
+      },
+      {
+        "id": 47,
+        "filename": "47 Insincerity.vgz",
+        "gd3": [
+          "Insincerity",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Masaharu Iwata",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "308a0bbbcab3fc6cd3c8087169a51086a9bd6dc1158861d97f88ab73bc903488"
+      },
+      {
+        "id": 48,
+        "filename": "48 Religious Precepts.vgz",
+        "gd3": [
+          "Religious Precepts",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Masaharu Iwata",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "7985bde6a026087a047b859d5eac3dcc6e209dddba72f73fa3b6ed05dda7ba7e"
+      },
+      {
+        "id": 49,
+        "filename": "49 Footsteps from Darkness.vgz",
+        "gd3": [
+          "Footsteps from Darkness",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Masaharu Iwata",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "4628e49ffc4cc607c5d217e6133d47a5846eb85a22e541906bc43659d34cff66"
+      },
+      {
+        "id": 50,
+        "filename": "50 Fog of Phantom.vgz",
+        "gd3": [
+          "Fog of Phantom",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Masaharu Iwata",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "e09ffb3761ebecfc23fbea919ba73f00fa754b91f504ed6de4a7b810694ad146"
+      },
+      {
+        "id": 51,
+        "filename": "51 Blazing.vgz",
+        "gd3": [
+          "Blazing",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "4a7037fbbeb8a4911a9da371ef124965c6269dc0ba6e7a1059373a794ffa2733"
+      },
+      {
+        "id": 52,
+        "filename": "52 Death Agony.vgz",
+        "gd3": [
+          "Death Agony",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Masaharu Iwata",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "709910a19774bdb82ec0fe22aa86f0c0b81322acf51494fe747c08d576b2400d"
+      },
+      {
+        "id": 53,
+        "filename": "53 Homage.vgz",
+        "gd3": [
+          "Homage",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "3574cf54893874b8de077a3e90133f7911f7fd1c1f4e62c5b0fec28cd8a2ce3e"
+      },
+      {
+        "id": 54,
+        "filename": "54 Loki.vgz",
+        "gd3": [
+          "Loki",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "c45b6513404634e7c91d23472154d1e2294a7fe3f88cd30099cb2ba3f6dfa2c2"
+      },
+      {
+        "id": 55,
+        "filename": "55 Ebb Tide.vgz",
+        "gd3": [
+          "Ebb Tide",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "03897846b5efbdfa4e36d9e679bec63434fa9f8b304d9c86e1432cecff789f75"
+      },
+      {
+        "id": 56,
+        "filename": "56 World-shaking.vgz",
+        "gd3": [
+          "World-shaking",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "300e43f060425df1c7f48fc4ccf3fab85a49018ea1476eefae52f09c36932c51"
+      },
+      {
+        "id": 58,
+        "filename": "58 Alone.vgz",
+        "gd3": [
+          "Alone",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "3b0bb978c8fd3dfd8c2ebe9add2a9e1ed360bf3c8c53cdf7814fd9c1a9536ee7"
+      },
+      {
+        "id": 59,
+        "filename": "59 Terminally.vgz",
+        "gd3": [
+          "Terminally",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "ad2f917fa3a9df28c33c490a3a92a8f10c057e77a2c2e48e7bf420f9bcae9823"
+      },
+      {
+        "id": 60,
+        "filename": "60 The Lingering Journey.vgz",
+        "gd3": [
+          "The Lingering Journey",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "d18917b0f595b840cfc74b812369978bc74484f417b724a641b8d37e22651136"
+      },
+      {
+        "id": 61,
+        "filename": "61 After Words.vgz",
+        "gd3": [
+          "After Words",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "3244a3cf9d77d7477b606aca89217d3da0cdbf617913669ee8b9f45e88ac951c"
+      },
+      {
+        "id": 91,
+        "filename": "91 Quest Logo.vgz",
+        "gd3": [
+          "Quest Logo",
+          "",
+          "Ogre Battle 64: Person of Lordly Caliber",
+          "",
+          "Nintendo 64",
+          "",
+          "Masaharu Iwata, Hitoshi Sakimoto, Hayato Matsuo",
+          "",
+          "1999-07-14",
+          "Denjhang",
+          "YMF292 / SCSP. Static instrument bank and live DSP reverb."
+        ],
+        "sha256": "f98bd1e38309952fb9338252ca85aa78b24f2e0f0a1794c811c78e6bbbdcfda8"
+      }
+    ],
+    "extras": {
+      "Ogre Battle 64 - Person of Lordly Caliber (Nintendo 64).m3u": "c76f491f6a76c0aefe1658f5db45cff29aa6123f78b87356126fa6e2c6324239",
+      "Ogre Battle 64 - Person of Lordly Caliber (Nintendo 64).png": "a83983b045204432959646bb2f4776695c8c77a52cc68d3526df7becd50592b7",
+      "Ogre Battle 64 - Person of Lordly Caliber (Nintendo 64).txt": "f51051ae89a665a3d94794316554ea37094eaae9915149218e21c4e389b6a63e"
+    }
+  },
+  "Ridge Racer 64": {
+    "folder": "Ridge Racer 64",
+    "require_gzip": true,
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Introduction.vgz",
+        "gd3": [
+          "Introduction",
+          "",
+          "RR64: Ridge Racer 64",
+          "",
+          "Nintendo 64",
+          "",
+          "Keith Arem",
+          "",
+          "2000-02-14",
+          "Denjhang",
+          "YMF292. 22047 Hz. Synchronized short pages, shared PCM and packed stereo correction."
+        ],
+        "sha256": "6f95c4450d59e81d59ba900bb2f31b2f1f0f24d3737be6241d18a69b0ad02a34"
+      },
+      {
+        "id": 2,
+        "filename": "02 Ridge Racer 64.vgz",
+        "gd3": [
+          "Ridge Racer 64",
+          "",
+          "RR64: Ridge Racer 64",
+          "",
+          "Nintendo 64",
+          "",
+          "Keith Arem",
+          "",
+          "2000-02-14",
+          "Denjhang",
+          "YMF292. 22047 Hz. Synchronized short pages, shared PCM and packed stereo correction."
+        ],
+        "sha256": "b0f6fe165aaafce5802cf01815d9df5399f9b2a5e6c355c0ca715951ecb76ef0"
+      },
+      {
+        "id": 3,
+        "filename": "03 Revolver.vgz",
+        "gd3": [
+          "Revolver",
+          "",
+          "RR64: Ridge Racer 64",
+          "",
+          "Nintendo 64",
+          "",
+          "Keith Arem",
+          "",
+          "2000-02-14",
+          "Denjhang",
+          "YMF292. 22047 Hz. Synchronized short pages, shared PCM and packed stereo correction."
+        ],
+        "sha256": "a48b99bd0b4a269f9e8b6f185bb4edbce8bc4f0e94a479bb56534118f4996469"
+      },
+      {
+        "id": 4,
+        "filename": "04 Motion Blur.vgz",
+        "gd3": [
+          "Motion Blur",
+          "",
+          "RR64: Ridge Racer 64",
+          "",
+          "Nintendo 64",
+          "",
+          "Keith Arem",
+          "",
+          "2000-02-14",
+          "Denjhang",
+          "YMF292. 22047 Hz. Synchronized short pages, shared PCM and packed stereo correction."
+        ],
+        "sha256": "810e11facab95a6087909d50564bcf19bd62a0b31cddbdd89d87ea01ab0d7fc2"
+      },
+      {
+        "id": 5,
+        "filename": "05 Evolution.vgz",
+        "gd3": [
+          "Evolution",
+          "",
+          "RR64: Ridge Racer 64",
+          "",
+          "Nintendo 64",
+          "",
+          "Keith Arem",
+          "",
+          "2000-02-14",
+          "Denjhang",
+          "YMF292. 22047 Hz. Synchronized short pages, shared PCM and packed stereo correction."
+        ],
+        "sha256": "3e322afe10c74d0419c060cf0afae23de083ea9271053bd0a041b36462ab695a"
+      },
+      {
+        "id": 6,
+        "filename": "06 Cruise Control.vgz",
+        "gd3": [
+          "Cruise Control",
+          "",
+          "RR64: Ridge Racer 64",
+          "",
+          "Nintendo 64",
+          "",
+          "Keith Arem",
+          "",
+          "2000-02-14",
+          "Denjhang",
+          "YMF292. 22047 Hz. Synchronized short pages, shared PCM and packed stereo correction."
+        ],
+        "sha256": "e3a8b6b65007395e4ddec722af56d469cdb0b6fbdf370519c54b9a17ba775246"
+      },
+      {
+        "id": 7,
+        "filename": "07 Ridge Racer Roots.vgz",
+        "gd3": [
+          "Ridge Racer Roots",
+          "",
+          "RR64: Ridge Racer 64",
+          "",
+          "Nintendo 64",
+          "",
+          "Keith Arem",
+          "",
+          "2000-02-14",
+          "Denjhang",
+          "YMF292. 22047 Hz. Synchronized short pages, shared PCM and packed stereo correction."
+        ],
+        "sha256": "592f4455ebc4c20a6305ad1a7e13343740ccfdcfa06914f0d906e9a7c6133148"
+      },
+      {
+        "id": 8,
+        "filename": "08 Gunn Runner.vgz",
+        "gd3": [
+          "Gunn Runner",
+          "",
+          "RR64: Ridge Racer 64",
+          "",
+          "Nintendo 64",
+          "",
+          "Keith Arem",
+          "",
+          "2000-02-14",
+          "Denjhang",
+          "YMF292. 22047 Hz. Synchronized short pages, shared PCM and packed stereo correction."
+        ],
+        "sha256": "2b7f224fdb9e2b57a4a4febfb77e2994716d4848b02ee99796fab8ae1746e4c1"
+      },
+      {
+        "id": 9,
+        "filename": "09 Speed Nation.vgz",
+        "gd3": [
+          "Speed Nation",
+          "",
+          "RR64: Ridge Racer 64",
+          "",
+          "Nintendo 64",
+          "",
+          "Keith Arem",
+          "",
+          "2000-02-14",
+          "Denjhang",
+          "YMF292. 22047 Hz. Synchronized short pages, shared PCM and packed stereo correction."
+        ],
+        "sha256": "84417282ecebd9fed8b3dd2278cc0e924f33448c74286cb6a1933c7e6f99b48e"
+      },
+      {
+        "id": 10,
+        "filename": "10 Manual Overdrive.vgz",
+        "gd3": [
+          "Manual Overdrive",
+          "",
+          "RR64: Ridge Racer 64",
+          "",
+          "Nintendo 64",
+          "",
+          "Keith Arem",
+          "",
+          "2000-02-14",
+          "Denjhang",
+          "YMF292. 22047 Hz. Synchronized short pages, shared PCM and packed stereo correction."
+        ],
+        "sha256": "63c35ff56b5f51cc689439e0ea4547469631cb03a79518564a674f466241157c"
+      },
+      {
+        "id": 11,
+        "filename": "11 RR64 Menu.vgz",
+        "gd3": [
+          "RR64 Menu",
+          "",
+          "RR64: Ridge Racer 64",
+          "",
+          "Nintendo 64",
+          "",
+          "Keith Arem",
+          "",
+          "2000-02-14",
+          "Denjhang",
+          "YMF292. 22047 Hz. Synchronized short pages, shared PCM and packed stereo correction."
+        ],
+        "sha256": "c1ddee2eef1ef0fb769bbdb6648c9dc587c8cdfac8d0b0b194ed08e0da7c6d84"
+      },
+      {
+        "id": 12,
+        "filename": "12 Galaga Pac Jam.vgz",
+        "gd3": [
+          "Galaga Pac Jam",
+          "",
+          "RR64: Ridge Racer 64",
+          "",
+          "Nintendo 64",
+          "",
+          "Lawrence Schwelder",
+          "",
+          "2000-02-14",
+          "Denjhang",
+          "YMF292. 22047 Hz. Synchronized short pages, shared PCM and packed stereo correction."
+        ],
+        "sha256": "4ebd53a01e88086e49af09d216dd0c7e3dfde8ca0383768e39cbbcac8437b5fb"
+      }
+    ],
+    "extras": {
+      "Ridge Racer 64 (Nintendo 64).m3u": "813657c76d45dd0dc9c2a9315a64ef00d10fd97999dd7f23d15879a2b6e75461",
+      "Ridge Racer 64 (Nintendo 64).png": "c607a867f84e120b67c69790861b1172b259317f1042e579bc4e7595f006d474",
+      "Ridge Racer 64 (Nintendo 64).txt": "b9581f2dc8a133438c153b8d9dfff5623d55f5f8c3c25bd5a9c9e533dad9a749"
+    }
+  }
+}

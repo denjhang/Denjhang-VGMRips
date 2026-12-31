@@ -1,5 +1,13 @@
 # VGMKit
 
+## [v0.7.0](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.7.0) 的 Nintendo 64 曲包
+
+本版收录 [Ogre Battle 64 和 Ridge Racer 64](n64.md) 共 73 首。解压后用支持 YMF292 的播放器打开 M3U。校验发行 ZIP 只需 Python 标准库。工具会核对 VGZ 压缩格式、曲序、曲目数据、GD3、说明和原始标题截图。
+
+```sh
+python scripts/vgmkit verify --forum Ogre_Battle_64_-_Person_of_Lordly_Caliber_Nintendo_64.zip Ridge_Racer_64_Nintendo_64.zip
+```
+
 ## [v0.6.2](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.6.2) 的修订包
 
 [超连射 MD](cho.md) 两版的 24 首恢复了 YM2612 第三通道特殊模式。另有 4 个 Game Gear 包更新了标题截图和说明，44 首 VGZ 保持原样。校验这 6 套时请使用本版工具和本版 ZIP。核对 v0.5.1 的原始附件时请使用 v0.6.1。

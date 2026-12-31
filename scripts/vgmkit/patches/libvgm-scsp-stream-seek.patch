@@ -1,0 +1,199 @@
+--- a/player/vgmplayer.cpp
++++ b/player/vgmplayer.cpp
+@@ -1973,8 +1973,73 @@
+ 	return;
+ }
+ 
++// Recognise bank transfers *after* a wait. Static instrument uploads
++// and DSP-based music retain the normal seek path.
++static bool HasTimedSCSPPages(const UINT8* file, UINT32 pos, UINT32 end)
++{
++	bool waited = false;
++	while (pos < end)
++	{
++		const UINT8* p = file + pos;
++		UINT32 left = end - pos;
++		if (p[0] == 0x67 && left >= 7 && p[1] == 0x66)
++		{
++			UINT32 size = ReadLE32(p + 3) & 0x7FFFFFFF;
++			if (size > left - 7)
++				return false;
++			pos += 7 + size;
++		}
++		else if (p[0] == 0x68 && left >= 12 && p[1] == 0x66 && p[2] == 0x06)
++		{
++			if (waited)
++				return true;
++			pos += 12;
++		}
++		else if (p[0] == 0xC5 && left >= 4 && p[1] <= 0x04)
++			pos += 4;
++		else if ((p[0] == 0x61 && left >= 3) || p[0] == 0x62 || p[0] == 0x63 ||
++				(p[0] >= 0x70 && p[0] <= 0x7F))
++		{
++			waited = true;
++			pos += (p[0] == 0x61) ? 3 : 1;
++		}
++		else
++			return false;
++	}
++	return false;
++}
++
+ UINT8 VGMPlayer::Seek(UINT8 unit, UINT32 pos)
+ {
++
++	// Parsing commands alone leaves sample addresses at the pre-seek
++	// position. For a paged SCSP stream this reads the wrong half of RAM.
++	if ((_playState & PLAYSTATE_PLAY) && (unit == PLAYPOS_SAMPLE || unit == PLAYPOS_TICK) &&
++		_devices.size() == 1 && _devices[0].chipType == DEVID_SCSP && ! _fileHdr.loopOfs &&
++		HasTimedSCSPPages(_fileData, _fileHdr.dataOfs, _fileHdr.dataEnd))
++	{
++		const UINT32 dest = unit == PLAYPOS_SAMPLE ? pos : Tick2Sample(pos);
++		WAVE_32BS discard[2048] = {};
++		_playState |= PLAYSTATE_SEEK;
++		if (dest < _playSmpl)
++		{
++			// A soft reset retains slot registers and interpolation history.
++			FreeDeviceTree(&_devices[0].base, 0);
++			InitDevices();
++			Reset();
++		}
++		while (_playSmpl < dest && ! (_playState & PLAYSTATE_END))
++		{
++			UINT32 count = dest - _playSmpl;
++			if (count > 2048)
++				count = 2048;
++			memset(discard, 0, count * sizeof(discard[0]));
++			if (! Render(count, discard))
++				break;
++		}
++		_playState &= ~PLAYSTATE_SEEK;
++		return 0x00;
++	}
+ 	switch(unit)
+ 	{
+ 	case PLAYPOS_FILEOFS:
+@@ -2065,7 +2130,12 @@
+ 			for (clDev = &cDev->base; clDev != NULL; clDev = clDev->linkDev, disable >>= 1)
+ 			{
+ 				if (clDev->defInf.dataPtr != NULL && ! (disable & 0x01))
+-					Resmpl_Execute(&clDev->resmpl, smplStep, &data[curSmpl]);
++				{
++					if ((_playState & PLAYSTATE_SEEK) && cDev->chipType == DEVID_SCSP && clDev == &cDev->base)
++						Resmpl_AdvanceSilent(&clDev->resmpl, smplStep, &data[curSmpl]);
++					else
++						Resmpl_Execute(&clDev->resmpl, smplStep, &data[curSmpl]);
++				}
+ 			}
+ 		}
+ 		for (curDev = 0; curDev < _dacStreams.size(); curDev ++)
+--- a/emu/Resampler.h
++++ b/emu/Resampler.h
+@@ -89,6 +89,9 @@
+  */
+ void Resmpl_Execute(RESMPL_STATE* CAA, UINT32 samples, WAVE_32BS* smplBuffer);
+ 
++/* Only for devices whose StreamUpdate accepts a NULL output for silent advancement. */
++void Resmpl_AdvanceSilent(RESMPL_STATE* CAA, UINT32 samples, WAVE_32BS* scratch);
++
+ #ifdef __cplusplus
+ }
+ #endif
+--- a/emu/Resampler.c
++++ b/emu/Resampler.c
+@@ -474,6 +474,30 @@
+ 	return;
+ }
+ 
++void Resmpl_AdvanceSilent(RESMPL_STATE* CAA, UINT32 samples, WAVE_32BS* scratch)
++{
++	// Skip output interpolation, not time. Retain enough normal output at
++	// the end to regenerate both cached input samples even at 4x upsampling.
++	if (CAA->resampler == Resmpl_Exec_LinearUp && samples > 32 &&
++		(UINT64)CAA->smpRateSrc * 4 >= CAA->smpRateDst)
++	{
++		UINT32 skip = samples - 16;
++		UINT64 rate = (UINT64)FIXPNT_FACT * CAA->smpRateSrc;
++		SLINT pos = (SLINT)((CAA->smpP + skip - 1) * rate / CAA->smpRateDst);
++		UINT32 next = (UINT32)fp2i_ceil(pos);
++		if (next >= CAA->smpNext)
++		{
++			if (next > CAA->smpNext)
++				CAA->StreamUpdate(CAA->su_DataPtr, next - CAA->smpNext, NULL);
++			CAA->smpP += skip;
++			CAA->smpLast = (UINT32)fp2i_floor(pos);
++			CAA->smpNext = next;
++			samples -= skip;
++		}
++	}
++	Resmpl_Execute(CAA, samples, scratch);
++}
++
+ void Resmpl_Execute(RESMPL_STATE* CAA, UINT32 smplCount, WAVE_32BS* smplBuffer)
+ {
+ 	if (! smplCount)
+--- a/emu/cores/scsp.c
++++ b/emu/cores/scsp.c
+@@ -1115,11 +1115,61 @@
+ 	return sample;
+ }
+ 
++// Advance fixed-rate direct PCM slots without mixing discarded samples.
++// Leave the last few frames to the normal mixer to refresh the ring buffer.
++static int SCSP_AdvanceDirect(scsp_state *scsp, UINT32 count)
++{
++	UINT32 i;
++	if (! scsp->DSP.Stopped)
++		return 0;
++	for (i = 0; i < 32; ++i)
++	{
++		SCSP_SLOT *slot = &scsp->Slots[i];
++		if (! slot->active || slot->Muted)
++			continue;
++		if (! SDIR(slot) || SSCTL(slot) || PLFOS(slot) || MDL(slot) || MDXSL(slot) || MDYSL(slot) ||
++			LPSLNK(slot) || IMXL(slot) || slot->Backwards || LPCTL(slot) != 1 || LSA(slot) != 0 ||
++			LEA(slot) < 2 || slot->step != (1U << SHIFT) || (slot->cur_addr >> SHIFT) >= LEA(slot))
++			return 0;
++	}
++
++	for (i = 0; i < 32; ++i)
++	{
++		SCSP_SLOT *slot = &scsp->Slots[i];
++		UINT32 period;
++		if (! slot->active || slot->Muted)
++			continue;
++		period = (UINT32)LEA(slot) << SHIFT;
++		slot->cur_addr = (UINT32)((slot->cur_addr + ((UINT64)count << SHIFT)) % period);
++		slot->nxt_addr = (slot->cur_addr + (1U << SHIFT)) % period;
++	}
++	scsp->BUFPTR = (scsp->BUFPTR + count * 32) & 63;
++#if FM_DELAY
++	scsp->DELAYPTR = (scsp->DELAYPTR + count * 32) % FM_DELAY;
++#endif
++	return 1;
++}
++
+ static void SCSP_DoMasterSamples(void* info, UINT32 nsamples, DEV_SMPL **outputs)
+ {
+ 	scsp_state *scsp = (scsp_state *)info;
+ 	DEV_SMPL *bufr,*bufl;
+ 	UINT32 sl, s, i;
++
++	if (outputs == NULL)
++	{
++		DEV_SMPL left[256], right[256];
++		DEV_SMPL *out[2] = {left, right};
++		if (nsamples > 4 && SCSP_AdvanceDirect(scsp, nsamples - 4))
++			nsamples = 4;
++		while (nsamples)
++		{
++			UINT32 n = nsamples > 256 ? 256 : nsamples;
++			SCSP_DoMasterSamples(info, n, out);
++			nsamples -= n;
++		}
++		return;
++	}
+ 
+ 	bufl = outputs[0];
+ 	bufr = outputs[1];

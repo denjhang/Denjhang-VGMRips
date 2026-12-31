@@ -12,6 +12,8 @@ from importlib import import_module
 from pathlib import Path
 
 catalog = json.loads(Path(__file__).with_name("catalog.json").read_text("utf8"))
+n64_path = Path(__file__).with_name("n64_catalog.json")
+n64_catalog = json.loads(n64_path.read_text("utf8")) if n64_path.exists() else {}
 historical = json.loads(Path(__file__).with_name("historical.json").read_text("utf8"))
 gba_sounds = json.loads(Path(__file__).with_name("gba_se_packs.json").read_text("utf8"))
 revisions = {
@@ -354,7 +356,7 @@ def verify(z, *, forum=False):
     # The optional booklet image is distinct from the required screenshot.
     cover_digest = sha(z.read("Cover.jpg")) if has_cover else None
     candidates = [
-        v for v in catalog.values()
+        v for v in (*catalog.values(), *n64_catalog.values())
         if v.get("screenshot", True) == has_png
         and (not has_cover or v.get("cover_sha256") == cover_digest)
         and [t["filename"] for t in v["tracks"]] == playlist
@@ -365,12 +367,14 @@ def verify(z, *, forum=False):
     ]
     require(candidates, "No catalog entry matches the playlist and attachments")
     for n, name in enumerate(playlist):
-        b, h = decode(z.read(name))
+        data = z.read(name)
+        b, h = decode(data)
         dig = sha(b)
         candidates = [
             v
             for v in candidates
-            if v["tracks"][n]["sha256"] == dig and v["tracks"][n]["gd3"] == h
+            if (not v.get("require_gzip") or data.startswith(b"\x1f\x8b"))
+            and v["tracks"][n]["sha256"] == dig and v["tracks"][n]["gd3"] == h
         ]
         require(candidates, "Unexpected order, title or content: " + name)
     require(len(candidates) == 1, "Unrecognized package")

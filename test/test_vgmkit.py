@@ -17,6 +17,23 @@ package_txt = runpy.run_path(
 
 
 class PackageTests(unittest.TestCase):
+    def test_n64_release_catalog(self):
+        spec = runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts/vgmkit/n64_catalog.py"))
+        self.assertEqual(set(kit["n64_catalog"]), set(spec["SETS"]))
+        for folder, entry in kit["n64_catalog"].items():
+            game, _, count, names = spec["SETS"][folder]
+            base = folder + " (Nintendo 64)"
+            songs = entry["tracks"]
+            self.assertEqual(len(songs), count)
+            self.assertTrue(entry["require_gzip"])
+            self.assertEqual(kit["sha"]("\n".join(t["filename"] for t in songs).encode("ascii")), names)
+            self.assertEqual(entry["extras"][base + ".png"], spec["SCREENS"][folder][2])
+            self.assertEqual(set(entry["extras"]), {base+ext for ext in (".png", ".m3u", ".txt")})
+            for t in songs:
+                self.assertEqual(t["gd3"][2], game)
+                self.assertEqual(t["gd3"][4], "Nintendo 64")
+                self.assertEqual(t["filename"], f"{t['id']:02} {t['gd3'][0]}.vgz")
+
     def setUp(self):
         self.fields = [
             "Fixture",

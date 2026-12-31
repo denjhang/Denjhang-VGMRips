@@ -6,6 +6,8 @@
 
 ## VGM 曲包与工具
 
+[v0.7.0](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.7.0) 新增两套 [Nintendo 64 音乐](docs/n64.md)，共 73 首。下载 [Ogre Battle 64 1.00](https://github.com/denjhang/Denjhang-VGMRips/releases/download/v0.7.0/Ogre_Battle_64_-_Person_of_Lordly_Caliber_Nintendo_64.zip)（61 首）和 [Ridge Racer 64 1.01](https://github.com/denjhang/Denjhang-VGMRips/releases/download/v0.7.0/Ridge_Racer_64_Nintendo_64.zip)（12 首）。前者需要开启 YMF292 DSP 才能听全混响声部。后者缩短了采样分页并降低播放增益，精确跳播请使用[修补过的 libvgm](scripts/vgmkit/patches/libvgm-scsp-stream-seek.patch)。
+
 [v0.6.2](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.6.2) 修订 6 个曲包，共 68 首。[《超连射 MD》](docs/cho.md) Original 和 Arranged 1.05 恢复 FM 第三通道的独立算子频率。GG Aleste 3、Paperboy、Shikinjo 和 Fatal Fury Special 1.02 补齐或更正 Game Gear 标题截图。可在[在线档案馆](https://denjhang.github.io/Denjhang-VGMRips/)试听，或按[曲包清单](https://github.com/denjhang/Denjhang-VGMRips/releases/download/v0.6.2/PACKS.csv)下载。
 
 [VGMKit v0.6.1](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/v0.6.1) 补齐了 14 套曲目表。GitHub 版保留 FMP 音乐磁盘的原版封面，向论坛投稿时可用 [`pack --forum`](docs/vgmkit.md) 单独生成去掉封面的 ZIP。
@@ -28,7 +30,7 @@ python scripts/vgmkit verify Lagrange_Point_Music_Player_MSX2.zip
 python scripts/vgmkit extract lag LAGRANGEPOINT_MusicPlayer.dsk out-lag
 ```
 
-工具可核对 107 套现行曲包、5502 个条目，其中有 47 套 GBA 包。另保留《铸剑物语 起始之石》1.00 的历史校验。详见 [工具说明与版本范围](docs/vgmkit.md)。
+工具可核对 109 套现行曲包、5575 个条目，其中有 47 套 GBA 包和 2 套 Nintendo 64 包。另保留《铸剑物语 起始之石》1.00 的历史校验。详见 [工具说明与版本范围](docs/vgmkit.md)。
 
 本地镜像按机种放在 `local/roms/` 下，例如 `NES/`、`Mega Drive/`、`Game Gear/`、`MSX/`、`DOS/`、`FM Towns/`、`PC-98/`、`X68000/` 和 `Super Famicom/`。补丁放在对应机种的 `Patches/` 目录。
 
