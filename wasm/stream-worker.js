@@ -1,4 +1,4 @@
-import createLibVgm from './libvgm.js'
+import createLibVgm from './libvgm.js?v=3'
 
 // libvgm borrows the input for the life of this track's worker. Only the
 // requested half-second of PCM crosses the worker boundary at a time.
@@ -52,7 +52,7 @@ self.onmessage = async ({data}) => {
   try {
     if (data.bytes) {
       lib = await createLibVgm(import.meta.url.startsWith('file:') ? {} : {
-        locateFile: file => new URL(file+'?v=2',import.meta.url).href
+        locateFile: file => new URL(file+'?v=3',import.meta.url).href
       })
       size = data.bytes.length
       input = lib._malloc(size)

@@ -1,5 +1,8 @@
 // Input aliases only. Original GD3 strings remain available to the search index.
 export const aliases = {
+  'Nintendo 64': 'N64 任天堂64',
+  'Ogre Battle 64': 'オウガバトル64 皇家骑士团64 皇家騎士團64 奥伽战争64',
+  'Ridge Racer 64': 'RR64 リッジレーサー64 山脊赛车64 山脊賽車64',
   'Game Boy Color': 'GBC',
   'Dragon Warrior': 'Dragon Quest ドラゴンクエスト 勇者斗恶龙 勇者鬥惡龍 勇者斗恶龙系列 DQ',
   'Dragon Warrior I & II': 'Dragon Quest I & II DQ1 DQ2 勇者斗恶龙1 勇者斗恶龙2',

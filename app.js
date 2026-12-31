@@ -1,5 +1,5 @@
 import {readTrack, readRangeTrack, readVgm} from './zip.js'
-import {aliases} from './aliases.js?v=gbc1'
+import {aliases} from './aliases.js?v=n64-1'
 import {createDmgPanel} from './dmg-panel.js?v=4'
 import {createQueue} from './queue.js?v=1'
 import {currentPacks, latestPerGame, listedPacks, ownerRating} from './editions.js?v=5'
@@ -104,7 +104,9 @@ function prepare(a) {
     a.developer,a.publisher,a.id,a.release.tag,...a.groups.chips,...otherNames].join(' '))
   for (const [i,t] of a.tracks.entries()) {
     t.search = normalize([t.title,t.titleJa,t.credit,t.creditJa,...t.chips].join(' '))
-    t.number = String(i+1).padStart(a.tracks.length>=100?3:2,'0')
+    // The N64 playlists keep source numbers, including gaps and bonus tracks.
+    const sourceNumber = a.platform==='Nintendo 64' && /^(\d+) /.exec(t.member)
+    t.number = sourceNumber ? sourceNumber[1] : String(i+1).padStart(a.tracks.length>=100?3:2,'0')
     library.set(trackKey(a,t),[a,t])
   }
 }
@@ -469,7 +471,7 @@ async function playTrack(cursor,automatic=false,local=file) {
       audio.onerror=failed
     } else {
       const [{createStream},bytes] = await Promise.all([
-        import('./wasm/stream.js?v=2'),loadSong(a,t,{signal},local)
+        import('./wasm/stream.js?v=3'),loadSong(a,t,{signal},local)
       ])
       signal.throwIfAborted()
       if(a.platform==='Game Boy Color' && t.chips.includes('DMG')) registers=bytes
@@ -872,7 +874,7 @@ function route() {
   window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=gbc1')
+  const r=await fetch('./index.json?v=n64-1')
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))

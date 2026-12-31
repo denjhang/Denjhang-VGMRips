@@ -38,6 +38,7 @@ YMZ280B - MAME
 32X PWM - Gens/GS
 AY-3-8910 - MAME
 GB DMG - SameBoy
+SCSP (YMF292) - MAME, DSP enabled
 C352 - superctr
 
 
@@ -123,6 +124,8 @@ BSD 3-Clause component notices
 
 ay8910.c - Copyright (c) Couriersud
 c352.c - Copyright (c) R. Belmont, superctr
+scsp.c, scspdsp.c and scsplfo.c - Copyright (c) ElSemi, R. Belmont
+SCSP fixes and contributions by kingshriek
 sn76496.c - Copyright (c) Nicola Salmoria
 ymz280b.c - Copyright (c) Aaron Giles
 All rights reserved.

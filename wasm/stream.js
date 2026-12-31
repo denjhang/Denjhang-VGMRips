@@ -9,7 +9,7 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
   if (header.getUint32(0, true) !== 0x206d6756) throw new Error('Invalid VGM file')
   let total = header.getUint32(0x18, true)
   if (header.getUint32(0x1c,true)) total += header.getUint32(0x20,true)
-  const worker = new Worker(new URL('./stream-worker.js?v=2', import.meta.url), {type: 'module'})
+  const worker = new Worker(new URL('./stream-worker.js?v=3', import.meta.url), {type: 'module'})
   const gain = context.createGain()
   gain.connect(context.destination)
   const queue = []
