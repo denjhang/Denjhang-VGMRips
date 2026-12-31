@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Denjhang's VGMRips</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="./mark.svg">
+</head>
+<body>
+<svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="prev" viewBox="0 0 24 24"><path d="M5 5v14"/><path fill="currentColor" d="M19 5 8 12l11 7Z"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M19 5v14"/><path fill="currentColor" d="m5 5 11 7-11 7Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" d="M7 6v12m10-12v12"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path fill="currentColor" d="M3 9h4l5-5v16l-5-5H3z"/><path d="M16 8q4 4 0 8m3-11q6 7 0 14"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path fill="currentColor" d="M9 20V10H4l8-8 8 8h-5v10z"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path fill="currentColor" d="M9 4v10H4l8 8 8-8h-5V4z"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6 3.7q0-1 1-.5l14 8.2q1 .6 0 1.2L7 20.8q-1 .5-1-.5Z"/></symbol>
+  <symbol id="stop" viewBox="0 0 24 24"><rect fill="currentColor" x="5" y="5" width="14" height="14" rx="1"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V5h7l3 3h8v11z"/></symbol>
+  <symbol id="menu-icon" viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+</svg>
+<header>
+  <nav class="container" aria-label="Main">
+    <a class="brand" href="#/"><span>Denjhang's</span> <strong>vgmrips</strong></a>
+    <details id="browse">
+      <summary><svg><use href="#menu-icon"/></svg> Browse <i></i></summary>
+      <div class="menu">
+        <a href="#/">Home</a>
+        <a href="#/latest">Latest packs</a>
+        <a href="#/games">Games</a>
+        <hr>
+        <a href="#/chips">Sound chips</a>
+        <a href="#/composers">Composers</a>
+        <a href="#/companies">Companies</a>
+        <a href="#/systems">Systems</a>
+        <a href="#/authors">Pack authors</a>
+        <hr>
+        <a href="#/playlist">My playlist</a>
+        <a href="https://github.com/denjhang/Denjhang-VGMRips/releases" target="_blank" rel="noopener">GitHub Releases</a>
+      </div>
+    </details>
+    <button id="random" title="Open a random pack"><svg><use href="#shuffle"/></svg> Random</button>
+    <form id="searchForm" role="search">
+      <input id="query" type="search" aria-label="Search packs" placeholder="Search packs" autocomplete="off">
+      <button aria-label="Search" type="submit"><svg><use href="#search"/></svg></button>
+    </form>
+    <a href="#/playlist" class="playlist-link">My playlist <small id="saved"></small></a>
+    <a class="releases-link" href="https://github.com/denjhang/Denjhang-VGMRips/releases" target="_blank" rel="noopener">Releases</a>
+  </nav>
+</header>
+<main class="container" id="content"><p>Loading music packs…</p></main>
+<footer class="container">
+  Denjhang's VGMRips &bull; <a href="https://github.com/denjhang/Denjhang-VGMRips">GitHub</a> &bull;
+  <a href="https://github.com/denjhang/Denjhang-VGMRips/releases">Releases</a> &bull;
+  <a href="https://vgmrips.net/packs/">VGMRips</a>
+  <div id="totals"></div>
+</footer>
+<div id="now" hidden>
+  <div class="container">
+    <img alt="">
+    <div role="status"><strong></strong><span></span></div>
+    <button aria-label="Stop preview"><svg><use href="#close"/></svg></button>
+  </div>
+</div>
+<dialog id="gallery"><button aria-label="Close image"><svg><use href="#close"/></svg></button><img alt="Original artwork"></dialog>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
