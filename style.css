@@ -38,7 +38,7 @@ input[type=search],select{background:white;border:1px solid #ccc;border-radius:4
 #query{width:190px;padding-right:28px}
 #query::-webkit-search-cancel-button{display:none}
 #searchForm button{position:absolute;right:0;top:0;width:29px;height:30px;background:transparent;color:#757575}
-.playlist-link{margin-left:auto}
+.about-link{margin-left:auto;padding:10px 14px;line-height:20px;font-weight:bold;color:#ffec89}
 .playlist-link small{color:var(--green);font-weight:bold}
 main.container{padding-top:18px;min-height:calc(100vh - 162px)}
 footer.container{padding:26px 10px 58px;margin-top:25px;border-top:1px solid #3b3b3b;text-align:center;font-size:13px}
@@ -55,8 +55,18 @@ footer.container{padding:26px 10px 58px;margin-top:25px;border-top:1px solid #3b
 .result-count{margin-bottom:19px}
 .pagination,.refine{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .pagination{margin-bottom:20px}
-.refine{justify-content:flex-start;margin-top:16px}
-.refine select{max-width:45%}
+.refine{justify-content:flex-start;margin:12px 0 16px;gap:10px 20px}
+.refine label{display:flex;align-items:center;gap:8px;font-weight:bold}
+.refine select{min-width:160px;font-weight:400}
+.refine+.alphabet{margin:15px 0 27px}
+.about{max-width:800px;padding-bottom:20px}
+.about h2{margin:25px 0 9px}
+.about ul{margin:0;padding:0;list-style:none}
+.about li{display:grid;grid-template-columns:175px 1fr;padding:9px 12px;background:#181818;overflow-wrap:anywhere}
+.about li:nth-child(even){background:#303030}
+.about li a{font-weight:bold}
+.about p{line-height:1.65}
+.about .pixel{font-size:21px}
 .message{margin:25px 0}
 .rows{margin:0 -15px 22px}
 .pack-row{display:grid;grid-template-columns:16.6667% minmax(0,1fr);padding:14px 0 15px;min-height:211px;background:#161616}
@@ -69,6 +79,8 @@ footer.container{padding:26px 10px 58px;margin-top:25px;border-top:1px solid #3b
 .rating{text-align:center;line-height:18px}
 .rating button{font-size:18px;letter-spacing:-1px;color:var(--green);line-height:19px}
 .rating .filled{color:var(--green)}
+.rating button.half{position:relative}
+.rating button.half::before{content:'★';position:absolute;left:0;top:0;width:50%;overflow:hidden;color:inherit}
 .rating button:hover{text-decoration:none}
 .rating small{display:block}
 .pack-title{margin:0 0 6px;padding-bottom:4px;border-bottom:1px solid #ffffff26;display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-size:18px;font-weight:bold;line-height:1.12}
@@ -164,12 +176,13 @@ aside .rating small,aside .stats{color:#eee;font-size:14px}
 #gallery::backdrop{background:#000c}
 #gallery button{position:absolute;top:0;right:0;background:#111b;padding:8px;color:white}
 #gallery img{display:block;width:min(840px,90vw);max-height:85vh;object-fit:contain;image-rendering:pixelated}
-@media(max-width:1199px){.container{max-width:970px}.primary .metadata{gap:2px 7px}.pixel{font-size:21px}}
+@media(max-width:1199px){.container{max-width:970px}.primary .metadata{gap:2px 7px}.pixel{font-size:21px}
+ #searchForm{min-width:0}#query{max-width:100%}.about-link{margin-left:8px}}
 @media(max-width:991px){
  .container{max-width:750px}.pack-page{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px}
  .pack-row{grid-template-columns:22% minmax(0,1fr)}.releases-link{display:none}
  .brand{font-size:12px}
- #searchForm{min-width:0}#query{max-width:100%}
+ .about-link span{display:none}
  .transport-top{flex-wrap:wrap;gap:5px}.transport-top small{order:4;width:100%}.transport-top strong{max-width:calc(100% - 138px)}
  .directory{grid-template-columns:repeat(2,minmax(0,1fr))}
  .slides{height:240px}.photo img{max-height:180px}
@@ -183,6 +196,12 @@ aside .rating small,aside .stats{color:#eee;font-size:14px}
  header .container{gap:10px;padding:0 12px;justify-content:space-between}
  .brand{margin:0;padding:0}
  header summary,#random{padding:10px 3px}
+ .about-link{padding:10px 0;margin:0}
+ .refine{gap:6px 12px;margin-top:8px}
+ .refine label{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:3px;font-size:12px}
+ .refine select{min-width:0;width:100%;font-size:13px;padding:3px}
+ .refine>a{font-size:12px;align-self:flex-end;line-height:30px}
+ .about li{grid-template-columns:110px minmax(0,1fr);gap:7px;padding-inline:7px;font-size:13px}
  .playlist-link{display:none}
  #searchForm{flex:1;margin:0;min-width:0}#query{width:100%;padding-left:7px;font-size:13px}
  h1{font-size:25px;margin-top:12px}.alphabet{margin:17px 0 22px}
@@ -215,6 +234,9 @@ aside .rating small,aside .stats{color:#eee;font-size:14px}
 }
 @media(max-width:520px){
  .brand{font-size:10px;line-height:15px;width:10em;white-space:normal;text-align:center}
+ header .container{gap:7px}
+ header summary{font-size:0}header summary svg{display:inline-block;vertical-align:middle}
+ header summary i{display:none}
  #random{font-size:0;line-height:20px}#random svg{vertical-align:middle}
  .alphabet a{font-size:13px}.menu{left:-60px}
 }

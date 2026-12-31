@@ -21,8 +21,7 @@ const packUrl = a => '#/pack/' + encodeURIComponent(a.id)
 const systemName = a => a.platform + (a.variant === 'Music' ? '' : ' • ' + a.variant)
 const displayName = a => a.game + (a.variant !== 'Music' ? ' ('+a.variant+')' :
   a.siblings.length>1 ? ' ('+a.platform+')' : '')
-const canPlay = (a,t) => db.audio==='preview' ? !!t.preview :
-  db.player && (db.embeddedRoms || a.game!=='SootSound Demo')
+const canPlay = (a,t) => db.player && (t.rendered || db.embeddedRoms || !t.chips.includes('YMF278B'))
 const downloadCount = n => fmt(n)+' download'+(n===1?'':'s')
 const hash = params => '#/latest?' + new URLSearchParams(Object.entries(params).filter(([,v])=>v))
 const group = (key, value) => hash({[key]:value})
@@ -70,7 +69,18 @@ function save(name, value) {
   try { localStorage.setItem('vgm.'+name,JSON.stringify(value)) } catch { /* memory-only in private browsing */ }
 }
 let db, current, file, playing, generation = 0
-const ratings = getData('ratings',{})
+let presets = {}
+const validScore = n => Number.isInteger(n) && n>=1 && n<=5
+function readRatings() {
+  const map = getData('ratings',{})
+  return Object.fromEntries(Object.entries(map).filter(([id,n])=>validScore(n) && db.albums.some(a=>a.id===id)))
+}
+let ratings = {}, lastVote = new Map()
+window.addEventListener('storage',e=>{
+  if (!db || (e.key!==null && e.key!=='vgm.ratings')) return
+  ratings = readRatings()
+  for(const row of root.querySelectorAll('.rating')) row.refresh?.()
+})
 const saved = new Set(getData('playlist',[]))
 const library = new Map()
 function prepare(a) {
@@ -137,26 +147,41 @@ function rating(a) {
   const box = el('div',null,'rating')
   const line = el('div')
   const label = el('small')
-  function draw(value) {
+  const preset = [3,4,4.5].includes(presets[a.id]) ? presets[a.id] : 3
+  let ephemeral = false
+  function draw(hover) {
+    const mine = ratings[a.id]
+    const value = hover || mine || preset
     Array.from(line.children).forEach((star,i)=>{
-      star.classList.toggle('filled',i<value)
-      star.textContent = i<value ? '★':'☆'
+      star.classList.toggle('filled',i+1<=value)
+      star.classList.toggle('half',i+0.5===value)
+      star.textContent = i+1<=value ? '★':'☆'
+      star.setAttribute('aria-pressed',String(i+1===mine))
     })
-    label.textContent = value ? 'Your rating ' + value + '/5' : 'Rate this pack'
+    label.textContent = (hover ? 'Rate ' : mine ? (ephemeral ? 'Session rating ' : 'Your rating ') : "Denjhang's rating ")+value+'/5'
+    label.title = mine ? 'Select the same star again to reset your rating.' : 'Default score. Choose a star to save your own rating in this browser.'
   }
   for (let n=1;n<=5;n++) {
     const star = action('★',()=>{
-      ratings[a.id] = ratings[a.id]===n ? 0 : n
-      save('ratings',ratings)
-      draw(ratings[a.id])
+      const now = performance.now()
+      if (now-(lastVote.get(a.id) ?? -Infinity)<1200) return
+      lastVote.set(a.id,now)
+      if (!ephemeral) ratings=readRatings()
+      if (ratings[a.id]===n) delete ratings[a.id]
+      else ratings[a.id]=n
+      try {
+        localStorage.setItem('vgm.ratings',JSON.stringify(ratings))
+        ephemeral=false
+      } catch { ephemeral=true }
+      draw()
     })
-    star.title = 'My rating: '+n+'/5 (saved on this device)'
+    star.title = 'Rate '+n+'/5 on this device'
     star.setAttribute('aria-label',star.title)
     star.onmouseenter = ()=>draw(n)
     line.append(star)
   }
-  line.onmouseleave = ()=>draw(ratings[a.id])
-  draw(ratings[a.id])
+  box.refresh = line.onmouseleave = ()=>draw()
+  draw()
   box.append(line,label)
   return box
 }
@@ -240,26 +265,29 @@ function directory(key,p) {
   }
   root.append(grid.childElementCount?grid:el('p','No entries found.','message'))
 }
+function filtersFor(params={}) {
+  const filters = el('div',null,'refine')
+  for (const key of ['systems','chips']) {
+    const choose = el('select')
+    choose.setAttribute('aria-label',sections[key])
+    choose.add(new Option('All '+sections[key].toLowerCase(),''))
+    for (const v of unique(db.albums.flatMap(a=>a.groups[key])).sort(sort)) choose.add(new Option(v,v))
+    choose.value = params[key] || ''
+    choose.onchange = ()=>{location.hash=hash({...params,page:null,[key]:choose.value})}
+    const label = el('label',key==='systems'?'System':'Sound chip')
+    label.append(choose)
+    filters.append(label)
+  }
+  if(Object.values(params).some(Boolean)) filters.append(link('Clear filters','#/latest'))
+  return filters
+}
 function listing(p) {
   const heading = p.q ? 'Search results for “'+p.q+'”' : p.games || p.composers || p.systems || p.chips ||
     p.companies || p.authors || 'Recent releases'
   root.append(el('h1',heading))
   const base = {...p,page:null}
   const active = Object.keys(sections).filter(k=>p[k])
-  if (p.q || active.length) {
-    const filters = el('div',null,'refine')
-    for (const key of ['systems','chips']) {
-      const choose = el('select')
-      choose.setAttribute('aria-label',sections[key])
-      choose.add(new Option('All '+sections[key].toLowerCase(),''))
-      for (const v of unique(db.albums.flatMap(a=>a.groups[key])).sort(sort)) choose.add(new Option(v,v))
-      choose.value = p[key] || ''
-      choose.onchange = ()=>{location.hash=hash({...base,[key]:choose.value})}
-      filters.append(choose)
-    }
-    filters.append(link('Clear filters','#/latest'))
-    root.append(filters)
-  }
+  root.append(filtersFor(p))
   root.append(alphabet(p.letter,letter=>hash({...base,letter})))
   let albums = db.albums.filter(a=>starts(a.game,p.letter) && active.every(k=>a.groups[k].includes(p[k])))
   if (p.q) {
@@ -300,18 +328,19 @@ function stop() {
     playing.controller.abort()
     if (playing.audio) {
       playing.audio.pause()
-      const url = playing.audio.src
-      if (url.startsWith('blob:')) URL.revokeObjectURL(url)
-      playing.audio.removeAttribute('src')
-      playing.audio.load()
-      playing.audio.remove()
+      if (playing.audio.close) playing.audio.close()
+      else {
+        playing.audio.removeAttribute('src')
+        playing.audio.load()
+        playing.audio.remove()
+      }
     }
     playing.button.replaceChildren(icon('play'))
     playing.button.closest('tr')?.classList.remove('active')
     playing = null
   }
   transport?.sync(null)
-  if (transport) transport.status(null,'20 s preview')
+  transport?.reset()
   $('now').hidden = true
 }
 async function loadSong(a, t, options) {
@@ -354,53 +383,57 @@ async function downloadTrack(a,t,button) {
     status(a,t,e.message)
   } finally { button.disabled = false }
 }
-async function preview(a,t,button) {
-  const same = playing?.track === t
+let context
+function toggleAudio(audio) {
+  if (!audio.paused) return audio.pause()
+  if (context?.state==='suspended') context.resume().catch(()=>{})
+  audio.play().catch(e=>{
+    if (e.name!=='AbortError' && playing?.audio===audio) transport?.status(null,'Press play to resume')
+  })
+}
+async function playTrack(a,t,button) {
+  if (playing?.track === t && playing.audio) return toggleAudio(playing.audio)
   stop()
-  if (same) return
   const id = generation
   const controller = new AbortController()
   const {signal} = controller
   playing = {track:t,controller,button}
-  status(a,t,'Checking track…')
+  status(a,t,'Loading track…')
   button.replaceChildren(icon('stop'))
   button.closest('tr').classList.add('active')
+  const failed = error=>{
+    if (generation!==id || error?.name==='AbortError') return
+    stop()
+    status(a,t,error?.message || 'Unable to play track')
+  }
   try {
-    let src, length
-    if (db.audio==='preview') {
-      src = './previews/'+t.sha256+'.mp3'
-      length = Math.min(20*44100,t.samples)
+    let audio
+    if (t.rendered) {
+      audio = new Audio('./rendered/'+t.sha256+'.mp3')
+      audio.onerror = ()=>failed(new Error('Could not load the OPL4 recording'))
     } else {
-      const bytes = await loadSong(a,t,{signal})
+      // Unlock the audio output during the click, before module and VGZ requests.
+      if (!context || context.state==='closed') context = new AudioContext()
+      if (context.state==='suspended') context.resume().catch(()=>{})
+      const [{createStream},bytes] = await Promise.all([
+        import('./wasm/stream.js'),loadSong(a,t,{signal})
+      ])
       signal.throwIfAborted()
-      status(a,t,'Decoding with libvgm…')
-      const {renderPreview,previewUrl} = await import('./wasm/player.js')
-      const buffer = await renderPreview(bytes,20,signal)
-      signal.throwIfAborted()
-      src = previewUrl(buffer)
-      length = buffer.length
+      audio = createStream(context,bytes,{
+        onerror:failed,
+        onstatus:message=>{if(generation===id && message) status(a,t,message)}
+      })
     }
-    const audio = new Audio(src)
     playing.audio = audio
-    audio.controls = true
     audio.volume = 0.65
-    audio.setAttribute('aria-label','Preview controls')
-    const bar = $('now').querySelector('.container')
-    if(transport) transport.bind(audio)
-    else bar.insertBefore(audio,bar.querySelector('button'))
-    const text = duration(length)+' preview • '+t.chips.map(chipText).join(' + ')
-    status(a,t,text)
-    audio.onplaying = ()=>{ if (generation===id) status(a,t,text) }
-    audio.onended = ()=>{ if (generation===id) stop() }
+    transport.bind(audio)
+    audio.onended = ()=>{if (generation===id) stop()}
+    audio.onplaying = ()=>{if (generation===id) transport.sync(audio)}
     await audio.play().catch(e=>{
       if (e.name !== 'NotAllowedError') throw e
-      if (generation===id) status(a,t,'Ready • Press play to listen')
+      if (generation===id) status(a,t,'Press play to listen')
     })
-  } catch (e) {
-    if (generation!==id) return
-    stop()
-    status(a,t,e.message)
-  }
+  } catch (e) { failed(e) }
 }
 function localFiles() {
   const input = el('input')
@@ -415,7 +448,7 @@ function localFiles() {
   const label = el('small')
   function show() {
     clear.hidden = !file
-    label.textContent = file?.name || (db.audio==='none' ? 'Select the matching ZIP or track to preview it.' : '')
+    label.textContent = file?.name || (db.audio==='none' ? 'Select the matching ZIP or track to play it.' : '')
   }
   input.onchange = ()=>{
     if (!input.files[0]) return
@@ -441,7 +474,7 @@ function tracks(items, inPlaylist=false) {
     loops += t.loop
     const row = body.insertRow()
     const cell = style=>{ const c=row.insertCell(); c.className=style; return c }
-    const play = action('Preview '+t.title,e=>preview(a,t,e.currentTarget),'play','listen')
+    const play = action('Play '+t.title,e=>playTrack(a,t,e.currentTarget),'play','listen')
     play.disabled = !canPlay(a,t)
     if (play.disabled) play.hidden=true
     cell('player').append(play)
@@ -457,7 +490,7 @@ function tracks(items, inPlaylist=false) {
     times.append(duration(t.samples))
     if (t.loop) times.append(el('span',' + '+duration(t.loop)))
     const tools = cell('tools')
-    if (db.player && db.audio!=='preview') {
+    if (db.player) {
       const download = action('Download VGZ • '+t.title,e=>downloadTrack(a,t,e.currentTarget),'download')
       tools.append(download)
     }
@@ -492,7 +525,10 @@ function playlist() {
   root.append(el('h1','My playlist'))
   const list = [...saved].map(key=>library.get(key)).filter(Boolean)
   if (list.length) {
-    root.append(el('p',list.length+(list.length===1?' track':' tracks')+' saved on this device.','muted'),tracks(list,true))
+    root.append(el('p',list.length+(list.length===1?' track':' tracks')+' saved on this device.','muted'))
+    const playable = list.filter(([a,t])=>canPlay(a,t)).map(([,t])=>t)
+    if (playable.length) root.append(toolbar(playable))
+    root.append(tracks(list,true))
     if (db.audio==='none') root.append(el('p','Open the pack to choose your local audio files.'))
   } else {
     root.append(el('p','Use the + button beside a track to save it on this device.','message'),link('Browse packs','#/latest'))
@@ -500,18 +536,18 @@ function playlist() {
 }
 
 let transport
-function toolbar(a, entries) {
+function toolbar(entries) {
   let selected = 0, muted = false
   const bar = el('section',null,'transport')
   const top = el('div',null,'transport-top')
   const line = el('strong',entries[0].title)
-  const hint = el('small','20 s preview')
+  const hint = el('small','0:00 / '+duration(entries[0].samples))
   const seek = el('input')
   seek.type='range'
   seek.min = '0'
   seek.max = '1000'
   seek.value = '0'
-  seek.setAttribute('aria-label','Seek in preview')
+  seek.setAttribute('aria-label','Seek in track')
   seek.oninput = ()=>{
     if (playing?.audio?.duration) playing.audio.currentTime = playing.audio.duration * seek.value/1000
   }
@@ -520,11 +556,9 @@ function toolbar(a, entries) {
     const play = root.querySelectorAll('tbody .listen:enabled')[selected]
     if (play) play.click()
   }
-  const toggle = action('Play preview',()=>{
+  const toggle = action('Play track',()=>{
     if (!playing?.audio) return change(0)
-    const audio = playing.audio
-    if (audio.paused) audio.play().catch(()=>{hint.textContent='Playback blocked by browser'})
-    else audio.pause()
+    toggleAudio(playing.audio)
   },'play','btn')
   const controls=el('div',null,'controls')
   const sound = action('Mute',()=>{
@@ -538,18 +572,25 @@ function toolbar(a, entries) {
   function sync(audio) {
     const moving = audio && !audio.paused
     toggle.replaceChildren(icon(moving?'pause':'play'))
-    toggle.setAttribute('aria-label',moving?'Pause preview':'Play preview')
-    toggle.title = moving?'Pause preview':'Play preview'
+    toggle.setAttribute('aria-label',moving?'Pause track':'Play track')
+    toggle.title = moving?'Pause track':'Play track'
     const pct = audio?.duration ? audio.currentTime/audio.duration : 0
     seek.value = String(pct*1000)
     seek.style.setProperty('--pct',(pct*100)+'%')
-    if (audio?.duration && audio.currentTime>0) hint.textContent=duration(Math.floor(audio.currentTime)*44100)+' / '+duration(audio.duration*44100)
+    if (audio) {
+      const clock = duration(Math.floor(audio.currentTime||0)*44100)+' / '+
+        duration(audio.duration ? audio.duration*44100 : entries[selected].samples)
+      hint.textContent = clock
+      seek.setAttribute('aria-valuetext',clock)
+      playing?.button.replaceChildren(icon(moving?'pause':'play'))
+    }
   }
   transport={
     sync,
+    reset() { hint.textContent='0:00 / '+duration(entries[selected].samples) },
     status(t,text) {
       if (t) {
-        selected = entries.indexOf(t)
+        selected = Math.max(0,entries.indexOf(t))
         line.textContent=t.title
       }
       hint.textContent=text
@@ -625,8 +666,8 @@ function pack(a,p) {
   const matched = p.q ? findTracks(a,p.q) : []
   const entries = matched.length ? matched : a.tracks
   const playable = entries.filter(t=>canPlay(a,t))
-  if(playable.length) left.append(toolbar(a,playable))
-  else if(db.player && db.audio!=='preview') left.append(el('p','This build requires the YRW801 sample ROM.'))
+  if(playable.length) left.append(toolbar(playable))
+  else if(db.player) left.append(el('p','This build requires the YRW801 sample ROM.'))
   left.append(metadata(a,true))
   if(a.siblings.length>1) {
     const versions = el('nav',null,'versions')
@@ -636,7 +677,7 @@ function pack(a,p) {
   }
   if(entries.length!==a.tracks.length) left.append(link('Show all '+a.tracks.length+' tracks',packUrl(a),'matches'))
   left.append(tracks(entries.map(t=>[a,t])))
-  if(db.player && db.audio!=='preview') left.append(localFiles())
+  if(db.player && !db.webCore) left.append(localFiles())
   left.append(el('h2','History'))
   const history=el('table',null,'history')
   const fields=history.createTHead().insertRow()
@@ -660,6 +701,52 @@ function pack(a,p) {
   view.append(left,sidebar(a))
   root.append(view)
 }
+function about() {
+  const page=el('article',null,'about')
+  page.append(el('h1','About & Contact','pixel'),
+    el('p',"Denjhang's VGMRIPS is a collection of video game music and sound effects maintained by Denjhang Liu. Browse by system or sound chip, compare arrangements, and play complete tracks in your browser."),
+    el('p','For corrections, please include a link to the pack and the track number.'))
+  function section(title,items) {
+    const list=el('ul')
+    for (const [name,text,url] of items) {
+      const li=el('li')
+      li.append(el('strong',name),link(text,url))
+      list.append(li)
+    }
+    page.append(el('h2',title),list)
+  }
+  const email='ltj825152013@gmail.com'
+  section('Get in touch',[
+    ['Email',email,'mailto:'+email],
+    ['Store email','denjhang@foxmail.com','mailto:denjhang@foxmail.com'],
+    ['GitHub','denjhang','https://github.com/denjhang'],
+    ['X / Twitter','@tzvyrkn734834','https://x.com/tzvyrkn734834'],
+    ['Facebook','Denjhang Liu','https://www.facebook.com/share/1Ci59zhM5s/?mibextid=wwXIfr'],
+    ['Discord','Join the Discord community','https://discord.gg/RF3QfPfP'],
+    ['Bilibili','UID 623253809','https://space.bilibili.com/623253809'],
+    ['Bilibili','UID 1717598','https://space.bilibili.com/1717598'],
+    ['YouTube','@denjhang316','https://www.youtube.com/@denjhang316'],
+    ['Hackaday.io','denjhang','https://hackaday.io/denjhang'],
+    ['MSX Resource Center','denjhang','https://www.msx.org/users/denjhang']
+  ])
+  section('Retro hardware & stores',[
+    ['Official store',"Denjhang's Retro Hardware",'https://denjhang.com/'],
+    ['Tindie','denjhang','https://www.tindie.com/stores/denjhang/'],
+    ['Lectronz','denjhang','https://lectronz.com/stores/denjhang'],
+    ['Big Cartel',"Denjhang's Retro Hardware",'https://denjhang.bigcartel.com/products']
+  ])
+  page.append(el('h2','About the archive'),
+    el('p',"The initial scores are Denjhang's ratings. Your own ratings and playlist are saved in this browser. No account is required. Select your current score again to remove it."),
+    el('p','Original packs are available from GitHub Releases. Track order follows each pack’s M3U playlist. Credits come from the pack notes and GD3 tags.'))
+  if (db.webCore) section('Player & credits',[
+    ['libvgm','Source code and build instructions','./wasm/source.zip'],
+    ['Licenses','Player and emulation cores','./wasm/NOTICE.txt'],
+    ['Player wrapper','MIT license','./wasm/LICENSE.txt'],
+    ['Press Start 2P','Font license','./PressStart2P-LICENSE.txt']
+  ])
+  page.append(link('Browse all packs','#/latest'))
+  root.append(page)
+}
 function route() {
   stop()
   current=null
@@ -672,23 +759,27 @@ function route() {
   $('query').value=p.q||''
   root.replaceChildren()
   try {
-    if (Object.hasOwn(sections,key)) directory(key,p)
+    if (key && key!=='latest' && key!=='about') root.append(filtersFor())
+    if (key==='about') about()
+    else if (Object.hasOwn(sections,key)) directory(key,p)
     else if (key==='playlist') playlist()
     else if (key==='pack'||(path && !path.startsWith('/'))) {
       const album=db.albums.find(a=>a.id===decodeURIComponent(id||path))
       if (!album) throw new Error('No matching pack.')
       pack(album,p)
     } else listing(p)
-    document.title = root.querySelector('h1').textContent+" • Denjhang's VGMRips"
+    document.title = root.querySelector('h1').textContent+" • Denjhang's VGMRIPS"
   } catch(e) {
     root.replaceChildren(el('p',e.message,'message'),link('Back to latest packs','#/latest'))
   }
   window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json')
+  const r=await fetch('./index.json?v=full1')
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
+  presets=await fetch('./ratings.json').then(response=>response.json()).catch(()=>({}))
+  ratings=readRatings()
   db.albums.forEach(prepare)
   db.albums.sort((a,b)=>b.release.published_at.localeCompare(a.release.published_at)||sort(a.game,b.game))
   for(const a of db.albums) a.siblings=db.albums.filter(b=>b.game===a.game)

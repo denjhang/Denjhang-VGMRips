@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Denjhang's VGMRips</title>
-  <link rel="stylesheet" href="./style.css?v=2">
+  <link rel="stylesheet" href="./style.css?v=3">
   <link rel="icon" href="./mark.svg">
 </head>
 <body>
@@ -30,7 +30,7 @@
   <nav class="container" aria-label="Main">
     <a class="brand" href="#/">Denjhang's VGMRIPS</a>
     <details id="browse">
-      <summary><svg><use href="#menu-icon"/></svg> Browse <i></i></summary>
+      <summary aria-label="Browse"><svg><use href="#menu-icon"/></svg> Browse <i></i></summary>
       <div class="menu">
         <a href="#/">Home</a>
         <a href="#/latest">Latest packs</a>
@@ -51,13 +51,15 @@
       <input id="query" type="search" aria-label="Search packs" placeholder="Search packs" autocomplete="off">
       <button aria-label="Search" type="submit"><svg><use href="#search"/></svg></button>
     </form>
+    <a href="#/about" class="about-link">About<span> &amp; Contact</span></a>
     <a href="#/playlist" class="playlist-link">My playlist <small id="saved"></small></a>
     <a class="releases-link" href="https://github.com/denjhang/Denjhang-VGMRips/releases" target="_blank" rel="noopener">Releases</a>
   </nav>
 </header>
 <main class="container" id="content"><p>Loading music packs…</p></main>
 <footer class="container">
-  Denjhang's VGMRips &bull; <a href="https://github.com/denjhang/Denjhang-VGMRips">GitHub</a> &bull;
+  Denjhang's VGMRIPS &bull; <a href="#/about">About &amp; Contact</a> &bull;
+  <a href="https://github.com/denjhang/Denjhang-VGMRips">GitHub</a> &bull;
   <a href="https://github.com/denjhang/Denjhang-VGMRips/releases">Releases</a> &bull;
   <a href="https://vgmrips.net/packs/">VGMRips</a>
   <div id="totals"></div>
@@ -66,10 +68,10 @@
   <div class="container">
     <img alt="">
     <div role="status"><strong></strong><span></span></div>
-    <button aria-label="Stop preview"><svg><use href="#close"/></svg></button>
+    <button aria-label="Stop"><svg><use href="#close"/></svg></button>
   </div>
 </div>
 <dialog id="gallery"><button aria-label="Close image"><svg><use href="#close"/></svg></button><img alt="Original artwork"></dialog>
-<script type="module" src="./app.js"></script>
+<script type="module" src="./app.js?v=3"></script>
 </body>
 </html>

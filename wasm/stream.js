@@ -1,0 +1,212 @@
+const rate = 44100
+const limit = 8 // Eight half-second buffers, about 1.35 MiB of stereo float PCM.
+
+export function createStream(context, bytes, {onended, onerror, onstatus} = {}) {
+  if (!(bytes instanceof Uint8Array) || bytes.length < 64 || bytes.length > 32 * 1024 * 1024) {
+    throw new Error('Invalid VGM length')
+  }
+  const header = new DataView(bytes.buffer, bytes.byteOffset, bytes.length)
+  if (header.getUint32(0, true) !== 0x206d6756) throw new Error('Invalid VGM file')
+  let total = header.getUint32(0x18, true)
+  const worker = new Worker(new URL('./stream-worker.js', import.meta.url), {type: 'module'})
+  const gain = context.createGain()
+  gain.connect(context.destination)
+  const queue = []
+  let ready = false, closed = false, paused = true, muted = false, volume = 1
+  let mark = 0, origin = null, serial = 0, pending = false, status = ''
+  let timer, starting
+
+  function report(text) {
+    if (text === status) return
+    status = text
+    onstatus?.(text)
+  }
+
+  function position() {
+    if (origin === null || !queue.length) return mark
+    const elapsed = Math.floor((context.currentTime - origin) * rate)
+    return Math.max(mark, Math.min(queue.at(-1).end, elapsed))
+  }
+
+  function fill() {
+    if (closed || paused || !ready || pending || queue.length >= limit) return
+    const start = queue.length ? queue.at(-1).end : mark
+    if (start >= total) return
+    pending = true
+    worker.postMessage({id: ++serial, start})
+  }
+
+  function schedule(item) {
+    const from = Math.max(mark, item.start)
+    if (origin === null || origin + from / rate < context.currentTime) {
+      origin = context.currentTime + 0.04 - from / rate
+    }
+    const source = context.createBufferSource()
+    source.buffer = item.buffer
+    source.connect(gain)
+    item.source = source
+    source.onended = () => {
+      if (item.source !== source || closed) return
+      source.disconnect()
+      item.done = true
+      while (queue[0]?.done) mark = queue.shift().end
+      if (mark === total) return finish()
+      if (!queue.length) {
+        origin = null
+        report('Buffering…')
+      }
+      fill()
+    }
+    source.start(origin + from / rate, (from - item.start) / rate)
+  }
+
+  function playing() {
+    report('')
+    starting?.resolve()
+    starting = null
+    audio.onplaying?.()
+  }
+
+  function unschedule() {
+    origin = null
+    for (const item of queue) {
+      if (!item.source) continue
+      item.source.onended = null
+      item.source.stop()
+      item.source.disconnect()
+      item.source = null
+      item.done = false
+    }
+  }
+
+  function finish() {
+    mark = total
+    paused = true
+    clearInterval(timer)
+    report('')
+    starting?.resolve()
+    starting = null
+    audio.ontimeupdate?.()
+    audio.onpause?.()
+    audio.onended?.()
+  }
+
+  function fail(error) {
+    if (closed) return
+    starting?.reject(error)
+    starting = null
+    audio.close()
+    audio.onerror?.(error)
+  }
+
+  function setGain() {
+    gain.gain.value = muted ? 0 : volume
+  }
+
+  const audio = {
+    onended, onerror,
+    get paused() { return paused },
+    get duration() { return total / rate },
+    get currentTime() { return position() / rate },
+    set currentTime(seconds) {
+      if (closed || !Number.isFinite(seconds)) return
+      const target = Math.max(0, Math.min(total, Math.round(seconds * rate)))
+      unschedule()
+      mark = target
+      serial++
+      pending = false
+      queue.length = 0
+      if (!paused && mark === total) return finish()
+      if (!paused) report('Seeking…')
+      audio.ontimeupdate?.()
+      fill()
+    },
+    get muted() { return muted },
+    set muted(value) { muted = Boolean(value); setGain() },
+    get volume() { return volume },
+    set volume(value) {
+      if (Number.isFinite(value)) volume = Math.max(0, Math.min(1, value))
+      setGain()
+    },
+    async play() {
+      if (closed) throw new Error('Player is closed')
+      if (!paused) return starting?.promise
+      if (context.state !== 'running') await context.resume()
+      if (closed) throw new DOMException('Player closed', 'AbortError')
+      if (!paused) return starting?.promise
+      if (mark === total) mark = 0
+      paused = false
+      starting = {}
+      starting.promise = new Promise((resolve,reject)=>Object.assign(starting,{resolve,reject}))
+      const started = starting.promise
+      timer = setInterval(() => audio.ontimeupdate?.(), 200)
+      audio.onplay?.()
+      if (queue.length) {
+        for (const item of queue) schedule(item)
+        playing()
+      } else {
+        report(ready ? 'Buffering…' : 'Loading player…')
+      }
+      fill()
+      return started
+    },
+    pause() {
+      if (paused || closed) return
+      mark = position()
+      paused = true
+      clearInterval(timer)
+      unschedule()
+      while (queue.length && queue[0].end <= mark) queue.shift()
+      starting?.reject(new DOMException('Playback paused', 'AbortError'))
+      starting = null
+      report('')
+      audio.onpause?.()
+    },
+    close() {
+      if (closed) return
+      mark = position()
+      closed = paused = true
+      clearInterval(timer)
+      worker.terminate()
+      unschedule()
+      queue.length = 0
+      gain.disconnect()
+      starting?.reject(new DOMException('Player closed', 'AbortError'))
+      starting = null
+      report('')
+    }
+  }
+
+  worker.onerror = () => fail(new Error('Could not load the libvgm decoder'))
+  worker.onmessage = ({data}) => {
+    if (closed) return
+    if (data.error) return fail(new Error(data.error))
+    if (data.total) {
+      total = data.total
+      ready = true
+      mark = Math.min(mark, total)
+      if (!paused && mark === total) return finish()
+      fill()
+      return
+    }
+    if (data.id !== serial) return
+    pending = false
+    try {
+      const {start, left, right} = data
+      const buffer = context.createBuffer(2, left.length, rate)
+      buffer.copyToChannel(left, 0)
+      buffer.copyToChannel(right, 1)
+      const item = {start, end: start + left.length, buffer}
+      queue.push(item)
+      if (!paused) {
+        schedule(item)
+        if (queue.length === 1) playing()
+        fill()
+      }
+    } catch (e) {
+      fail(e)
+    }
+  }
+  worker.postMessage({bytes})
+  return audio
+}
