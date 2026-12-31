@@ -1,0 +1,27 @@
+DMG Keyboard for Denjhang's VGMRIPS
+
+Artwork by the MDPlayer project, kuma4649 and contributors
+https://github.com/kuma4649/MDPlayer
+Version STBL449, MDPlayer/MDPlayerx64/Resources
+
+The following files are unmodified copies of the MDPlayer source artwork.
+planeDMG.png, rKBD_01.png, rPan_01.png, rType_01.png, rVol_01.png,
+rFont_01.png, rFont_02.png, rFont_03.png, rNESDMC.png and rWavGraph.png.
+
+The browser display adapts the DMG window (frmDMG.cs), DrawBuff and Tables
+to Canvas. On 2026-12-31 the web version added responsive layouts, a fourth
+keyboard for the noise channel, vertical stereo meters and a seekable
+register display. The original sprites are assembled at display time.
+The panel and artwork are provided under the GNU General Public License
+version 3, without warranty. See LICENSE.txt in this directory.
+
+The editable sources used by the browser are available directly at
+../dmg-panel.js
+../dmg-state.js
+../style.css
+The PNG files here are the source images. No build is needed.
+
+Noise pitch positions indicate the relative NR43 shift clock on a logarithmic
+scale. The note name indicates a keyboard position. Noise is not a tuned voice.
+The DMG panel reads the track's register writes on the audio playback clock.
+The separate audio decoder and its source are under ../wasm/.

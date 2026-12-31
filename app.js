@@ -1,5 +1,6 @@
 import {readTrack, readRangeTrack, readVgm} from './zip.js'
 import {aliases} from './aliases.js?v=gbc1'
+import {createDmgPanel} from './dmg-panel.js?v=1'
 import {currentPacks, latestPerGame, listedPacks, ownerRating} from './editions.js?v=5'
 
 const $ = id => document.getElementById(id)
@@ -410,7 +411,7 @@ async function playTrack(a,t,button) {
     status(a,t,error?.message || 'Unable to play track')
   }
   try {
-    let audio
+    let audio, registers
     if (t.rendered) {
       audio = new Audio('./rendered/'+t.sha256+'.mp3')
       audio.onerror = ()=>failed(new Error('Could not load the OPL4 recording'))
@@ -422,6 +423,7 @@ async function playTrack(a,t,button) {
         import('./wasm/stream.js'),loadSong(a,t,{signal})
       ])
       signal.throwIfAborted()
+      if(a.platform==='Game Boy Color' && t.chips.includes('DMG')) registers=bytes
       audio = createStream(context,bytes,{
         onerror:failed,
         onstatus:message=>{if(generation===id && message) status(a,t,message)}
@@ -429,7 +431,7 @@ async function playTrack(a,t,button) {
     }
     playing.audio = audio
     audio.volume = 0.65
-    transport.bind(audio)
+    transport.bind(audio,registers)
     audio.onended = ()=>{if (generation===id) stop()}
     audio.onplaying = ()=>{if (generation===id) transport.sync(audio)}
     await audio.play().catch(e=>{
@@ -539,9 +541,11 @@ function playlist() {
 }
 
 let transport
-function toolbar(entries) {
+function toolbar(entries,gbc=false) {
   let selected = 0, muted = false
   const bar = el('section',null,'transport')
+  let panel
+  const mount = ()=>createDmgPanel(bar,getData('dmg.open',true)!==false,value=>save('dmg.open',value))
   const top = el('div',null,'transport-top')
   const line = el('strong',entries[0].title)
   const hint = el('small','0:00 / '+duration(entries[0].samples))
@@ -573,6 +577,7 @@ function toolbar(entries) {
   },'sound','btn')
   controls.append(sound,action('Previous track',()=>change(-1),'prev','btn'),action('Next track',()=>change(1),'next','btn'))
   function sync(audio) {
+    panel?.sync()
     const moving = audio && !audio.paused
     toggle.replaceChildren(icon(moving?'pause':'play'))
     toggle.setAttribute('aria-label',moving?'Pause track':'Play track')
@@ -590,7 +595,11 @@ function toolbar(entries) {
   }
   transport={
     sync,
-    reset() { hint.textContent='0:00 / '+duration(entries[selected].samples) },
+    dispose() { panel?.dispose() },
+    reset() {
+      panel?.bind(null,null)
+      hint.textContent='0:00 / '+duration(entries[selected].samples)
+    },
     status(t,text) {
       if (t) {
         selected = Math.max(0,entries.indexOf(t))
@@ -598,7 +607,14 @@ function toolbar(entries) {
       }
       hint.textContent=text
     },
-    bind(audio) {
+    bind(audio,registers) {
+      if(registers) {
+        panel ??= mount()
+        panel.bind(audio,registers)
+      } else if(panel) {
+        panel.dispose()
+        panel=null
+      }
       audio.muted = muted
       audio.ontimeupdate = audio.onplay = audio.onpause = ()=>{ if(playing?.audio===audio) sync(audio) }
       sync(audio)
@@ -606,6 +622,7 @@ function toolbar(entries) {
   }
   top.append(toggle,line,hint,controls)
   bar.append(top,seek)
+  if(gbc && db.audio!=='preview') panel=mount()
   return bar
 }
 function images(a) {
@@ -669,7 +686,9 @@ function pack(a,p) {
   const matched = p.q ? findTracks(a,p.q) : []
   const entries = matched.length ? matched : a.tracks
   const playable = entries.filter(t=>canPlay(a,t))
-  if(playable.length) left.append(toolbar(playable))
+  const gbc=a.platform==='Game Boy Color' && a.devices.includes('DMG')
+  if(gbc) view.classList.add('with-dmg')
+  if(playable.length) left.append(toolbar(playable,gbc))
   else if(db.player) left.append(el('p','This build requires the YRW801 sample ROM.'))
   left.append(metadata(a,true))
   if(a.replacedBy) {
@@ -751,6 +770,7 @@ function about() {
     el('p',"The initial scores are Denjhang's ratings. Your own ratings and playlist are saved in this browser. No account is required. Select your current score again to remove it."),
     el('p','Original packs are available from GitHub Releases. Track order follows each pack’s M3U playlist. Credits come from the pack notes and GD3 tags.'))
   if (db.webCore) section('Player & credits',[
+    ['DMG keyboard','MDPlayer artwork and source credits','./mdplayer/NOTICE.txt'],
     ['libvgm','Source code and build instructions','./wasm/source.zip'],
     ['Licenses','Player and emulation cores','./wasm/NOTICE.txt'],
     ['Player wrapper','MIT license','./wasm/LICENSE.txt'],
@@ -761,6 +781,7 @@ function about() {
 }
 function route() {
   stop()
+  transport?.dispose()
   current=null
   file=null
   transport=null
