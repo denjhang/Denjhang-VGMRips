@@ -12,7 +12,7 @@ export function createQueue(albums, canPlay) {
     // A filtered list, playlist or alternate recording rejoins the home
     // ranking after the game that supplied its final track.
     const [album]=entries[index]
-    const at=packs.findIndex(p=>p.album.game===album.game)
+    const at=packs.findIndex(p=>p.album.game===album.game && p.album.part===album.part)
     const start=at<0 && direction<0 ? 0 : at
     const pack=packs[(start+direction+packs.length)%packs.length]
     return {entries:pack.entries,index:direction>0 ? 0 : pack.entries.length-1,url:pack.url}

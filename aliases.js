@@ -1,5 +1,7 @@
 // Input aliases only. Original GD3 strings remain available to the search index.
 export const aliases = {
+  'Sony PlayStation': 'PS1 PSX PSone プレイステーション 索尼PS1',
+  'Summon Night 2': 'Summon Night II サモンナイト2 サモンナイト２ 召唤之夜2 召喚之夜2 召唤夜响曲2 召喚夜響曲2',
   'Nintendo 64': 'N64 任天堂64',
   'Ogre Battle 64': 'オウガバトル64 皇家骑士团64 皇家騎士團64 奥伽战争64',
   'Ridge Racer 64': 'RR64 リッジレーサー64 山脊赛车64 山脊賽車64',
@@ -17,7 +19,8 @@ export const aliases = {
   'Final Fantasy Tactics Advance': 'FFTA 最终幻想战略版', 'Mega Man': '洛克人',
   'Castlevania': '恶魔城', 'Aria of Sorrow': '晓月圆舞曲', 'Circle of the Moon': '月轮',
   'Harmony of Dissonance': '白夜协奏曲', 'Pokemon': '宝可梦 口袋妖怪 神奇宝贝',
-  'Sword of Mana': '新约圣剑传说', 'Summon Night': '召唤之夜 铸剑物语',
+  'Sword of Mana': '新约圣剑传说', 'Summon Night': 'サモンナイト 召唤之夜 召喚之夜 召唤夜响曲 召喚夜響曲',
+  'Craft Sword Monogatari': '铸剑物语 鑄劍物語',
   'Hajimari no Ishi': '起始之石 B3CJ', 'Chrono Trigger': '时空之轮',
   'The Legend of Sword and Fairy': '仙剑奇侠传', 'Heroes of Jin Yong': '金庸群侠传',
   'Magical Vacation': '魔法假期', 'Touhou': '东方', 'Lotus Land Story': '幻想乡',

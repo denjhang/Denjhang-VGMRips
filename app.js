@@ -1,8 +1,8 @@
 import {readTrack, readRangeTrack, readVgm} from './zip.js'
-import {aliases} from './aliases.js?v=n64-1'
+import {aliases} from './aliases.js?v=ps1-1'
 import {createChipPanel} from './chip-panel.js'
-import {createQueue} from './queue.js?v=1'
-import {currentPacks, latestPerGame, listedPacks, ownerRating} from './editions.js?v=5'
+import {createQueue} from './queue.js?v=ps1-1'
+import {currentPacks, latestPerGame, listedPacks, ownerRating} from './editions.js?v=ps1-1'
 
 const $ = id => document.getElementById(id)
 const root = $('content')
@@ -22,7 +22,7 @@ const companies = s => (s || '').replaceAll('\u00a0',' ').split(/,\s*(?!LLC\b|In
 const trackKey = (a,t) => a.id + '/' + t.sha256
 const packUrl = a => '#/pack/' + encodeURIComponent(a.id)
 const systemName = a => a.platform + (a.variant === 'Music' ? '' : ' • ' + a.variant)
-const displayName = a => a.game + (a.variant !== 'Music' ? ' ('+a.variant+')' :
+const displayName = a => a.part ? a.title : a.game + (a.variant !== 'Music' ? ' ('+a.variant+')' :
   a.siblings.length>1 ? ' ('+a.platform+')' : '')
 const canPlay = (a,t) => db.player && (t.rendered || db.embeddedRoms || !t.chips.includes('YMF278B'))
 const downloadCount = n => fmt(n)+' download'+(n===1?'':'s')
@@ -104,8 +104,8 @@ function prepare(a) {
     a.developer,a.publisher,a.id,a.release.tag,...a.groups.chips,...otherNames].join(' '))
   for (const [i,t] of a.tracks.entries()) {
     t.search = normalize([t.title,t.titleJa,t.credit,t.creditJa,...t.chips].join(' '))
-    // The N64 playlists keep source numbers, including gaps and bonus tracks.
-    const sourceNumber = a.platform==='Nintendo 64' && /^(\d+) /.exec(t.member)
+    // N64 and PlayStation playlists retain source numbers across gaps and split packs.
+    const sourceNumber = ['Nintendo 64','Sony PlayStation'].includes(a.platform) && /^(\d+) /.exec(t.member)
     t.number = sourceNumber ? sourceNumber[1] : String(i+1).padStart(a.tracks.length>=100?3:2,'0')
     library.set(trackKey(a,t),[a,t])
   }
@@ -311,7 +311,7 @@ function listing(p) {
   }
   const page = Math.min(pages,Math.max(1,parseInt(p.page,10)||1))
   const start = (page-1)*pageSize, end = Math.min(albums.length,start+pageSize)
-  const count = (p.games && p.versions==='all'?'Packs ':'Games ')+(start+1)+' to '+end+' of '+albums.length+' total'
+  const count = ((p.games && p.versions==='all') || albums.some(a=>a.part)?'Packs ':'Games ')+(start+1)+' to '+end+' of '+albums.length+' total'
   root.append(el('p',count,'result-count'))
   if (pages>1) root.append(pagination(page,pages,base))
   const rows = el('div',null,'rows')
@@ -881,7 +881,7 @@ function route() {
   window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=n64-1')
+  const r=await fetch('./index.json?v=ps1-1')
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))

@@ -15,7 +15,7 @@ export function currentPacks(albums) {
   }
   for (const a of albums) if (a.replacedBy) a.replacedBy.archived.push(a)
   const current = albums.filter(a=>!a.replacedBy)
-  for (const a of albums) a.siblings = current.filter(b=>b.game===a.game)
+  for (const a of albums) a.siblings = current.filter(b=>b.game===a.game && b.part===a.part)
   return current
 }
 
@@ -37,8 +37,9 @@ function prefer(a,b,chip) {
 export function latestPerGame(matches,chip) {
   const selected = new Map()
   for (const a of matches) {
-    const previous = selected.get(a.game)
-    if (!previous || prefer(a,previous,chip)<0) selected.set(a.game,a)
+    const key = a.part ? [a.game, a.part].join('\0') : a.game
+    const previous = selected.get(key)
+    if (!previous || prefer(a,previous,chip)<0) selected.set(key,a)
   }
   return [...selected.values()].sort((a,b)=>
     b.release.published_at.localeCompare(a.release.published_at) ||
