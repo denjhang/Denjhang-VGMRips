@@ -1,6 +1,6 @@
 import {readTrack, readRangeTrack, readVgm} from './zip.js'
 import {aliases} from './aliases.js?v=gbc1'
-import {createDmgPanel} from './dmg-panel.js?v=3'
+import {createDmgPanel} from './dmg-panel.js?v=4'
 import {createQueue} from './queue.js?v=1'
 import {currentPacks, latestPerGame, listedPacks, ownerRating} from './editions.js?v=5'
 

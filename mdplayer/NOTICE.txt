@@ -5,13 +5,15 @@ https://github.com/kuma4649/MDPlayer
 Version STBL449, MDPlayer/MDPlayerx64/Resources
 
 The following files are unmodified copies of the MDPlayer source artwork.
-planeDMG.png, rKBD_01.png, rPan_01.png, rType_01.png, rVol_01.png,
+planeDMG.png, rKBD_01.png, rPan_01.png, rType_01.png, rVol_01.png, rFader.png,
 rFont_01.png, rFont_02.png, rFont_03.png, rNESDMC.png and rWavGraph.png.
 
 The browser display adapts the DMG window (frmDMG.cs), DrawBuff and Tables
 to Canvas. On 2026-12-31 the web version added responsive layouts, a fourth
 keyboard for the noise channel, vertical stereo meters and a seekable
 register display. The original sprites are assembled at display time.
+The vertical meters use the original rFader.png lights from DrawBuff.MixerVolume
+and the peak hold from frmMixer2.cs. Small displays show fewer lamp pairs.
 The panel and artwork are provided under the GNU General Public License
 version 3, without warranty. See LICENSE.txt in this directory.
 

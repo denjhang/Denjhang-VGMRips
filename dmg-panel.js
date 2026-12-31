@@ -4,7 +4,7 @@
 import {createDmgState} from './dmg-state.js?v=2'
 
 const sheets = ['planeDMG','rFont_01','rFont_02','rFont_03','rKBD_01','rPan_01',
-  'rType_01','rVol_01','rWavGraph','rNESDMC']
+  'rType_01','rFader','rWavGraph','rNESDMC']
 let loading
 async function artwork() {
   const images = await Promise.all(sheets.map(async name=>{
@@ -46,6 +46,36 @@ export function channelReadout(c,index) {
   return {left,right,key,note:key<0?'   ':noteNames[key%12]+(1+Math.floor(key/12))}
 }
 
+// MDPlayer STBL449, DrawBuff.MixerVolume / drawMixerVolumeP. Each light
+// is a 2x1 sprite at x=24. Keep whole light/gap pairs on small displays.
+const mixerLevel = level => Math.round(level*44/19)
+export function mixerRows(level, height=44) {
+  const rows=new Uint8Array(height).fill(10)
+  const lit=level ? Math.max(1,Math.floor(mixerLevel(level)*height/88)) : 0
+  for(let y=height-2; y>=height-2*lit; y-=2) {
+    rows[y]=y*44<8*height ? 8 : 9
+  }
+  return rows
+}
+
+// frmMixer2 holds each peak for 30 frames, then drops one step per frame.
+// Use the audio clock so refresh rate, pauses and seeks don't change the hold.
+export function mixerPeak() {
+  let last=-1, peak=0, hold=0
+  return (level,sample)=>{
+    const tick=Math.floor(sample/735)
+    if (tick<last || sample<0) peak=0
+    else peak=Math.max(0,peak-Math.max(0,tick-Math.max(last,hold)))
+    const value=mixerLevel(level)
+    if (value>=peak) {
+      peak=value
+      hold=tick+30
+    }
+    last=tick
+    return peak
+  }
+}
+
 function buffer(width,height) {
   const canvas = document.createElement('canvas')
   canvas.width = width
@@ -68,24 +98,17 @@ function renderer(canvas,img) {
   for(let i=0;i<4;i++) {
     for(let n=0;n<96;n++) key(idle,n,8+i*8,false)
   }
-  // Rotate the original volume tiles into slim left/right columns.
+  const peaks=Array.from({length:8},mixerPeak)
   function meterStrip(height) {
-    const strip = buffer(4,height*20)
-    strip.fillStyle='#191c31'
-    strip.fillRect(0,0,4,height*20)
-    for(let level=1;level<20;level++) {
-      const peak = Math.max(1,Math.round(level*height/19))
-      for(let i=0;i<peak;i++) {
-        // Use the bright edge and coloured face of each original LED tile.
-        const sx = i>=height-2 && level>=18 ? 12 : 8
-        const y = (level+1)*height-i-1
-        strip.drawImage(img.rVol_01,sx,1,1,1,0,y,1,1)
-        strip.drawImage(img.rVol_01,sx+1,1,1,1,1,y,3,1)
-      }
+    const strip=buffer(2,height*20)
+    for(let level=0;level<20;level++) {
+      const rows=mixerRows(level,height)
+      for(let y=0;y<height;y++)
+        strip.drawImage(img.rFader,24,rows[y],2,1,0,level*height+y,2,1)
     }
     return strip.canvas
   }
-  const meters = {12:meterStrip(12),20:meterStrip(20)}
+  let meters
   function tile(image,sx,sy,w,h,x,y) {
     master.drawImage(image,sx,sy,w,h,x,y,w,h)
   }
@@ -156,21 +179,32 @@ function renderer(canvas,img) {
   }
   // Compose the narrow panel from the very same frame. Keep all 96 keys,
   // and give the two pairs of parameter groups their own rows.
-  function present(narrow,levels) {
+  function present(narrow,levels,sample,scale) {
     const width = narrow?336:320
-    if(canvas.width!==width) {
-      canvas.width = width
-      canvas.height = narrow?328:96
+    const height = narrow?328:96
+    const rows=Math.min(44,(narrow?20:12)*scale)
+    if(canvas.width!==width*scale || !meters) {
+      canvas.width = width*scale
+      canvas.height = height*scale
+      out.setTransform(scale,0,0,scale,0,0)
       out.imageSmoothingEnabled = false
+      meters=meterStrip(rows)
     }
     out.fillStyle = '#000'
-    out.fillRect(0,0,width,canvas.height)
+    out.fillRect(0,0,width,height)
     const part = (x,y,w,h,dx,dy,dw=w,dh=h)=>
       out.drawImage(master.canvas,x,y,w,h,dx,dy,dw,dh)
     function bars(i,x,y,w,h) {
       const v = levels[i]
+      let side=i*2
       for(const level of [v.left,v.right]) {
-        out.drawImage(meters[h],0,level*h,4,h,x,y,w,h)
+        out.drawImage(meters,0,level*rows,2,rows,x,y,w,h)
+        const peak=peaks[side++](level,sample)
+        if(peak && (rows===44 || peak>mixerLevel(level))) {
+          const top=rows===44 ? 44-peak : Math.min(rows-2,Math.round((44-peak)*rows/88)*2)
+          const dy=top*h/rows
+          out.drawImage(img.rFader,24,peak>36?8:9,2,1,x,y+dy,w,h/rows)
+        }
         x+=w+Math.ceil(w/2)
       }
     }
@@ -207,7 +241,7 @@ function renderer(canvas,img) {
     divider(8,258,320,2)
     divider(8+(233-160)*2,264,2,60)
   }
-  return (state,narrow)=>{
+  return (state,narrow,sample,scale)=>{
     master.drawImage(idle.canvas,0,0)
     const levels = state.channels.map(channel)
     for(let i=0;i<32;i++) {
@@ -215,7 +249,7 @@ function renderer(canvas,img) {
       tile(img.rWavGraph,Math.min(v,8),0,1,8,168+i,58)
       tile(img.rWavGraph,Math.max(v-8,0),0,1,8,168+i,50)
     }
-    present(narrow,levels)
+    present(narrow,levels,sample,scale)
   }
 }
 
@@ -253,7 +287,7 @@ export function createDmgPanel(bar,open,remember) {
   dialog.setAttribute('aria-label','Game Boy player')
   const marker = document.createComment('player')
   let audio=null, bytes=null, source=null, paint=null, previous=-1, frame=0
-  let narrow=false, disposed=false, failed=false, requested=false
+  let narrow=false, scale=1, disposed=false, failed=false, requested=false
 
   function draw() {
     frame=0
@@ -264,12 +298,12 @@ export function createDmgPanel(bar,open,remember) {
     if(sample!==previous) {
       try {
         if(bytes && !source) source = createDmgState(bytes,2)
-        paint(source ? source.at(sample) : silence,narrow)
+        paint(source ? source.at(sample) : silence,narrow,source ? sample : -1,scale)
         previous=sample
       } catch {
         failed=true
         status.textContent='Unavailable'
-        paint(silence,narrow)
+        paint(silence,narrow,-1,scale)
         return
       }
     }
@@ -339,6 +373,9 @@ export function createDmgPanel(bar,open,remember) {
   const resize = new ResizeObserver(([entry])=>{
     if(!entry.contentRect.width) return
     narrow=entry.contentRect.width<525
+    // Reserve enough backing pixels for the original 22 lamps when possible.
+    const pixels=canvas.getBoundingClientRect().width*window.devicePixelRatio
+    scale=Math.max(1,Math.min(narrow?3:4,Math.floor(pixels/(narrow?336:320))))
     previous=-1
     update()
   })
