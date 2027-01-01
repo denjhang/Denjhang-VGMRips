@@ -26905,5 +26905,467 @@
         "sha256": "e03c0b189eaa1393fb857e059a989f156afa4542c2e8354ee52255557b7dabbc"
       }
     ]
+  },
+  "Heroes of Jin Yong (IBM PC, Single OPL3)": {
+    "folder": "Heroes of Jin Yong (IBM PC, Single OPL3)",
+    "screenshot": true,
+    "extras": {
+      "Heroes of Jin Yong - Single OPL3.txt": "b1adb390c1505fa827be90869d702fcf4a43d81cea39d43093cf3b6bbc32ce61",
+      "Heroes of Jin Yong - Single OPL3.png": "0809c26b5ffe384e8ebf65fc7efb71687e3d6db68c17ce443d2d658c9b44a6b8",
+      "Heroes of Jin Yong - Single OPL3.m3u": "8c1b40b4c6fe525e59d89d5f0657ffe05d5030850c9d435758c13ff111129ea7"
+    },
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Opening Cinematic.vgz",
+        "gd3": [
+          "Opening Cinematic",
+          "片頭動畫",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "SHOWTIT.BAT pairs TIT2.MOV with TIT.WAV. Original unsigned 8-bit 11025 Hz mono samples via the YM2612 DAC."
+        ],
+        "sha256": "84ab5a421865f2a02674f56778e35391d83144b2d31ca795e25598c643218636"
+      },
+      {
+        "id": 2,
+        "filename": "02 Overture - Cliff of Reflection.vgz",
+        "gd3": [
+          "Overture - Cliff of Reflection",
+          "序曲・思過崖",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "GAME17.XMI. Single OPL3 voice allocation using the original Miles instrument banks."
+        ],
+        "sha256": "fc73e1de4c5ab8a2acc7fafeb6aece674b4f1c66dc0dcdbe58e8a067be86de7b"
+      },
+      {
+        "id": 3,
+        "filename": "03 Overworld - Across the Land.vgz",
+        "gd3": [
+          "Overworld - Across the Land",
+          "大地圖之三",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "GAME20.XMI. Single OPL3 voice allocation using the original Miles instrument banks."
+        ],
+        "sha256": "711c660a9d36332623777d8d55edaec94db18c578fb7f2c36f4f2c74da721a1f"
+      },
+      {
+        "id": 4,
+        "filename": "04 Southern Sage and Northern Clown.vgz",
+        "gd3": [
+          "Southern Sage and Northern Clown",
+          "南賢北醜",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "GAME12.XMI. Single OPL3 voice allocation using the original Miles instrument banks."
+        ],
+        "sha256": "fec7b31037e7abd692cd6bb33969986ca5da1a3aee3a2d7ff9435c73c4554529"
+      },
+      {
+        "id": 5,
+        "filename": "05 The Inn.vgz",
+        "gd3": [
+          "The Inn",
+          "客棧",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "GAME03.XMI. Single OPL3 voice allocation using the original Miles instrument banks."
+        ],
+        "sha256": "345ade52b004f4d75e9c1500369be6980c203479e0b03e60ffbf70f425550211"
+      },
+      {
+        "id": 6,
+        "filename": "06 Overworld - First Journey.vgz",
+        "gd3": [
+          "Overworld - First Journey",
+          "大地圖之一",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "GAME01.XMI. Single OPL3 voice allocation using the original Miles instrument banks."
+        ],
+        "sha256": "940cf852d9c7e156ffb3dfff821322f531ebbf3c9abae2857d321cf09746ad69"
+      },
+      {
+        "id": 7,
+        "filename": "07 Battle - Skirmish.vgz",
+        "gd3": [
+          "Battle - Skirmish",
+          "亂戰之一",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "GAME06.XMI. Single OPL3 voice allocation using the original Miles instrument banks."
+        ],
+        "sha256": "935bd77da0fd468833e8b81bfd92b3a1b59bf81baa50f4d750b99836f7d2efd1"
+      },
+      {
+        "id": 8,
+        "filename": "08 Plum Manor.vgz",
+        "gd3": [
+          "Plum Manor",
+          "梅莊",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "GAME02.XMI. Single OPL3 voice allocation using the original Miles instrument banks."
+        ],
+        "sha256": "3a59f7747ab199e691c6a0cfa320a237b7d9c1824df45057ab19b653878e3104"
+      },
+      {
+        "id": 9,
+        "filename": "09 Kunlun Paradise.vgz",
+        "gd3": [
+          "Kunlun Paradise",
+          "崑崙仙境",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "GAME09.XMI. Single OPL3 voice allocation using the original Miles instrument banks."
+        ],
+        "sha256": "77a047d5ae7b0683a9150ceae7cb0ac7a9d5f45be79b670dfdb2b6e240f0a69d"
+      },
+      {
+        "id": 10,
+        "filename": "10 Fuwei Escort Agency.vgz",
+        "gd3": [
+          "Fuwei Escort Agency",
+          "福威鏢局",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "GAME10.XMI. Single OPL3 voice allocation using the original Miles instrument banks."
+        ],
+        "sha256": "b1fe3394199d0b297d2ec7a46d070ea2c6a209eee56ebeddad6b57259e7f651c"
+      },
+      {
+        "id": 11,
+        "filename": "11 Battle - Melee.vgz",
+        "gd3": [
+          "Battle - Melee",
+          "亂戰之二",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "GAME07.XMI. Single OPL3 voice allocation using the original Miles instrument banks."
+        ],
+        "sha256": "5aeaac03a690d869f73a81614576cb1debeb2f6c5f63159ef5cee122f731c453"
+      },
+      {
+        "id": 12,
+        "filename": "12 Caves and Tunnels.vgz",
+        "gd3": [
+          "Caves and Tunnels",
+          "山洞",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "GAME13.XMI. Single OPL3 voice allocation using the original Miles instrument banks."
+        ],
+        "sha256": "bb600a61987a4c20b4fcbabd1252fe2909efab5a1e35e6303feee009247fbd1b"
+      },
+      {
+        "id": 13,
+        "filename": "13 White Camel Mountain.vgz",
+        "gd3": [
+          "White Camel Mountain",
+          "白駝山",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "GAME05.XMI. Single OPL3 voice allocation using the original Miles instrument banks."
+        ],
+        "sha256": "bb8f1c378696dea55b97e0131e7c8de77a8552797aab2237ac1f994a5e590ca4"
+      },
+      {
+        "id": 14,
+        "filename": "14 Shaolin Temple.vgz",
+        "gd3": [
+          "Shaolin Temple",
+          "少林寺",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "GAME21.XMI. Single OPL3 voice allocation using the original Miles instrument banks."
+        ],
+        "sha256": "15b0b4ff22810496e6b5560de81ba9aad869b91c64f2e876f027833ca8758cf9"
+      },
+      {
+        "id": 15,
+        "filename": "15 Mount Heng Sect.vgz",
+        "gd3": [
+          "Mount Heng Sect",
+          "恆山派",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "GAME22.XMI. Single OPL3 voice allocation using the original Miles instrument banks."
+        ],
+        "sha256": "40f88dbe7e082fdff42a88e9b20ddfaebf36f1daa1bbec2d8ed80b05ec2fcc37"
+      },
+      {
+        "id": 16,
+        "filename": "16 Chongyang Palace.vgz",
+        "gd3": [
+          "Chongyang Palace",
+          "重陽宮",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "GAME23.XMI. Single OPL3 voice allocation using the original Miles instrument banks."
+        ],
+        "sha256": "eaf1406618ed38b70f77fe16b65984ad35bf1e2718d8a2ae9ce186f660ed9aa0"
+      },
+      {
+        "id": 17,
+        "filename": "17 Mount Emei Sect.vgz",
+        "gd3": [
+          "Mount Emei Sect",
+          "峨嵋派",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "GAME24.XMI. Single OPL3 voice allocation using the original Miles instrument banks."
+        ],
+        "sha256": "cc39ac40c3c6d06f04b33f4b90a5f9d1fc2ba1ffd1abd01a2d4a25504bb7c997"
+      },
+      {
+        "id": 18,
+        "filename": "18 Battle - Clash.vgz",
+        "gd3": [
+          "Battle - Clash",
+          "亂戰之三",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "GAME08.XMI. Single OPL3 voice allocation using the original Miles instrument banks."
+        ],
+        "sha256": "59fa0543594a9dfd4540ec12aacfa18ff12995c3a6f443b659ea6bc39af5b00a"
+      },
+      {
+        "id": 19,
+        "filename": "19 Valley of a Hundred Flowers.vgz",
+        "gd3": [
+          "Valley of a Hundred Flowers",
+          "百花谷",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "GAME14.XMI. Single OPL3 voice allocation using the original Miles instrument banks."
+        ],
+        "sha256": "0c2e04ed530a0e750ec508e4884377ad00077b960e4ff96a64b88bacb309546e"
+      },
+      {
+        "id": 20,
+        "filename": "20 Bright Peak.vgz",
+        "gd3": [
+          "Bright Peak",
+          "光明頂",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "GAME11.XMI. Single OPL3 voice allocation using the original Miles instrument banks."
+        ],
+        "sha256": "5544512efe0ea945dd8a54e9c198e1cafbfb44908922d3c143513e60b4ef6e77"
+      },
+      {
+        "id": 21,
+        "filename": "21 Overworld - On the Road.vgz",
+        "gd3": [
+          "Overworld - On the Road",
+          "大地圖之二",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "GAME04.XMI. Single OPL3 voice allocation using the original Miles instrument banks."
+        ],
+        "sha256": "10700efb61a1a68b069a4bc42ea1ad0c16906a06da9e2f6b1fcc934fea5eaf19"
+      },
+      {
+        "id": 22,
+        "filename": "22 Reunion.vgz",
+        "gd3": [
+          "Reunion",
+          "重逢",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "GAME15.XMI. Single OPL3 voice allocation using the original Miles instrument banks."
+        ],
+        "sha256": "3369cd490130f52aed273f44b17d6513aefc7e3fd080d068532a84871f0c97ca"
+      },
+      {
+        "id": 23,
+        "filename": "23 Martial Arts Tournament.vgz",
+        "gd3": [
+          "Martial Arts Tournament",
+          "武道大會",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "GAME16.XMI. Single OPL3 voice allocation using the original Miles instrument banks."
+        ],
+        "sha256": "86937144bae6ad45fc09b1a2b7a03ba7b86b5c51eb6e4d8f9894b0a568ae44f4"
+      },
+      {
+        "id": 24,
+        "filename": "24 Finale - Sacred Hall.vgz",
+        "gd3": [
+          "Finale - Sacred Hall",
+          "終曲・聖堂",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "GAME18.XMI. Single OPL3 voice allocation using the original Miles instrument banks."
+        ],
+        "sha256": "e03bce0c6369de5e883eeae9da968e5745d2d7bcc2fad53f0cf95cccb9c16df8"
+      },
+      {
+        "id": 25,
+        "filename": "25 Finale - Epilogue.vgz",
+        "gd3": [
+          "Finale - Epilogue",
+          "終曲之二",
+          "Heroes of Jin Yong",
+          "金庸群俠傳",
+          "IBM PC / AT",
+          "",
+          "Chih-Chan Tsai",
+          "蔡志展",
+          "1996",
+          "denjhang, codex",
+          "GAME19.XMI. Single OPL3 voice allocation using the original Miles instrument banks."
+        ],
+        "sha256": "e16a7ea5ae52c38050e58b3e393b25af791a01864e2b86cd1e808014be2b7948"
+      }
+    ],
+    "require_gzip": true
   }
 }
