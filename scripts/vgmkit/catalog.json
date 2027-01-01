@@ -24059,5 +24059,2803 @@
       "FMP Music Disk Vol. 2.png": "08b8f000e18d08c7ff691b3999deb389e92989d1b09dffc9dd49cf85ce217748"
     },
     "cover_sha256": "35350b31bdca13421f7641684b27db18cb3a618cf7e8e254793995a8a07de5f0"
+  },
+  "Xuan-Yuan Sword (IBM PC, OPL2)": {
+    "folder": "Xuan-Yuan Sword (IBM PC, OPL2)",
+    "require_gzip": true,
+    "tracks": [
+      {
+        "id": 14,
+        "filename": "01 Opening Scroll.vgz",
+        "gd3": [
+          "Opening Scroll",
+          "山水卷軸序幕",
+          "Xuan-Yuan Sword",
+          "軒轅劍",
+          "IBM PC/XT/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1990",
+          "denjhang, codex",
+          "Original DOS resource MU14.MIX. The game loops this cue."
+        ],
+        "sha256": "aaca951e98fd4edc17dca4c83a9c79ee549e07edca891b838117d29fcdba4cc9"
+      },
+      {
+        "id": 1,
+        "filename": "02 Overworld.vgz",
+        "gd3": [
+          "Overworld",
+          "原野",
+          "Xuan-Yuan Sword",
+          "軒轅劍",
+          "IBM PC/XT/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1990",
+          "denjhang, codex",
+          "Original DOS resource MU1.MIX. The game loops this cue."
+        ],
+        "sha256": "4b63bc168d4924bd6d5e2035cb1c72f1a405b59e2441020d84d31c5fd81297fd"
+      },
+      {
+        "id": 12,
+        "filename": "03 Enemy Encounter.vgz",
+        "gd3": [
+          "Enemy Encounter",
+          "遭遇敵人",
+          "Xuan-Yuan Sword",
+          "軒轅劍",
+          "IBM PC/XT/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1990",
+          "denjhang, codex",
+          "Original DOS resource MU12.MIX. The game plays this cue once."
+        ],
+        "sha256": "8e2ec10cccba6b44ff74e05a0778a4905c41af5cecf0c05ac104ad70fd9ae7d6"
+      },
+      {
+        "id": 4,
+        "filename": "04 Battle.vgz",
+        "gd3": [
+          "Battle",
+          "戰鬥",
+          "Xuan-Yuan Sword",
+          "軒轅劍",
+          "IBM PC/XT/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1990",
+          "denjhang, codex",
+          "Original DOS resource MU4.MIX. The game loops this cue."
+        ],
+        "sha256": "06dea7fbe5e5e27a336ae42061eaba3aba91de727ca35ecfea568713ae8d2731"
+      },
+      {
+        "id": 13,
+        "filename": "05 Victory.vgz",
+        "gd3": [
+          "Victory",
+          "戰鬥勝利",
+          "Xuan-Yuan Sword",
+          "軒轅劍",
+          "IBM PC/XT/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1990",
+          "denjhang, codex",
+          "Original DOS resource MU13.MIX. The game plays this cue once."
+        ],
+        "sha256": "8c64549a8252df24857b7c04d5a6ae6345963eb83181baaecd97c306de35a615"
+      },
+      {
+        "id": 20,
+        "filename": "06 Level Up.vgz",
+        "gd3": [
+          "Level Up",
+          "升級",
+          "Xuan-Yuan Sword",
+          "軒轅劍",
+          "IBM PC/XT/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1990",
+          "denjhang, codex",
+          "Original DOS resource MU20.MIX. The game plays this cue once."
+        ],
+        "sha256": "a2ddfd638649d704ac5630dcfa8c9ffb0960581c9fdd09d85bc8cc2e4e1c3d30"
+      },
+      {
+        "id": 2,
+        "filename": "07 Chaoyang City.vgz",
+        "gd3": [
+          "Chaoyang City",
+          "朝陽城",
+          "Xuan-Yuan Sword",
+          "軒轅劍",
+          "IBM PC/XT/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1990",
+          "denjhang, codex",
+          "Original DOS resource MU2.MIX. The game loops this cue."
+        ],
+        "sha256": "8e57d4ef9a3b0505b44a01baeeb02cf81098727666016110e680d09fbbc80e08"
+      },
+      {
+        "id": 3,
+        "filename": "08 County Office.vgz",
+        "gd3": [
+          "County Office",
+          "縣衙",
+          "Xuan-Yuan Sword",
+          "軒轅劍",
+          "IBM PC/XT/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1990",
+          "denjhang, codex",
+          "Original DOS resource MU3.MIX. The game loops this cue."
+        ],
+        "sha256": "2671d64819cd927e9c37f8120e2edc8f77ad600af304e8a9b6725103aaba6b7c"
+      },
+      {
+        "id": 17,
+        "filename": "09 Shops and Inns.vgz",
+        "gd3": [
+          "Shops and Inns",
+          "店鋪與客棧",
+          "Xuan-Yuan Sword",
+          "軒轅劍",
+          "IBM PC/XT/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1990",
+          "denjhang, codex",
+          "Original DOS resource MU17.MIX. The game loops this cue."
+        ],
+        "sha256": "c897a6a25d7ed7e0e06ea7873101a402224f3d8b57a4b061b942ac59d36d6203"
+      },
+      {
+        "id": 9,
+        "filename": "10 Spring Pavilion.vgz",
+        "gd3": [
+          "Spring Pavilion",
+          "怡春院",
+          "Xuan-Yuan Sword",
+          "軒轅劍",
+          "IBM PC/XT/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1990",
+          "denjhang, codex",
+          "Original DOS resource MU9.MIX. The game loops this cue."
+        ],
+        "sha256": "1718a24d23a13bf916aa43fbe0d87ff4fdcfb721acbfd28c75f89b7482fbde10"
+      },
+      {
+        "id": 7,
+        "filename": "11 Beneath the Well.vgz",
+        "gd3": [
+          "Beneath the Well",
+          "朝陽城井下",
+          "Xuan-Yuan Sword",
+          "軒轅劍",
+          "IBM PC/XT/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1990",
+          "denjhang, codex",
+          "Original DOS resource MU7.MIX. The game loops this cue."
+        ],
+        "sha256": "925b160838aac2abd3677db6d240180c1a7d56bbaf5df172338bb6cd82e98046"
+      },
+      {
+        "id": 5,
+        "filename": "12 Western Cave.vgz",
+        "gd3": [
+          "Western Cave",
+          "西邊山洞",
+          "Xuan-Yuan Sword",
+          "軒轅劍",
+          "IBM PC/XT/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1990",
+          "denjhang, codex",
+          "Original DOS resource MU5.MIX. The game loops this cue."
+        ],
+        "sha256": "e9bcbfb053c7101ca0ebcf8d8c45ef6a1a0904bf5fcbc2c6002c3fb50db3cc36"
+      },
+      {
+        "id": 8,
+        "filename": "13 Finding Xiaobao.vgz",
+        "gd3": [
+          "Finding Xiaobao",
+          "尋獲小寶",
+          "Xuan-Yuan Sword",
+          "軒轅劍",
+          "IBM PC/XT/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1990",
+          "denjhang, codex",
+          "Original DOS resource MU8.MIX. The game plays this cue once."
+        ],
+        "sha256": "1ded7f9ea5573d63a1b5b1d1a46cc2e3fe79c5371c074bbf1180073a7c6edd8f"
+      },
+      {
+        "id": 10,
+        "filename": "14 The Spider Demon's Web.vgz",
+        "gd3": [
+          "The Spider Demon's Web",
+          "蜘蛛精吐絲",
+          "Xuan-Yuan Sword",
+          "軒轅劍",
+          "IBM PC/XT/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1990",
+          "denjhang, codex",
+          "Original DOS resource MU10.MIX. The game loops this cue."
+        ],
+        "sha256": "ba5feda7a0babe5cd85cd8f40834c4f49f22e20c5edfaa6128f47dd28b6e43e8"
+      },
+      {
+        "id": 21,
+        "filename": "15 The Master's Letter.vgz",
+        "gd3": [
+          "The Master's Letter",
+          "師父的信",
+          "Xuan-Yuan Sword",
+          "軒轅劍",
+          "IBM PC/XT/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1990",
+          "denjhang, codex",
+          "Original DOS resource MU21.MIX. The game loops this cue."
+        ],
+        "sha256": "a0ad9dcd0fa1be8da9e49bccb91044151d8cb99d8442a5c1bcef3c7f3ae0bf4e"
+      },
+      {
+        "id": 11,
+        "filename": "16 Passage Granted.vgz",
+        "gd3": [
+          "Passage Granted",
+          "出示令牌過關",
+          "Xuan-Yuan Sword",
+          "軒轅劍",
+          "IBM PC/XT/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1990",
+          "denjhang, codex",
+          "Original DOS resource MU11.MIX. The game plays this cue once."
+        ],
+        "sha256": "0359f844e47c209633c928b1ccbd06cbfe36a817bbc679b511192268e4fe6ff2"
+      },
+      {
+        "id": 6,
+        "filename": "17 Phoenix Tower.vgz",
+        "gd3": [
+          "Phoenix Tower",
+          "鳳凰塔",
+          "Xuan-Yuan Sword",
+          "軒轅劍",
+          "IBM PC/XT/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1990",
+          "denjhang, codex",
+          "Original DOS resource MU6.MIX. The game loops this cue."
+        ],
+        "sha256": "2be0db8cea5f082ff72c343ef299f72142159e0e1675e6f2af7b8d9ec4469f3e"
+      },
+      {
+        "id": 16,
+        "filename": "18 Return to Changchun Town.vgz",
+        "gd3": [
+          "Return to Changchun Town",
+          "重返長春鎮",
+          "Xuan-Yuan Sword",
+          "軒轅劍",
+          "IBM PC/XT/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1990",
+          "denjhang, codex",
+          "Original DOS resource MU16.MIX. The game loops this cue."
+        ],
+        "sha256": "564889cfe7510240ea76bbf83d83fd589456cdd12e77a34b451aefb3e2ea8871"
+      },
+      {
+        "id": 19,
+        "filename": "19 Xiaoqian's Rescue.vgz",
+        "gd3": [
+          "Xiaoqian's Rescue",
+          "客棧遇險與小倩解救",
+          "Xuan-Yuan Sword",
+          "軒轅劍",
+          "IBM PC/XT/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1990",
+          "denjhang, codex",
+          "Original DOS resource MU19.MIX. The game loops this cue."
+        ],
+        "sha256": "7557894842255f9eb6fdb1baf8029ceb3ec8928fdecf44bbcaa30a6faff2c20f"
+      },
+      {
+        "id": 15,
+        "filename": "20 Final Battle.vgz",
+        "gd3": [
+          "Final Battle",
+          "最後決戰",
+          "Xuan-Yuan Sword",
+          "軒轅劍",
+          "IBM PC/XT/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1990",
+          "denjhang, codex",
+          "Original DOS resource MU15.MIX. The game loops this cue."
+        ],
+        "sha256": "d352aac3b8465f2430bf1fa1e860bc8625bf8b3ad6cfb7bf72d924c408cb6c7c"
+      },
+      {
+        "id": 18,
+        "filename": "21 Credits and Chapter End.vgz",
+        "gd3": [
+          "Credits and Chapter End",
+          "工作成員與第一章完",
+          "Xuan-Yuan Sword",
+          "軒轅劍",
+          "IBM PC/XT/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1990",
+          "denjhang, codex",
+          "Original DOS resource MU18.MIX. The game plays this cue once."
+        ],
+        "sha256": "0a60e3905042d726c2672940395d00c33805300e7d4a436f88a4c181abf18945"
+      }
+    ],
+    "extras": {
+      "Xuan-Yuan Sword.m3u": "8d18d5bb6f96d017c76588b1042ca649f80cc4884711153e197f1ba8a0fea165",
+      "Xuan-Yuan Sword.txt": "fb5457b8269790304957c3a94fca57de8eb64ff623361a3cb9b25e5a6efa6804",
+      "Xuan-Yuan Sword.png": "0d4b5f8ba3a9c8ca8e408d5165fe737cb61e4aa2a30a3c9fa074d456ab90e7dc"
+    }
+  },
+  "Xuan-Yuan Sword II (IBM PC, OPL2)": {
+    "folder": "Xuan-Yuan Sword II (IBM PC, OPL2)",
+    "require_gzip": true,
+    "tracks": [
+      {
+        "id": "OP01",
+        "filename": "01 Main Menu.vgz",
+        "gd3": [
+          "Main Menu",
+          "主選單",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "OP01.RIX. RPG.EXE selects OP01 at the main menu. The repeating section spans 4 passes."
+        ],
+        "sha256": "899c923d5753fcfb9310576fc528810a00254685ec0aef481ea2bc69effc5dec"
+      },
+      {
+        "id": "S2",
+        "filename": "02 Name Entry.vgz",
+        "gd3": [
+          "Name Entry",
+          "輸入姓名",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "S2.RIX. RPG.EXE selects S2 during name entry. The repeating section spans 4 passes."
+        ],
+        "sha256": "0b63d6b4f4e866f1b30791860c2a6aabe8dc168e6fa86ba67eb093c356a84794"
+      },
+      {
+        "id": "RI000",
+        "filename": "03 Prologue.vgz",
+        "gd3": [
+          "Prologue",
+          "序幕",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI000.RIX. CHNA1.EXE selects RI000 just before RI001 in the opening sequence. The repeating section spans 4 passes."
+        ],
+        "sha256": "cbb131645d2a871cea851cce2d7a1d7579fe41515a96fefa3ba84a28738d3697"
+      },
+      {
+        "id": "RI001",
+        "filename": "04 The Land of China.vgz",
+        "gd3": [
+          "The Land of China",
+          "神州",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI001.RIX, RI006.RIX. The opening uses RI001. The byte-identical RI006 also plays in Pingyang. The repeating section spans 4 passes."
+        ],
+        "sha256": "2c410be9ddf1cfeda7c064e7f31e8ca7aaf6dd16d691b6ca37c8ac9b6b93c170"
+      },
+      {
+        "id": "RI002",
+        "filename": "05 Demons.vgz",
+        "gd3": [
+          "Demons",
+          "魔",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI002.RIX. Playback mode follows the reference set. The repeating section spans 4 passes."
+        ],
+        "sha256": "94583793c4926b41f1f31ca8ab88bd1cc9dfd516a8932937904dc9b9f356722d"
+      },
+      {
+        "id": "MI01",
+        "filename": "06 Departure.vgz",
+        "gd3": [
+          "Departure",
+          "起程",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "MI01.RIX. The world map. The repeating section spans 1 pass."
+        ],
+        "sha256": "acbbf377c0c26bba2cf20866a6f7bf91d6c8e38b59bae618f30840cf51431217"
+      },
+      {
+        "id": "FI00",
+        "filename": "07 Battle Intro.vgz",
+        "gd3": [
+          "Battle Intro",
+          "進入常規戰鬥",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "FI00.RIX. Entry into a regular battle."
+        ],
+        "sha256": "0dacb60f64a986d065f549b64477359da0eae91fbe6775fc4c7becc332023b75"
+      },
+      {
+        "id": "FI01",
+        "filename": "08 Realm of the Asuras.vgz",
+        "gd3": [
+          "Realm of the Asuras",
+          "修羅界",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "FI01.RIX. The regular battle theme. The repeating section spans 4 passes."
+        ],
+        "sha256": "0c21d202bad4c47964b752656f74f6e3a0a18bf9f604fd17f3b3bede92f97c05"
+      },
+      {
+        "id": "WI01",
+        "filename": "09 Victory.vgz",
+        "gd3": [
+          "Victory",
+          "戰鬥勝利",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "WI01.RIX."
+        ],
+        "sha256": "05fafe4238665928f7881787fd7056949f2cb730b5ce508cb02bb6280daec4e9"
+      },
+      {
+        "id": "WI02",
+        "filename": "10 Level Up.vgz",
+        "gd3": [
+          "Level Up",
+          "等級提升",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "WI02.RIX."
+        ],
+        "sha256": "ecf805742365f727a85f746f724a85cfbf4f6ba2fe464c382efc99707d903089"
+      },
+      {
+        "id": "DEAD",
+        "filename": "11 Party Defeated.vgz",
+        "gd3": [
+          "Party Defeated",
+          "全體陣亡",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "DEAD.RIX."
+        ],
+        "sha256": "06a6f4aa8a80fee29771e1a5cd90342ab61b9fd4c4bf88a48dd3ea34190fa709"
+      },
+      {
+        "id": "TO01",
+        "filename": "12 Mountain Paradise.vgz",
+        "gd3": [
+          "Mountain Paradise",
+          "山中桃源",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "TO01.RIX. Anding and its houses and shops. The repeating section spans 1 pass."
+        ],
+        "sha256": "07a66c4faf04ca03c5115148e73afeb55782aa3c97dc0918d0a57f51cb9ea887"
+      },
+      {
+        "id": "CA01",
+        "filename": "13 Wild Bear Stronghold.vgz",
+        "gd3": [
+          "Wild Bear Stronghold",
+          "野熊寨",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "CA01.RIX. The stronghold and its caves. The repeating section spans 2 passes."
+        ],
+        "sha256": "48a1d2fd49ca189d6bb6388d4a29bf1c0c6c2a8dbe49654178df6dd6704eca53"
+      },
+      {
+        "id": "FI02",
+        "filename": "14 Boss Battle Intro.vgz",
+        "gd3": [
+          "Boss Battle Intro",
+          "進入魔王戰鬥",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "FI02.RIX."
+        ],
+        "sha256": "60cd159e48b710eb5e20f5a5a3ae4b1bdcce0470081276923ceea99eebd3a424"
+      },
+      {
+        "id": "FI03",
+        "filename": "15 Clash of Arms.vgz",
+        "gd3": [
+          "Clash of Arms",
+          "兵革",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "FI03.RIX. FIG.EXE selects FI03 for battle flag 8000h. The repeating section spans 2 passes."
+        ],
+        "sha256": "822a04508ef3967255cebff6af1efefc60ca5012a1c3ef99da7422332870c9dc"
+      },
+      {
+        "id": "RI004",
+        "filename": "16 House of Spring.vgz",
+        "gd3": [
+          "House of Spring",
+          "怡春院",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI004.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "9947c7c366f488ea50d0b44b4cd751634353468a6aa461ed7ea9af4e170aca2e"
+      },
+      {
+        "id": "RI008",
+        "filename": "17 Valley of Shadows.vgz",
+        "gd3": [
+          "Valley of Shadows",
+          "陰闇之谷",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI008.RIX. The repeating section spans 1 pass."
+        ],
+        "sha256": "d895babcdccf6ad7eec7a20160bb062c2221d7ce6c516a29546b0f64d197a6ef"
+      },
+      {
+        "id": "RI023",
+        "filename": "18 Immortal of the Urn.vgz",
+        "gd3": [
+          "Immortal of the Urn",
+          "壺中仙",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI023.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "d046ce0b420df82f14096d5a7f65321bc1918ef7e7a3ae742ec06ff17756f41e"
+      },
+      {
+        "id": "RI007",
+        "filename": "19 Cliffside Walkway.vgz",
+        "gd3": [
+          "Cliffside Walkway",
+          "棧道",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI007.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "86fb0f424faa3ed57519ee44168ec56b7d953e918f36c4a6c467438d7d6350d3"
+      },
+      {
+        "id": "RI003",
+        "filename": "20 Common Folk.vgz",
+        "gd3": [
+          "Common Folk",
+          "黎民",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI003.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "dca8b2112743de3e8cc53101920a25324fb50f848dc1547b8fe1952753fa92fd"
+      },
+      {
+        "id": "RI013",
+        "filename": "21 Waterways of Yu the Great.vgz",
+        "gd3": [
+          "Waterways of Yu the Great",
+          "大禹水道",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI013.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "daacaf48fb1abc81b99f3080f710e4953a1c2b082fff75bd750acfa3d4ea91c1"
+      },
+      {
+        "id": "RI005",
+        "filename": "22 Villagers.vgz",
+        "gd3": [
+          "Villagers",
+          "村人",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI005.RIX. The repeating section spans 1 pass."
+        ],
+        "sha256": "a412a2aaca0bbfeb09ede6bbd29880c5358f6d552acef2f4c49b8b18acfd0901"
+      },
+      {
+        "id": "RI019",
+        "filename": "23 Dreams of the Past.vgz",
+        "gd3": [
+          "Dreams of the Past",
+          "如夢往事",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI019.RIX. The repeating section spans 3 passes."
+        ],
+        "sha256": "1e62e2991b96d8794a06c2dd693947b077c470894da72897058483b77008a89b"
+      },
+      {
+        "id": "RI014",
+        "filename": "24 World of Chaos.vgz",
+        "gd3": [
+          "World of Chaos",
+          "渾沌之世",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI014.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "1d0fb851fb03d8146cf7c6dda3e9a43acb20de95ca4b0a2e901a120157807482"
+      },
+      {
+        "id": "RI011",
+        "filename": "25 Labyrinth.vgz",
+        "gd3": [
+          "Labyrinth",
+          "迷境",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI011.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "fcfc6f7c6a3eb8a6e400811dd501974bd6ca445b116b59dfb7f7e9e6d10c7bf5"
+      },
+      {
+        "id": "RI009",
+        "filename": "26 Forest of Mist.vgz",
+        "gd3": [
+          "Forest of Mist",
+          "迷霧林",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI009.RIX. The repeating section spans 1 pass."
+        ],
+        "sha256": "26f25ccf42dc55a8e2ebe340342a1e413915887d651b78837c9c9158bf89c0e9"
+      },
+      {
+        "id": "RI020",
+        "filename": "27 Fall of the Demon Slayers.vgz",
+        "gd3": [
+          "Fall of the Demon Slayers",
+          "伏魔派挫敗",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI020.RIX. The repeating section spans 1 pass."
+        ],
+        "sha256": "6f4fde4666d7bdbfddcf51e18f8e293cc3c52f23698fbee8d3197ff396f65043"
+      },
+      {
+        "id": "RI012",
+        "filename": "28 The Sacred Jianmu Tree.vgz",
+        "gd3": [
+          "The Sacred Jianmu Tree",
+          "建木",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI012.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "b05bd05047a45899cbda4ddb2f261dc5a4c1a2ea8ce37164acd6dfca68a81e58"
+      },
+      {
+        "id": "RI021",
+        "filename": "29 World Within the Urn.vgz",
+        "gd3": [
+          "World Within the Urn",
+          "壺中世界",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI021.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "d1fea82f3f51f8039b7c792c3c23465f2b40091628345f2e5dc5c6a9afa51a92"
+      },
+      {
+        "id": "RI026",
+        "filename": "30 Fields of Changchun.vgz",
+        "gd3": [
+          "Fields of Changchun",
+          "長春鎮周邊原野",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI026.RIX. The repeating section spans 1 pass."
+        ],
+        "sha256": "8cf92766e82b8e78e41dd53dcb08e6a924a1be28cc2c9d5811458a29587e6d1b"
+      },
+      {
+        "id": "RI010",
+        "filename": "31 A New World.vgz",
+        "gd3": [
+          "A New World",
+          "新的世界",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI010.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "254f6e7cbdd54f6d1bf520bacde912bdefe762a1880d5d751df112beeba873fd"
+      },
+      {
+        "id": "RI015",
+        "filename": "32 Fields of Wuling.vgz",
+        "gd3": [
+          "Fields of Wuling",
+          "武嶺城周邊原野",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI015.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "fe8a0a8bd82424574bf62e88cbaa2ec6edc947a89bf5d648faf11fbf9ebbca9e"
+      },
+      {
+        "id": "RI024",
+        "filename": "33 DOMO Studio.vgz",
+        "gd3": [
+          "DOMO Studio",
+          "多魔（前段）",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI024.RIX. The repeating section spans 1 pass."
+        ],
+        "sha256": "d95c7d3823daf9d360f7df899e554486ce2675e4199ff7c941e8178fbfb6bd2d"
+      },
+      {
+        "id": "RI028",
+        "filename": "34 East and West Towers.vgz",
+        "gd3": [
+          "East and West Towers",
+          "東塔、西塔",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI028.RIX. The repeating section spans 1 pass."
+        ],
+        "sha256": "111940ad7b2b0b43722f2e12cd9057914ea100fe300c25877ffb9e79c27ffcf9"
+      },
+      {
+        "id": "RI027",
+        "filename": "35 An Ill Omen.vgz",
+        "gd3": [
+          "An Ill Omen",
+          "不祥之兆",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI027.RIX. Playback mode follows the reference set. The repeating section spans 1 pass."
+        ],
+        "sha256": "a9eacbf2a9ad51893343813804b9be901c526b62fe2edbde6f14188e7eb87698"
+      },
+      {
+        "id": "RI030",
+        "filename": "36 Moon Palace.vgz",
+        "gd3": [
+          "Moon Palace",
+          "月之宮",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI030.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "7b1cc2d2765a0c7a53caced25bd30ef5594609a00d0b6a66483a72610987cc4d"
+      },
+      {
+        "id": "RI031",
+        "filename": "37 The Vast Heavens.vgz",
+        "gd3": [
+          "The Vast Heavens",
+          "諸天浩瀚",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI031.RIX. The repeating section spans 1 pass."
+        ],
+        "sha256": "09f25327ae1b9f4848b5de1010a6429078937cc02452d96e9877d23bc3845246"
+      },
+      {
+        "id": "FI04",
+        "filename": "38 Battle with the Immortal.vgz",
+        "gd3": [
+          "Battle with the Immortal",
+          "壺中仙戰鬥曲",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "FI04.RIX. FIG.EXE selects FI04 for battle flag 4000h. The repeating section spans 4 passes."
+        ],
+        "sha256": "19ce9f66bc694e92af6e6c399f8f6dbcb85f1607972983de6869174380952a70"
+      },
+      {
+        "id": "RI022",
+        "filename": "39 Beacon Fires.vgz",
+        "gd3": [
+          "Beacon Fires",
+          "烽煙",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI022.RIX. CHNA1.EXE selects RI022 in the closing sequence. The repeating section spans 4 passes."
+        ],
+        "sha256": "4694b0faf81204a5d8ca9f378313dc11b4926aa3e18ebc39c653244f0aff476f"
+      },
+      {
+        "id": "RI029",
+        "filename": "40 He Ran's Ending.vgz",
+        "gd3": [
+          "He Ran's Ending",
+          "何然結局",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI029.RIX. CHNA1.EXE selects RI029 before the credits. The repeating section spans 2 passes."
+        ],
+        "sha256": "c86d3349de87edcd8c83920a62e6679b6073a82ad1c6e112ff2a4615be97e99d"
+      },
+      {
+        "id": "RI025",
+        "filename": "41 Credits.vgz",
+        "gd3": [
+          "Credits",
+          "片尾",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "RI025.RIX. CHNA1.EXE selects RI025 for the credits. The repeating section spans 1 pass."
+        ],
+        "sha256": "0754df4c8a14bcd3b8b3bd7db5fb98f2ab36303e58de8272a1b41ab04cc7aa2e"
+      },
+      {
+        "id": "SWORD",
+        "filename": "42 Demo.vgz",
+        "gd3": [
+          "Demo",
+          "演示程式",
+          "Xuan-Yuan Sword II",
+          "軒轅劍貳",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1994",
+          "denjhang, codex",
+          "SWORD.RIX. DEMO.EXE explicitly names the separate SWORD.RIX file."
+        ],
+        "sha256": "acfb7ade0d491fffce426b8c1858f61b5b7ceb4477237c0e6627d28a351b4a7f"
+      }
+    ],
+    "extras": {
+      "Xuan-Yuan Sword II.txt": "359b66103343ad4c483ad01f8e3493d8de65932a69baba776e6e912582e32e8e",
+      "Xuan-Yuan Sword II.m3u": "05123864da4107ef948b125c1edcad423897d22863bed72248fcc8b17d740a1b",
+      "Xuan-Yuan Sword II.png": "205fcf2ead6b0e99165ec7235323d26b33799671c445358a4798169be9b6c8bb"
+    }
+  },
+  "Xuan-Yuan Sword - Maple Dance (IBM PC, OPL2)": {
+    "folder": "Xuan-Yuan Sword - Maple Dance (IBM PC, OPL2)",
+    "require_gzip": true,
+    "tracks": [
+      {
+        "id": "RI078",
+        "filename": "01 Retreat II - Main Menu.vgz",
+        "gd3": [
+          "Retreat II - Main Menu",
+          "歸隱（後段）",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI078.RIX. RPG.EXE loads RI078 for the main menu."
+        ],
+        "sha256": "49edd1551f0eca5697f65d199480fee2b25e1c0fefd5f0e41a8586bfe6a38f53"
+      },
+      {
+        "id": "RI046",
+        "filename": "02 Main Menu Extension.vgz",
+        "gd3": [
+          "Main Menu Extension",
+          "主選單延伸曲",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI046.RIX. The earlier collection identifies this as an additional menu cue. Playback mode follows the reference set. The repeating section spans 4 passes."
+        ],
+        "sha256": "c80b1b93d7198ecb3fbf070661046f2cc8333e3dee8200081ac4ffa11405e41b"
+      },
+      {
+        "id": "RI057",
+        "filename": "03 The Houseboat I.vgz",
+        "gd3": [
+          "The Houseboat I",
+          "船屋（前段）",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI057.RIX. Luoyang outskirts and shops. The repeating section spans 4 passes."
+        ],
+        "sha256": "43dcf7d41a730f865e08f13c21f04c7208270d7b45fd7316969f6c1a5095d631"
+      },
+      {
+        "id": "RI047",
+        "filename": "04 The Warring States.vgz",
+        "gd3": [
+          "The Warring States",
+          "戰國之世",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI047.RIX. The world map. The repeating section spans 1 pass."
+        ],
+        "sha256": "e2440eeeffc1dc7dde4cfcd2fe006b8b1554833c2c271f90e871fe4ad84fa674"
+      },
+      {
+        "id": "RI077",
+        "filename": "05 Clash of Arms.vgz",
+        "gd3": [
+          "Clash of Arms",
+          "兵革",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI077.RIX. The normal battle theme in this game. RI037 is a different version. The repeating section spans 1 pass."
+        ],
+        "sha256": "69f60dff4f8c3c0aa884bb52bd58653c082d3baccda53c8a7db82d62be71d5ef"
+      },
+      {
+        "id": "RI079",
+        "filename": "06 Victory.vgz",
+        "gd3": [
+          "Victory",
+          "戰鬥勝利",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI079.RIX. FIG.EXE selects RI079 after victory."
+        ],
+        "sha256": "bc00f4014cf26d1c5afcdb6e92a770c8f56fd308b6f65e388ffb44d4f8a8f314"
+      },
+      {
+        "id": "RI040",
+        "filename": "07 Level Up.vgz",
+        "gd3": [
+          "Level Up",
+          "等級提升",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI040.RIX."
+        ],
+        "sha256": "bb616ff670804ca8c15f94f8522bef92f6b3bb1ca0ce2d33ee53ea593f3f655c"
+      },
+      {
+        "id": "RI041",
+        "filename": "08 Party Defeated.vgz",
+        "gd3": [
+          "Party Defeated",
+          "全體陣亡",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI041.RIX."
+        ],
+        "sha256": "6be15652df42127d934c466053c9891ffa9374b68058c85fd03e2efbc07ab3ca"
+      },
+      {
+        "id": "RI051",
+        "filename": "09 The Houseboat II.vgz",
+        "gd3": [
+          "The Houseboat II",
+          "船屋（後段）",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI051.RIX. The houseboat, bamboo bridge and Lu Ban's home. The repeating section spans 4 passes."
+        ],
+        "sha256": "595676cb4e3036c036e3689d0ba02b3d81729e8a65a32895866c0466a0f3a2bc"
+      },
+      {
+        "id": "RI068",
+        "filename": "10 Sang Wenjin.vgz",
+        "gd3": [
+          "Sang Wenjin",
+          "桑紋錦",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI068.RIX. The repeating section spans 3 passes."
+        ],
+        "sha256": "07b58e638c322392a40e2ede842c90c80d2eeb3c80e4a297faf74200f348c9df"
+      },
+      {
+        "id": "RI008",
+        "filename": "11 Ghost Valley.vgz",
+        "gd3": [
+          "Ghost Valley",
+          "鬼谷",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI008.RIX. The repeating section spans 1 pass."
+        ],
+        "sha256": "10f0894c03b510292cfaabbafa86c1d30f3a2424d2907bed3d629682d0da651a"
+      },
+      {
+        "id": "RI038",
+        "filename": "12 Dragonbone Bridge.vgz",
+        "gd3": [
+          "Dragonbone Bridge",
+          "龍骨",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI038.RIX. The map assigns this piece to Dragonbone Bridge. The repeating section spans 4 passes."
+        ],
+        "sha256": "14c420138a59a5eba964beaef8dd8c10edbc82229dad3f8a02ae0eb869eea4ac"
+      },
+      {
+        "id": "RI029",
+        "filename": "13 Frog Cave.vgz",
+        "gd3": [
+          "Frog Cave",
+          "蛙穴",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI029.RIX. The repeating section spans 2 passes."
+        ],
+        "sha256": "f3d058e9174861dc1e517d8fff82289ef5f89b8070697bcd9ecfa59d79bf045d"
+      },
+      {
+        "id": "RI055",
+        "filename": "14 Wooden Warriors' Alley.vgz",
+        "gd3": [
+          "Wooden Warriors' Alley",
+          "木人巷",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI055.RIX. The repeating section spans 2 passes."
+        ],
+        "sha256": "00b3b7ac732182de2092be4504ec50c35eb0f29222e5a31b97f86e1fb4f492e2"
+      },
+      {
+        "id": "RI059",
+        "filename": "15 Snowfields.vgz",
+        "gd3": [
+          "Snowfields",
+          "雪地",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI059.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "7de5624f8c520e84fba92ada2392bab9dac32ca9449c0dbc2164a861d28ae4aa"
+      },
+      {
+        "id": "RI056",
+        "filename": "16 The State of Han.vgz",
+        "gd3": [
+          "The State of Han",
+          "韓國",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI056.RIX. The repeating section spans 1 pass."
+        ],
+        "sha256": "189ba04b3db156e05962dd0795a15d4ca5e5486f70fb418d09cd244a56df6f37"
+      },
+      {
+        "id": "RI005",
+        "filename": "17 Xinzheng.vgz",
+        "gd3": [
+          "Xinzheng",
+          "新鄭",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI005.RIX. The repeating section spans 1 pass."
+        ],
+        "sha256": "0e8399d4d67d610a1824d5af5d5995bbca04945dc26cb073702ff592018049c2"
+      },
+      {
+        "id": "RI069",
+        "filename": "18 War Drums.vgz",
+        "gd3": [
+          "War Drums",
+          "戰鼓",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI069.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "3d8599e25b6c6d24855b48b87625ca2fde1713083010b086813cf6ce3cb38f58"
+      },
+      {
+        "id": "RI022",
+        "filename": "19 Beacon Fires.vgz",
+        "gd3": [
+          "Beacon Fires",
+          "烽煙",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI022.RIX. Also used in the Shang ruins and the fortress. The repeating section spans 4 passes."
+        ],
+        "sha256": "ffee786b1131cba7a546de4b947f83e89e0e7e4673d17f9dd053f050046012ea"
+      },
+      {
+        "id": "RI045",
+        "filename": "20 The Automaton Army.vgz",
+        "gd3": [
+          "The Automaton Army",
+          "機關軍團",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI045.RIX. The repeating section spans 1 pass."
+        ],
+        "sha256": "b7f6376ebdb6a687bf9cd29a26b3672ac75d33abfe741ec3f75df6673aa42bdf"
+      },
+      {
+        "id": "RI054",
+        "filename": "21 Changge.vgz",
+        "gd3": [
+          "Changge",
+          "長葛",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI054.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "acd1b1f9b3838e17127102bd5654e8f24ec27d9fff98fa202f57cd8c18b91682"
+      },
+      {
+        "id": "RI023",
+        "filename": "22 Alchemy Chamber.vgz",
+        "gd3": [
+          "Alchemy Chamber",
+          "丹房",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI023.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "877a7ae87832c156f4d1957c8dd70ea411e71cd6620ca7a83910c01796177eb8"
+      },
+      {
+        "id": "RI071",
+        "filename": "23 Sorrow for the Past.vgz",
+        "gd3": [
+          "Sorrow for the Past",
+          "傷昔",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI071.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "ea7eadff779fd48ffeb14658f9d47423f5cdca31266a7e4f1a4c479858a9611d"
+      },
+      {
+        "id": "RI015",
+        "filename": "24 Inspection.vgz",
+        "gd3": [
+          "Inspection",
+          "盤查",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI015.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "60896625b66c4e49a17c9e2e12ed98f3610bbe37cce21a96734289eb914d6ae7"
+      },
+      {
+        "id": "RI064",
+        "filename": "25 Royal Passage.vgz",
+        "gd3": [
+          "Royal Passage",
+          "王宮密道",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI064.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "313e4910278a0dbd0f8a1718412ca17534100e65185a96e8704c3427789ae657"
+      },
+      {
+        "id": "RI062",
+        "filename": "26 Daliang.vgz",
+        "gd3": [
+          "Daliang",
+          "大梁",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI062.RIX. The repeating section spans 2 passes."
+        ],
+        "sha256": "f546906514ecc639d52cee3966465d867221618dc10df497d3e01b03c34e4ea5"
+      },
+      {
+        "id": "RI009",
+        "filename": "27 Deserters.vgz",
+        "gd3": [
+          "Deserters",
+          "逃兵",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI009.RIX. The repeating section spans 1 pass."
+        ],
+        "sha256": "d7031b5861779df6aa55d9cd826a62bf126ada0a3ca7a19a758aea190e2eb698"
+      },
+      {
+        "id": "RI058",
+        "filename": "28 Valley of Butterflies.vgz",
+        "gd3": [
+          "Valley of Butterflies",
+          "蝶之谷",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI058.RIX. The repeating section spans 1 pass."
+        ],
+        "sha256": "a20b17856269fb699e1403644a6290039ac39f4405890f35df6b0d2d8dec3d57"
+      },
+      {
+        "id": "RI048",
+        "filename": "29 Xuchang.vgz",
+        "gd3": [
+          "Xuchang",
+          "許昌",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI048.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "d5b5a806cdb63b46d7946c0f85ea999bb701b7c8c0e3eb8eaeb92efde33548a9"
+      },
+      {
+        "id": "RI053",
+        "filename": "30 Xiangtian.vgz",
+        "gd3": [
+          "Xiangtian",
+          "享天",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI053.RIX. The repeating section spans 1 pass."
+        ],
+        "sha256": "964819e472cc0c9665e04ef304ebd5187f492120e86c71e069c9267babf3fb4b"
+      },
+      {
+        "id": "RI050",
+        "filename": "31 Luoyang, Capital of Zhou.vgz",
+        "gd3": [
+          "Luoyang, Capital of Zhou",
+          "周都洛陽",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI050.RIX. The repeating section spans 1 pass."
+        ],
+        "sha256": "ea27bb178f771fe4509e3c719420aae631b0fb8201dde7419e2a9280f53d9c41"
+      },
+      {
+        "id": "RI044",
+        "filename": "32 Conspiracy.vgz",
+        "gd3": [
+          "Conspiracy",
+          "陰謀",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI044.RIX, RI049.RIX. RI049 is a byte-identical copy. The repeating section spans 1 pass."
+        ],
+        "sha256": "7b71e2d89bbe87e21acecaf26dbc83150a55b3437f10e5befd0f0ac21ed21667"
+      },
+      {
+        "id": "RI065",
+        "filename": "33 Yanling.vgz",
+        "gd3": [
+          "Yanling",
+          "鄢陵",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI065.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "92b28cd42e5fc4ea15bb7e4ef5f46b76d10b766546683b6dabd9247bf4a73678"
+      },
+      {
+        "id": "RI070",
+        "filename": "34 Crisis.vgz",
+        "gd3": [
+          "Crisis",
+          "危機",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI070.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "2efc7b06a8642b0b16942558f3ecd100005cb81de5c5e29fc82f0df88bcf44de"
+      },
+      {
+        "id": "RI042",
+        "filename": "35 Confrontation.vgz",
+        "gd3": [
+          "Confrontation",
+          "對峙",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI042.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "b78c5643b54f78bb471cfbffaf535cac1fd52d4e42e4e24999dd42a6c563eb3a"
+      },
+      {
+        "id": "RI031",
+        "filename": "36 Tower of Spirits.vgz",
+        "gd3": [
+          "Tower of Spirits",
+          "鬼神之塔",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI031.RIX. The repeating section spans 1 pass."
+        ],
+        "sha256": "6b2d8b5af3fe02e2f7825800b3330df4e8f8fb25c0d7ec45d4e1befce4f97b78"
+      },
+      {
+        "id": "RI060",
+        "filename": "37 Deep Woods.vgz",
+        "gd3": [
+          "Deep Woods",
+          "林木森森",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI060.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "34902e8688e6332c09d47228eca8f4473a8c04c34f151148aa75df468b44ebe1"
+      },
+      {
+        "id": "RI024",
+        "filename": "38 DOMO Studio I.vgz",
+        "gd3": [
+          "DOMO Studio I",
+          "多魔（前段）",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI024.RIX. The repeating section spans 1 pass."
+        ],
+        "sha256": "a6ca5e29675e8d4667fdce3ad710cbbeacfa3ee268cf81b6534a15ccc5a324e2"
+      },
+      {
+        "id": "RI033",
+        "filename": "39 DOMO Studio II.vgz",
+        "gd3": [
+          "DOMO Studio II",
+          "多魔（後段）",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI033.RIX. Playback mode follows the reference set. The repeating section spans 4 passes."
+        ],
+        "sha256": "5e793790686b6f6d9f25a7a0228e42d2bfaef16d1214809732058a390ccafc02"
+      },
+      {
+        "id": "RI066",
+        "filename": "40 Mechanical Dragon.vgz",
+        "gd3": [
+          "Mechanical Dragon",
+          "機關龍",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI066.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "5a43eaaa1f20277a4cb5d61ec8526deb095da191eb22fb83d09645501d8c219c"
+      },
+      {
+        "id": "RI076",
+        "filename": "41 Showdown.vgz",
+        "gd3": [
+          "Showdown",
+          "對決",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI076.RIX. FIG.EXE selects this for either special battle flag. The repeating section spans 2 passes."
+        ],
+        "sha256": "3cd0e21ad02a291fb1143e90a7d087c874ffebc783a096926f96ad385fff38f1"
+      },
+      {
+        "id": "RI019",
+        "filename": "42 Memories.vgz",
+        "gd3": [
+          "Memories",
+          "往事",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI019.RIX. Playback mode follows the reference set. The repeating section spans 3 passes."
+        ],
+        "sha256": "069afeac6c70ee8fff1b411d7130fa1497a4891ae0b4b7f7265707a39eeae89a"
+      },
+      {
+        "id": "RI002",
+        "filename": "43 Demons.vgz",
+        "gd3": [
+          "Demons",
+          "魔",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI002.RIX. The closing chapter also calls RI002. The repeating section spans 4 passes."
+        ],
+        "sha256": "7904dc39af1aa13cc370394d59dbc82aebcc1785b7349957a3b470f42461abd6"
+      },
+      {
+        "id": "RI030",
+        "filename": "44 Retreat I.vgz",
+        "gd3": [
+          "Retreat I",
+          "歸隱（前段）",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI030.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "9ef74f65ab69642a59cdbea5f1ae5e379b386b6ea02a90332ce986bf3420501e"
+      },
+      {
+        "id": "RI073",
+        "filename": "45 Remembering Her.vgz",
+        "gd3": [
+          "Remembering Her",
+          "追憶佳人",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI073.RIX. CHNA16.EXE selects RI073 before RI074. The repeating section spans 4 passes."
+        ],
+        "sha256": "5404097a000b49c90d66466d1aae73366ab6417447afddeaa1cfe22a8cf5c580"
+      },
+      {
+        "id": "RI074",
+        "filename": "46 Resurrection.vgz",
+        "gd3": [
+          "Resurrection",
+          "復活",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI074.RIX. CHNA16.EXE selects RI074 before RI067. The repeating section spans 2 passes."
+        ],
+        "sha256": "fcd5f765ef826022f88f17b3d9c17ce48d8f5cceef81e74b9377c9bb9d117f20"
+      },
+      {
+        "id": "RI067",
+        "filename": "47 Finale.vgz",
+        "gd3": [
+          "Finale",
+          "終曲",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI067.RIX. CHNA16.EXE selects RI067 in the closing sequence. The repeating section spans 4 passes."
+        ],
+        "sha256": "aae72ef17dfa04950fd7fb9bafd0e02515c05ecf562764d36f4380bee9c7d67e"
+      },
+      {
+        "id": "RI072",
+        "filename": "48 Bandits.vgz",
+        "gd3": [
+          "Bandits",
+          "盜匪",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI072.RIX. Playback mode follows the reference set. The repeating section spans 1 pass."
+        ],
+        "sha256": "a90e958c155aa9c35ab7f480ac13fcf2d2cbf483bc3151a215da2f454559a855"
+      },
+      {
+        "id": "RI043",
+        "filename": "49 Noise.vgz",
+        "gd3": [
+          "Noise",
+          "雜音",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI043.RIX. Playback mode follows the reference set. The repeating section spans 1 pass."
+        ],
+        "sha256": "6dccd1eb8f1a09394a51c7c4445fd909fdd77eea2a8239a7adbf62a153944635"
+      },
+      {
+        "id": "RI001",
+        "filename": "50 The Land of China.vgz",
+        "gd3": [
+          "The Land of China",
+          "神州",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI001.RIX, RI006.RIX. RI006 is byte-identical to RI001. Playback mode follows the reference set. The repeating section spans 4 passes."
+        ],
+        "sha256": "3106b8caf09066036910d9dc2b95e8493c830fcb2766ac4b89217bfc7948577f"
+      },
+      {
+        "id": "MI01",
+        "filename": "51 Departure.vgz",
+        "gd3": [
+          "Departure",
+          "起程",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "MI01.RIX. Also identified in the earlier collection as music from the series. Playback mode follows the reference set. The repeating section spans 1 pass."
+        ],
+        "sha256": "f8a6676ffda9fbeba6162a70fc0a475ca42f7cec8508cd851ad551c28376292c"
+      },
+      {
+        "id": "TO01",
+        "filename": "52 Mountain Paradise.vgz",
+        "gd3": [
+          "Mountain Paradise",
+          "山中桃源",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "TO01.RIX. Also identified in the earlier collection as music from the series. Playback mode follows the reference set. The repeating section spans 1 pass."
+        ],
+        "sha256": "69f58eb550feaa2da4c2b93896f17ef373d3bfb8c65806e22b24b3b0ee1ae162"
+      },
+      {
+        "id": "CA01",
+        "filename": "53 Wild Bear Stronghold.vgz",
+        "gd3": [
+          "Wild Bear Stronghold",
+          "野熊寨",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "CA01.RIX. Also identified in the earlier collection as music from the series. Playback mode follows the reference set. The repeating section spans 2 passes."
+        ],
+        "sha256": "a29c4a05910ef73ae6f4a683394d39c03df9bb5bce7afb45a3c941939f0450b9"
+      },
+      {
+        "id": "RI003",
+        "filename": "54 Common Folk.vgz",
+        "gd3": [
+          "Common Folk",
+          "黎民",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI003.RIX. Also identified in the earlier collection as music from the series. Playback mode follows the reference set. The repeating section spans 4 passes."
+        ],
+        "sha256": "019422e0f43c475500842d24292cd1ffdd1c9c7adea277ea62135b122f886fa8"
+      },
+      {
+        "id": "RI004",
+        "filename": "55 House of Spring.vgz",
+        "gd3": [
+          "House of Spring",
+          "怡春院",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI004.RIX. Also identified in the earlier collection as music from the series. Playback mode follows the reference set. The repeating section spans 4 passes."
+        ],
+        "sha256": "32785cff565d6413be8afe26b890a1d89a99711e280f7e8cc2f0913f1a7da74b"
+      },
+      {
+        "id": "RI007",
+        "filename": "56 Cliffside Walkway.vgz",
+        "gd3": [
+          "Cliffside Walkway",
+          "棧道",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI007.RIX. Also identified in the earlier collection as music from the series. Playback mode follows the reference set. The repeating section spans 2 passes."
+        ],
+        "sha256": "b9705f4a9468246343e9af5e5ccf0bc15c51bf6cb6d0f5b128f863af7cce64ed"
+      },
+      {
+        "id": "RI010",
+        "filename": "57 A New World.vgz",
+        "gd3": [
+          "A New World",
+          "新的世界",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI010.RIX. Also identified in the earlier collection as music from the series. Playback mode follows the reference set. The repeating section spans 4 passes."
+        ],
+        "sha256": "f542f872eca1c39de1640bbc4970e2eac20be3c011275d9fecad803e3a8db0b4"
+      },
+      {
+        "id": "RI011",
+        "filename": "58 Labyrinth.vgz",
+        "gd3": [
+          "Labyrinth",
+          "迷境",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI011.RIX. Also identified in the earlier collection as music from the series. Playback mode follows the reference set. The repeating section spans 4 passes."
+        ],
+        "sha256": "9a238a8ac4b02e44a74535ac78f4edd72f0dfd5b1b37a6e76c57c92d671fdd5f"
+      },
+      {
+        "id": "RI012",
+        "filename": "59 The Sacred Jianmu Tree.vgz",
+        "gd3": [
+          "The Sacred Jianmu Tree",
+          "建木",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI012.RIX. Also identified in the earlier collection as music from the series. Playback mode follows the reference set. The repeating section spans 4 passes."
+        ],
+        "sha256": "31876bdb813ab6c28bef836586ed660d06f16f4a6eb20d98d42dc35e00e4e848"
+      },
+      {
+        "id": "RI013",
+        "filename": "60 Waterways of Yu the Great.vgz",
+        "gd3": [
+          "Waterways of Yu the Great",
+          "大禹水道",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI013.RIX. Also identified in the earlier collection as music from the series. Playback mode follows the reference set. The repeating section spans 4 passes."
+        ],
+        "sha256": "26a18e55557c5437441e6ffcae931de07c2e8b26cda41e00acc57e32c400b9de"
+      },
+      {
+        "id": "RI014",
+        "filename": "61 World of Chaos.vgz",
+        "gd3": [
+          "World of Chaos",
+          "渾沌之世",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI014.RIX. Also identified in the earlier collection as music from the series. Playback mode follows the reference set. The repeating section spans 4 passes."
+        ],
+        "sha256": "b1fdef552bf7e638156e8fe981e3d984d0228bf5148248004272ee5b23ece4fe"
+      },
+      {
+        "id": "RI020",
+        "filename": "62 Fall of the Demon Slayers.vgz",
+        "gd3": [
+          "Fall of the Demon Slayers",
+          "伏魔派挫敗",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI020.RIX. Also identified in the earlier collection as music from the series. Playback mode follows the reference set. The repeating section spans 1 pass."
+        ],
+        "sha256": "bbb7edf6e3b25533be4d9430fd421cdb5a63e4b0b91fc5008c9d103b688302d0"
+      },
+      {
+        "id": "RI021",
+        "filename": "63 World Within the Urn.vgz",
+        "gd3": [
+          "World Within the Urn",
+          "壺中世界",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI021.RIX. Also identified in the earlier collection as music from the series. Playback mode follows the reference set. The repeating section spans 4 passes."
+        ],
+        "sha256": "554f4e34d501b0a7d6e3692d6894ff578011d5acb6ecfa00348f7267d7e19445"
+      },
+      {
+        "id": "RI026",
+        "filename": "64 Fields of Changchun.vgz",
+        "gd3": [
+          "Fields of Changchun",
+          "長春鎮周邊原野",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI026.RIX. Also identified in the earlier collection as music from the series. Playback mode follows the reference set. The repeating section spans 1 pass."
+        ],
+        "sha256": "d2da735aafc66769523103d19e6d0434884d1fcdd1fd0f73ca02559b183f24f4"
+      },
+      {
+        "id": "RI027",
+        "filename": "65 An Ill Omen.vgz",
+        "gd3": [
+          "An Ill Omen",
+          "不祥之兆",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI027.RIX. Also identified in the earlier collection as music from the series. Playback mode follows the reference set. The repeating section spans 1 pass."
+        ],
+        "sha256": "85a8541806490cdd5e0a974eb62a2c8e9f650d198349d01c0e103c16dd81c1ce"
+      },
+      {
+        "id": "RI028",
+        "filename": "66 East and West Towers.vgz",
+        "gd3": [
+          "East and West Towers",
+          "東塔、西塔",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI028.RIX. Also identified in the earlier collection as music from the series. Playback mode follows the reference set. The repeating section spans 1 pass."
+        ],
+        "sha256": "a215b0ff2a41a1bc3507d55974016eb05874c13cc5a743a6043bc6365f884b8b"
+      },
+      {
+        "id": "RI032",
+        "filename": "67 Main Menu - Sword II.vgz",
+        "gd3": [
+          "Main Menu - Sword II",
+          "主選單（軒轅劍貳）",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI032.RIX. This is the second game's OP01, distinct from the side story menu music. Playback mode follows the reference set."
+        ],
+        "sha256": "ce5d8d569e7540d9f1fd5f88f9b8a7fb88d04685079e0dce6a89d8b8e8c15cdf"
+      },
+      {
+        "id": "RI034",
+        "filename": "68 Battle Intro.vgz",
+        "gd3": [
+          "Battle Intro",
+          "進入常規戰鬥",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI034.RIX. Also identified in the earlier collection as music from the series. Playback mode follows the reference set."
+        ],
+        "sha256": "aa8ff8d73f891c1903e035bb20e49a140d906cdb91068756383844656d12a322"
+      },
+      {
+        "id": "RI035",
+        "filename": "69 Boss Battle Intro.vgz",
+        "gd3": [
+          "Boss Battle Intro",
+          "進入魔王戰鬥",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI035.RIX. Also identified in the earlier collection as music from the series. Playback mode follows the reference set."
+        ],
+        "sha256": "b6407bc07477f17911fbaf37de688e088ea1d652ea848fb669b4aacd345bde06"
+      },
+      {
+        "id": "RI036",
+        "filename": "70 Realm of the Asuras.vgz",
+        "gd3": [
+          "Realm of the Asuras",
+          "修羅界",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI036.RIX. Also identified in the earlier collection as music from the series. Playback mode follows the reference set. The repeating section spans 4 passes."
+        ],
+        "sha256": "a169c79712a2031df0f99e69ba2679bff5244097d28e6f7ef8d707804a969ccd"
+      },
+      {
+        "id": "RI037",
+        "filename": "71 Clash of Arms - Original.vgz",
+        "gd3": [
+          "Clash of Arms - Original",
+          "兵革（原版）",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI037.RIX. Identical to FI03 in Sword II. RI077 differs in level and timing. Playback mode follows the reference set. The repeating section spans 2 passes."
+        ],
+        "sha256": "8268c71a2c9ebeee9b1aa4c5e680911fdfdf5357f2f1898affab51cdaec107b3"
+      },
+      {
+        "id": "RI039",
+        "filename": "72 Victory - Sword II.vgz",
+        "gd3": [
+          "Victory - Sword II",
+          "戰鬥勝利（軒轅劍貳）",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI039.RIX. The second game's WI01. Victory in this game uses RI079. Playback mode follows the reference set."
+        ],
+        "sha256": "d942a3fdb7b9acc18458278f9cee4ca09fb68fe43b1e7310107abf8b48004172"
+      },
+      {
+        "id": "RI025",
+        "filename": "73 Credits - Sword II.vgz",
+        "gd3": [
+          "Credits - Sword II",
+          "片尾（軒轅劍貳）",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI025.RIX. Identical to the second game's RI025. The earlier collection notes a louder mix. Playback mode follows the reference set."
+        ],
+        "sha256": "4994805a92d96415ee44af1fef98510f782d5c2375fe96933916d57a8a6597b4"
+      },
+      {
+        "id": "RI075",
+        "filename": "74 Credits - Alternate.vgz",
+        "gd3": [
+          "Credits - Alternate",
+          "片尾（另一版本）",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI075.RIX. The earlier collection identifies this as the quieter version of RI025. Playback mode follows the reference set."
+        ],
+        "sha256": "01366028399220598790edf85d842c3409f6f60c111d4a428e08870db1e8358c"
+      },
+      {
+        "id": "RI000",
+        "filename": "75 Prologue - Sword II.vgz",
+        "gd3": [
+          "Prologue - Sword II",
+          "序幕（軒轅劍貳）",
+          "Xuan-Yuan Sword - The Dance of the Maple Leaves",
+          "軒轅劍外傳 楓之舞",
+          "IBM PC/AT",
+          "",
+          "HongZhang Su",
+          "蘇竑嶂",
+          "1995-01-06",
+          "denjhang, codex",
+          "RI000.RIX. Same file as the prologue in Xuan-Yuan Sword II. Its use in this game is unconfirmed. Included as a single play."
+        ],
+        "sha256": "5f9f596bec371fc16e4369e4f176bc8d2b0d4815d924d34fe49c8b582df93c33"
+      }
+    ],
+    "extras": {
+      "Xuan-Yuan Sword - Maple Dance.txt": "c1414c7be9a6928e608968be019d65c6b0d6901da01580c3af3f6725994a439c",
+      "Xuan-Yuan Sword - Maple Dance.m3u": "4f1ab05e756c30c49131f6e7d719498c90b0dc090b61debad38111c99418f066",
+      "Xuan-Yuan Sword - Maple Dance.png": "e03bd4cc8290a937f030afe96914eda133b8dc2514e7ccf5d690362796695b75"
+    }
+  },
+  "Flame Dragon Knights II (IBM PC, OPL2)": {
+    "folder": "Flame Dragon Knights II (IBM PC, OPL2)",
+    "require_gzip": true,
+    "tracks": [
+      {
+        "id": 18,
+        "filename": "01 Title and Staff Credits.vgz",
+        "gd3": [
+          "Title and Staff Credits",
+          "標題與製作人員",
+          "Flame Dragon 2 - Legend of Golden Castle",
+          "炎龍騎士團II 黃金城之謎",
+          "IBM PC/AT",
+          "",
+          "Liu Tzu-Cheng",
+          "劉子誠",
+          "1995",
+          "denjhang, codex",
+          "FDMUS.DAT slot 018. Also used for the ending staff roll."
+        ],
+        "sha256": "085386b862872653429956a01da209d693871d0b95856cd6ce907fbb776b221c"
+      },
+      {
+        "id": 11,
+        "filename": "02 Prologue and Church.vgz",
+        "gd3": [
+          "Prologue and Church",
+          "序章與教會",
+          "Flame Dragon 2 - Legend of Golden Castle",
+          "炎龍騎士團II 黃金城之謎",
+          "IBM PC/AT",
+          "",
+          "Liu Tzu-Cheng",
+          "劉子誠",
+          "1995",
+          "denjhang, codex",
+          "FDMUS.DAT slot 011. The prologue and church entry loop. The return after resurrection plays once."
+        ],
+        "sha256": "aa686369fc3da9c93cf614a225344861b41ca06e732348a56ef346c4979d43f8"
+      },
+      {
+        "id": 19,
+        "filename": "03 Player Phase - Island.vgz",
+        "gd3": [
+          "Player Phase - Island",
+          "我方回合・孤島",
+          "Flame Dragon 2 - Legend of Golden Castle",
+          "炎龍騎士團II 黃金城之謎",
+          "IBM PC/AT",
+          "",
+          "Liu Tzu-Cheng",
+          "劉子誠",
+          "1995",
+          "denjhang, codex",
+          "FDMUS.DAT slot 019. Player phase in chapters 1, 2, 3, 4, 6, 7, 8, 11, 12, 13, 14, 16, 18, 19, 21, 24, 26, 28, 29."
+        ],
+        "sha256": "53538a00f6b70973bff9370aec7b4190f48816759b8004d30fd06ac1377a1d4c"
+      },
+      {
+        "id": 12,
+        "filename": "04 Enemy Phase - Island.vgz",
+        "gd3": [
+          "Enemy Phase - Island",
+          "敵方回合・孤島",
+          "Flame Dragon 2 - Legend of Golden Castle",
+          "炎龍騎士團II 黃金城之謎",
+          "IBM PC/AT",
+          "",
+          "Liu Tzu-Cheng",
+          "劉子誠",
+          "1995",
+          "denjhang, codex",
+          "FDMUS.DAT slot 012. Enemy phase in chapters 1, 2, 4, 6, 7, 11, 13, 16, 18, 19, 21, 24."
+        ],
+        "sha256": "b319f2e258a6b236823a87ef322ee34436506057bd18c46e7ebf97f8bef35141"
+      },
+      {
+        "id": 10,
+        "filename": "05 Town.vgz",
+        "gd3": [
+          "Town",
+          "城鎮",
+          "Flame Dragon 2 - Legend of Golden Castle",
+          "炎龍騎士團II 黃金城之謎",
+          "IBM PC/AT",
+          "",
+          "Liu Tzu-Cheng",
+          "劉子誠",
+          "1995",
+          "denjhang, codex",
+          "FDMUS.DAT slot 010."
+        ],
+        "sha256": "9b26e7c17469e66acb1bb16a39ed58ad886107ff291891a0dbb66c73aded233c"
+      },
+      {
+        "id": 13,
+        "filename": "06 Tavern.vgz",
+        "gd3": [
+          "Tavern",
+          "酒店",
+          "Flame Dragon 2 - Legend of Golden Castle",
+          "炎龍騎士團II 黃金城之謎",
+          "IBM PC/AT",
+          "",
+          "Liu Tzu-Cheng",
+          "劉子誠",
+          "1995",
+          "denjhang, codex",
+          "FDMUS.DAT slot 013."
+        ],
+        "sha256": "199e621bcaa9ef23134893672e08faa0ca1691e5044a1fab219a4f3d4e0855ec"
+      },
+      {
+        "id": 14,
+        "filename": "07 Weapon Shop.vgz",
+        "gd3": [
+          "Weapon Shop",
+          "武器店",
+          "Flame Dragon 2 - Legend of Golden Castle",
+          "炎龍騎士團II 黃金城之謎",
+          "IBM PC/AT",
+          "",
+          "Liu Tzu-Cheng",
+          "劉子誠",
+          "1995",
+          "denjhang, codex",
+          "FDMUS.DAT slot 014."
+        ],
+        "sha256": "387dcd6ebe485cb9841f10af7d939a9446c59fa918cbc96e2a002645fda1e61e"
+      },
+      {
+        "id": 15,
+        "filename": "08 Item Shop.vgz",
+        "gd3": [
+          "Item Shop",
+          "道具店",
+          "Flame Dragon 2 - Legend of Golden Castle",
+          "炎龍騎士團II 黃金城之謎",
+          "IBM PC/AT",
+          "",
+          "Liu Tzu-Cheng",
+          "劉子誠",
+          "1995",
+          "denjhang, codex",
+          "FDMUS.DAT slot 015."
+        ],
+        "sha256": "03e3fa99de23a555a7fdab5cd387ead95566ac7bf2b3cd7a724fc1b1256c5d97"
+      },
+      {
+        "id": 17,
+        "filename": "09 Resurrection.vgz",
+        "gd3": [
+          "Resurrection",
+          "復活",
+          "Flame Dragon 2 - Legend of Golden Castle",
+          "炎龍騎士團II 黃金城之謎",
+          "IBM PC/AT",
+          "",
+          "Liu Tzu-Cheng",
+          "劉子誠",
+          "1995",
+          "denjhang, codex",
+          "FDMUS.DAT slot 017."
+        ],
+        "sha256": "d507ccbfa7b6387d19fc40f23a606d2447459d89e88af3902f301a18397316b6"
+      },
+      {
+        "id": 16,
+        "filename": "10 Class Change.vgz",
+        "gd3": [
+          "Class Change",
+          "轉職",
+          "Flame Dragon 2 - Legend of Golden Castle",
+          "炎龍騎士團II 黃金城之謎",
+          "IBM PC/AT",
+          "",
+          "Liu Tzu-Cheng",
+          "劉子誠",
+          "1995",
+          "denjhang, codex",
+          "FDMUS.DAT slot 016."
+        ],
+        "sha256": "e172e1a4a456382ab3ec48b549b42a81d349f10bf499c835c04b706f958f6e74"
+      },
+      {
+        "id": 1,
+        "filename": "11 Enemy Phase - Road to Sela.vgz",
+        "gd3": [
+          "Enemy Phase - Road to Sela",
+          "敵方回合・往塞拉村途中",
+          "Flame Dragon 2 - Legend of Golden Castle",
+          "炎龍騎士團II 黃金城之謎",
+          "IBM PC/AT",
+          "",
+          "Liu Tzu-Cheng",
+          "劉子誠",
+          "1995",
+          "denjhang, codex",
+          "FDMUS.DAT slot 001. Enemy phase in chapters 3, 8, 12, 14, 26, 28, 29."
+        ],
+        "sha256": "e0887423941f93ed7c132e519bb9a2cbc3380f4033f59cc199ec15a4e381508d"
+      },
+      {
+        "id": 3,
+        "filename": "12 Player Phase - Sela Village.vgz",
+        "gd3": [
+          "Player Phase - Sela Village",
+          "我方回合・塞拉村",
+          "Flame Dragon 2 - Legend of Golden Castle",
+          "炎龍騎士團II 黃金城之謎",
+          "IBM PC/AT",
+          "",
+          "Liu Tzu-Cheng",
+          "劉子誠",
+          "1995",
+          "denjhang, codex",
+          "FDMUS.DAT slot 003. Player phase in chapters 5, 9, 15, 20, 22, 25."
+        ],
+        "sha256": "ddbf39b44901b2fff255b0f3e8a2b00f2a66522126dc469d318f8f02442e3708"
+      },
+      {
+        "id": 6,
+        "filename": "13 Enemy Phase - Sela Village.vgz",
+        "gd3": [
+          "Enemy Phase - Sela Village",
+          "敵方回合・塞拉村",
+          "Flame Dragon 2 - Legend of Golden Castle",
+          "炎龍騎士團II 黃金城之謎",
+          "IBM PC/AT",
+          "",
+          "Liu Tzu-Cheng",
+          "劉子誠",
+          "1995",
+          "denjhang, codex",
+          "FDMUS.DAT slot 006. Enemy phase in chapters 5, 9, 15, 20, 22, 25."
+        ],
+        "sha256": "aaf78bc9e6b4588c5501120ca54a28e75ac399c4a8bee966a9f48897a20d726f"
+      },
+      {
+        "id": 4,
+        "filename": "14 Battle in the Cavern.vgz",
+        "gd3": [
+          "Battle in the Cavern",
+          "洞窟中的激戰",
+          "Flame Dragon 2 - Legend of Golden Castle",
+          "炎龍騎士團II 黃金城之謎",
+          "IBM PC/AT",
+          "",
+          "Liu Tzu-Cheng",
+          "劉子誠",
+          "1995",
+          "denjhang, codex",
+          "FDMUS.DAT slot 004. Player phase in chapters 10, 17, 23, 27. Enemy phase in chapters 10."
+        ],
+        "sha256": "c64d5867f8c55c874a4fe9c0931d44790e5d98cc8ca56c5aba1de70f107cf55a"
+      },
+      {
+        "id": 8,
+        "filename": "15 Blades of Blood and Ice.vgz",
+        "gd3": [
+          "Blades of Blood and Ice",
+          "血與冰之刃",
+          "Flame Dragon 2 - Legend of Golden Castle",
+          "炎龍騎士團II 黃金城之謎",
+          "IBM PC/AT",
+          "",
+          "Liu Tzu-Cheng",
+          "劉子誠",
+          "1995",
+          "denjhang, codex",
+          "FDMUS.DAT slot 008. Player phase in chapters 30. Enemy phase in chapters 17, 23, 27, 30."
+        ],
+        "sha256": "49876828a109b62ac79e63c6f1c92db69087a207d9897a2be155d62ea731ccf5"
+      }
+    ],
+    "extras": {
+      "Flame Dragon Knights II.txt": "69f7d4f87e3cfcb9231cc629eca848d797e967e5cb678312dfa3ebee14596d0f",
+      "Flame Dragon Knights II.m3u": "1c1c8cdcfd0b92ec2539e980402f74fefcaffe77a6d6b53239b37b8c74ecad9b",
+      "Flame Dragon Knights II.png": "2d015f682dd95da5bcf4bf2d6280d75e6f5508ab3cd15558cb26a5195c43cd41"
+    }
   }
 }
