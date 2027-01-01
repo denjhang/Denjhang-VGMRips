@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import {artworkSheets,dmgRenderer} from './dmg-panel.js?v=studio-2'
 import {voiceRenderer} from './chip-display.js?v=studio-2'
-import {channelRows,chipOrder,keyboardBox,mixer,toggleChannel,channelMask} from './chip-view.js?v=studio-2'
-import {registerView,scopeGrid,scopeView} from './chip-modes.js?v=studio-2'
+import {channelRows,chipOrder,keyboardBox,mixer,toggleChannel,channelMask,pruneSolo} from './chip-view.js?v=solo-1'
+import {registerView,scopeGrid,scopeView} from './chip-modes.js?v=solo-1'
 import {idleLayout,scopeStep,scopeWidth} from './chip-layout.js'
-import {createStudio} from './chip-studio.js?v=studio-2'
+import {createStudio} from './chip-studio.js?v=solo-1'
 import {idleFrames} from './chip-state.js?v=studio-2'
 
 function element(tag,cls,text) {
@@ -114,9 +114,10 @@ export function createChipPanel(bar,open,remember,initial,readInitial) {
   }
   function refreshControls(p) {
     for(const [lane,group] of p.buttons) {
-      group.firstChild.setAttribute('aria-pressed',String(mix.solo===lane))
-      group.lastChild.setAttribute('aria-pressed',String(mix.muted.has(lane)))
-      group.classList.toggle('excluded',mix.solo>=0 && mix.solo!==lane)
+      const solo=mix.solo.has(lane)
+      group.firstChild.setAttribute('aria-pressed',String(solo))
+      group.lastChild.setAttribute('aria-pressed',String(!solo && mix.muted.has(lane)))
+      group.classList.toggle('excluded',mix.solo.size>0 && !solo)
       for(const b of group.children) b.disabled=!!track.rendered || !!b.dataset.inactive
     }
   }
@@ -125,21 +126,21 @@ export function createChipPanel(bar,open,remember,initial,readInitial) {
       mixes.set(audio,mix)
       audio.setChannelMask?.(...channelMask(mix))
     }
-    reset.hidden=mix.solo===-1 && !mix.muted.size
+    reset.hidden=!mix.solo.size && !mix.muted.size
     for(const p of panes) refreshControls(p)
   }
   // An extended operator cannot remain solo after leaving split mode.
   // Stop the temporary solo when we can no longer follow mode changes.
   function releaseOperatorSolo() {
-    if(mix.solo<0 || at<0 || !lastFrames) return
+    if(!mix.solo.size || at<0 || !lastFrames) return
+    const before=mix.solo.size
     for(const p of panes) {
-      const row=lastFrames[p.sourceIndex]?.[mix.solo-p.d.base]
-      if(row?.label?.startsWith('EX')) {
-        mix.solo=-1
-        applyMix()
-        return
+      for(const lane of mix.solo) {
+        const row=lastFrames[p.sourceIndex]?.[lane-p.d.base]
+        if(row?.label?.startsWith('EX')) mix.solo.delete(lane)
       }
     }
+    if(before!==mix.solo.size) applyMix()
   }
   function click(lane,solo) {
     if(track.rendered) return
@@ -183,10 +184,7 @@ export function createChipPanel(bar,open,remember,initial,readInitial) {
     for(const [i,p] of panes.entries()) {
       const state=frames[p.sourceIndex]
       const rows=channelRows(p.d,state,mode==='studio' && studio.usesSplit(p.d,state))
-      if(at>=0 && mix.solo>=p.d.base && mix.solo<p.d.base+p.d.count && !rows.some(r=>r.lane===mix.solo && !r.inactive)) {
-        mix.solo=-1
-        applyMix()
-      }
+      if(at>=0 && mix.solo.size && pruneSolo(mix,p.d,rows)) applyMix()
       if(selected>=0 && i!==selected) continue
       const before=p.rowKey
       prepareRows(p,rows)

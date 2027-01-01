@@ -2,6 +2,7 @@
 import {smallText} from './dmg-panel.js?v=studio-2'
 import {drawChannel} from './chip-display.js?v=studio-2'
 import {scopeWidth} from './chip-layout.js'
+import {channelQuiet} from './chip-view.js?v=solo-1'
 
 export function registerLines(row,index,dmg) {
   if(dmg) {
@@ -113,7 +114,7 @@ export function scopeView(canvas,img) {
       out.strokeRect(x+0.5,y+0.5,w-1,h-1)
       drawChannel(out,img,label,x+5,y+11,2)
       const half=(h-38)/2,mid=y+34+half
-      const muted=mix.muted.has(lane) || (mix.solo>=0 && mix.solo!==lane)
+      const muted=channelQuiet(mix,lane)
       out.strokeStyle=muted ? '#485362' : traceColors[chipIndex%traceColors.length]
       out.lineWidth=1.6
       out.beginPath()

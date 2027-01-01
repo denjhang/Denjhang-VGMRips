@@ -1,7 +1,7 @@
 import {readTrack, readRangeTrack, readVgm} from './zip.js'
 import {aliases} from './aliases.js?v=md-6f369e63d4'
-import {createChipPanel} from './chip-panel.js?v=studio-2'
-import {chipOrder} from './chip-view.js?v=studio-2'
+import {createChipPanel} from './chip-panel.js?v=solo-1'
+import {chipOrder} from './chip-view.js?v=solo-1'
 import {createQueue} from './queue.js?v=ps1-1'
 import {currentPacks, latestPerGame, listedPacks, ownerRating, versionTree} from './editions.js?v=catalog-2'
 
@@ -959,7 +959,7 @@ function about() {
     el('p','Original packs are available from GitHub Releases. Track order follows each pack’s M3U playlist. Credits come from the pack notes and GD3 tags.'))
   page.append(el('h2','Channel keyboards'),
     el('p','Select a chip to inspect it, or choose All to compare devices. Registers shows the settings of each voice. PAN shows routing or left and right gain. VOL estimates activity from the channel controls. SCOPE shows each voice before the stereo mix, scaled to fit.'),
-    el('p','Tap S to solo a channel, M to mute it, or Reset mix to restore the full mix. Oscilloscope shows the channels together. The envelope cursor follows the active phase where supported. Sample channels without an envelope show a short history of volume writes. Stereo recordings have a fixed mix.'),
+    el('p','Tap S on any number of channels to hear them together, even across chips. Tap S again to remove a channel. Clearing the last solo restores your mutes. Tap M to mute a channel or Reset mix to clear all selections. Oscilloscope shows the channels together. The envelope cursor follows the active phase where supported. Sample channels without an envelope show a short history of volume writes. Stereo recordings have a fixed mix.'),
     el('p','Studio opens on the full arrangement. Tap a track, then Piano Roll to open its notes. Drag the divider to resize, drag either view to pan or use the zoom buttons. Follow returns to playback. Auto estimates tempo and beat alignment from note attacks. Set BPM or a fixed step to override it. Bars estimate pitch and duration from register states sampled 60 times a second. Very short hits and repeated notes of the same pitch can merge or be missed.'),
     el('p','Sample keys show relative playback speed. Noise keys indicate the clock setting. DAC and drum sounds without pitch controls have no note label. SCSP slots routed through the DSP show the input to the effect.'))
   if (db.webCore) section('Player & credits',[

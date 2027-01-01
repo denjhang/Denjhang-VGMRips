@@ -31,23 +31,37 @@ export function channelRows(d,frame,showSplit=false) {
 }
 
 export function mixer() {
-  return {solo:-1,muted:new Set()}
+  return {solo:new Set(),muted:new Set()}
 }
 export function toggleChannel(mix,lane,solo) {
   if(solo) {
-    mix.solo=mix.solo===lane ? -1 : lane
-    mix.muted.delete(lane)
+    // Solo temporarily overrides a saved mute without erasing it.
+    if(!mix.solo.delete(lane)) mix.solo.add(lane)
   } else {
-    if(mix.solo===lane) mix.solo=-1
-    if(mix.muted.has(lane)) mix.muted.delete(lane)
-    else mix.muted.add(lane)
+    const wasSolo=mix.solo.delete(lane)
+    if(wasSolo || !mix.muted.has(lane)) mix.muted.add(lane)
+    else mix.muted.delete(lane)
   }
+}
+export function channelQuiet(mix,lane) {
+  return mix.solo.size ? !mix.solo.has(lane) : mix.muted.has(lane)
+}
+export function pruneSolo(mix,d,rows) {
+  let changed=false
+  for(const lane of mix.solo) {
+    if(lane<d.base || lane>=d.base+d.count) continue
+    if(!rows.some(row=>row.lane===lane && !row.inactive)) {
+      mix.solo.delete(lane)
+      changed=true
+    }
+  }
+  return changed
 }
 export function channelMask(mix) {
   const mask=[0,0]
-  if(mix.solo>=0) {
+  if(mix.solo.size) {
     mask.fill(0xffffffff)
-    mask[mix.solo>>>5]=~(1<<(mix.solo&31))>>>0
+    for(const lane of mix.solo) mask[lane>>>5]=(mask[lane>>>5]&~(1<<(lane&31)))>>>0
   } else for(const lane of mix.muted) mask[lane>>>5]=(mask[lane>>>5]|(1<<(lane&31)))>>>0
   return mask
 }
