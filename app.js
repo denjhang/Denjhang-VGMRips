@@ -366,13 +366,43 @@ async function loadSong(a, t, options, fileOverride=file) {
   if (db.audio==='zip') return readRangeTrack('./audio/'+a.release.sha256+'.zip',a.release.size,t.member,t.sha256,options)
   if (db.audio==='vgz') {
     const ps2 = a.release.tag==='ps2-v1.01'
-    if (ps2 && (!/^[a-f0-9]{40}$/.test(db.ps2Revision) || !/^[a-f0-9]{64}$/.test(t.sha256))) throw Error('Invalid PS2 playback reference')
-    const root = ps2 ? 'https://raw.githubusercontent.com/denjhang/Denjhang-VGMRips/'+db.ps2Revision+'/audio/' : './audio/'
-    const r = await fetch(root+t.sha256+'.vgz',{mode:ps2?'cors':'same-origin',credentials:'omit',redirect:'error',signal:options.signal})
-    if (!r.ok) throw new Error('VGZ file not available')
-    const blob = await r.blob()
-    const bytes = await readVgm(blob,t.sha256)
-    return options.original ? new Uint8Array(await blob.arrayBuffer()) : bytes
+    if (!/^[a-f0-9]{64}$/.test(t.sha256)) throw Error('Invalid VGZ reference')
+    const path='audio/'+t.sha256+'.vgz'
+    const sources=[]
+    if (ps2) {
+      if (t.onPages) sources.push(['./'+path])
+      const repo='denjhang/Denjhang-VGMRips/'
+      const raw='https://raw.githubusercontent.com/'+repo
+      if (/^[a-f0-9]{40}$/.test(db.ps2Revision)) sources.push([raw+db.ps2Revision+'/'+path])
+      sources.push([raw+'refs/heads/codex/ps2-audio/'+path])
+      if (/^[a-f0-9]{40}$/.test(t.gitBlob)) {
+        sources.push(['https://api.github.com/repos/'+repo+'git/blobs/'+t.gitBlob, {Accept:'application/vnd.github.raw+json'}])
+      }
+    } else sources.push(['./'+path])
+    const failures=[]
+    for (const [url,headers] of sources) {
+      const controller=new AbortController()
+      const abort=()=>controller.abort()
+      options.signal?.throwIfAborted()
+      options.signal?.addEventListener('abort',abort,{once:true})
+      const timeout=setTimeout(abort,ps2 && !failures.length ? 12000 : 45000)
+      try {
+        const r=await fetch(url,{mode:ps2?'cors':'same-origin',credentials:'omit',headers,
+          cache:failures.length?'reload':'default',redirect:'error',signal:controller.signal})
+        if (!r.ok) throw Error('HTTP '+r.status)
+        const blob=await r.blob()
+        const bytes=await readVgm(blob,t.sha256)
+        options.signal?.throwIfAborted()
+        return options.original ? new Uint8Array(await blob.arrayBuffer()) : bytes
+      } catch (error) {
+        options.signal?.throwIfAborted()
+        failures.push(controller.signal.aborted?'timeout':error.message)
+      } finally {
+        clearTimeout(timeout)
+        options.signal?.removeEventListener('abort',abort)
+      }
+    }
+    throw Error('VGZ unavailable ('+failures.join(', ')+'). Reload or open the downloaded ZIP.')
   }
   throw new Error('Choose a local ZIP, VGM or VGZ for this pack first.')
 }
@@ -965,7 +995,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=ps2-101')
+  const r=await fetch('./index.json?v=ps2-102',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))
