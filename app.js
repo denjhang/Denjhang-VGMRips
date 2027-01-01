@@ -20,7 +20,7 @@ const size = n => n >= 1048576 ? (n/1048576).toFixed(2)+' MB' : (n/1024).toFixed
 const chipName = c => c.replace(' ×2','').replace(/^DMG$/, 'Game Boy DMG')
 const credits = s => (s || '').split(/,\s*/).map(s=>s.trim()).filter(Boolean)
 const companies = s => (s || '').replaceAll('\u00a0',' ').split(/,\s*(?!LLC\b|Inc\b|Ltd\b|Co\b)/i)
-const trackKey = (a,t) => a.id + '/' + t.sha256
+const trackKey = (a,t) => a.id + '/' + (t.libraryKey ?? t.sha256)
 const packUrl = a => '#/pack/' + encodeURIComponent(a.id)
 const systemName = a => a.platform + (a.variant === 'Music' ? '' : ' • ' + a.variant)
 const displayName = a => a.part ? a.title : a.game + (a.variant !== 'Music' && !a.game.endsWith(' '+a.variant) ? ' ('+a.variant+')' :
@@ -1004,7 +1004,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=nes-100',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=md102-ed06711e8d',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))
