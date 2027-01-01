@@ -501,11 +501,15 @@ body:has(.dmg-dialog[open]){overflow:hidden}
 .archive-entry time{text-align:right;font-variant-numeric:tabular-nums}
 .archive-entry small{display:block;margin-top:4px}
 .archive-info:hover span:first-of-type{text-decoration:underline}
+.artist-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.track-section{padding:16px 4px 5px;border-bottom:1px solid #444;text-align:left;color:#efb4d2;font-size:13px;letter-spacing:.04em}
+.source-info{margin-left:10px;color:#b3bdc6;font-size:11px}
 @media(max-width:680px){
   .artist-set{grid-template-columns:1fr;gap:12px}
   .archive-origin{display:none}
   .archive-entry,.archive-info{gap:7px;font-size:14px}
   .archive-entry small{font-size:11px;line-height:1.45}
+  .source-info{display:block;margin-left:0}
 }
 /* GD3 label choice */
 #music-labels{margin-left:12px;padding:2px 5px;height:28px;font-size:13px;background:var(--blue);border:1px solid #839bb1;color:#fff;cursor:pointer}

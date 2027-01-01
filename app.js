@@ -21,6 +21,7 @@ const credits = s => (s || '').split(/,\s*/).map(s=>s.trim()).filter(Boolean)
 const companies = s => (s || '').replaceAll('\u00a0',' ').split(/,\s*(?!LLC\b|Inc\b|Ltd\b|Co\b)/i)
 const trackKey = (a,t) => a.id + '/' + (t.libraryKey ?? t.sha256)
 const packUrl = a => '#/pack/' + encodeURIComponent(a.id)
+const narutoUrl = a => '#/naruto/' + encodeURIComponent(a.id)
 const systemName = a => a.platform + (a.variant === 'Music' ? '' : ' • ' + a.variant)
 // Localize only GD3 labels. IDs, filter values, queue entries and audio remain canonical.
 const labelMenu = $('music-labels')
@@ -334,13 +335,13 @@ function updates() {
     page.append(row)
   }
   const revision=collections.find(a=>a.archiveKey==='root' && a.version==='1.01')
-  if (revision) entry(()=>gd3(revision,'game')+' · 1.01',packUrl(revision),
+  if (revision) entry(()=>gd3(revision,'game')+' · 1.01',narutoUrl(revision),
     'Corrected the drum timing in HuSIC DEMO 003. Open the pack to hear track 09.',1,revision.tracks.length)
   if (dos.length) {
     entry('DOS · OPL2',hash({systems:'DOS',sort:'latest',q:'dos-v1.00'}),
       'Xuan-Yuan Sword I, II, The Dance of the Maple Leaves and Flame Dragon 2.',dos.length,count(dos))
   }
-  if (collections.length) entry('naruto collection player','#/naruto',
+  if (collections.length) entry('naruto archive','#/naruto',
     'Private Atelier “Ｎ” and Hello! KSS♪',collections.length,count(collections))
   if (revised) entry('Mega Drive repair previews','#/repairs',
     'Compare the revised tracks with the original recordings.',repairs.length,revised)
@@ -362,19 +363,29 @@ function packPlay(a,url) {
 function narutoArchive() {
   const albums = db.albums.filter(a=>a.collection==='naruto').sort((a,b)=>a.archiveOrder-b.archiveOrder)
   const count = albums.reduce((sum,a)=>sum+a.tracks.length,0)
-  const head=el('div',null,'artist-head')
-  head.append(el('h1','naruto collection player'),el('p','Kazuhiko Naruse   ·   成瀬和彦  /  なると  /  naruto2413   ·   '+albums.length+' albums   ·   '+count+' tracks'))
-  root.append(head)
   const listItems=albums.flatMap(a=>a.tracks.filter(t=>canPlay(a,t)).map(t=>[a,t]))
-  if (listItems.length) root.append(toolbar(listItems))
+  const head=el('div',null,'artist-head')
+  const bio=el('p','成瀬和彦  /  なると  /  naruto2413   ·   '+albums.length+' albums   ·   '+count+' tracks')
+  const player=listItems.length ? toolbar(listItems) : null
+  if (player) bio.append('   ·   ',action('Collection player',()=>{
+    player.scrollIntoView({block:'start'})
+    player.querySelector('button')?.focus({preventScroll:true})
+  }))
+  head.append(el('h1','naruto • Kazuhiko Naruse'),bio)
+  root.append(head)
   for (const [key,label] of [['root','Private Atelier “Ｎ”'],['kss','Hello! KSS♪']]) {
     const section=el('section',null,'artist-set')
     const records=albums.filter(a=>(a.archiveKey==='root')===(key==='root'))
     if (!records.length) continue
     const aside=el('div',null,'archive-origin')
     const picture=key==='root' ? records[0] : records.find(a=>a.archiveKey==='SF_BGM') || records[0]
-    const anchor=link('',packUrl(picture))
-    anchor.append(bodyImage(picture))
+    const anchor=link('',narutoUrl(picture))
+    // These illustrate the two original sites. Album covers stay independent.
+    const siteImage=picture.images.find(url=>url.endsWith('.png')) || picture.images[0]
+    const image=bodyImage(picture,siteImage)
+    const caption=archiveCredit(picture,picture.images.indexOf(siteImage))
+    if (caption) anchor.title=caption
+    anchor.append(image)
     aside.append(anchor)
     const list=el('div')
     list.append(el('h2',label),el('p',key==='root' ?
@@ -382,15 +393,11 @@ function narutoArchive() {
       'Each release follows a separate KSS file, from the MSX-FAN disk themes to four PSG arrangements.','muted'))
     for (const a of records) {
       const item=el('div',null,'archive-entry')
-      const first=listItems.find(([album])=>album===a)
-      const play=first && action(()=>'Play '+packLabel(a),()=>{
-        transport.play(first[1])
-        root.querySelector('.transport').scrollIntoView({block:'nearest'})
-      },'play','pack-play')
-      const info=link('',packUrl(a),'archive-info')
-      musicLabel(info,'title',()=>'Open pack · '+packLabel(a))
+      const play=packPlay(a,narutoUrl(a))
+      const info=link('',narutoUrl(a),'archive-info')
+      musicLabel(info,'title',()=>'Open archive album · '+packLabel(a))
       const title=el('span',()=>gd3(a,'game').replace('Hello! KSS♪ - ',''))
-      title.append(el('small',a.devices.map(chipText).join(' + ')))
+      title.append(el('small',()=>[localLabels ? '' : a.gameJa,a.devices.map(chipText).join(' + ')].filter(Boolean).join('   ·   ')))
       const total=a.tracks.reduce((sum,t)=>sum+t.samples,0)
       info.append(title,el('span',a.tracks.length+(a.tracks.length===1?' track':' tracks')),el('time',duration(total)))
       item.append(play || el('span'),info)
@@ -400,7 +407,7 @@ function narutoArchive() {
     root.append(section)
   }
   root.append(link('More music by naruto',group('composers','naruto'),'matches'))
-  if (listItems.length) root.append(tracks(listItems,true,true))
+  if (player) root.append(el('h2','Collection player'),player,tracks(listItems,{inPlaylist:true,review:true,artist:true}))
 }
 
 function summary(a,url=packUrl(a)) {
@@ -847,11 +854,20 @@ function updateCount() {
   $('saved').textContent = saved.size ? String(saved.size) : ''
   save('playlist',[...saved])
 }
-function tracks(items, inPlaylist=false, review=false) {
+function tracks(items, {inPlaylist=false, review=false, artist=false}={}) {
   const table = el('table',null,'tracks')
-  const body = table.createTBody()
+  let body = table.createTBody()
   let total=0, loops=0
+  let section=''
   for (const [a,t] of items) {
+    if (artist && !inPlaylist && t.section && t.section!==section) {
+      if (body.rows.length) body=table.createTBody()
+      section=t.section
+      const header=el('th',section,'track-section')
+      header.colSpan=4
+      header.scope='rowgroup'
+      body.insertRow().append(header)
+    }
     total += t.samples
     loops += t.loop
     const row = body.insertRow()
@@ -862,12 +878,14 @@ function tracks(items, inPlaylist=false, review=false) {
     cell('player').append(play)
     cell('num').textContent = t.number+'.'
     const title = cell('title')
-    if (inPlaylist) title.append(link(()=>trackField(a,t,'game'),packUrl(a),'source'))
+    if (inPlaylist) title.append(link(()=>trackField(a,t,'game'),artist ? narutoUrl(a) : packUrl(a),'source'))
     const track = play.disabled ? el('span',()=>gd3(t,'title')) : action(()=>gd3(t,'title'),()=>play.click())
     const by = ()=>(t.creditRole ? t.creditRole+' · ' : '')+gd3(t,'credit')
     musicLabel(track,'title',()=>[gd3(t,'title'),trackField(a,t,'game'),by(),trackField(a,t,'system'),t.issue,t.section,
       [...t.chips].sort(chipOrder).map(chipText).join(' + ')].filter(Boolean).join(' • '))
     title.append(track)
+    if (artist && (t.issue || t.section))
+      title.append(el('small',t.issue || t.chips.map(chipText).join(' + '),'source-info'))
     const times = el('span',null,'time')
     title.append(times)
     times.append(duration(t.samples))
@@ -919,7 +937,7 @@ function repairsPage() {
   const list=albums.flatMap(a=>a.tracks.filter(t=>publishedTrack.has(t)).map(t=>[a,t]))
   root.append(el('h1','Mega Drive repair previews'),
     el('p',list.length+' revised tracks from '+albums.length+' packs. Play or download each revision here. The original ZIPs are unchanged.','muted'))
-  if (list.length) root.append(toolbar(list),tracks(list,true,true))
+  if (list.length) root.append(toolbar(list),tracks(list,{inPlaylist:true,review:true}))
 }
 function playlist() {
   root.append(el('h1','My playlist'))
@@ -928,7 +946,7 @@ function playlist() {
     root.append(el('p',list.length+(list.length===1?' track':' tracks')+' saved on this device.','muted'))
     const playable = list.filter(([a,t])=>canPlay(a,t))
     if (playable.length) root.append(toolbar(playable))
-    root.append(tracks(list,true))
+    root.append(tracks(list,{inPlaylist:true}))
     if (db.audio==='none') root.append(el('p','Open the pack to choose your local audio files.'))
   } else {
     root.append(el('p','Use the + button beside a track to save it on this device.','message'),link('Browse packs','#/latest'))
@@ -1025,14 +1043,18 @@ function toolbar(entries) {
   if(db.audio!=='preview') panel=mount()
   return bar
 }
-function images(a) {
+function archiveCredit(a,i) {
+  return a.imageCredits?.[i] || a.sources?.[i]?.[0]
+}
+function images(a,artist) {
   const pane=el('div',null,'slides')
   let i = 0
   const photo = el('button',null,'photo')
   function show() {
     photo.replaceChildren(bodyImage(a,a.images[i]))
-    photo.title = 'View original image'
-    if (a.imageCredits?.[i]) photo.querySelector('img').alt=a.imageCredits[i]
+    const credit=artist && archiveCredit(a,i)
+    photo.title=credit || 'View original image'
+    if (credit) musicLabel(photo.querySelector('img'),'alt',()=>credit)
     prev.disabled = i===0
     next.disabled = i===a.images.length-1
     if(a.images.length>1) photo.setAttribute('aria-label','View '+(a.images[i].endsWith('.png')?'screenshot':'cover')+' '+(i+1)+' of '+a.images.length)
@@ -1061,9 +1083,9 @@ function images(a) {
   } else pane.append(bodyImage(a))
   return pane
 }
-function sidebar(a) {
+function sidebar(a,artist) {
   const side = el('aside')
-  side.append(images(a),rating(a))
+  side.append(images(a,artist),rating(a))
   const downs = a.release.download_count
   side.append(el('div',(downs!=null ? downloadCount(downs)+' • ' : '')+countLabel(a)+' • '+size(a.release.size),'stats'))
   side.append(el('div','Pack '+a.version,'stats'))
@@ -1155,8 +1177,14 @@ function treePanel(a,open) {
   return panel
 }
 
-function pack(a,p) {
+function pack(a,p,artist=false) {
   current=a
+  if (artist) {
+    const nav=el('nav',null,'artist-nav')
+    nav.setAttribute('aria-label','naruto archive')
+    nav.append(link('‹  naruto archive','#/naruto','artist-back'),link('Standard pack',packUrl(a)))
+    root.append(nav)
+  }
   const view=el('article',null,'pack-page')
   const left=el('section',null,'primary')
   const heading=el('h1',()=>packLabel(a),'pixel')
@@ -1197,14 +1225,14 @@ function pack(a,p) {
   }
   left.append(treePanel(a,p.tree==='1'))
   if(entries.length!==a.tracks.length) left.append(link('Show all '+a.tracks.length+' tracks',packUrl(a)+(original?'?audio=published':''),'matches'))
-  left.append(tracks(entries.map(t=>[a,t])))
+  left.append(tracks(entries.map(t=>[a,t]),{artist}))
   if(db.player && !db.webCore) left.append(localFiles())
   if(a.packageHistory) left.append(el('h2','Pack history'),el('pre',a.packageHistory,'changes'))
   const data=el('details',null,'verification')
   data.append(el('summary','Pack information and checksum'),el('p',a.release.name),
     el('p',()=>[gd3(a,'system'),a.hardware].filter(Boolean).join(' • ')),el('code','SHA-256 '+a.release.sha256))
   left.append(data)
-  view.append(left,sidebar(a))
+  view.append(left,sidebar(a,artist))
   root.append(view)
 }
 function about() {
@@ -1282,7 +1310,11 @@ function route() {
     else if (key==='updates') updates()
     else if (Object.hasOwn(sections,key)) directory(key,p)
     else if (key==='repairs') repairsPage()
-    else if (key==='naruto') narutoArchive()
+    else if (key==='naruto' && id) {
+      const album=db.albums.find(a=>a.collection==='naruto' && a.id===decodeURIComponent(id))
+      if (!album) throw new Error('No matching archive album.')
+      pack(album,p,true)
+    } else if (key==='naruto') narutoArchive()
     else if (key==='playlist') playlist()
     else if (key==='pack'||(path && !path.startsWith('/'))) {
       const album=db.albums.find(a=>a.id===decodeURIComponent(id||path))
