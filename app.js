@@ -354,7 +354,7 @@ function updates() {
       'Xuan-Yuan Sword I, II, The Dance of the Maple Leaves and Flame Dragon 2.',dos.length,count(dos))
   }
   if (collections.length) entry('naruto archive','#/naruto',
-    'Private Atelier “Ｎ” and Hello! KSS♪',collections.length,count(collections))
+    'Private Atelier “Ｎ” and all 11 Hello! KSS♪ albums. MSX-FAN now includes all 37 tracks in the original order.',collections.length,count(collections))
   if (revised) entry('Mega Drive repair previews','#/repairs',
     'Compare the revised tracks with the original recordings.',repairs.length,revised)
   page.append(link('Browse recent releases','#/latest?sort=latest','matches'))
@@ -402,7 +402,7 @@ function narutoArchive() {
     const list=el('div')
     list.append(el('h2',label),el('p',key==='root' ?
       'Famicom, PC Engine, MSX and PC-98 in the order of the original site. The two VRC6 studies use SCC for the expansion parts.' :
-      'Each release follows a separate KSS file, from the MSX-FAN disk themes to four PSG arrangements.','muted'))
+      'The 11 original KSS releases in website order, including all 37 MSX-FAN tracks and all 32 tracks from Yoshida Kensetsu.','muted'))
     for (const a of records) {
       const item=el('div',null,'archive-entry')
       const play=packPlay(a,narutoUrl(a))
@@ -1359,7 +1359,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=jy-0c6613f8fe1e',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=kss-87a15e7ebc85',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))
