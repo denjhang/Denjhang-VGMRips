@@ -1,5 +1,5 @@
-import {createChipState} from './chip-state.js?v=studio-2'
-import {studioPage} from './chip-studio.js?v=studio-2'
+import {createChipState} from './chip-state.js?v=keys-1'
+import {studioPage} from './chip-studio.js?v=keys-1'
 
 // Half a second is exactly 30 analysis frames. Keeping that grid independent
 // of zoom and pan avoids shifting note attacks when the viewport moves.

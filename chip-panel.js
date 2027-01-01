@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import {artworkSheets,dmgRenderer} from './dmg-panel.js?v=studio-2'
 import {voiceRenderer} from './chip-display.js?v=studio-2'
-import {channelRows,chipOrder,keyboardBox,mixer,toggleChannel,channelMask,pruneSolo} from './chip-view.js?v=solo-1'
-import {registerView,scopeGrid,scopeView} from './chip-modes.js?v=solo-1'
-import {idleLayout,scopeStep,scopeWidth} from './chip-layout.js'
-import {createStudio} from './chip-studio.js?v=solo-1'
-import {idleFrames} from './chip-state.js?v=studio-2'
+import {channelRows,chipOrder,keyboardBox,mixer,toggleChannel,channelMask,pruneSolo} from './chip-view.js?v=keys-1'
+import {registerView,scopeGrid,scopeView} from './chip-modes.js?v=keys-1'
+import {idleLayout,scopeStep,scopeWidth} from './chip-layout.js?v=keys-1'
+import {createStudio} from './chip-studio.js?v=keys-1'
+import {idleFrames} from './chip-state.js?v=keys-1'
 
 function element(tag,cls,text) {
   const el=document.createElement(tag)
@@ -338,7 +338,7 @@ export function createChipPanel(bar,open,remember,initial,readInitial) {
           if(id===epoch && !disposed) { recording=fn;paint() }
         }).catch(()=>{ if(id===epoch && !disposed) $('.dmg-caption span').textContent='Recording traces unavailable' })
       }
-      worker=new Worker(new URL('./chip-worker.js?v=studio-2',import.meta.url),{type:'module'})
+      worker=new Worker(new URL('./chip-worker.js?v=keys-1',import.meta.url),{type:'module'})
       worker.onerror=()=>fail(id)
       worker.onmessage=({data})=>{
         if(id!==epoch || disposed) return

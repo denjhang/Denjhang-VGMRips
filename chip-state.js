@@ -1,4 +1,5 @@
-import {readLayout,dataStart} from './chip-layout.js'
+import {readLayout,dataStart} from './chip-layout.js?v=keys-1'
+import {create8Bit} from './chip-8bit.js?v=keys-1'
 import {createDmgDevice} from './dmg-state.js?v=studio-2'
 import {createFm} from './chip-fm.js?v=studio-2'
 import {createOpl} from './chip-opl.js?v=studio-2'
@@ -10,6 +11,8 @@ function device(d,b) {
   switch(d.chip) {
   case 'SN76489': return createPsg()
   case 'DMG': return createDmgDevice(d.flag)
+  case 'NES APU': case 'K051649': case 'HuC6280':
+    return create8Bit(d.chip,d.clock,d.flag)
   case 'YMF292 (SCSP)': return createScsp(d.clock)
   case 'C352': case 'YMZ280B': case 'PWM':
     return createPcm(d.chip,d.clock,{divider:b[0xd6],muteRear:d.flag})
@@ -91,10 +94,15 @@ export function createChipState(b) {
         p+=2
       } else if(cmd===0xa0 || cmd===0xb3) {
         send(cmd===0xa0?18:19,b[p]>>7,0,b[p]&127,b[p+1]);p+=2
+      } else if(cmd===0xb4 || cmd===0xb9) {
+        send(cmd===0xb4?20:27,b[p]>>7,0,b[p]&127,b[p+1]);p+=2
       } else if(cmd===0xb2) {
         send(17,b[p]>>7,0,b[p]>>4&7,v.getUint16(p)&4095);p+=2
-      } else if(cmd===0xd0) {
-        send(13,b[p]>>7,b[p]&127,b[p+1],b[p+2]);p+=3
+      } else if(cmd===0xbc || cmd===0xc6) {
+        // WonderSwan shares a stream with APU/FDS, SCC, AY and SCSP in RC666.
+        p+=cmd===0xbc?2:3
+      } else if(cmd===0xd0 || cmd===0xd2) {
+        send(cmd===0xd0?13:25,b[p]>>7,b[p]&127,b[p+1],b[p+2]);p+=3
       } else if(cmd===0xe1 || cmd===0xc5) {
         send(cmd===0xe1?39:32,b[p]>>7,0,v.getUint16(p)&32767,cmd===0xe1?v.getUint16(p+2):b[p+2])
         p+=cmd===0xe1 ? 4 : 3

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import {smallText} from './dmg-panel.js?v=studio-2'
 import {drawChannel} from './chip-display.js?v=studio-2'
-import {scopeWidth} from './chip-layout.js'
-import {channelQuiet} from './chip-view.js?v=solo-1'
+import {scopeWidth} from './chip-layout.js?v=keys-1'
+import {channelQuiet} from './chip-view.js?v=keys-1'
 
 export function registerLines(row,index,dmg) {
   if(dmg) {

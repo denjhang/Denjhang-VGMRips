@@ -2300,6 +2300,15 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-NES update includes the NSFPlay APU, DMC and FDS, K051649 (SCC and SCC+, Bryan McPhail, BSD-3-Clause) and WonderSwan cores from libvgm faa326b. FDS modulation phase resets on writes to $4085. The additional devices support audio playback without individual scope lanes.
+NES update includes the NSFPlay APU, DMC and FDS, K051649 (SCC and SCC+, Bryan McPhail, BSD-3-Clause) and WonderSwan cores from libvgm faa326b. FDS modulation phase resets on writes to $4085. WonderSwan playback has no individual scope lanes.
 
-HuC6280 playback uses the MAME sound core from libvgm faa326b (c6280_mame.c, Charles MacDonald, BSD-3-Clause). Individual scope lanes are unavailable for this device.
+HuC6280 playback uses the MAME sound core from libvgm faa326b (c6280_mame.c, Charles MacDonald, BSD-3-Clause). 
+
+2027-01-02 browser mixer changes for Denjhang VGMRips
+NES APU type 0x14: Pulse 1, Pulse 2, Triangle, Noise, DPCM, optional FDS.
+K051649 type 0x19: Waves 1 through 5, for both SCC and SCC+.
+HuC6280 type 0x1B: Channels 1 through 6, including DDA, LFO and noise.
+Each voice is captured before its output gate. Per-lane mute and solo
+retain oscillator phase, noise shifts, modulation and NES mixer state.
+Mask bits are allocated in display order by scope_config. The original
+mask is restored by the worker after seeking. No ROM is embedded.

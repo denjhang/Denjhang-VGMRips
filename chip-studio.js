@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Read-only VGM Studio arrangement and piano roll.
 import {channelReadout,noteNames} from './dmg-panel.js?v=studio-2'
-import {channelQuiet} from './chip-view.js?v=solo-1'
+import {channelQuiet} from './chip-view.js?v=keys-1'
 
 import {colors,clamp,ruler,zoomStart,stamp,pitchWindow,viewEvents,scoreIndex,drawMap} from './studio-map.js?v=studio-2'
 import {drawRoll,keyWidth,rulerHeight} from './studio-roll.js?v=studio-2'
@@ -215,7 +215,7 @@ export function createStudio(redraw,requestView,seek) {
     try {
       const bytes=await read(id.signal)
       if(id!==abort) return
-      decoder=new Worker(new URL('./studio-score.js?v=studio-2',import.meta.url),{type:'module'})
+      decoder=new Worker(new URL('./studio-score.js?v=keys-1',import.meta.url),{type:'module'})
       decoder.onerror=fail
       decoder.onmessage=({data:page})=>{
         if(id!==abort) return

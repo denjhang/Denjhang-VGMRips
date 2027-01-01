@@ -92,11 +92,9 @@ footer.container{padding:26px 10px 58px;margin-top:25px;border-top:1px solid #3b
 .rating button.half::before{content:'★';position:absolute;left:0;top:0;width:50%;overflow:hidden;color:inherit}
 .rating button:hover{text-decoration:none}
 .rating small{display:block}
-.pack-title{margin:0 0 6px;padding-bottom:4px;border-bottom:1px solid #ffffff26;display:flex;align-items:center;gap:7px;font-size:18px;font-weight:bold;line-height:1.12}
-.pack-title a:not(.mini-download){overflow-wrap:anywhere;flex:1}
-.pack-play{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:#375a7f;color:#fff}
-.pack-play:hover{background:#008b70}
-.pack-play svg{margin-left:2px}
+.pack-title{margin:0 0 6px;padding-bottom:4px;border-bottom:1px solid #ffffff26;display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-size:18px;font-weight:bold;line-height:1.12}
+.pack-title>:first-child{overflow-wrap:anywhere}
+.pack-title .pack-play{vertical-align:baseline;margin-right:4px}
 .pack-title svg{height:17px;width:17px}
 .mini-download{font-size:11px;font-weight:400;white-space:nowrap;color:var(--soft)}
 .mini-download svg{margin-left:5px;color:var(--green);stroke-width:3}
@@ -118,7 +116,7 @@ footer.container{padding:26px 10px 58px;margin-top:25px;border-top:1px solid #3b
 .transport-top,.controls,.pack-links,.local-files{display:flex;align-items:center}
 .transport-top{gap:10px}
 .transport-top strong{font-size:14px;overflow-wrap:anywhere}
-.transport-top small{font-size:12px;overflow-wrap:anywhere}
+.transport-top small{font-size:11px;overflow-wrap:anywhere}
 .transport-top small.notice{color:#ffec89}
 .controls{margin-left:auto;flex-shrink:0}
 .controls button{border-radius:0}
@@ -247,7 +245,7 @@ body:has(#now:not([hidden])) footer{padding-bottom:100px}
 @media(max-width:767px){
  header .container{gap:10px;padding:0 12px;justify-content:space-between}
  .brand{margin:0;padding:0}
- header summary,#random{padding:10px 5px;min-width:32px;text-align:center}
+ header summary,#random{padding:10px 3px}
  .menu a{padding-block:9px}
  .about-link{padding:10px 0;margin:0}
  .refine{gap:6px 12px;margin-top:8px}
@@ -260,7 +258,7 @@ body:has(#now:not([hidden])) footer{padding-bottom:100px}
  h1{font-size:25px;margin-top:12px}.alphabet{margin:17px 0 22px}
  .buttons a,.buttons span{padding:4px 8px}
  .pack-title{font-size:16px;flex-wrap:wrap;gap:4px;padding-bottom:6px}
- .pack-title .mini-download{width:100%}
+ .pack-title>:first-child{width:100%}
  .pack-row{grid-template-columns:29% minmax(0,1fr);padding:12px 0}
  .pack-art{padding:0 6px 0 10px}.pack-info{padding:0 9px 0 5px}
  .screen-label{font-size:9px;padding:0 0 1px}
@@ -277,7 +275,7 @@ body:has(#now:not([hidden])) footer{padding-bottom:100px}
  .primary .versions{order:3}
  .qr,.notes{order:5}
  .tracks{margin:0}.tracks .title{font-size:13px}.tracks td{padding-inline:1px}
- .player{width:28px}.listen{visibility:visible;width:26px;height:30px}.tools button{margin:0;min-width:20px}
+ .player{display:none}.tools button{margin:0;min-width:20px}
  .tools svg{width:14px}.tools{width:43px}
  .primary .catalogue-notes,.primary .version-tree{order:3;margin:0}
  .local-files{margin:0}
@@ -486,7 +484,10 @@ body:has(.dmg-dialog[open]){overflow:hidden}
  .st-tools,.st-bar{padding-block:2px}
 }
 
-/* Artist collections */
+/* Collection index */
+.archive-entry .pack-play{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:#375a7f;color:#fff}
+.archive-entry .pack-play:hover{background:#008b70}
+.archive-entry .pack-play svg{margin-left:2px}
 .artist-head{background:none;border:0;position:static;padding:8px 0 20px;height:auto}
 .artist-head h1{margin:10px 0;font-size:clamp(24px,4vw,38px)}
 .artist-head p{margin:0;color:#bec6d0;letter-spacing:.02em}
@@ -500,13 +501,9 @@ body:has(.dmg-dialog[open]){overflow:hidden}
 .archive-entry time{text-align:right;font-variant-numeric:tabular-nums}
 .archive-entry small{display:block;margin-top:4px}
 .archive-info:hover span:first-of-type{text-decoration:underline}
-.artist-back{display:inline-block;margin-bottom:10px}
-.track-section{padding:16px 4px 5px;border-bottom:1px solid #444;text-align:left;color:#efb4d2;font-size:13px;letter-spacing:.04em}
-.source-info{margin-left:10px;color:#b3bdc6;font-size:11px}
 @media(max-width:680px){
   .artist-set{grid-template-columns:1fr;gap:12px}
   .archive-origin{display:none}
   .archive-entry,.archive-info{gap:7px;font-size:14px}
   .archive-entry small{font-size:11px;line-height:1.45}
-  .source-info{display:block;margin-left:0}
 }

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Build the full arrangement in the background, independent of playback and seeking.
-import {createChipState} from './chip-state.js?v=studio-2'
-import {studioPage} from './chip-studio.js?v=studio-2'
+import {createChipState} from './chip-state.js?v=keys-1'
+import {studioPage} from './chip-studio.js?v=keys-1'
 import {tempoDetector} from './studio-tempo.js?v=studio-2'
 
 self.onmessage=({data})=>{

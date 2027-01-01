@@ -1,6 +1,6 @@
 // Display priority never changes the device order in the VGM or WASM scope buffers.
 const priority=['YMF292 (SCSP)','C352','YMF278B','YM2608','YMZ280B','YMF262','YM2151',
-  'YM2612','YM2203','YM3812','YM2413','PWM','DMG','SN76489','AY-3-8910']
+  'YM2612','YM2203','YM3812','YM2413','PWM','HuC6280','DMG','NES APU','K051649','SN76489','AY-3-8910']
 const rank=name=>{
   const i=priority.indexOf(name.replace(/ ×2$/,'').replace(/^Game Boy DMG$/,'DMG'))
   return i<0 ? priority.length : i

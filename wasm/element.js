@@ -3,6 +3,7 @@
 const rate = 44100
 const header = 44
 const frameBytes = 4
+const traceLimit = 24 * 1024 ** 2
 
 function frameCount(bytes) {
   if (!(bytes instanceof Uint8Array) || bytes.length < 64 || bytes.length > 32 * 1024 ** 2)
@@ -39,11 +40,16 @@ function wave(frames) {
   return bytes
 }
 
-async function decode(bytes) {
+async function decode(bytes, mask) {
   const frames = frameCount(bytes)
-  const {default: createLibVgm} = await import('./libvgm.js?v=nrt-pce1')
+  const {default: createLibVgm} = await import('./libvgm.js?v=keys-1')
+  // The source tree groups site modules under web/. Pages serves them at its root.
+  const {configureScopes,scopeStep,scopeWidth} = await (
+    import.meta.url.startsWith('file:') && import.meta.url.includes('/scripts/archive/wasm/')
+      ? import('../web/chip-layout.js?v=keys-1')
+      : import('../chip-layout.js?v=keys-1'))
   const lib = await createLibVgm(import.meta.url.startsWith('file:') ? {} : {
-    locateFile: file => new URL(file+'?v=nrt-pce1', import.meta.url).href
+    locateFile: file => new URL(file+'?v=keys-1', import.meta.url).href
   })
   const input = lib._malloc(bytes.length)
   if (!input) throw new Error('Not enough memory to decode this track.')
@@ -52,12 +58,34 @@ async function decode(bytes) {
     // Two passes repeat the loop only. The intro is played once.
     if (lib._song_open(input, bytes.length, 2) !== frames)
       throw new Error('The decoder reported an unexpected track length.')
+    const stride = configureScopes(lib, bytes)
+    if (lib._scope_mute) lib._scope_mute(...mask)
+    else if (mask[0] || mask[1]) throw new Error('This decoder lacks channel controls')
+    // Bound display storage independently of the WAV. Long, many-channel tracks
+    // keep fewer snapshots, with exactly the same PCM and seek granularity.
+    const egStride = lib._scope_eg ? stride / scopeWidth * 2 : 0
+    const maxSnapshots = Math.floor(traceLimit / Math.max(1, stride + egStride))
+    const skip = Math.ceil(Math.ceil(frames / scopeStep) / maxSnapshots)
+    const interval = skip * scopeStep
+    const count = Math.ceil(frames / interval)
+    const waves = new Int8Array(count * stride), eg = new Uint8Array(count * egStride)
     const wav = wave(frames)
     let next = 0
     for (let i = 0; i < frames;) {
-      const count = Math.min(735, frames - i)
+      const count = Math.min(scopeStep - i % scopeStep, frames - i)
+      const capture = stride && i % interval === 0
+      if (capture) lib._scope_start()
       const n = lib._song_render(count)
       if (!(n > 0 && n <= count)) throw new Error('Unexpected end of audio.')
+      if (capture) {
+        const index = i / interval
+        const ptr = lib._scope_end()
+        waves.set(lib.HEAPU8.subarray(ptr, ptr + stride), index * stride)
+        if (egStride) {
+          const env = lib._scope_eg()
+          eg.set(lib.HEAPU8.subarray(env, env + egStride), index * egStride)
+        }
+      }
       // A sample upload may replace the heap view. WASM PCM is little-endian.
       const p = lib._song_pcm(), heap = lib.HEAPU8
       if (p < 0 || p + n * frameBytes > heap.length) throw new Error('Invalid PCM buffer.')
@@ -68,7 +96,7 @@ async function decode(bytes) {
         next = i + Math.ceil(frames / 40)
       }
     }
-    return new Blob([wav], {type:'audio/wav'})
+    return {blob:new Blob([wav], {type:'audio/wav'}), waves, eg, stride, egStride, interval}
   } finally {
     lib._song_close()
     lib._free(input)
@@ -76,19 +104,32 @@ async function decode(bytes) {
 }
 
 // A dedicated, single-use module worker keeps the WASM heap and render
-// buffer off the UI thread. Only an immutable Blob crosses back.
+// buffer off the UI thread. Transfer the trace buffers without copying them.
 if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope) {
   self.onmessage = async ({data}) => {
     self.onmessage = null
-    try { self.postMessage({blob: await decode(data)}) }
+    try {
+      const result = await decode(data.bytes ?? data, data.mask ?? [0,0])
+      self.postMessage(result, [result.waves.buffer, result.eg.buffer])
+    }
     catch (e) { self.postMessage({error: e.message || 'Could not decode this track.'}) }
   }
 }
 
-export function createElementPlayer(bytes, {onerror, onstatus} = {}) {
+export function createElementPlayer(bytes, {onerror, onstatus, mask = [0,0]} = {}) {
   const frames = frameCount(bytes), duration = frames / rate
   let worker, timer, element, url, pending, closed = false
   let mark = 0, muted = false, volume = 1
+  let maskLo = mask[0] >>> 0, maskHi = mask[1] >>> 0, trace = null
+
+  function frameAt(sample, envelope) {
+    if (!trace || !Number.isFinite(sample) || sample < 0 || sample >= frames) return null
+    const stride = envelope ? trace.egStride : trace.stride
+    if (!stride) return null
+    const data = envelope ? trace.eg : trace.waves
+    const first = Math.floor(sample / trace.interval) * stride
+    return data.subarray(first, first + stride)
+  }
 
   function stopWorker() {
     clearTimeout(timer)
@@ -97,6 +138,7 @@ export function createElementPlayer(bytes, {onerror, onstatus} = {}) {
   }
   function detach() {
     stopWorker()
+    trace = null
     const old = element
     element = null
     if (old) {
@@ -121,6 +163,7 @@ export function createElementPlayer(bytes, {onerror, onstatus} = {}) {
   }
   function start() {
     const attempt = pending
+    const output = element
     // An unavailable output device can also leave HTMLMediaElement.play()
     // pending. Don't hold a complete in-memory WAV indefinitely in that case.
     timer = setTimeout(() => {
@@ -131,13 +174,13 @@ export function createElementPlayer(bytes, {onerror, onstatus} = {}) {
     try { result = element.play() }
     catch (e) { result = Promise.reject(e) }
     Promise.resolve(result).then(() => {
-      if (pending !== attempt) return
+      if (pending !== attempt || element !== output) return
       clearTimeout(timer)
       pending = null
       attempt.resolve()
       onstatus?.('')
     }, error => {
-      if (pending !== attempt) return
+      if (pending !== attempt || element !== output) return
       clearTimeout(timer)
       if (error.name !== 'NotAllowedError') return fail(error)
       pending = null
@@ -145,9 +188,17 @@ export function createElementPlayer(bytes, {onerror, onstatus} = {}) {
       onstatus?.('Press Play again to allow audio.')
     })
   }
-  function attach(blob) {
+  function attach({blob, waves, eg, stride, egStride, interval}) {
     if (!(blob instanceof Blob) || blob.size !== header + frames * frameBytes || blob.type !== 'audio/wav')
       throw new Error('Invalid audio fallback output.')
+    if (stride) {
+      const n = Math.ceil(frames / interval)
+      if (!(waves instanceof Int8Array && eg instanceof Uint8Array && interval > 0 &&
+            waves.length === n * stride && eg.length === n * egStride &&
+            waves.byteLength + eg.byteLength <= traceLimit))
+        throw new Error('Invalid channel display data.')
+      trace = {waves, eg, stride, egStride, interval}
+    }
     const audio = element = new Audio()
     audio.preload = 'auto'
     audio.muted = muted
@@ -172,6 +223,7 @@ export function createElementPlayer(bytes, {onerror, onstatus} = {}) {
     audio.src = url
     if (mark) audio.currentTime = mark
     start()
+    player.onscope?.()
   }
   function prepare() {
     const job = worker = new Worker(import.meta.url, {type:'module'})
@@ -193,16 +245,40 @@ export function createElementPlayer(bytes, {onerror, onstatus} = {}) {
       }
       stopWorker()
       if (data?.error) return fail(new Error(data.error))
-      try { attach(data?.blob) } catch (e) { fail(e) }
+      try { attach(data ?? {}) } catch (e) { fail(e) }
     }
     watch()
     // Never detach the verified VGM owned by the archive player.
     const copy = new Uint8Array(bytes)
-    job.postMessage(copy, [copy.buffer])
+    job.postMessage({bytes:copy, mask:[maskLo, maskHi]}, [copy.buffer])
     onstatus?.('Preparing audio…')
   }
   const player = {
-    onplay:null, onpause:null, onplaying:null, ontimeupdate:null, onended:null, onerror:null,
+    onplay:null, onpause:null, onplaying:null, ontimeupdate:null, onended:null, onerror:null, onscope:null,
+    scopeAt(sample) { return frameAt(sample, false) },
+    envelopeAt(sample) { return frameAt(sample, true) },
+    setChannelMask(lo, hi) {
+      lo >>>= 0
+      hi >>>= 0
+      if (closed || (lo === maskLo && hi === maskHi)) return
+      maskLo = lo
+      maskHi = hi
+      if (!worker && !element) return
+      // A decoded WAV has a fixed mix. Release it before rebuilding so rapid
+      // changes never queue full tracks or hold multiple audio object URLs.
+      const resume = !player.paused
+      mark = player.currentTime
+      detach()
+      if (!resume) return
+      if (pending) {
+        // Keep the original play promise across edits during startup.
+        try { prepare() } catch (error) { fail(error) }
+      } else {
+        player.play().catch(error => {
+          if (!closed && error.name === 'NotAllowedError') player.onpause?.(new Event('pause'))
+        })
+      }
+    },
     get duration() { return duration },
     get paused() { return !pending && (!element || element.paused) },
     get currentTime() { return element?.currentTime ?? mark },
