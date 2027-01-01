@@ -1359,7 +1359,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=kss-87a15e7ebc85',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=jy1-c5297a4a867f',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))
