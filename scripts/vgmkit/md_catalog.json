@@ -5803,7 +5803,7 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "bbe3e3fe21e5c7c23cd9ac15143a99955c0485f3a040358b325d6bd0e56bcd3d"
+        "sha256": "295d1aa4f522597d9a6ea4aa9813ccdc4940fd0f92bc52fff1f2f907cb33352f"
       },
       {
         "id": 2,
@@ -5821,7 +5821,7 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "8e3437f7e94b9d94d7a385af8321c02501c6f9e08da1580e02ae40824f157f12"
+        "sha256": "ac6b337da0f183ac2b28f36954e4807973eaa1c7359931f11085d46052c75d2d"
       },
       {
         "id": 3,
@@ -5839,7 +5839,7 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "4a1c54c3d9d7ef63dd504ba0cf88cabd1d09a78383c557cb51bf28bb53878279"
+        "sha256": "5cf6413df42f27237d392a6e174ac2f36a883acc36be50be25d3bed3ffb0b3b8"
       },
       {
         "id": 4,
@@ -5857,7 +5857,7 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "2b216c18d4b2d6949947f5945b7347ad2e93e3a1db1386f33b74bfc40cf2732e"
+        "sha256": "049915b1186818f8effa5cb12e36f46fbe07f347abf28b3b8ff2de5fc92c4267"
       },
       {
         "id": 5,
@@ -5875,7 +5875,7 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "1d8527f48a8a3dc8b8041f8e29ab21e14b7495ef60cca14489a1a8b183aa7ce4"
+        "sha256": "cc800e2a5d6a4cf8131d863cd910f1274f3bc2826afa8a73d26c25daf07a3ef6"
       },
       {
         "id": 6,
@@ -5893,7 +5893,7 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "f8f933be8adfffa911069d91f677b3b8daa8ff85a10bf61ad9d7a3266b96a947"
+        "sha256": "8e75d9d7fc2ffa7c23f3141f3621ee28f2a8b22675a6e7aa37744777fe721b32"
       },
       {
         "id": 7,
@@ -5911,7 +5911,7 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "8264a0ede339dcee58ba9f9bdff067bd897aae93ceb85c57f8b43a9676fff00f"
+        "sha256": "d1d8b448f5df98b6132f93c63cc9f4447f40dc4de4cd0bc0a0ea2180580b7bcd"
       },
       {
         "id": 8,
@@ -5929,7 +5929,7 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "3baa2373e3ff463535be512d365cc7f3d3de652dfda78d08801c89fc9da3a750"
+        "sha256": "5e07d402ba73b653986423b78813b2d7605fed8bc9ab8c9f6538006ede0596bb"
       },
       {
         "id": 9,
@@ -5947,7 +5947,7 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "592cc3340e1b8de399580d69083e6b3d726a2218b923c0a0093f7ce3c451a020"
+        "sha256": "603d8b377629ea7a7e3324d0aa6d1bf5802d9cb9d24c7a985712e94c6afe5206"
       },
       {
         "id": 10,
@@ -5965,12 +5965,12 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "8ff41eb8dc3a41fa850466794055786e083e8bab87377d1eba1cb6275c350ccb"
+        "sha256": "db0db6bbea0fb6a7173bd89f0dc9bdff5a08f1fb52fd4abe775adcadfc33d625"
       }
     ],
     "extras": {
       "Shinobi MD.m3u": "098e91b12061a78893e3391b5bfa6638985c3ff20b246645b510d8c774dd7f25",
-      "Shinobi MD.txt": "728b82b46b0844987e0f3c9d623850a5d911768f92c51b14b6d61d1777e45cc4",
+      "Shinobi MD.txt": "6fe4622f38d58c52916ab29c051daa8d154a394be0872f14cb4ef7f94cfd2d1e",
       "Shinobi MD.png": "7a7cd793457e1cff8000c69273d2554780703472838cc2ccd00bb25185a08baf"
     },
     "require_gzip": true
@@ -6931,14 +6931,14 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "53b87000513a2662c79232809dacb39d56e504a9f4790b3d5cd643e9d09f90d2"
+        "sha256": "f04926344c783ab37ea8a3b14fe86dd953bac50d4a0fadebecdf43c57ed4e897"
       },
       {
         "id": 3,
         "filename": "03 Super Version Tan Tan.vgz",
         "gd3": [
           "Super Version Tan Tan (Config)",
-          "Super Version Tan Tan (コンフィグ)",
+          "Super Version Tan Tan（コンフィグ）",
           "Thunder Force II Deluxe",
           "サンダーフォースII デラックス",
           "Sega Mega Drive",
@@ -6949,7 +6949,7 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "e7f63768253f354109e88e549d2ef35989184934f9bdc0012a75a97fbda2811e"
+        "sha256": "f91e083fadd067cbe59c7b37d55b54d9c9b28801624ed79f2a48545f2a9e49f3"
       },
       {
         "id": 4,
@@ -6967,14 +6967,14 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "645a8f38dd15916341dd094b7341d4f54a628e6cd319cefcbd18c2594591dd69"
+        "sha256": "fcf2bd59c719957a453e6ad2bbc2c39ae2f8a7451d781ea0e8a0cde068f4719e"
       },
       {
         "id": 5,
         "filename": "05 Mission 2 (Plane Clear).vgz",
         "gd3": [
           "Mission 2 (Plane Clear)",
-          "Mission 2 (平面クリア)",
+          "Mission 2（平面クリア）",
           "Thunder Force II Deluxe",
           "サンダーフォースII デラックス",
           "Sega Mega Drive",
@@ -6985,14 +6985,14 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "17df350e3605b7b7c8c0b5ea283fe3d355eaaea914b9f32ca15691a0bf5565d2"
+        "sha256": "136eeca158fd6430dd91d4bfe366e3bc3a7c45065ae81f9253197c174a887c44"
       },
       {
         "id": 6,
         "filename": "06 Ray of Hope.vgz",
         "gd3": [
           "Ray of Hope (Horizontal Slow Speed Plane)",
-          "lay of hope (横低速面)",
+          "Ray of Hope（横低速面）",
           "Thunder Force II Deluxe",
           "サンダーフォースII デラックス",
           "Sega Mega Drive",
@@ -7003,7 +7003,7 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "288621c64fa4fe4b6010453e930a469a8b0e5b75074de8e4f080112dfc5430d5"
+        "sha256": "7baae2db81e2be7ab43b1d29a96c132a3228b388ebab9973d6afa51748ad289f"
       },
       {
         "id": 7,
@@ -7021,14 +7021,14 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "205cf47b42902c8b9ac849a903819b998626eee947f91e68bb236d6ac4bc6d60"
+        "sha256": "97b371c9e107fbcff36a612d93efbe724dace5f4b3b913af61167be4a6c10095"
       },
       {
         "id": 8,
         "filename": "08 Stage Clear.vgz",
         "gd3": [
           "Stage Clear",
-          "Stage Clear (ステージクリア)",
+          "ステージクリア",
           "Thunder Force II Deluxe",
           "サンダーフォースII デラックス",
           "Sega Mega Drive",
@@ -7039,7 +7039,7 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "5fa50ce6e3e0c0c8664cde7f29e34be81ce59c2d7e55c262c45fd472f98cbf91"
+        "sha256": "6a98682100c69ea082aaa53a351f77ef0b64d012f430a517c363ce4d0d6d07f8"
       },
       {
         "id": 9,
@@ -7057,14 +7057,14 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "a9d65af46f152468cb74efd9739410e2f3accec7ce97d547507f1425bf4e9c95"
+        "sha256": "e5ae2d7ffb982151a16f7ffb2b602824049f374d124d78556a54e402d1a2c185"
       },
       {
         "id": 10,
         "filename": "10 Cruise Control.vgz",
         "gd3": [
           "Cruise Control (Horizontal Fast Speed Plane)",
-          "cruise control (横高速面)",
+          "Cruise Control（横高速面）",
           "Thunder Force II Deluxe",
           "サンダーフォースII デラックス",
           "Sega Mega Drive",
@@ -7075,7 +7075,7 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "b6a59e2de84356ea5044415fdce12fc2d9ec93656cd8a0105c32d85338ccf974"
+        "sha256": "bd024cfbbf28060ca5b609fa346d3568fa31c00416c309e69c77fab76481a3fc"
       },
       {
         "id": 11,
@@ -7093,7 +7093,7 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "4971418a5782339bf20bf5a24ab55a096774694f8199cb5fb63c6a65922fe3e0"
+        "sha256": "fac8822b84971c506c323f56905524626fad0cac1d4b2b9d2775ce91d0086dbe"
       },
       {
         "id": 12,
@@ -7111,7 +7111,7 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "407a90aec436f9e9b280e232af6e0b751a837fb7bc88b972404821dd01c774c2"
+        "sha256": "0f45c8734cc2c3ec49288c10202398b6d1c57498322bd647220afc217e6b8299"
       },
       {
         "id": 13,
@@ -7129,7 +7129,7 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "1f00d54dc5bdb5c7b68f0cb2492488ab1b12fb46cd96c057271f13cabdef6298"
+        "sha256": "02cfb660bb55cdaf9c7e0a2027ff35e069f659b4be6de302ddb5d1c960211e68"
       },
       {
         "id": 14,
@@ -7147,7 +7147,7 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "110f15ce09f6393025549bbea771ee2228961d7a96035ef2abbb49221b7e1331"
+        "sha256": "fe4f59226a6922898381b3d8c4ba4222a77efb90fcb8c6cb0891ff027cd876bb"
       },
       {
         "id": 15,
@@ -7165,7 +7165,7 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "73ebed2066d46c46eef6591a1649b57edc22ffaac659fb47bcce95237420730c"
+        "sha256": "05027a9210b4ffefbba5bba6dca4fcdfb56a9fca29d37b3f54970146920247cb"
       },
       {
         "id": 16,
@@ -7183,7 +7183,7 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "7fe94462cf219db3ac68232c613dc257901bd6ead729f3f041b4f713f53282b2"
+        "sha256": "9db0e5e1fda96fcfa5c7b0f3249bce9a3d45fb00a795921753af8b7172ae6513"
       },
       {
         "id": 17,
@@ -7201,7 +7201,7 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "4ddb82206472096050c99581ce8a32651b0841b32870f8287fb0814217af5615"
+        "sha256": "20fa03e11e74d3ccf09eafebe2d58f00b04d504147b4c354331e1c45a8776db5"
       },
       {
         "id": 18,
@@ -7219,7 +7219,7 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "96f2d2badc1d3cb7f9a36680a22aa722933875f090d75dbd5af8f1e1b516b9f3"
+        "sha256": "5b0b31ce7df055783097a4e97d76c10e0e31da55ae81845c1bd388502bca17b9"
       },
       {
         "id": 19,
@@ -7237,7 +7237,7 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "40589be0fbd339978691ae1b5a4c9aec014069960b4606f480947ec46ae06c4a"
+        "sha256": "73f129ec70f7b5344bfc35073fb6b64e8b29c2d992dfcabe893c99196d9b1a1a"
       },
       {
         "id": 20,
@@ -7262,7 +7262,7 @@
         "filename": "21 Game Over.vgz",
         "gd3": [
           "Game Over",
-          "Game Over (ゲームオーバー)",
+          "ゲームオーバー",
           "Thunder Force II Deluxe",
           "サンダーフォースII デラックス",
           "Sega Mega Drive",
@@ -7273,14 +7273,14 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "97c13130b4052c65968ae4bed27c9129a813570da3c606464d0b979a22946c68"
+        "sha256": "222570706ce4877b28bee77416e6ab02659d7dc54adb0e8bfbc3bb3fa6371f8f"
       },
       {
         "id": 22,
         "filename": "22 Tan Tan Ta Ta Ta Tan.vgz",
         "gd3": [
           "Tan Tan Ta Ta Ta Tan (Startup, in ROM)",
-          "Tan Tan Ta Ta Ta Tan (起動時)",
+          "Tan Tan Ta Ta Ta Tan（起動時）",
           "Thunder Force II Deluxe",
           "サンダーフォースII デラックス",
           "Sega Mega Drive",
@@ -7291,12 +7291,12 @@
           "denjhang, codex",
           ""
         ],
-        "sha256": "40e86dadbe9a2d89802d45b95e04ab1d60f5426c6b2d89fbba3fedb6a08a29dd"
+        "sha256": "aaffd886c647399f5030070585c282a38f386507e870dc7f5d948487131571d1"
       }
     ],
     "extras": {
       "Thunder Force II Deluxe.m3u": "b2c6c7be8dadd5a4dbbfb7235a2f24b1094929d18dd057168ae015e9e002f811",
-      "Thunder Force II Deluxe.txt": "613e7258fa7d48a863adf986b458380ab30a2611b9dfbd6e3b0055149b0ec228",
+      "Thunder Force II Deluxe.txt": "33d0393ff47725b3f7daf088b198b0803658eb86850593b0d13d872e77f6a4e1",
       "Thunder Force II Deluxe.png": "8adb858b78c7c9648ced6c73f5658423f7808a5b396e5e93cee4799ab6883245"
     },
     "require_gzip": true
