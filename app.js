@@ -371,9 +371,15 @@ async function loadSong(a, t, options, fileOverride=file) {
     if (!/^[a-f0-9]{64}$/.test(t.sha256)) throw Error('Invalid VGZ reference')
     const path='audio/'+t.sha256+'.vgz'
     const sources=[]
+    const moved=t.mediaSite===true
+    const resource=t.pageEncoding==='vpk1' ? 'packed/'+t.sha256+'.bin' : path
+    if (moved) {
+      sources.push(['/Denjhang-VGMRips-Media/'+resource])
+      if (!remoteAudio && /^[a-f0-9]{40}$/.test(db.mediaRevision)) {
+        sources.push(['https://raw.githubusercontent.com/denjhang/Denjhang-VGMRips-Media/'+db.mediaRevision+'/'+resource])
+      }
+    } else if (!remoteAudio || t.onPages || t.pageEncoding==='vpk1') sources.push(['./'+resource])
     if (remoteAudio) {
-      if (t.pageEncoding==='vpk1') sources.push(['./packed/'+t.sha256+'.bin'])
-      else if (t.onPages) sources.push(['./'+path])
       const repo='denjhang/Denjhang-VGMRips/'
       const raw='https://raw.githubusercontent.com/'+repo
       const revision=md ? db.mdRevision : db.ps2Revision
@@ -382,7 +388,7 @@ async function loadSong(a, t, options, fileOverride=file) {
       if (/^[a-f0-9]{40}$/.test(t.gitBlob)) {
         sources.push(['https://api.github.com/repos/'+repo+'git/blobs/'+t.gitBlob, {Accept:'application/vnd.github.raw+json'}])
       }
-    } else sources.push(['./'+path])
+    }
     const failures=[]
     for (const [url,headers] of sources) {
       if (failures.length) options.progress?.('Trying backup '+failures.length+' of '+(sources.length-1)+'…')
@@ -392,16 +398,16 @@ async function loadSong(a, t, options, fileOverride=file) {
       options.signal?.addEventListener('abort',abort,{once:true})
       // Keep the first attempt on Pages. A stalled mirror must not block the queue.
       const timeout=setTimeout(abort,md ? [8000,6000,4000,5000][failures.length] :
-        remoteAudio && !failures.length ? 12000 : 45000)
+        ps2 && !failures.length ? (moved ? 45000 : 12000) : 45000)
       try {
-        const r=await fetch(url,{mode:url.startsWith('./')?'same-origin':'cors',credentials:'omit',headers,
+        const r=await fetch(url,{mode:url.startsWith('https://')?'cors':'same-origin',credentials:'omit',headers,
           cache:failures.length?'reload':'default',redirect:'error',signal:controller.signal})
         if (!r.ok) throw Error('HTTP '+r.status)
         const blob=await r.blob()
         options.progress?.('Verifying track…')
         const bytes=await readVgm(blob,t.sha256)
         options.signal?.throwIfAborted()
-        if (options.original && !url.startsWith('./packed/')) return new Uint8Array(await blob.arrayBuffer())
+        if (options.original && !url.includes('/packed/')) return new Uint8Array(await blob.arrayBuffer())
         return bytes
       } catch (error) {
         options.signal?.throwIfAborted()
@@ -1010,7 +1016,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=md-local-1',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=media-7d39538304be',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))
