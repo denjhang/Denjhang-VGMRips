@@ -1,4 +1,4 @@
-import {readTrack, readRangeTrack, readVgm} from './zip.js'
+import {readTrack, readRangeTrack, readVgm} from './zip.js?v=md-local-1'
 import {aliases} from './aliases.js?v=md21-27cba17b060f'
 import {createChipPanel} from './chip-panel.js?v=solo-1'
 import {chipOrder} from './chip-view.js?v=solo-1'
@@ -372,7 +372,8 @@ async function loadSong(a, t, options, fileOverride=file) {
     const path='audio/'+t.sha256+'.vgz'
     const sources=[]
     if (remoteAudio) {
-      if (t.onPages) sources.push(['./'+path])
+      if (t.pageEncoding==='vpk1') sources.push(['./packed/'+t.sha256+'.bin'])
+      else if (t.onPages) sources.push(['./'+path])
       const repo='denjhang/Denjhang-VGMRips/'
       const raw='https://raw.githubusercontent.com/'+repo
       const revision=md ? db.mdRevision : db.ps2Revision
@@ -400,7 +401,8 @@ async function loadSong(a, t, options, fileOverride=file) {
         options.progress?.('Verifying track…')
         const bytes=await readVgm(blob,t.sha256)
         options.signal?.throwIfAborted()
-        return options.original ? new Uint8Array(await blob.arrayBuffer()) : bytes
+        if (options.original && !url.startsWith('./packed/')) return new Uint8Array(await blob.arrayBuffer())
+        return bytes
       } catch (error) {
         options.signal?.throwIfAborted()
         failures.push(controller.signal.aborted?'timeout':error.message)
@@ -450,7 +452,11 @@ function attach() {
 async function downloadTrack(a,t,button) {
   button.disabled = true
   try {
-    const data = await loadSong(a,t,{original:true})
+    let data = await loadSong(a,t,{original:true})
+    if (t.pageEncoding==='vpk1' && data[0]!==0x1f && typeof CompressionStream==='function') {
+      const compressed = new Blob([data]).stream().pipeThrough(new CompressionStream('gzip'))
+      data = new Uint8Array(await new Response(compressed).arrayBuffer())
+    }
     // Range reads always use the original ZIP member, even after a title correction.
     const stem=t.member.split('/').pop().replace(/\.vg[zm]$/i,'')
     const named=stem.replace(/^(\d+ )unknown(?: (?:song|jingle|title|#)\s*\(?\d*\)?)?$/i,
@@ -1004,7 +1010,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=md103-a5c0a6ac20',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=md-local-1',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))

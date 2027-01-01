@@ -114,7 +114,58 @@ async function extract(size, read, member, sha256, original) {
   return original ? bytes : decoded;
 }
 
+// Some site copies factor repeated data beyond gzip's 32 KiB window.
+// The four streams hold literal lengths, match lengths, distances and literals.
+// The release ZIP and the fallback addresses always carry standard VGZ.
+function unpackTrack(data, delta) {
+  const invalid = 'Invalid packed track';
+  const header = { pos: 0, end: data.length };
+  function number(cursor) {
+    let n = 0;
+    for (let shift = 0; shift <= 21; shift += 7) {
+      check(cursor.pos < cursor.end, invalid);
+      const b = data[cursor.pos++];
+      n += (b & 127) << shift;
+      if (b < 128) return n;
+    }
+    throw new Error(invalid);
+  }
+  const size = number(header);
+  check(size >= 64 && size <= MAX_TRACK && delta <= 1, invalid);
+  const lengths = number(header), matches = number(header), distances = number(header);
+  const l = { pos: header.pos, end: header.pos + lengths };
+  const m = { pos: l.end, end: l.end + matches };
+  const d = { pos: m.end, end: m.end + distances };
+  let src = d.end, dst = 0;
+  check(src <= data.length, invalid);
+  const out = new Uint8Array(size);
+  while (l.pos < l.end) {
+    const n = number(l);
+    check(src + n <= data.length && dst + n <= size, invalid);
+    out.set(data.subarray(src, src + n), dst);
+    dst += n;
+    src += n;
+    if (l.pos === l.end) break;
+    const count = number(m), back = number(d);
+    check(count >= 8 && dst + count <= size && back >= 1 && back <= dst, invalid);
+    // Long matches can overlap their source.
+    for (let stop = dst + count; dst < stop; dst++) out[dst] = out[dst - back];
+  }
+  check(src === data.length && dst === size && m.pos === m.end && d.pos === d.end, invalid);
+  if (delta) {
+    const v = view(out), block = 52 + v.getUint32(52, true);
+    check(block + 7 <= size && out[block] === 0x67 && out[block+1] === 0x66 && out[block+2] === 0, invalid);
+    const end = block + 7 + v.getUint32(block + 3, true);
+    check(end <= size, invalid);
+    for (let i = block + 8; i < end; i++) out[i] += out[i - 1];
+  }
+  return out;
+}
+
 async function decode(bytes, sha256) {
+  if (bytes.length > 6 && view(bytes).getUint32(0) === 0x56504b31) {
+    bytes = unpackTrack(await inflate(bytes.subarray(5), 'gzip', MAX_MEMBER), bytes[4]);
+  }
   if (bytes[0] === 0x1f && bytes[1] === 0x8b) bytes = await inflate(bytes, 'gzip', MAX_TRACK);
   const vgm = view(bytes);
   check(bytes.length >= 64 && bytes.length <= MAX_TRACK && vgm.getUint32(0, false) === 0x56676d20 &&
