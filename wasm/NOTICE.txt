@@ -2299,3 +2299,5 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+NES update includes the NSFPlay APU, DMC and FDS, K051649 (SCC and SCC+, Bryan McPhail, BSD-3-Clause) and WonderSwan cores from libvgm faa326b. FDS modulation phase resets on writes to $4085. The additional devices support audio playback without individual scope lanes.

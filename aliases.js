@@ -1,5 +1,6 @@
 // Input aliases only. Original GD3 strings remain available to the search index.
 export const aliases = {
+  "Castlevania: Symphony of the Night": "恶魔城 月下夜想曲 惡魔城 月下夜想曲 Mapper 666 RC666 SotN NES",
   "32X": "Sega 32X 世嘉32X",
   "Area 88": "战区88 戰區88 战斗机中队",
   "Aero Fighters": "音速战机 音速戰機",

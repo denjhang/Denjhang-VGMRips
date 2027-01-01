@@ -1,5 +1,5 @@
 import {readTrack, readRangeTrack, readVgm} from './zip.js'
-import {aliases} from './aliases.js?v=md-6f369e63d4'
+import {aliases} from './aliases.js?v=nes-100'
 import {createChipPanel} from './chip-panel.js?v=solo-1'
 import {chipOrder} from './chip-view.js?v=solo-1'
 import {createQueue} from './queue.js?v=ps1-1'
@@ -528,7 +528,7 @@ async function playTrack(cursor,automatic=false,local=file) {
     } else {
       const progress=message=>{if (generation===id && !signal.aborted) status(message)}
       const [{createStream},bytes] = await Promise.all([
-        import('./wasm/stream.js?v=md-local-1'),
+        import('./wasm/stream.js?v=nes-100'),
         loadSong(a,t,{signal,progress},local).then(bytes=>{progress('Starting player…');return bytes})
       ])
       signal.throwIfAborted()
@@ -1004,7 +1004,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=md-local-1',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=nes-100',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))
