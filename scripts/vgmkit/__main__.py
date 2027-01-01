@@ -16,6 +16,8 @@ n64_path = Path(__file__).with_name("n64_catalog.json")
 n64_catalog = json.loads(n64_path.read_text("utf8")) if n64_path.exists() else {}
 md_path = Path(__file__).with_name("md_catalog.json")
 md_catalog = json.loads(md_path.read_text("utf8")) if md_path.exists() else {}
+nes_path = Path(__file__).with_name("nes_catalog.json")
+nes_catalog = json.loads(nes_path.read_text("utf8")) if nes_path.exists() else {}
 historical = json.loads(Path(__file__).with_name("historical.json").read_text("utf8"))
 gba_sounds = json.loads(Path(__file__).with_name("gba_se_packs.json").read_text("utf8"))
 revisions = {
@@ -358,7 +360,7 @@ def verify(z, *, forum=False):
     # The optional booklet image is distinct from the required screenshot.
     cover_digest = sha(z.read("Cover.jpg")) if has_cover else None
     candidates = [
-        v for v in (*catalog.values(), *n64_catalog.values(), *md_catalog.values())
+        v for v in (*catalog.values(), *n64_catalog.values(), *md_catalog.values(), *nes_catalog.values())
         if v.get("screenshot", True) == has_png
         and (not has_cover or v.get("cover_sha256") == cover_digest)
         and [t["filename"] for t in v["tracks"]] == playlist

@@ -1,0 +1,1788 @@
+{
+  "Castlevania_-_Symphony_of_the_Night_(NES,_2A03)": {
+    "folder": "Castlevania - Symphony of the Night (NES, 2A03)",
+    "require_gzip": true,
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Prayer.vgz",
+        "gd3": [
+          "Prayer",
+          "祈り",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 01. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "1bae650323b27e9a69ae2206044c7d6c52d2f405a05007b6c01a6e757ccb9797"
+      },
+      {
+        "id": 2,
+        "filename": "02 Prologue.vgz",
+        "gd3": [
+          "Prologue",
+          "プロローグ",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 02. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "c69ed33dacf742c51e4980dd5c9a7e18fa383fb192b145d2a02da9061fb71e1c"
+      },
+      {
+        "id": 3,
+        "filename": "03 Dance of Illusions.vgz",
+        "gd3": [
+          "Dance of Illusions",
+          "幻想的舞曲",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 03. Michiru Yamane is credited for the PlayStation score. NES music by Elrinth."
+        ],
+        "sha256": "648b30dcacdd078b986e5443927570b98f05b1d6c1f18c4da1774661cb13baee"
+      },
+      {
+        "id": 4,
+        "filename": "04 Dracula's Castle.vgz",
+        "gd3": [
+          "Dracula's Castle",
+          "ドラキュラ城",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 04. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "5c244ef133613e9bd51f079a11f2fe7e318d61a32154593949014139d3fc479c"
+      },
+      {
+        "id": 5,
+        "filename": "05 Dance of Gold.vgz",
+        "gd3": [
+          "Dance of Gold",
+          "黄金の舞曲",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 05. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "8e0e1521eb844fbbce4bbd4e6cd7e2eece92537e3442a858888f19d9ef55cc5d"
+      },
+      {
+        "id": 6,
+        "filename": "06 Marble Gallery.vgz",
+        "gd3": [
+          "Marble Gallery",
+          "大理石の廊下",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 06. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "092d2f35f269ef9e03948f8c20985947ffc9859b7f9043e3acb19003385cc706"
+      },
+      {
+        "id": 7,
+        "filename": "07 Crystal Teardrops.vgz",
+        "gd3": [
+          "Crystal Teardrops",
+          "水晶のしずく",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 07. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "c88b539f7af634cbf0f4c0abbd2307d232241208baa72ddccfaace26fe93cb27"
+      },
+      {
+        "id": 8,
+        "filename": "08 Dance of Pales.vgz",
+        "gd3": [
+          "Dance of Pales",
+          "パール舞踏曲",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 08. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "a2f1df9b0956b4e733c5e00d89164f8566c4df650a25bddb1904135b7c426b50"
+      },
+      {
+        "id": 9,
+        "filename": "09 Tower of Mist.vgz",
+        "gd3": [
+          "Tower of Mist",
+          "霧の尖塔",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 09. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "fb551720c8ba0f4d739c9ad8eb7961a9d67685f70fb5237c69fdd63880d9b050"
+      },
+      {
+        "id": 10,
+        "filename": "10 Festival of Servants.vgz",
+        "gd3": [
+          "Festival of Servants",
+          "しもべたちの祭典",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 10. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "4ea70fa33710c86599739d6951f3d396dd3767ec2b9b2487fb25df27818e9266"
+      },
+      {
+        "id": 11,
+        "filename": "11 Blood Relations.vgz",
+        "gd3": [
+          "Blood Relations",
+          "異形の血族",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 11. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "e4f00e1bd8a528a925c012172969a9548a74bdc071c597261c9737e742d05f07"
+      },
+      {
+        "id": 12,
+        "filename": "12 Wood Carving Partita.vgz",
+        "gd3": [
+          "Wood Carving Partita",
+          "木彫パルティータ",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 12. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "2bd1afaebaf427e1ce75538bdc73048a0c8dcf469a7aca355a7377a90e3bdc6f"
+      },
+      {
+        "id": 13,
+        "filename": "13 Library Shop.vgz",
+        "gd3": [
+          "Library Shop",
+          "図書館の店",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 13. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "1814fdc05ed35e67a3dcd83b0571d3a2e5bf1ed7c87b3ab94bc747fbc9735998"
+      },
+      {
+        "id": 14,
+        "filename": "14 Requiem for the Gods.vgz",
+        "gd3": [
+          "Requiem for the Gods",
+          "神々たちのレクイエム",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 14. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "7e1c061e0ac03f13ccaf1ca229ff7252d235d80dc16656c4003ca40c794aca66"
+      },
+      {
+        "id": 15,
+        "filename": "15 Story.vgz",
+        "gd3": [
+          "Story",
+          "物語",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 15. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "679455f15872a076f3b0d45944e9d1ff999a109bfa26d1b2ca900676f59ae0e7"
+      },
+      {
+        "id": 16,
+        "filename": "16 The Tragic Prince.vgz",
+        "gd3": [
+          "The Tragic Prince",
+          "悲境の貴公子",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 16. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "092f1a9bf7d5cd93b38239c48e236b285bd4accf606fa12b9e82ead7a418f16a"
+      },
+      {
+        "id": 17,
+        "filename": "17 Wandering Ghosts.vgz",
+        "gd3": [
+          "Wandering Ghosts",
+          "さまよえる魂",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 17. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "e99e3e0d225f3bfe1b48ab264908e08a6d55f108a5dec0a83b2da1e1897713d7"
+      },
+      {
+        "id": 18,
+        "filename": "18 Abandoned Pit.vgz",
+        "gd3": [
+          "Abandoned Pit",
+          "見捨てられた坑道",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 18. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "1248b9abc6e048e86f60b57b9c70722223dbcc810936b2679385734799e28c45"
+      },
+      {
+        "id": 19,
+        "filename": "19 Heavenly Doorway.vgz",
+        "gd3": [
+          "Heavenly Doorway",
+          "天界への扉",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 19. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "d18ff6ad35fdfb23e67adfb32d53ef6ddcd2021f65d6e108f55559ba9a4a4bf5"
+      },
+      {
+        "id": 20,
+        "filename": "20 The Door to the Abyss.vgz",
+        "gd3": [
+          "The Door to the Abyss",
+          "深淵への扉",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 20. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "d29b5d39dbeed30cad4aef15aeb12450c6bb86340a400215218475539776af49"
+      },
+      {
+        "id": 21,
+        "filename": "21 Rainbow Cemetery.vgz",
+        "gd3": [
+          "Rainbow Cemetery",
+          "虹色の墓地",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 21. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "79209933d12c5e5dfe4c9c2fa0edd88e0748f0079a130ce592c7d648a5e41f55"
+      },
+      {
+        "id": 22,
+        "filename": "22 Death Ballad.vgz",
+        "gd3": [
+          "Death Ballad",
+          "死のバラード",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 22. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "8014fc89355c89226ac0cbbe45e20268764dfbab3275a2890f10f37db30f01e9"
+      },
+      {
+        "id": 23,
+        "filename": "23 Enchanted Banquet.vgz",
+        "gd3": [
+          "Enchanted Banquet",
+          "魔性の宴",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 23. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "9232c3f3df419631ce32bee074f447582a173d41b2b98890b6fbed4e849c11de"
+      },
+      {
+        "id": 24,
+        "filename": "24 The Tower of Dolls.vgz",
+        "gd3": [
+          "The Tower of Dolls",
+          "人形の塔",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 24. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "61bd28df1aab4aeb4e51e6be230c3b9a9c9d32d70b587e8c903cf21a089ff9ee"
+      },
+      {
+        "id": 25,
+        "filename": "25 A Clashing of Waves.vgz",
+        "gd3": [
+          "A Clashing of Waves",
+          "波濤の激突",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 25. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "5c61ef5ec3c1ed15a7cec5617c5b8d2833ca97417191d460aedbff16a085519c"
+      },
+      {
+        "id": 26,
+        "filename": "26 Into the Dark Night.vgz",
+        "gd3": [
+          "Into the Dark Night",
+          "闇夜の中へ",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 26. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "1e24c4011aaac86f513ab8813c052c976ddc79ba0a9772f7765cdee3fe77256c"
+      },
+      {
+        "id": 27,
+        "filename": "27 An Empty Tome.vgz",
+        "gd3": [
+          "An Empty Tome",
+          "白紙の書",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 27. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "cbe364748449cb3b4832059ad72b7af8c94acc5520db51443d00876bae337635"
+      },
+      {
+        "id": 28,
+        "filename": "28 Ebony Wings.vgz",
+        "gd3": [
+          "Ebony Wings",
+          "漆黒の翼",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 28. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "f6104f7c75c8a658690ee820ae9b5e0a0751a7a9047e922e71a5b3fe284e4555"
+      },
+      {
+        "id": 29,
+        "filename": "29 Jail of Jewel.vgz",
+        "gd3": [
+          "Jail of Jewel",
+          "宝石の牢獄",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 29. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "174c03b5c415f8db5f44e4b9c368136ee308589736b70c7d3a2e875a4e693e79"
+      },
+      {
+        "id": 30,
+        "filename": "30 Gaze Up at the Darkness.vgz",
+        "gd3": [
+          "Gaze Up at the Darkness",
+          "闇を見上げて",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 30. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "b2a3452b3d1b4182fab4979b9aee5ec14bfc80f4ddabbdf8e1a57faaa645eb77"
+      },
+      {
+        "id": 31,
+        "filename": "31 Bloodlines Bequeathed.vgz",
+        "gd3": [
+          "Bloodlines Bequeathed",
+          "受け継がれし血脈",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 31. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "48d15a9b1ef11f4bffead7422dd736b0f96c3d0f7c7bb2dde1eb6bbbf66e052c"
+      },
+      {
+        "id": 32,
+        "filename": "32 Vampire Killer.vgz",
+        "gd3": [
+          "Vampire Killer",
+          "ヴァンパイアキラー",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Satoe Terashima, Elrinth",
+          "寺島里恵、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 32. Castlevania theme by Satoe Terashima. NES port music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "b5d8fba1735751e6c9cdae92c1e218bb2d1da1af526473461baea796ab71c42e"
+      },
+      {
+        "id": 33,
+        "filename": "33 Condemned Tower.vgz",
+        "gd3": [
+          "Condemned Tower",
+          "罪人の塔",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 33. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "4779d9ec2052ecf7b2d1f64f26f4d2907b44871250fc6eb2dd70ae54a116082e"
+      },
+      {
+        "id": 34,
+        "filename": "34 Lost Painting.vgz",
+        "gd3": [
+          "Lost Painting",
+          "失われた彩画",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 34. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "bc1992d3da777a7b1ecfd1d0346791efd8ff55de62ed246038aa8cbd56cd310c"
+      },
+      {
+        "id": 35,
+        "filename": "35 Subterranean Hell.vgz",
+        "gd3": [
+          "Subterranean Hell",
+          "地下の地獄",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 35. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "c0a1cbab008e4185153e4c0c7d9bf3dbaf229ab5f0866326ec6c77e090ffc3e7"
+      },
+      {
+        "id": 36,
+        "filename": "36 The Final Toccata.vgz",
+        "gd3": [
+          "The Final Toccata",
+          "最終トッカータ",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 36. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "525101b3a9d478415195a72dde4b0c4aeee15260003d87b985cacb3a66922b93"
+      },
+      {
+        "id": 37,
+        "filename": "37 Metamorphosis II.vgz",
+        "gd3": [
+          "Metamorphosis II",
+          "変容第2番",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 37. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "87e1619d07ecdc434e9814c19e0cedcf25d53f345f01ebdaf22de90d3d2969da"
+      },
+      {
+        "id": 38,
+        "filename": "38 Metamorphosis III.vgz",
+        "gd3": [
+          "Metamorphosis III",
+          "変容第3番",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 38. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "5772caf1ab9c75d3e1f805a13ba30d7ab2f1ff131f2d44f83e6b448f0f1d3dfc"
+      },
+      {
+        "id": 39,
+        "filename": "39 Blue Memories.vgz",
+        "gd3": [
+          "Blue Memories",
+          "青い記憶",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 39. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "f3e91b48b25317a31cdd9dd682ee28851f4c8f5d8fcf69d18ac24f971b144495"
+      },
+      {
+        "id": 40,
+        "filename": "40 Finale - Moonlit Night.vgz",
+        "gd3": [
+          "Finale - Moonlit Night",
+          "終曲 ～月夜～",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 40. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "668da97dc6091ee66006727c6d985b6e5eeff378ce445ea19e29e0e56acda766"
+      },
+      {
+        "id": 41,
+        "filename": "41 Jungle.vgz",
+        "gd3": [
+          "Jungle",
+          "密林の戦い",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Kazuki Muraoka, Hidenori Maezawa, Kiyohiro Sada, Elrinth",
+          "村岡一樹、前沢秀憲、禎清宏、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 41. Contra NES music credits follow the local Contra VGM set. NES port music by Elrinth."
+        ],
+        "sha256": "8bca657c07a2048dff594928de924074dfe53a16d52be8b06447b4a4985475bb"
+      },
+      {
+        "id": 42,
+        "filename": "42 Waterfall.vgz",
+        "gd3": [
+          "Waterfall",
+          "流血の滝",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Kazuki Muraoka, Hidenori Maezawa, Kiyohiro Sada, Elrinth",
+          "村岡一樹、前沢秀憲、禎清宏、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 42. Contra NES music credits follow the local Contra VGM set. NES port music by Elrinth."
+        ],
+        "sha256": "ce0e2867e19e67e4e2c8f1f372dd13bbe4c318869b498faed82c839536c3d449"
+      },
+      {
+        "id": 43,
+        "filename": "43 Snow Field.vgz",
+        "gd3": [
+          "Snow Field",
+          "氷の要塞",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Kazuki Muraoka, Hidenori Maezawa, Kiyohiro Sada, Elrinth",
+          "村岡一樹、前沢秀憲、禎清宏、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 43. Contra NES music credits follow the local Contra VGM set. NES port music by Elrinth."
+        ],
+        "sha256": "f26d978ce87aaa73cdb6581eb73e4961c72453e81b0a94f7a2b9b2da97931b60"
+      },
+      {
+        "id": 44,
+        "filename": "44 Energy Zone.vgz",
+        "gd3": [
+          "Energy Zone",
+          "炎の要塞",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Kazuki Muraoka, Hidenori Maezawa, Kiyohiro Sada, Elrinth",
+          "村岡一樹、前沢秀憲、禎清宏、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 44. Contra NES music credits follow the local Contra VGM set. NES port music by Elrinth."
+        ],
+        "sha256": "dd903d580c09910545d159adf9a908475c9d38c36a08b876568d80f6fdb806a0"
+      },
+      {
+        "id": 45,
+        "filename": "45 Alien Lair.vgz",
+        "gd3": [
+          "Alien Lair",
+          "戦慄の鼓動",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Kazuki Muraoka, Hidenori Maezawa, Kiyohiro Sada, Elrinth",
+          "村岡一樹、前沢秀憲、禎清宏、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 45. Contra NES music credits follow the local Contra VGM set. NES port music by Elrinth."
+        ],
+        "sha256": "fc5797190ce8c2e08f4753e2038b12df00eabe408bdb35b1855839616e91c803"
+      },
+      {
+        "id": 46,
+        "filename": "46 Stage Clear.vgz",
+        "gd3": [
+          "Stage Clear",
+          "凱旋1",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Kazuki Muraoka, Hidenori Maezawa, Kiyohiro Sada, Elrinth",
+          "村岡一樹、前沢秀憲、禎清宏、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 46. Contra NES music credits follow the local Contra VGM set. NES port music by Elrinth."
+        ],
+        "sha256": "13a45c2f27127a05448f825c1f8d44f40eb41c52864b6e401c526074214d0a98"
+      },
+      {
+        "id": 47,
+        "filename": "47 Contra Ending.vgz",
+        "gd3": [
+          "Contra Ending",
+          "サンディニスタ",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Kazuki Muraoka, Hidenori Maezawa, Kiyohiro Sada, Elrinth",
+          "村岡一樹、前沢秀憲、禎清宏、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 47. Contra NES music credits follow the local Contra VGM set. NES port music by Elrinth."
+        ],
+        "sha256": "6f0e724e7339ec8b834a984bcace274a2e26009a83e5379d141ea10f02320402"
+      },
+      {
+        "id": 48,
+        "filename": "48 Maze of the Base.vgz",
+        "gd3": [
+          "Maze of the Base",
+          "迷路要塞1",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Kazuki Muraoka, Hidenori Maezawa, Kiyohiro Sada, Elrinth",
+          "村岡一樹、前沢秀憲、禎清宏、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 48. Contra NES music credits follow the local Contra VGM set. NES port music by Elrinth."
+        ],
+        "sha256": "1b54e76ede2c0502df456575be040631407604279c0ed07507c2c3417cb582c2"
+      },
+      {
+        "id": 49,
+        "filename": "49 Signal Received.vgz",
+        "gd3": [
+          "Signal Received",
+          "信号受信",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Standard Limited Soundtrack (2A03). Sound Test 49. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "a0e26dd0f93ad41c745021599a60f6ad33ad2424551201699cea776df164f25f"
+      }
+    ],
+    "extras": {
+      "Castlevania - Symphony of the Night (NES, 2A03).m3u": "6cd6957ca26430c2ce35a5dc636d6e759967f0af98f1c72ac18da352bddbf1b5",
+      "Castlevania - Symphony of the Night (NES, 2A03).txt": "eac057cae22a20c0d891c7b1f49bd29ef354456da6f3e6f636ee4082e0ccf954",
+      "Castlevania - Symphony of the Night (NES, 2A03).png": "678240db68e74468998ad48ce29fbd776844aeed5ea6845ef60bba75d52c2b6c"
+    }
+  },
+  "Castlevania_-_Symphony_of_the_Night_(NES,_RC666)": {
+    "folder": "Castlevania - Symphony of the Night (NES, RC666)",
+    "require_gzip": true,
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Prayer.vgz",
+        "gd3": [
+          "Prayer",
+          "祈り",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 01. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "c6710774e35b57583d2e6d98a216e12860e54c965f890778eaf9a78b720d92b3"
+      },
+      {
+        "id": 2,
+        "filename": "02 Prologue.vgz",
+        "gd3": [
+          "Prologue",
+          "プロローグ",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 02. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "6396291cfa7befbe279b304ac65f78c4945c9eac527cd1bd27bdeb539cefadd1"
+      },
+      {
+        "id": 3,
+        "filename": "03 Dance of Illusions.vgz",
+        "gd3": [
+          "Dance of Illusions",
+          "幻想的舞曲",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 03. Michiru Yamane is credited for the PlayStation score. NES music by Elrinth."
+        ],
+        "sha256": "30b8759dab8be3b51f0b5c2d40a47056a769771e1f9fd67a09d567e286f207df"
+      },
+      {
+        "id": 4,
+        "filename": "04 Dracula's Castle.vgz",
+        "gd3": [
+          "Dracula's Castle",
+          "ドラキュラ城",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 04. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "de7e6b627299beb663a078f24f6494db3f926db41dd317b196f6dfd0ceda340a"
+      },
+      {
+        "id": 5,
+        "filename": "05 Dance of Gold.vgz",
+        "gd3": [
+          "Dance of Gold",
+          "黄金の舞曲",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 05. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "050c73b1d30f3672f842b27a6b3692ff1d0dc248deaaec6f771f743e8ff0bda5"
+      },
+      {
+        "id": 6,
+        "filename": "06 Marble Gallery.vgz",
+        "gd3": [
+          "Marble Gallery",
+          "大理石の廊下",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 06. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "b9dfe75de9da619789cb606bcd37dd3afbea88bcdf958a848589bdda2d512669"
+      },
+      {
+        "id": 7,
+        "filename": "07 Crystal Teardrops.vgz",
+        "gd3": [
+          "Crystal Teardrops",
+          "水晶のしずく",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 07. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "1061bbff7caa8f88081e9127eebc448b4f9f98f83091b94db07d513c67e82bb9"
+      },
+      {
+        "id": 8,
+        "filename": "08 Dance of Pales.vgz",
+        "gd3": [
+          "Dance of Pales",
+          "パール舞踏曲",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 08. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "92a373d44db258fec62e4e2d86b655d877f1d466abf7772abd0416dc01c9c539"
+      },
+      {
+        "id": 9,
+        "filename": "09 Tower of Mist.vgz",
+        "gd3": [
+          "Tower of Mist",
+          "霧の尖塔",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 09. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "01992a7bc66a3a3b9d29ffe56256b98f25c2d64cf984163110b0ddaba59280b0"
+      },
+      {
+        "id": 10,
+        "filename": "10 Festival of Servants.vgz",
+        "gd3": [
+          "Festival of Servants",
+          "しもべたちの祭典",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 10. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "ffb2b6f84fe26273021e25d150ac315f365804565f25c5138ecb69688681d6b4"
+      },
+      {
+        "id": 11,
+        "filename": "11 Blood Relations.vgz",
+        "gd3": [
+          "Blood Relations",
+          "異形の血族",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 11. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "cf9fafab842024626c4c6022b3b16e479327a1427949af3b228d49efa199c529"
+      },
+      {
+        "id": 12,
+        "filename": "12 Wood Carving Partita.vgz",
+        "gd3": [
+          "Wood Carving Partita",
+          "木彫パルティータ",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 12. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "719764e9ba6b7e92166676e406099d0462bb205d759536d5732d2e411b2d775f"
+      },
+      {
+        "id": 13,
+        "filename": "13 Library Shop.vgz",
+        "gd3": [
+          "Library Shop",
+          "図書館の店",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 13. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "953162666352cc53675c4f0443ca3b2c398bcc446b364b39c098667a3e00cbbe"
+      },
+      {
+        "id": 14,
+        "filename": "14 Requiem for the Gods.vgz",
+        "gd3": [
+          "Requiem for the Gods",
+          "神々たちのレクイエム",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 14. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "0475cd99faac52de45e360eaecbb306c66791de6b8c4db4352abab8f9f6bdbdf"
+      },
+      {
+        "id": 15,
+        "filename": "15 Story.vgz",
+        "gd3": [
+          "Story",
+          "物語",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 15. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "07faadd96ceba2d52561bc64097b93bc61898905a6a5a880fd66648ab2bbe106"
+      },
+      {
+        "id": 16,
+        "filename": "16 The Tragic Prince.vgz",
+        "gd3": [
+          "The Tragic Prince",
+          "悲境の貴公子",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 16. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "1ad44a4e75ed5186f34d6f7481e21be644db53503f046f2171df1bd7ba1cd9fb"
+      },
+      {
+        "id": 17,
+        "filename": "17 Wandering Ghosts.vgz",
+        "gd3": [
+          "Wandering Ghosts",
+          "さまよえる魂",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 17. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "511349201ad7361f9a5476f172feb412cbb2a247101410b725b8b428d74b2171"
+      },
+      {
+        "id": 18,
+        "filename": "18 Abandoned Pit.vgz",
+        "gd3": [
+          "Abandoned Pit",
+          "見捨てられた坑道",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 18. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "31ace3b3ceee728dd7e2e6fc4d34ebea9a772a9eed7a56beb3984d710ced69ac"
+      },
+      {
+        "id": 19,
+        "filename": "19 Heavenly Doorway.vgz",
+        "gd3": [
+          "Heavenly Doorway",
+          "天界への扉",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 19. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "1a5e321bb94465dfe85f4b8b5f503ff590142603fcd49fc9b76bd8a79492e5d8"
+      },
+      {
+        "id": 20,
+        "filename": "20 The Door to the Abyss.vgz",
+        "gd3": [
+          "The Door to the Abyss",
+          "深淵への扉",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 20. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "97cd1e0ac01c26e22c6e2df7ce51641d700bba1ed78556954fe9f175e2ed64c4"
+      },
+      {
+        "id": 21,
+        "filename": "21 Rainbow Cemetery.vgz",
+        "gd3": [
+          "Rainbow Cemetery",
+          "虹色の墓地",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 21. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "bc0630949e8d8d3848ce98d795daecc12760ee1cc3e4169c5c66a36edfbb46a0"
+      },
+      {
+        "id": 22,
+        "filename": "22 Death Ballad.vgz",
+        "gd3": [
+          "Death Ballad",
+          "死のバラード",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 22. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "1eff7d967b2059f583008eb72681d1bc2ee1784664997ac02a30aeda0cf757a3"
+      },
+      {
+        "id": 23,
+        "filename": "23 Enchanted Banquet.vgz",
+        "gd3": [
+          "Enchanted Banquet",
+          "魔性の宴",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 23. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "c00e7167d0000d01e50f54fffdbc001a6df2ca3e809bb985d6a0a08a82acea64"
+      },
+      {
+        "id": 24,
+        "filename": "24 The Tower of Dolls.vgz",
+        "gd3": [
+          "The Tower of Dolls",
+          "人形の塔",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 24. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "1d98994a1b15bab5336118d9dc20ba732301ba2c803fc856c68b697fdfe77c26"
+      },
+      {
+        "id": 25,
+        "filename": "25 A Clashing of Waves.vgz",
+        "gd3": [
+          "A Clashing of Waves",
+          "波濤の激突",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 25. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "12561667eae8c8932c488baefd0b7e9830a6db53b94894acb91ddaa20437b731"
+      },
+      {
+        "id": 26,
+        "filename": "26 Into the Dark Night.vgz",
+        "gd3": [
+          "Into the Dark Night",
+          "闇夜の中へ",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 26. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "ef7df893abcbf0c49c92d7d6979b474014873ef8d6be1b9ed1887c0a9f6883e2"
+      },
+      {
+        "id": 27,
+        "filename": "27 An Empty Tome.vgz",
+        "gd3": [
+          "An Empty Tome",
+          "白紙の書",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 27. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "2861295a421926fe30a3f7718f524a0c87696ca958474f042ed3a5cf999843b8"
+      },
+      {
+        "id": 28,
+        "filename": "28 Ebony Wings.vgz",
+        "gd3": [
+          "Ebony Wings",
+          "漆黒の翼",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 28. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "7dd82c380604b752248683796abdf5cda010893becb4632f19233b7147caafb3"
+      },
+      {
+        "id": 29,
+        "filename": "29 Jail of Jewel.vgz",
+        "gd3": [
+          "Jail of Jewel",
+          "宝石の牢獄",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 29. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "e40b9e5e78e4361d4e29899a736efaa22e62f5fcaa1f946f64ff89944c3fb164"
+      },
+      {
+        "id": 30,
+        "filename": "30 Gaze Up at the Darkness.vgz",
+        "gd3": [
+          "Gaze Up at the Darkness",
+          "闇を見上げて",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 30. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "0a15432ec1e06cc83923ebac3d590d7a7545b174d794a8adee7e6d41801b8d9c"
+      },
+      {
+        "id": 31,
+        "filename": "31 Bloodlines Bequeathed.vgz",
+        "gd3": [
+          "Bloodlines Bequeathed",
+          "受け継がれし血脈",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 31. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "e4c80e4dee4226ce55610186b41a1897f233b7bf9937acb71a19fd8fa52dbd71"
+      },
+      {
+        "id": 32,
+        "filename": "32 Vampire Killer.vgz",
+        "gd3": [
+          "Vampire Killer",
+          "ヴァンパイアキラー",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Satoe Terashima, Elrinth",
+          "寺島里恵、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 32. Castlevania theme by Satoe Terashima. NES port music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "eff666136ed6a678911c49e2cb4e06c47c2bc84ee95bbd24da9b4ebf30208efa"
+      },
+      {
+        "id": 33,
+        "filename": "33 Condemned Tower.vgz",
+        "gd3": [
+          "Condemned Tower",
+          "罪人の塔",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 33. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "a6be2772da3de438a5ff488b16f5201a10477ce82feacb010fccadc7e06600e8"
+      },
+      {
+        "id": 34,
+        "filename": "34 Lost Painting.vgz",
+        "gd3": [
+          "Lost Painting",
+          "失われた彩画",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 34. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "2c932423a4c28c733138d3b464ff492a679024beb1928052ecd8b27ca649dd20"
+      },
+      {
+        "id": 35,
+        "filename": "35 Subterranean Hell.vgz",
+        "gd3": [
+          "Subterranean Hell",
+          "地下の地獄",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 35. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "5e1e96e365d1c4baa3f8418a364c318d2e1b18f39ce6578f8a9600f4fdfcac7f"
+      },
+      {
+        "id": 36,
+        "filename": "36 The Final Toccata.vgz",
+        "gd3": [
+          "The Final Toccata",
+          "最終トッカータ",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 36. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "5901163ac04ffd992a9b4b2df60c375a0333a1d23475da67a322c574b0ff3a06"
+      },
+      {
+        "id": 37,
+        "filename": "37 Metamorphosis II.vgz",
+        "gd3": [
+          "Metamorphosis II",
+          "変容第2番",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 37. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "674323a6f45d03d6484e7976d1e26451a8e2742413ae836e12c9727e9b224415"
+      },
+      {
+        "id": 38,
+        "filename": "38 Metamorphosis III.vgz",
+        "gd3": [
+          "Metamorphosis III",
+          "変容第3番",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Michiru Yamane, Elrinth",
+          "山根ミチル、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 38. Symphony of the Night score by Michiru Yamane. NES music by Elrinth. Editorial Japanese title."
+        ],
+        "sha256": "fef5d10a1f2c22c3a0adfd9f66b7b5ed4e31029d5782cb7923b95e1833be8705"
+      },
+      {
+        "id": 39,
+        "filename": "39 Blue Memories.vgz",
+        "gd3": [
+          "Blue Memories",
+          "青い記憶",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 39. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "89a5ca89271e4b65ab6950da97a527a7ae87ab63e75e9c9326d72d82c8d265f3"
+      },
+      {
+        "id": 40,
+        "filename": "40 Finale - Moonlit Night.vgz",
+        "gd3": [
+          "Finale - Moonlit Night",
+          "終曲 ～月夜～",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 40. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "005e6f3805990cd55ba7e36327d36d615ddbe7ce32c4de635ca21b89a3446209"
+      },
+      {
+        "id": 41,
+        "filename": "41 Jungle.vgz",
+        "gd3": [
+          "Jungle",
+          "密林の戦い",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Kazuki Muraoka, Hidenori Maezawa, Kiyohiro Sada, Elrinth",
+          "村岡一樹、前沢秀憲、禎清宏、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 41. Contra NES music credits follow the local Contra VGM set. NES port music by Elrinth."
+        ],
+        "sha256": "d50ee9182fdc42d9f205efe54607c4b0b2593a70e9870fa16483d1baccb9a3b5"
+      },
+      {
+        "id": 42,
+        "filename": "42 Waterfall.vgz",
+        "gd3": [
+          "Waterfall",
+          "流血の滝",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Kazuki Muraoka, Hidenori Maezawa, Kiyohiro Sada, Elrinth",
+          "村岡一樹、前沢秀憲、禎清宏、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 42. Contra NES music credits follow the local Contra VGM set. NES port music by Elrinth."
+        ],
+        "sha256": "ac01f89c7201d251ba8b288febcbbe35e3bf295006d36b5cb4dd392b0ea4bd6a"
+      },
+      {
+        "id": 43,
+        "filename": "43 Snow Field.vgz",
+        "gd3": [
+          "Snow Field",
+          "氷の要塞",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Kazuki Muraoka, Hidenori Maezawa, Kiyohiro Sada, Elrinth",
+          "村岡一樹、前沢秀憲、禎清宏、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 43. Contra NES music credits follow the local Contra VGM set. NES port music by Elrinth."
+        ],
+        "sha256": "bc0a1bc122715f9236290ac509c5aa0183a48b1671297e7310edadcf3fd941e0"
+      },
+      {
+        "id": 44,
+        "filename": "44 Energy Zone.vgz",
+        "gd3": [
+          "Energy Zone",
+          "炎の要塞",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Kazuki Muraoka, Hidenori Maezawa, Kiyohiro Sada, Elrinth",
+          "村岡一樹、前沢秀憲、禎清宏、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 44. Contra NES music credits follow the local Contra VGM set. NES port music by Elrinth."
+        ],
+        "sha256": "72d88ede4aa281b85d07eb8642925e52c4c0fed6dff17958284f90737488539d"
+      },
+      {
+        "id": 45,
+        "filename": "45 Alien Lair.vgz",
+        "gd3": [
+          "Alien Lair",
+          "戦慄の鼓動",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Kazuki Muraoka, Hidenori Maezawa, Kiyohiro Sada, Elrinth",
+          "村岡一樹、前沢秀憲、禎清宏、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 45. Contra NES music credits follow the local Contra VGM set. NES port music by Elrinth."
+        ],
+        "sha256": "ba02313fc7cd520d854a3492626b4c42b49313ac4f8c7d5032d205c55647445e"
+      },
+      {
+        "id": 46,
+        "filename": "46 Stage Clear.vgz",
+        "gd3": [
+          "Stage Clear",
+          "凱旋1",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Kazuki Muraoka, Hidenori Maezawa, Kiyohiro Sada, Elrinth",
+          "村岡一樹、前沢秀憲、禎清宏、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 46. Contra NES music credits follow the local Contra VGM set. NES port music by Elrinth."
+        ],
+        "sha256": "d6f69bee9f9190c085a9fd5bc8a28347d85190f5a0919cffc68d9e516bb75a0c"
+      },
+      {
+        "id": 47,
+        "filename": "47 Contra Ending.vgz",
+        "gd3": [
+          "Contra Ending",
+          "サンディニスタ",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Kazuki Muraoka, Hidenori Maezawa, Kiyohiro Sada, Elrinth",
+          "村岡一樹、前沢秀憲、禎清宏、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 47. Contra NES music credits follow the local Contra VGM set. NES port music by Elrinth."
+        ],
+        "sha256": "f73261caf3cede6dd399541859edad895770fdbfb9fb1c74faee961ba35c3c8d"
+      },
+      {
+        "id": 48,
+        "filename": "48 Maze of the Base.vgz",
+        "gd3": [
+          "Maze of the Base",
+          "迷路要塞1",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Kazuki Muraoka, Hidenori Maezawa, Kiyohiro Sada, Elrinth",
+          "村岡一樹、前沢秀憲、禎清宏、Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 48. Contra NES music credits follow the local Contra VGM set. NES port music by Elrinth."
+        ],
+        "sha256": "d7a39ba20882194b9bab7be4b47d561080091346d459ef51da3705dac054aa5d"
+      },
+      {
+        "id": 49,
+        "filename": "49 Signal Received.vgz",
+        "gd3": [
+          "Signal Received",
+          "信号受信",
+          "Castlevania: Symphony of the Night",
+          "悪魔城ドラキュラX 月下の夜想曲",
+          "Nintendo Entertainment System",
+          "ファミリーコンピュータ",
+          "Elrinth",
+          "Elrinth",
+          "",
+          "denjhang, codex",
+          "NES v0.836. Expansion Soundtrack (RC666). Sound Test 49. The NES credits list Elrinth as director and composer. Editorial Japanese title."
+        ],
+        "sha256": "683bcdecb67a97e9043ad2905cf27e6b464a45b952d1ca57c4d6429ad9a25c1e"
+      }
+    ],
+    "extras": {
+      "Castlevania - Symphony of the Night (NES, RC666).m3u": "6cd6957ca26430c2ce35a5dc636d6e759967f0af98f1c72ac18da352bddbf1b5",
+      "Castlevania - Symphony of the Night (NES, RC666).txt": "623698e180377eb4e8a40caabeda6f0e7d5c54f1f9b21d150de0db4f6ce7e077",
+      "Castlevania - Symphony of the Night (NES, RC666).png": "84701a5bf97f0def97f5d00079112007ada243860db7af5ba1cab881c8a0504b"
+    }
+  }
+}
