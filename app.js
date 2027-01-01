@@ -15,7 +15,6 @@ const sort = (a,b) => a.localeCompare(b, 'en', {numeric:true, sensitivity:'base'
 const unique = list => [...new Set(list.filter(Boolean))]
 const normalize = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
 const fmt = n => n.toLocaleString('en')
-const date = s => s ? s.slice(0,10).split('-').reverse().join('.') : ''
 const size = n => n >= 1048576 ? (n/1048576).toFixed(2)+' MB' : (n/1024).toFixed(2)+' KB'
 const chipName = c => c.replace(' ×2','').replace(/^DMG$/, 'Game Boy DMG')
 const credits = s => (s || '').split(/,\s*/).map(s=>s.trim()).filter(Boolean)
@@ -23,8 +22,84 @@ const companies = s => (s || '').replaceAll('\u00a0',' ').split(/,\s*(?!LLC\b|In
 const trackKey = (a,t) => a.id + '/' + (t.libraryKey ?? t.sha256)
 const packUrl = a => '#/pack/' + encodeURIComponent(a.id)
 const systemName = a => a.platform + (a.variant === 'Music' ? '' : ' • ' + a.variant)
-const displayName = a => a.part ? a.title : a.game + (a.variant !== 'Music' && !a.game.endsWith(' '+a.variant) ? ' ('+a.variant+')' :
-  a.siblings.length>1 ? ' ('+a.platform+')' : '')
+// Localize only GD3 labels. IDs, filter values, queue entries and audio remain canonical.
+const labelMenu = $('music-labels')
+let localLabels = getData('music.labels','en') === 'local'
+const labelBindings = new WeakMap()
+function musicLabel(node,property,read) {
+  if (!labelBindings.has(node)) {
+    labelBindings.set(node,new Map())
+    node.dataset.musicLabel=''
+  }
+  const records=labelBindings.get(node)
+  if (property==='text') {
+    if (!records.has(property)) {
+      const text=document.createTextNode('')
+      node.prepend(text)
+      records.set(property,{text})
+    }
+    const {text}=records.get(property)
+    records.get(property).apply=()=>{text.data=read()}
+  } else {
+    records.set(property,{apply:()=>node.setAttribute(property,read())})
+  }
+  records.get(property).apply()
+  return node
+}
+function musicButton(node,read) {
+  musicLabel(node,'title',read)
+  return musicLabel(node,'aria-label',read)
+}
+labelMenu.value = localLabels ? 'local' : 'en'
+labelMenu.onchange = ()=>{
+  localLabels=labelMenu.value==='local'
+  save('music.labels',labelMenu.value)
+  for (const node of document.querySelectorAll('[data-music-label]'))
+    for (const binding of labelBindings.get(node)?.values() || []) binding.apply()
+  const heading=root.querySelector('h1')
+  if (heading) document.title=heading.textContent+" • Denjhang's VGMRIPS"
+}
+const localField = (obj,key) => String(obj?.[key+'Ja'] || '').trim()
+function gd3(obj,key) {
+  return (localLabels && localField(obj,key)) || obj?.[key] || ''
+}
+function trackField(a,t,key) {
+  if (localLabels && localField(t,key)) return localField(t,key)
+  if (t[key] && t[key]!==a[key]) return t[key]
+  return gd3(a,key)
+}
+function packLabel(a) {
+  const game=gd3(a,'game')
+  if (a.part) return gd3(a,'title')
+  return game + (a.variant!=='Music' && !a.game.endsWith(' '+a.variant) ? ' ('+a.variant+')' :
+    a.siblings.length>1 ? ' ('+a.platform+')' : '')
+}
+const gameLabels=new Map(), composerLabels=new Map(), albumLabels=new WeakMap()
+function rememberLabel(map,key,local) {
+  if (!key || !local || key===local) return
+  if (map.has(key) && map.get(key)!==local) map.set(key,null)
+  else map.set(key,local)
+}
+function indexLabels(a) {
+  const map=new Map()
+  albumLabels.set(a,map)
+  rememberLabel(gameLabels,a.game,localField(a,'game'))
+  for (const item of [a,...a.tracks]) {
+    if (!item.credit || !localField(item,'credit') || item.creditRole) continue
+    const english=credits(item.credit), names=localField(item,'credit').split(/\s*[,，、]\s*/).filter(Boolean)
+    if (english.length!==names.length) continue
+    for(let i=0;i<english.length;i++) {
+      rememberLabel(map,english[i],names[i])
+      rememberLabel(composerLabels,english[i],names[i])
+    }
+  }
+}
+function groupLabel(key,name,a) {
+  if (!localLabels) return name
+  if (key==='games') return gameLabels.get(name) || name
+  if (key==='composers') return (a ? albumLabels.get(a)?.get(name) : composerLabels.get(name)) || name
+  return name
+}
 const canPlay = (a,t) => db.player && (t.rendered || db.embeddedRoms || !t.chips.includes('YMF278B'))
 const downloadCount = n => fmt(n)+' download'+(n===1?'':'s')
 const hash = params => '#/latest?' + new URLSearchParams(Object.entries(params).filter(([,v])=>v))
@@ -37,7 +112,8 @@ function duration(samples) {
 }
 function el(tag, text, style) {
   const node = document.createElement(tag)
-  if (text != null) node.textContent = text
+  if (typeof text==='function') musicLabel(node,'text',text)
+  else if (text != null) node.textContent = text
   if (style) node.className = style
   return node
 }
@@ -59,8 +135,8 @@ function action(label, fn, symbol, style) {
   const b = el('button',symbol ? '' : label,style)
   b.type = 'button'
   if (symbol) {
-    b.title = label
-    b.setAttribute('aria-label',label)
+    if (typeof label==='function') musicButton(b,label)
+    else { b.title = label; b.setAttribute('aria-label',label) }
     b.append(icon(symbol))
   }
   b.onclick = fn
@@ -98,7 +174,39 @@ function repairChoice(t) {
   publishedTrack.set(preview,t)
   return preview
 }
+// Keep catalogue and search labels consistent. Upload times and ZIP identities stay intact.
+const siteRegion = /^(?:Taiwan|Taiwanese|台灣|臺灣|台湾|臺湾|Japan|日本|USA|U\.S\.A\.?|United States|美國|美国|北美|North America|Europe|歐洲|欧洲|China|中國|中国|Hong Kong|香港|Korea|South Korea|韓國|韩国|World|全球|JP|JPN|TW|TWN|CN|US|EU)$/i
+function siteReleaseName(value) {
+  if (!value) return value
+  let text = value
+  while (true) {
+    const m = /\s*[（(【\[]([^()（）【】\[\]]+)[）)】\]]\s*$/.exec(text)
+    if (!m || !text.slice(0,m.index).trim() ||
+        !m[1].split(/[,，、/／]/).every(s=>siteRegion.test(s.trim()))) return text
+    text = text.slice(0,m.index).trimEnd()
+  }
+}
+function siteReleaseText(text) {
+  return text.replace(/\bTaiwan(?:ese)?(?=\s+DOS\s+(?:release|editions?)\b)/gi,'Traditional Chinese')
+    .replace(/(?:台|臺)[灣湾](?:語|语)?(?=(?:版|遊戲|游戏|作品|本地化))/g,
+      (label,i,s)=>/[湾语]/.test(label) || s.startsWith('游戏',i+label.length) ? '繁体中文':'繁體中文')
+}
+function prepareReleaseDisplay(a) {
+  const year = String(a.releaseDate ?? '').match(/(?:^|\D)((?:18|19|20|21)\d{2})(?!\d)/)
+  if (year) a.releaseDate=year[1]
+  for (const key of ['title','game','gameJa','gameZh','variant']) {
+    if (typeof a[key]==='string') a[key]=siteReleaseName(a[key])
+  }
+  for (const key of ['notes','attribution']) {
+    if (typeof a[key]==='string') a[key]=siteReleaseText(a[key])
+  }
+  for (const source of a.sources || []) {
+    if (Array.isArray(source) && typeof source[0]==='string') source[0]=siteReleaseText(source[0])
+  }
+}
 function prepare(a) {
+  prepareReleaseDisplay(a)
+  indexLabels(a)
   const people = unique(a.tracks.flatMap(t=>t.creditRole ? [] : credits(t.credit)))
   a.musicians = credits(a.credit)
   if (!a.musicians.length) a.musicians = people
@@ -110,11 +218,11 @@ function prepare(a) {
     authors:credits(a.creator).map(x=>/^denjhang$/i.test(x)?'denjhang':x)
   }
   const otherNames = Object.entries(aliases).filter(([k])=>a.game.includes(k)||a.platform===k).map(([,v])=>v)
-  a.search = normalize([a.title,a.game,a.gameJa,a.system,a.platform,a.variant,a.hardware,a.credit,a.creator,
+  a.search = normalize([a.title,a.titleJa,a.game,a.gameJa,a.system,a.systemJa,a.creditJa,a.platform,a.variant,a.hardware,a.credit,a.creator,
     a.developer,a.publisher,a.id,a.release.tag,a.releaseDate,a.version,a.attribution,a.collection,a.archiveKey,
     ...a.history.map(r=>r.tag),...a.groups.chips,...otherNames].join(' '))
   for (const [i,t] of a.tracks.entries()) {
-    t.search = normalize([t.title,t.titleJa,t.credit,t.creditJa,t.section,t.sourceSystem,catalogueSystem(t.sourceSystem),t.issue,...t.chips].join(' '))
+    t.search = normalize([t.title,t.titleJa,t.credit,t.creditJa,t.game,t.gameJa,t.system,t.systemJa,t.section,t.sourceSystem,catalogueSystem(t.sourceSystem),t.issue,...t.chips].join(' '))
     // N64 and PlayStation playlists retain source numbers across gaps and split packs.
     const sourceNumber = ['Nintendo 64','Sony PlayStation','Sony PlayStation 2'].includes(a.platform) && /^(\d+) /.exec(t.member)
     t.number = sourceNumber ? sourceNumber[1] : String(i+1).padStart(a.tracks.length>=100?3:2,'0')
@@ -128,15 +236,15 @@ function bodyImage(a, url = a.images[0]) {
   if (!url) return el('div','No screenshot','empty-art')
   const img = el('img')
   img.src = url
-  img.alt = a.screenCredit?.caption || a.game + (url.endsWith('.png')?' screenshot':' cover')
+  musicLabel(img,'alt',()=>a.imageCredits?.[a.images.indexOf(url)] || a.screenCredit?.caption || gd3(a,'game') + (url.endsWith('.png')?' screenshot':' cover'))
   img.loading = 'lazy'
   return img
 }
-function addTags(parent, key, values, limit = 999) {
-  for (const v of values.slice(0,limit)) parent.append(link(key==='chips'?chipText(v):v,
+function addTags(parent, key, values, limit = 999, album) {
+  for (const v of values.slice(0,limit)) parent.append(link(key==='chips'?chipText(v):key==='composers'?()=>groupLabel(key,v,album):v,
     group(key,key==='chips'?chipName(v):v),'tag'))
   if (values.length>limit) {
-    const more = action('+' + (values.length-limit),()=>{more.remove();addTags(parent,key,values.slice(limit))},null,'tag')
+    const more = action('+' + (values.length-limit),()=>{more.remove();addTags(parent,key,values.slice(limit),999,album)},null,'tag')
     more.title = 'Show all names'
     parent.append(more)
   }
@@ -146,7 +254,7 @@ function metadata(a, full = false) {
   function row(label,key,items) {
     const data = el('dd')
     data.dataset.label = label + ':'
-    if (key) addTags(data,key,items,full ? items.length : 5)
+    if (key) addTags(data,key,items,full ? items.length : 5,a)
     else data.textContent = items
     dl.append(el('dt',label + ':'),data)
   }
@@ -161,7 +269,7 @@ function metadata(a, full = false) {
     row(role,'composers',a.musicians)
   }
   row(a.creatorRole || 'Pack author','authors',a.groups.authors)
-  row(a.dateRole || 'Release date',null,a.releaseDate)
+  if (full && a.releaseDate) row(a.dateRole || 'Release year',null,a.releaseDate)
   return dl
 }
 function rating(a) {
@@ -207,6 +315,7 @@ function rating(a) {
   return box
 }
 const releaseLabel = asset => asset.tag==='naruto archive' ? 'naruto collection' : asset.tag
+const siteReleaseTag = asset => /(?:^|[-_])(?:19|20)\d{2}(?:[-_]\d{2}){1,2}$/.test(asset.tag) ? 'Release' : releaseLabel(asset)
 const releasePage = asset => asset.tag==='naruto archive' ? '#/naruto' : repo+'/releases/tag/'+asset.tag
 
 function updates() {
@@ -217,11 +326,6 @@ function updates() {
   const count=albums=>albums.reduce((sum,a)=>sum+a.tracks.length,0)
   const revised=repairs.reduce((sum,a)=>sum+a.tracks.filter(t=>publishedTrack.has(t)).length,0)
   const dos=db.albums.filter(a=>a.release.tag==='dos-v1.00')
-  function heading(date,label) {
-    const day=el('time',label)
-    day.dateTime=date
-    page.append(day)
-  }
   function entry(title,url,description,packs,tracks) {
     const row=link('',url,'update-entry')
     const item=el('div')
@@ -230,14 +334,12 @@ function updates() {
     page.append(row)
   }
   const revision=collections.find(a=>a.archiveKey==='root' && a.version==='1.01')
-  if (dos.length || revision) heading('2027-01-02','2 January 2027')
-  if (revision) entry(revision.game+' · 1.01',packUrl(revision),
+  if (revision) entry(()=>gd3(revision,'game')+' · 1.01',packUrl(revision),
     'Corrected the drum timing in HuSIC DEMO 003. Open the pack to hear track 09.',1,revision.tracks.length)
   if (dos.length) {
     entry('DOS · OPL2',hash({systems:'DOS',sort:'latest',q:'dos-v1.00'}),
       'Xuan-Yuan Sword I, II, The Dance of the Maple Leaves and Flame Dragon 2.',dos.length,count(dos))
   }
-  if (collections.length || revised) heading('2027-01-01','1 January 2027')
   if (collections.length) entry('naruto collection player','#/naruto',
     'Private Atelier “Ｎ” and Hello! KSS♪',collections.length,count(collections))
   if (revised) entry('Mega Drive repair previews','#/repairs',
@@ -250,7 +352,7 @@ function updates() {
 // open a pack silently and can be bookmarked or opened in a new tab.
 function packPlay(a,url) {
   if (!a.tracks.some(t=>canPlay(a,t)) || db.audio==='none') return null
-  return action('Play '+displayName(a),()=>{
+  return action(()=>'Play '+packLabel(a),()=>{
     history.pushState(null,'',url)
     route()
     if (current===a && transport) transport.play(transport.entries[0][1])
@@ -281,14 +383,14 @@ function narutoArchive() {
     for (const a of records) {
       const item=el('div',null,'archive-entry')
       const first=listItems.find(([album])=>album===a)
-      const play=first && action('Play '+displayName(a),()=>{
+      const play=first && action(()=>'Play '+packLabel(a),()=>{
         transport.play(first[1])
         root.querySelector('.transport').scrollIntoView({block:'nearest'})
       },'play','pack-play')
       const info=link('',packUrl(a),'archive-info')
-      info.title='Open pack · '+displayName(a)
-      const title=el('span',a.game.replace('Hello! KSS♪ - ',''))
-      title.append(el('small',[a.gameJa,a.devices.map(chipText).join(' + ')].filter(Boolean).join('   ·   ')))
+      musicLabel(info,'title',()=>'Open pack · '+packLabel(a))
+      const title=el('span',()=>gd3(a,'game').replace('Hello! KSS♪ - ',''))
+      title.append(el('small',a.devices.map(chipText).join(' + ')))
       const total=a.tracks.reduce((sum,t)=>sum+t.samples,0)
       info.append(title,el('span',a.tracks.length+(a.tracks.length===1?' track':' tracks')),el('time',duration(total)))
       item.append(play || el('span'),info)
@@ -313,11 +415,11 @@ function summary(a,url=packUrl(a)) {
   side.append(cover,rating(a))
   const main = el('div',null,'pack-info')
   const title = el('h2',null,'pack-title')
-  const name = link(displayName(a),url)
+  const name = link(()=>packLabel(a),url)
   const play=packPlay(a,url)
   const download = link(countLabel(a)+' • '+size(a.release.size),a.release.url,'mini-download')
   download.append(icon('download'))
-  download.title = 'Download pack '+a.version+' • '+a.release.tag+' • '+a.release.name
+  download.title = 'Download pack '+a.version+' • '+siteReleaseTag(a.release)+' • '+a.release.name
   if (play) {
     const label=el('span')
     label.append(play,name)
@@ -326,8 +428,8 @@ function summary(a,url=packUrl(a)) {
   const stats = el('small',null,'stats')
   const downloads = a.release.download_count
   if (downloads != null) stats.append(downloadCount(downloads)+' • ')
-  stats.append('uploaded ' + date(a.release.published_at) + ' • pack ' + a.version + ' • ',
-    link(releaseLabel(a.release),releasePage(a.release)))
+  stats.append('Pack ' + a.version + ' • ',
+    link(siteReleaseTag(a.release),releasePage(a.release)))
   if (a.siblings.length>1) stats.append(' • ',link(a.siblings.length+' versions',hash({games:a.game,versions:'all'})))
   if (a.family.length>1 || a.history.length || a.archived.length)
     stats.append(' • ',link('Version tree',packUrl(a)+'?tree=1'))
@@ -385,7 +487,7 @@ function directory(key,p) {
   entries.sort(([a,x],[b,y])=>key==='chips'?chipOrder(a,b):['systems','authors'].includes(key)? y-x || sort(a,b) : sort(a,b))
   for (const [value,count] of entries) {
     if (!starts(value,p.letter)) continue
-    const item = link(value,group(key,value))
+    const item = link(()=>groupLabel(key,value),group(key,value))
     item.append(el('b',count))
     grid.append(item)
   }
@@ -412,7 +514,7 @@ function filtersFor(params={}) {
 function listing(p) {
   const heading = p.q ? 'Search results for “'+p.q+'”' : p.games || p.composers || p.systems || p.chips ||
     p.companies || p.authors || (p.sort==='latest'?'Recent releases':'Top rated packs')
-  root.append(el('h1',heading))
+  root.append(el('h1',()=>p.q ? heading : groupLabel(p.games?'games':p.composers?'composers':'',heading)))
   const base = {...p,page:null}
   const active = Object.keys(sections).filter(k=>p[k])
   root.append(filtersFor(p))
@@ -444,7 +546,7 @@ function listing(p) {
     const matches=matchingTracks(a,p,p.q?findTracks(a,p.q):a.tracks)
     if (matches.length && matches.length<a.tracks.length) {
       if (p.q) params.set('q',p.q)
-      const result = link(matches.length+' matching track'+(matches.length===1?'':'s')+' • '+matches[0].title,
+      const result = link(()=>matches.length+' matching track'+(matches.length===1?'':'s')+' • '+gd3(matches[0],'title'),
         packUrl(a)+'?'+params,'matches')
       row.querySelector('.pack-info').append(result)
     }
@@ -549,7 +651,7 @@ function status(text) {
   bar.hidden = false
   bar.querySelector('img').src = a.images[0] || './mark.svg'
   bar.querySelector('a').href = cursor.url
-  bar.querySelector('strong').textContent = a.game + ' • ' + t.title
+  musicLabel(bar.querySelector('strong'),'text',()=>trackField(a,t,'game')+' • '+gd3(t,'title'))
   bar.querySelector('span').textContent = text
 }
 function syncPlayback() {
@@ -754,18 +856,18 @@ function tracks(items, inPlaylist=false, review=false) {
     loops += t.loop
     const row = body.insertRow()
     const cell = style=>{ const c=row.insertCell(); c.className=style; return c }
-    const play = action('Play '+t.title,()=>transport.play(t),'play','listen')
+    const play = action(()=>'Play '+gd3(t,'title'),()=>transport.play(t),'play','listen')
     play.disabled = !canPlay(a,t)
     if (play.disabled) play.hidden=true
     cell('player').append(play)
     cell('num').textContent = t.number+'.'
     const title = cell('title')
-    if (inPlaylist) title.append(link(a.game,packUrl(a),'source'))
-    const track = play.disabled ? el('span',t.title) : action(t.title,()=>play.click())
-    const by = (t.creditRole ? t.creditRole+' · ' : '')+t.credit
-    track.title = [t.titleJa,by,t.creditJa,t.issue,t.section,[...t.chips].sort(chipOrder).map(chipText).join(' + ')].filter(Boolean).join(' • ')
+    if (inPlaylist) title.append(link(()=>trackField(a,t,'game'),packUrl(a),'source'))
+    const track = play.disabled ? el('span',()=>gd3(t,'title')) : action(()=>gd3(t,'title'),()=>play.click())
+    const by = ()=>(t.creditRole ? t.creditRole+' · ' : '')+gd3(t,'credit')
+    musicLabel(track,'title',()=>[gd3(t,'title'),trackField(a,t,'game'),by(),trackField(a,t,'system'),t.issue,t.section,
+      [...t.chips].sort(chipOrder).map(chipText).join(' + ')].filter(Boolean).join(' • '))
     title.append(track)
-    if (!inPlaylist && t.titleJa && t.titleJa!==t.title) title.append(el('small',t.titleJa,'native-title'))
     const times = el('span',null,'time')
     title.append(times)
     times.append(duration(t.samples))
@@ -782,7 +884,7 @@ function tracks(items, inPlaylist=false, review=false) {
     if (!inPlaylist && (t.creditRole || t.credit!==a.credit)) title.append(el('small',by,'track-credit'))
     const tools = cell('tools')
     if (db.player) {
-      const download = action('Download VGZ • '+t.title,e=>downloadTrack(a,t,e.currentTarget),'download')
+      const download = action(()=>'Download VGZ • '+gd3(t,'title'),e=>downloadTrack(a,t,e.currentTarget),'download')
       tools.append(download)
     }
     const key = trackKey(a,t)
@@ -796,8 +898,7 @@ function tracks(items, inPlaylist=false, review=false) {
     function draw() {
       const has = saved.has(key)
       mark.replaceChildren(icon(has?'check':'plus'))
-      mark.title = (has?'Remove from playlist':'Add to playlist')+' • '+t.title
-      mark.setAttribute('aria-label',mark.title)
+      musicButton(mark,()=>(has?'Remove from playlist':'Add to playlist')+' • '+gd3(t,'title'))
       mark.setAttribute('aria-pressed',String(has))
     }
     draw()
@@ -842,7 +943,7 @@ function toolbar(entries) {
   const mount = ()=>createChipPanel(bar,getData('dmg.open',true)!==false,value=>save('dmg.open',value),entries[selected][1],
     signal=>loadSong(...entries[selected],{signal}))
   const top = el('div',null,'transport-top')
-  const line = el('strong',entries[0][1].title)
+  const line = el('strong',()=>gd3(entries[selected][1],'title'))
   const hint = el('small','0:00 / '+duration(playLength(entries[0][1])))
   const seek = el('input')
   seek.type='range'
@@ -904,7 +1005,7 @@ function toolbar(entries) {
     status(t,text) {
       if (t) {
         selected = Math.max(0,entries.findIndex(([,entry])=>entry===t))
-        line.textContent=t.title
+        musicLabel(line,'text',()=>gd3(t,'title'))
       }
       hint.textContent=text
     },
@@ -965,12 +1066,12 @@ function sidebar(a) {
   side.append(images(a),rating(a))
   const downs = a.release.download_count
   side.append(el('div',(downs!=null ? downloadCount(downs)+' • ' : '')+countLabel(a)+' • '+size(a.release.size),'stats'))
-  side.append(el('div','Pack '+a.version+' • Uploaded '+a.release.published_at.slice(0,10),'stats'))
+  side.append(el('div','Pack '+a.version,'stats'))
   const buttons=el('div',null,'pack-links')
   const zip=link(a.replacedBy?'Archived ZIP':'Download',a.release.url,'btn')
   zip.prepend(icon('download'))
-  zip.title = 'Download pack '+a.version+' • '+a.release.tag+' • '+a.release.name
-  const version=link(releaseLabel(a.release),releasePage(a.release),'btn')
+  zip.title = 'Download pack '+a.version+' • '+siteReleaseTag(a.release)+' • '+a.release.name
+  const version=link(siteReleaseTag(a.release),releasePage(a.release),'btn')
   version.title=a.collection==='naruto'?'Open the collection player':'View GitHub release'
   buttons.append(zip,version,action('Copy link', async e=>{
     const b=e.currentTarget
@@ -1018,14 +1119,11 @@ function revisionRow(item,selected) {
   if (recordingCredit) who.append(el('div','Recording · '+recordingCredit))
   info.append(who)
   const batch=el('div',null,'revision-batch')
-  const uploaded=el('time',asset.published_at.slice(0,10))
-  uploaded.dateTime=asset.published_at
-  uploaded.title='Published · '+asset.published_at
-  batch.append(link(releaseLabel(asset),releasePage(asset)),uploaded)
+  batch.append(link(siteReleaseTag(asset),releasePage(asset)))
   const zip=link('ZIP · '+size(asset.size),asset.url,'revision-zip')
   zip.prepend(icon('download'))
   zip.title=asset.name+' • SHA-256 '+asset.sha256
-  zip.setAttribute('aria-label','Download '+asset.name+' from '+asset.tag)
+  zip.setAttribute('aria-label','Download '+asset.name+' from '+siteReleaseTag(asset))
   row.append(info,batch,zip)
   return row
 }
@@ -1036,7 +1134,7 @@ function treePanel(a,open) {
   panel.open=open
   const toggle=el('summary','Version tree')
   toggle.append(el('span',a.family.length+' edition'+(a.family.length===1?'':'s')+' · '+total+' ZIP'+(total===1?'':'s')))
-  panel.append(toggle,el('h2',a.game),el('p','Dates refer to GitHub releases. Each ZIP is a separate upload.','tree-help'))
+  panel.append(toggle,el('h2',()=>gd3(a,'game')))
   for (const [system,editions] of platforms) {
     const section=el('section',null,'tree-platform')
     section.append(el('h3',system))
@@ -1061,8 +1159,8 @@ function pack(a,p) {
   current=a
   const view=el('article',null,'pack-page')
   const left=el('section',null,'primary')
-  const heading=el('h1',displayName(a),'pixel')
-  heading.title = [a.title,a.gameJa,a.hardware].filter(Boolean).join(' • ')
+  const heading=el('h1',()=>packLabel(a),'pixel')
+  musicLabel(heading,'title',()=>[gd3(a,'title'),gd3(a,'game'),a.hardware].filter(Boolean).filter((v,i,all)=>all.indexOf(v)===i).join(' • '))
   left.append(heading)
   const matched = matchingTracks(a,p,p.q?findTracks(a,p.q):a.tracks)
   const revised=a.tracks.filter(t=>publishedTrack.has(t))
@@ -1104,7 +1202,7 @@ function pack(a,p) {
   if(a.packageHistory) left.append(el('h2','Pack history'),el('pre',a.packageHistory,'changes'))
   const data=el('details',null,'verification')
   data.append(el('summary','Pack information and checksum'),el('p',a.release.name),
-    el('p',[a.system,a.hardware].filter(Boolean).join(' • ')),el('code','SHA-256 '+a.release.sha256))
+    el('p',()=>[gd3(a,'system'),a.hardware].filter(Boolean).join(' • ')),el('code','SHA-256 '+a.release.sha256))
   left.append(data)
   view.append(left,sidebar(a))
   root.append(view)
@@ -1201,7 +1299,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=keys-1',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=labels-002ef19344b7',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))

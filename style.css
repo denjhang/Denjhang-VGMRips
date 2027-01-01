@@ -507,3 +507,24 @@ body:has(.dmg-dialog[open]){overflow:hidden}
   .archive-entry,.archive-info{gap:7px;font-size:14px}
   .archive-entry small{font-size:11px;line-height:1.45}
 }
+/* GD3 label choice */
+#music-labels{margin-left:12px;padding:2px 5px;height:28px;font-size:13px;background:var(--blue);border:1px solid #839bb1;color:#fff;cursor:pointer}
+#music-labels:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+@media(max-width:1199px){
+  #searchForm{flex:1;min-width:70px;margin-left:8px}
+  #query{width:100%}
+  .about-link span{display:none}
+  header summary,#random,.about-link,.playlist-link,.updates-link{padding-inline:8px}
+}
+@media(max-width:991px){
+  #music-labels{margin-left:6px}
+  .brand{padding-right:6px}
+  header summary,#random,.about-link,.playlist-link{padding-inline:5px}
+}
+@media(max-width:767px){#music-labels{margin-left:0;font-size:12px}#searchForm{margin:0}}
+@media(max-width:719px){
+  header{height:auto}
+  header .container{height:auto;min-height:40px;flex-wrap:wrap;row-gap:3px;padding-bottom:5px}
+  #searchForm{order:5;flex:1 0 55%}
+  #music-labels{order:6;height:30px;font-size:13px}
+}
