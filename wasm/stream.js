@@ -19,6 +19,7 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
   let ready = false, closed = false, paused = true, muted = false, volume = 1
   let mark = 0, origin = null, serial = 0, pending = false, status = ''
   let timer, starting, wantFrame=false
+  const initTimer=setTimeout(()=>fail(new Error('Decoder startup timed out. Press Play to retry.')),20000)
   let maskLo = 0, maskHi = 0
 
   function report(text) {
@@ -161,7 +162,14 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
     async play() {
       if (closed) throw new Error('Player is closed')
       if (!paused) return starting?.promise
-      if (context.state !== 'running') await context.resume()
+      if (context.state !== 'running') {
+        let timeout
+        try {
+          await Promise.race([context.resume(), new Promise((_,reject)=>{
+            timeout=setTimeout(()=>reject(new DOMException('Audio output is suspended', 'NotAllowedError')),3500)
+          })])
+        } finally { clearTimeout(timeout) }
+      }
       if (closed) throw new DOMException('Player closed', 'AbortError')
       if (!paused) return starting?.promise
       if (mark === total) mark = 0
@@ -197,6 +205,7 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
       mark = position()
       closed = paused = true
       clearInterval(timer)
+      clearTimeout(initTimer)
       worker.terminate()
       unschedule()
       queue.length = 0
@@ -212,6 +221,7 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
     if (closed) return
     if (data.error) return fail(new Error(data.error))
     if (data.total) {
+      clearTimeout(initTimer)
       total = data.total
       ready = true
       mark = Math.min(mark, total)

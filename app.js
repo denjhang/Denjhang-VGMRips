@@ -384,16 +384,20 @@ async function loadSong(a, t, options, fileOverride=file) {
     } else sources.push(['./'+path])
     const failures=[]
     for (const [url,headers] of sources) {
+      if (failures.length) options.progress?.('Trying backup '+failures.length+' of '+(sources.length-1)+'…')
       const controller=new AbortController()
       const abort=()=>controller.abort()
       options.signal?.throwIfAborted()
       options.signal?.addEventListener('abort',abort,{once:true})
-      const timeout=setTimeout(abort,remoteAudio && !failures.length ? 12000 : 45000)
+      // Keep the first attempt on Pages. A stalled mirror must not block the queue.
+      const timeout=setTimeout(abort,md ? [8000,6000,4000,5000][failures.length] :
+        remoteAudio && !failures.length ? 12000 : 45000)
       try {
-        const r=await fetch(url,{mode:remoteAudio?'cors':'same-origin',credentials:'omit',headers,
+        const r=await fetch(url,{mode:url.startsWith('./')?'same-origin':'cors',credentials:'omit',headers,
           cache:failures.length?'reload':'default',redirect:'error',signal:controller.signal})
         if (!r.ok) throw Error('HTTP '+r.status)
         const blob=await r.blob()
+        options.progress?.('Verifying track…')
         const bytes=await readVgm(blob,t.sha256)
         options.signal?.throwIfAborted()
         return options.original ? new Uint8Array(await blob.arrayBuffer()) : bytes
@@ -522,8 +526,10 @@ async function playTrack(cursor,automatic=false,local=file) {
       // commands only when its keyboard is opened.
       registers=()=>loadSong(a,t,{signal},local)
     } else {
+      const progress=message=>{if (generation===id && !signal.aborted) status(message)}
       const [{createStream},bytes] = await Promise.all([
-        import('./wasm/stream.js?v=ps2-101'),loadSong(a,t,{signal},local)
+        import('./wasm/stream.js?v=md-local-1'),
+        loadSong(a,t,{signal,progress},local).then(bytes=>{progress('Starting player…');return bytes})
       ])
       signal.throwIfAborted()
       registers=bytes
@@ -998,7 +1004,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=md-6f369e63d4',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=md-local-1',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))
