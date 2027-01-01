@@ -51,14 +51,20 @@ function musicButton(node,read) {
   musicLabel(node,'title',read)
   return musicLabel(node,'aria-label',read)
 }
-labelMenu.value = localLabels ? 'local' : 'en'
-labelMenu.onchange = ()=>{
-  localLabels=labelMenu.value==='local'
-  save('music.labels',labelMenu.value)
+for (const choice of labelMenu.querySelectorAll('input'))
+  choice.checked = choice.value === (localLabels ? 'local' : 'en')
+labelMenu.onchange = event=>{
+  localLabels=event.target.value==='local'
+  save('music.labels',event.target.value)
   for (const node of document.querySelectorAll('[data-music-label]'))
     for (const binding of labelBindings.get(node)?.values() || []) binding.apply()
   const heading=root.querySelector('h1')
   if (heading) document.title=heading.textContent+" • Denjhang's VGMRIPS"
+}
+function labelRow(title,style) {
+  const row=el('div',null,'label-row '+style)
+  row.append(el('span',title),labelMenu)
+  return row
 }
 const localField = (obj,key) => String(obj?.[key+'Ja'] || '').trim()
 function gd3(obj,key) {
@@ -540,8 +546,8 @@ function listing(p) {
   }
   const page = Math.min(pages,Math.max(1,parseInt(p.page,10)||1))
   const start = (page-1)*pageSize, end = Math.min(albums.length,start+pageSize)
-  const count = ((p.games && p.versions==='all') || albums.some(a=>a.part)?'Packs ':'Games ')+(start+1)+' to '+end+' of '+albums.length+' total'
-  root.append(el('p',count,'result-count'))
+  const count = ((p.games && p.versions==='all') || albums.some(a=>a.part)?'Packs ':'Games ')+(start+1)+'–'+end+' of '+albums.length
+  root.append(labelRow(count,'result-count'))
   if (pages>1) root.append(pagination(page,pages,base))
   const rows = el('div',null,'rows')
   for (const a of albums.slice(start,end)) {
@@ -856,6 +862,7 @@ function updateCount() {
 }
 function tracks(items, {inPlaylist=false, review=false, artist=false}={}) {
   const table = el('table',null,'tracks')
+  table.createCaption().append(labelRow('Track list','track-heading'))
   let body = table.createTBody()
   let total=0, loops=0
   let section=''
@@ -1325,6 +1332,7 @@ function route() {
   } catch(e) {
     root.replaceChildren(el('p',e.message,'message'),link('Back to latest packs','#/latest'))
   }
+  if (!root.contains(labelMenu)) $('label-fallback').append(labelMenu)
   attach()
   const tree=root.querySelector('.version-tree[open]')
   if (tree) tree.scrollIntoView({block:'start'})

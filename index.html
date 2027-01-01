@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Denjhang's VGMRips</title>
-  <link rel="stylesheet" href="./style.css?v=artist-2">
+  <link rel="stylesheet" href="./style.css?v=track-labels-1">
   <link rel="icon" href="./mark.svg">
 </head>
 <body>
@@ -44,6 +44,7 @@
         <a href="#/authors">Pack authors</a>
         <hr>
         <a href="#/playlist">My playlist</a>
+        <a class="menu-about" href="#/about">About &amp; Contact</a>
         <a href="https://github.com/denjhang/Denjhang-VGMRips/releases" target="_blank" rel="noopener">GitHub Releases</a>
       </div>
     </details>
@@ -52,10 +53,6 @@
       <input id="query" type="search" aria-label="Search packs" placeholder="Search packs" autocomplete="off">
       <button aria-label="Search" type="submit"><svg><use href="#search"/></svg></button>
     </form>
-    <select id="music-labels" aria-label="Music labels">
-      <option value="en">English</option>
-      <option value="local">Local</option>
-    </select>
     <a href="#/about" class="about-link">About<span> &amp; Contact</span></a>
     <a href="#/playlist" class="playlist-link">My playlist <small id="saved"></small></a>
     <a class="updates-link" href="#/updates">Updates</a>
@@ -63,6 +60,12 @@
 </header>
 <main class="container" id="content"><p>Loading music packs…</p></main>
 <footer class="container">
+  <div id="label-fallback">
+    <div id="music-labels" role="radiogroup" aria-label="Music labels">
+      <label><input type="radio" name="labels" value="en" checked><span>English</span></label>
+      <label><input type="radio" name="labels" value="local"><span>Local</span></label>
+    </div>
+  </div>
   Denjhang's VGMRIPS &bull; <a href="#/about">About &amp; Contact</a> &bull;
   <a href="#/updates">Updates</a> &bull;
   <a href="https://github.com/denjhang/Denjhang-VGMRips">GitHub</a> &bull;
@@ -78,6 +81,6 @@
   </div>
 </div>
 <dialog id="gallery"><button aria-label="Close image"><svg><use href="#close"/></svg></button><img alt="Original artwork"></dialog>
-<script type="module" src="./app.js?v=artist-2"></script>
+<script type="module" src="./app.js?v=track-labels-1"></script>
 </body>
 </html>
