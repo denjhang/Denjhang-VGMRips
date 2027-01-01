@@ -3,7 +3,8 @@ import {aliases} from './aliases.js?v=dos-43faab95d3af'
 import {createChipPanel} from './chip-panel.js?v=keys-1'
 import {chipOrder} from './chip-view.js?v=keys-1'
 import {createQueue} from './queue.js?v=ps1-1'
-import {currentPacks, latestPerGame, listedPacks, ownerRating, versionTree, catalogueSystem, packSystems, matchingTracks} from './editions.js?v=catalog-3'
+import {currentPacks, latestPerGame, listedPacks, ownerRating, versionTree, catalogueSystem, packSystems, matchingTracks,
+  chipLabel,chipModel,chipQuery,deviceLabels,packChips} from './editions.js?v=chip-count-1'
 
 const $ = id => document.getElementById(id)
 const root = $('content')
@@ -16,7 +17,11 @@ const unique = list => [...new Set(list.filter(Boolean))]
 const normalize = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
 const fmt = n => n.toLocaleString('en')
 const size = n => n >= 1048576 ? (n/1048576).toFixed(2)+' MB' : (n/1024).toFixed(2)+' KB'
-const chipName = c => c.replace(' ×2','').replace(/^DMG$/, 'Game Boy DMG')
+const sortChips = (a,b)=>{
+  const base = c=>chipModel(c).replace(/^YMF292$/,'YMF292 (SCSP)')
+  return chipOrder(base(a),base(b)) || sort(base(a),base(b)) || a.length-b.length
+}
+const filterLabel = c=>chipModel(c)==='YMF292' ? c+' (SCSP)' : c
 const credits = s => (s || '').split(/,\s*/).map(s=>s.trim()).filter(Boolean)
 const companies = s => (s || '').replaceAll('\u00a0',' ').split(/,\s*(?!LLC\b|Inc\b|Ltd\b|Co\b)/i)
 const trackKey = (a,t) => a.id + '/' + (t.libraryKey ?? t.sha256)
@@ -111,7 +116,6 @@ const canPlay = (a,t) => db.player && (t.rendered || db.embeddedRoms || !t.chips
 const downloadCount = n => fmt(n)+' download'+(n===1?'':'s')
 const hash = params => '#/latest?' + new URLSearchParams(Object.entries(params).filter(([,v])=>v))
 const group = (key, value) => hash({[key]:value})
-const chipText = s => (s.endsWith(' ×2') ? '2x' : '') + chipName(s)
 const countLabel = a => a.tracks.length + (/Sound Effects|Voices/.test(a.variant) ? ' tracks' : ' songs')
 function duration(samples) {
   const secs = Math.round(samples/44100)
@@ -217,9 +221,11 @@ function prepare(a) {
   const people = unique(a.tracks.flatMap(t=>t.creditRole ? [] : credits(t.credit)))
   a.musicians = credits(a.credit)
   if (!a.musicians.length) a.musicians = people
-  a.devices = unique(a.tracks.flatMap(t=>t.chips)).sort(chipOrder)
+  const chips = packChips(a.tracks)
+  a.devices = chips.summary.sort(sortChips)
+  a.mixedChips = chips.mixed
   a.groups = {
-    games:[a.game], systems:packSystems(a), chips:unique(a.devices.map(chipName)),
+    games:[a.game], systems:packSystems(a), chips:chips.filters,
     composers:unique([...a.musicians,...people]),
     companies:unique([...companies(a.developer),...companies(a.publisher)]),
     authors:credits(a.creator).map(x=>/^denjhang$/i.test(x)?'denjhang':x)
@@ -248,15 +254,15 @@ function bodyImage(a, url = a.images[0]) {
   return img
 }
 function addTags(parent, key, values, limit = 999, album) {
-  for (const v of values.slice(0,limit)) parent.append(link(key==='chips'?chipText(v):key==='composers'?()=>groupLabel(key,v,album):v,
-    group(key,key==='chips'?chipName(v):v),'tag'))
+  for (const v of values.slice(0,limit)) parent.append(link(key==='composers'?()=>groupLabel(key,v,album):v,
+    group(key,v),'tag'))
   if (values.length>limit) {
     const more = action('+' + (values.length-limit),()=>{more.remove();addTags(parent,key,values.slice(limit),999,album)},null,'tag')
     more.title = 'Show all names'
     parent.append(more)
   }
 }
-function metadata(a, full = false) {
+function metadata(a, full = false, tracks=a.tracks) {
   const dl = el('dl',null,'metadata')
   function row(label,key,items) {
     const data = el('dd')
@@ -265,7 +271,7 @@ function metadata(a, full = false) {
     else data.textContent = items
     dl.append(el('dt',label + ':'),data)
   }
-  row(full ? 'Sound chips':'Chips','chips',a.devices)
+  row(full ? 'Sound chips':'Chips','chips',tracks===a.tracks ? a.devices : packChips(tracks).summary.sort(sortChips))
   if (full) row('Systems','systems',a.groups.systems)
   const role=a.creditRole || (/Voices/.test(a.variant)?'Voice cast':/Sound Effects/.test(a.variant)?'Sound':'Music')
   if (full) row(role,'composers',a.musicians)
@@ -403,7 +409,7 @@ function narutoArchive() {
       const info=link('',narutoUrl(a),'archive-info')
       musicLabel(info,'title',()=>'Open archive album · '+packLabel(a))
       const title=el('span',()=>gd3(a,'game').replace('Hello! KSS♪ - ',''))
-      title.append(el('small',()=>[localLabels ? '' : a.gameJa,a.devices.map(chipText).join(' + ')].filter(Boolean).join('   ·   ')))
+      title.append(el('small',()=>[localLabels ? '' : a.gameJa,a.devices.join(' + ')].filter(Boolean).join('   ·   ')))
       const total=a.tracks.reduce((sum,t)=>sum+t.samples,0)
       info.append(title,el('span',a.tracks.length+(a.tracks.length===1?' track':' tracks')),el('time',duration(total)))
       item.append(play || el('span'),info)
@@ -416,7 +422,7 @@ function narutoArchive() {
   if (player) root.append(el('h2','Collection player'),player,tracks(listItems,{inPlaylist:true,review:true,artist:true}))
 }
 
-function summary(a,url=packUrl(a)) {
+function summary(a,url=packUrl(a),tracks=a.tracks) {
   const row = el('article',null,'pack-row')
   const side = el('div',null,'pack-art')
   const cover = link('',url,'thumbnail')
@@ -446,7 +452,7 @@ function summary(a,url=packUrl(a)) {
   if (a.siblings.length>1) stats.append(' • ',link(a.siblings.length+' versions',hash({games:a.game,versions:'all'})))
   if (a.family.length>1 || a.history.length || a.archived.length)
     stats.append(' • ',link('Version tree',packUrl(a)+'?tree=1'))
-  main.append(title,metadata(a),stats)
+  main.append(title,metadata(a,false,tracks),stats)
   row.append(side,main)
   return row
 }
@@ -497,10 +503,10 @@ function directory(key,p) {
   const entries = [...counts]
   if (entries.length>30) root.append(alphabet(p.letter,letter=>'#/'+key+'?'+new URLSearchParams({letter})))
   const grid = el('div',null,'directory')
-  entries.sort(([a,x],[b,y])=>key==='chips'?chipOrder(a,b):['systems','authors'].includes(key)? y-x || sort(a,b) : sort(a,b))
+  entries.sort(([a,x],[b,y])=>key==='chips'?sortChips(a,b):['systems','authors'].includes(key)? y-x || sort(a,b) : sort(a,b))
   for (const [value,count] of entries) {
     if (!starts(value,p.letter)) continue
-    const item = link(()=>groupLabel(key,value),group(key,value))
+    const item = link(()=>key==='chips'?filterLabel(value):groupLabel(key,value),group(key,value))
     item.append(el('b',count))
     grid.append(item)
   }
@@ -512,7 +518,11 @@ function filtersFor(params={}) {
     const choose = el('select')
     choose.setAttribute('aria-label',sections[key])
     choose.add(new Option('All '+sections[key].toLowerCase(),''))
-    for (const v of unique(available.flatMap(a=>a.groups[key])).sort(key==='chips'?chipOrder:sort)) choose.add(new Option(v,v))
+    for (const v of unique(available.flatMap(a=>a.groups[key])).sort(key==='chips'?sortChips:sort)) {
+      const option = new Option(v,v)
+      if (key==='chips') option.title=filterLabel(v)
+      choose.add(option)
+    }
     choose.value = params[key] || ''
     choose.onchange = ()=>{location.hash=hash({...params,page:null,[key]:choose.value})}
     const label = el('label',key==='systems'?'System':'Sound chip')
@@ -533,7 +543,7 @@ function listing(p) {
   root.append(filtersFor(p))
   root.append(alphabet(p.letter,letter=>hash({...base,letter})))
   let albums = available.filter(a=>starts(a.game,p.letter) && active.every(k=>a.groups[k].includes(p[k])))
-  if (p.systems) albums=albums.filter(a=>matchingTracks(a,p).length)
+  if (p.systems || p.chips) albums=albums.filter(a=>matchingTracks(a,p).length)
   if (p.q) {
     const exact = p.q.length<=2 && albums.some(a=>normalize(a.game)===normalize(p.q))
     albums = albums.filter(a=>exact ? normalize(a.game)===normalize(p.q) : matchingTracks(a,p,findTracks(a,p.q)).length)
@@ -554,9 +564,9 @@ function listing(p) {
     const scoped=p.systems && p.systems!==catalogueSystem(a.platform)
     const params=new URLSearchParams()
     if (scoped) params.set('systems',p.systems)
-    if (scoped && p.chips) params.set('chips',p.chips)
-    const row = summary(a,packUrl(a)+(scoped?'?'+params:''))
+    if (p.chips) params.set('chips',p.chips)
     const matches=matchingTracks(a,p,p.q?findTracks(a,p.q):a.tracks)
+    const row = summary(a,packUrl(a)+(params.size?'?'+params:''),p.chips ? matchingTracks(a,p) : a.tracks)
     if (matches.length && matches.length<a.tracks.length) {
       if (p.q) params.set('q',p.q)
       const result = link(()=>matches.length+' matching track'+(matches.length===1?'':'s')+' • '+gd3(matches[0],'title'),
@@ -888,11 +898,15 @@ function tracks(items, {inPlaylist=false, review=false, artist=false}={}) {
     if (inPlaylist) title.append(link(()=>trackField(a,t,'game'),artist ? narutoUrl(a) : packUrl(a),'source'))
     const track = play.disabled ? el('span',()=>gd3(t,'title')) : action(()=>gd3(t,'title'),()=>play.click())
     const by = ()=>(t.creditRole ? t.creditRole+' · ' : '')+gd3(t,'credit')
+    const chips=deviceLabels(t.chips).sort(sortChips)
     musicLabel(track,'title',()=>[gd3(t,'title'),trackField(a,t,'game'),by(),trackField(a,t,'system'),t.issue,t.section,
-      [...t.chips].sort(chipOrder).map(chipText).join(' + ')].filter(Boolean).join(' • '))
+      chips.join(' + ')].filter(Boolean).join(' • '))
     title.append(track)
     if (artist && (t.issue || t.section))
-      title.append(el('small',t.issue || t.chips.map(chipText).join(' + '),'source-info'))
+      title.append(el('small',t.issue || chips.join(' + '),'source-info'))
+    else if (a.mixedChips.size)
+      for (const chip of chips) if (a.mixedChips.has(chipModel(chip)))
+        title.append(el('small',chip,'track-chip'))
     const times = el('span',null,'time')
     title.append(times)
     times.append(duration(t.samples))
@@ -1171,7 +1185,7 @@ function treePanel(a,open) {
       const branch=el('div',null,'tree-branch')
       const name=b.part?'Part '+b.part:b.variant
       const title=el('h4')
-      const chips=b.devices.map(chipText).join(' + ')
+      const chips=b.devices.join(' + ')
       const hardware=b.hardware==='YM3438' && chips==='YM2612' ? 'YM3438 · YM2612 in VGM' : chips
       title.append(b===a?el('strong',name):link(name,packUrl(b)),el('small',hardware))
       const list=el('ol')
@@ -1200,8 +1214,8 @@ function pack(a,p,artist=false) {
   const matched = matchingTracks(a,p,p.q?findTracks(a,p.q):a.tracks)
   const revised=a.tracks.filter(t=>publishedTrack.has(t))
   const original=p.audio==='published' && revised.length>0
-  const selected=revised.find(t=>t.number===p.track)
-  let entries=selected ? [selected] : matched.length ? matched : a.tracks
+  const selected=revised.find(t=>t.number===p.track && matched.includes(t))
+  let entries=selected ? [selected] : matched
   if (original) entries=entries.map(t=>publishedTrack.get(t) || t)
   if (revised.length) {
     const note=el('p',original ? 'Playing the original release. ' :
@@ -1219,8 +1233,9 @@ function pack(a,p,artist=false) {
     view.classList.add('with-dmg')
     left.append(toolbar(playable))
   }
+  else if(!entries.length) left.append(el('p','No matching tracks.','message'))
   else if(db.player) left.append(el('p','This build requires the YRW801 sample ROM.'))
-  left.append(metadata(a,true))
+  left.append(metadata(a,true,entries))
   if (a.attribution || a.sources) left.append(catalogueNotes(a))
   if(a.replacedBy) {
     left.append(link('Archived recording • Open the latest pack',packUrl(a.replacedBy),'matches'))
@@ -1232,7 +1247,7 @@ function pack(a,p,artist=false) {
   }
   left.append(treePanel(a,p.tree==='1'))
   if(entries.length!==a.tracks.length) left.append(link('Show all '+a.tracks.length+' tracks',packUrl(a)+(original?'?audio=published':''),'matches'))
-  left.append(tracks(entries.map(t=>[a,t]),{artist}))
+  if (entries.length) left.append(tracks(entries.map(t=>[a,t]),{artist}))
   if(db.player && !db.webCore) left.append(localFiles())
   if(a.packageHistory) left.append(el('h2','Pack history'),el('pre',a.packageHistory,'changes'))
   const data=el('details',null,'verification')
@@ -1308,11 +1323,16 @@ function route() {
   const [,key,id]=path.split('/')
   const p=Object.fromEntries(new URLSearchParams(query))
   if (p.systems) p.systems=catalogueSystem(p.systems)
+  if (p.chips || p.q) {
+    const chip=chipQuery(p.chips || p.q, unique(available.flatMap(a=>a.groups.chips)))
+    if (chip && !p.chips) delete p.q
+    if (chip || p.chips) p.chips=chip || chipLabel(p.chips)
+  }
   $('query').value=p.q||''
   root.replaceChildren()
   try {
     if (key && !['latest','about','repairs','naruto','updates'].includes(key))
-      root.append(filtersFor(key==='pack' && p.systems ? {systems:p.systems,chips:p.chips} : {}))
+      root.append(filtersFor(key==='pack' && (p.systems || p.chips) ? {systems:p.systems,chips:p.chips} : {}))
     if (key==='about') about()
     else if (key==='updates') updates()
     else if (Object.hasOwn(sections,key)) directory(key,p)

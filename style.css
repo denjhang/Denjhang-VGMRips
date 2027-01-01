@@ -146,6 +146,7 @@ table{border-collapse:collapse;width:100%;text-align:left}
 .listen{visibility:hidden;min-width:17px}
 tr:hover .listen,tr.active .listen,tr:focus-within .listen{visibility:visible}
 .tracks .title{font-size:14px;overflow-wrap:anywhere}
+.track-chip{display:inline-block;font-size:11px;line-height:16px;color:#bfd1e3;background:#2e3944;border-radius:3px;padding:0 5px;margin-left:6px;white-space:nowrap}
 .title button,.title>span{font-weight:bold;text-align:left}
 .title .source{display:block;color:#ccc;font-size:11px}
 .native-title{display:none}

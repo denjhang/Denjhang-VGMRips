@@ -17,11 +17,45 @@ export function packSystems(album) {
   return [...new Set([album.platform, ...album.tracks.map(t=>t.sourceSystem)].filter(Boolean).map(catalogueSystem))]
 }
 
+// VGM playback still consumes the original device names and order. The
+// catalogue has one count-aware label for each physical chip model.
+export const chipModel = name => name.replace(/^2[×x]\s*/i,'').replace(/ ×2$/,'')
+  .replace(/^DMG$/, 'Game Boy DMG').replace(/^YMF292 \(SCSP\)$/, 'YMF292')
+export const chipLabel = name =>
+  (/^2[×x]| ×2$/i.test(name) ? '2×' : '') + chipModel(name)
+
+export function chipQuery(query, choices) {
+  // Accept pasted clock labels, ASCII keyboards and the SCSP abbreviation.
+  const key = s=>s.toLowerCase().replace(/\s+/g,'').replace(/×/g,'x')
+    .replace(/(.+)x2$/, '2x$1').replace(/ymf292\(scsp\)|scsp$/, 'ymf292')
+  const term=key(query)
+  return choices.find(c=>key(c)===term)
+}
+
+export function deviceLabels(chips) {
+  const models = new Map()
+  for (const raw of chips) {
+    const model = chipModel(raw)
+    const label = chipLabel(raw)
+    if (!models.has(model) || label !== model) models.set(model,label)
+  }
+  return [...models.values()]
+}
+
+export function packChips(tracks) {
+  const filters = [...new Set(tracks.flatMap(t=>deviceLabels(t.chips)))]
+  const summary = deviceLabels(filters)
+  const mixed = new Set(filters.filter(label=>!summary.includes(label)))
+  return {filters,summary,mixed}
+}
+
 export function matchingTracks(album, {systems, chips}, tracks=album.tracks) {
   const system = catalogueSystem(systems)
-  if (!system || system===catalogueSystem(album.platform)) return tracks
-  return tracks.filter(t=>catalogueSystem(t.sourceSystem)===system &&
-    (!chips || t.chips.some(c=>c.replace(' ×2','').replace(/^DMG$/, 'Game Boy DMG')===chips)))
+  const filterSystem = system && system!==catalogueSystem(album.platform)
+  const chip = chips && chipLabel(chips)
+  if (!filterSystem && !chip) return tracks
+  return tracks.filter(t=>(!filterSystem || catalogueSystem(t.sourceSystem)===system) &&
+    (!chip || deviceLabels(t.chips).includes(chip)))
 }
 
 export function ownerRating(album, ratings) {
@@ -79,7 +113,7 @@ function priority(a,chip) {
   const extra = /Sound Effects|Voices|Additional Tracks|Title Variations/.test(a.variant)
   if (extra) return 2
   // Choose the dedicated PSG / PC Speaker pack over mixed FM + PSG when requested.
-  return chip && a.groups.chips.length>1 ? 1 : 0
+  return chip && new Set(a.groups.chips.map(chipModel)).size>1 ? 1 : 0
 }
 function prefer(a,b,chip) {
   return priority(a,chip)-priority(b,chip)
