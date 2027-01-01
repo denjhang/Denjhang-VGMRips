@@ -1,5 +1,9 @@
 // Input aliases only. Original GD3 strings remain available to the search index.
 export const aliases = {
+  "Xuan-Yuan Sword": "轩辕剑 軒轅劍 轩辕剑系列 Xuanyuanjian Xuan Yuan Jian",
+  "Xuan-Yuan Sword II": "轩辕剑贰 轩辕剑2 轩辕剑二 軒轅劍二 軒轅劍2",
+  "The Dance of the Maple Leaves": "枫之舞 轩辕剑外传 轩辕剑外传枫之舞 軒轅劍外傳楓之舞 Maple Dance",
+  "Flame Dragon 2": "炎龙骑士团 炎龙骑士团2 炎龙骑士团二 炎龙骑士团II 黄金城之谜 炎龍騎士團2 炎龍騎士團二 Flame Dragon Knights II",
   "Paprium": "青色胶囊 青色膠囊 蓝色胶囊 藍色膠囊",
   "Twinkle Tale": "光辉传说 光輝傳說",
   "Musha Aleste": "武者雅士达 武者雅士達 武者雄风",
