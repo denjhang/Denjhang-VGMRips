@@ -354,7 +354,9 @@ function updates() {
       'Xuan-Yuan Sword I, II, The Dance of the Maple Leaves and Flame Dragon 2.',dos.length,count(dos))
   }
   if (collections.length) entry('naruto archive','#/naruto',
-    'Private Atelier “Ｎ” and all 11 Hello! KSS♪ albums. MSX-FAN now includes all 37 tracks in the original order.',collections.length,count(collections))
+    collections.some(isAtelierMSX) ?
+      'Two MSX albums join Private Atelier “Ｎ”. Battle Stations features music by naruto and SHO. Cream Soda includes all six tracks.' :
+      'Private Atelier “Ｎ” and all 11 Hello! KSS♪ albums. MSX-FAN now includes all 37 tracks in the original order.',collections.length,count(collections))
   if (revised) entry('Mega Drive repair previews','#/repairs',
     'Compare the revised tracks with the original recordings.',repairs.length,revised)
   page.append(link('Browse recent releases','#/latest?sort=latest','matches'))
@@ -372,7 +374,11 @@ function packPlay(a,url) {
   },'play','pack-play')
 }
 
+function isAtelierMSX(a) {
+  return a.collection==='naruto' && (a.archiveKey==='BB' || a.archiveKey==='CS')
+}
 function narutoArchive() {
+  const atelier=['root','BB','CS']
   const albums = db.albums.filter(a=>a.collection==='naruto').sort((a,b)=>a.archiveOrder-b.archiveOrder)
   const count = albums.reduce((sum,a)=>sum+a.tracks.length,0)
   const listItems=albums.flatMap(a=>a.tracks.filter(t=>canPlay(a,t)).map(t=>[a,t]))
@@ -387,7 +393,7 @@ function narutoArchive() {
   root.append(head)
   for (const [key,label] of [['root','Private Atelier “Ｎ”'],['kss','Hello! KSS♪']]) {
     const section=el('section',null,'artist-set')
-    const records=albums.filter(a=>(a.archiveKey==='root')===(key==='root'))
+    const records=albums.filter(a=>atelier.includes(a.archiveKey)===(key==='root'))
     if (!records.length) continue
     const aside=el('div',null,'archive-origin')
     const picture=key==='root' ? records[0] : records.find(a=>a.archiveKey==='SF_BGM') || records[0]
@@ -401,7 +407,8 @@ function narutoArchive() {
     aside.append(anchor)
     const list=el('div')
     list.append(el('h2',label),el('p',key==='root' ?
-      'Famicom, PC Engine, MSX and PC-98 in the order of the original site. The two VRC6 studies use SCC for the expansion parts.' :
+      'The original 24 tracks cover Famicom, PC Engine, MSX and PC-98. The two VRC6 studies use SCC for the expansion parts.' +
+      (records.some(isAtelierMSX) ? ' Battle Stations and Cream Soda each have a separate MSX album.' : '') :
       'The 11 original KSS releases in website order, including all 37 MSX-FAN tracks and all 32 tracks from Yoshida Kensetsu.','muted'))
     for (const a of records) {
       const item=el('div',null,'archive-entry')
@@ -1359,7 +1366,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=jy1-c5297a4a867f',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=opx-7e20a68d3cdb',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))
