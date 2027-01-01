@@ -7881,7 +7881,7 @@
     "extras": {
       "Heroes of Jin Yong.m3u": "8c1b40b4c6fe525e59d89d5f0657ffe05d5030850c9d435758c13ff111129ea7",
       "Heroes of Jin Yong.png": "0809c26b5ffe384e8ebf65fc7efb71687e3d6db68c17ce443d2d658c9b44a6b8",
-      "Heroes of Jin Yong.txt": "160a4269a55c99156bfaf8f0a8bacc8b7eda8577f563533e0cff9a0cd32060e2"
+      "Heroes of Jin Yong.txt": "5b7cef613e3d4ab343f72e523370e854812738e14a25f4220e79cde753495d87"
     },
     "tracks": [
       {
@@ -7897,10 +7897,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
+          "denjhang, codex",
           "SHOWTIT.BAT pairs TIT2.MOV with TIT.WAV. Original unsigned 8-bit 11025 Hz mono samples via the YM2612 DAC."
         ],
-        "sha256": "104799fd46a4e98ef431003180c0dcd6e2af889e80493a3eb0fa45adefbaaa9c"
+        "sha256": "84ab5a421865f2a02674f56778e35391d83144b2d31ca795e25598c643218636"
       },
       {
         "id": 2,
@@ -7915,10 +7915,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
-          "GAME17.XMI. Miles AIL 3, SBPRO2.MDI and SAMPLE.OPL."
+          "denjhang, codex",
+          "GAME17.XMI. Expanded dual OPL3 playback. Original SBPRO2.MDI voices and pitch response. SAMPLE.AD supplies two-operator overflow voices."
         ],
-        "sha256": "a32efe2998b866a200e10b11b2f6722aeb35b20cc4c628a18364f6f49cba3150"
+        "sha256": "722fc88b6004d5422995c57eaa1831bfe1c84e84b7d06fec791965fa62e61d38"
       },
       {
         "id": 3,
@@ -7933,10 +7933,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
-          "GAME20.XMI. Miles AIL 3, SBPRO2.MDI and SAMPLE.OPL."
+          "denjhang, codex",
+          "GAME20.XMI. Expanded dual OPL3 playback. Original SBPRO2.MDI voices and pitch response."
         ],
-        "sha256": "6bc265aa98a3d3aab3586e047dc5437b9729df90556fdeab1db7084b12a5c77d"
+        "sha256": "31650c888d9bb989ffe8ef053f1e47add9231092c7ca976390959b0ed2d1f9f8"
       },
       {
         "id": 4,
@@ -7951,10 +7951,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
-          "GAME12.XMI. Miles AIL 3, SBPRO2.MDI and SAMPLE.OPL."
+          "denjhang, codex",
+          "GAME12.XMI. Expanded dual OPL3 playback. Original SBPRO2.MDI voices and pitch response."
         ],
-        "sha256": "cadd2b57504bbfa5dccd8fc893b40a406f7a4ca2ccc8bbc2e10de95e4bdbd5a7"
+        "sha256": "8330b50bca66c027b3b23b1ed6ce49e943930072ac3ba25b1d9790a0108431fa"
       },
       {
         "id": 5,
@@ -7969,10 +7969,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
-          "GAME03.XMI. Miles AIL 3, SBPRO2.MDI and SAMPLE.OPL."
+          "denjhang, codex",
+          "GAME03.XMI. Expanded dual OPL3 playback. Original SBPRO2.MDI voices and pitch response."
         ],
-        "sha256": "b6601e1c8d877ba8988d9a8e004350acf2b74d6b3f78d1dd318a1dc89b647cc2"
+        "sha256": "4f165fde41cf4525c7eea1dced905ef5aecbbe85c76a0ce0d44fdebac68a95f8"
       },
       {
         "id": 6,
@@ -7987,10 +7987,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
-          "GAME01.XMI. Miles AIL 3, SBPRO2.MDI and SAMPLE.OPL."
+          "denjhang, codex",
+          "GAME01.XMI. Expanded dual OPL3 playback. Original SBPRO2.MDI voices and pitch response."
         ],
-        "sha256": "d91d0cda935657d5fc8d2b4df3c843b034a4a5aeaa539e11c383d9456585e2b6"
+        "sha256": "2ce9c7d261ddd89736c53efd9e5e08b59bb4112b5d89af01c5cb16702261e4c1"
       },
       {
         "id": 7,
@@ -8005,10 +8005,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
-          "GAME06.XMI. Miles AIL 3, SBPRO2.MDI and SAMPLE.OPL."
+          "denjhang, codex",
+          "GAME06.XMI. Expanded dual OPL3 playback. Original SBPRO2.MDI voices and pitch response."
         ],
-        "sha256": "09a3e07bed8a4ae230ddcc998c3729233bf8dedb9c8bc6f30495464ecdd338dd"
+        "sha256": "412d60428dad846b3f5d7af7f4b3d1b7c2423d815fc3d4b71dcab9ad0613ebb3"
       },
       {
         "id": 8,
@@ -8023,10 +8023,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
-          "GAME02.XMI. Miles AIL 3, SBPRO2.MDI and SAMPLE.OPL."
+          "denjhang, codex",
+          "GAME02.XMI. Expanded dual OPL3 playback. Original SBPRO2.MDI voices and pitch response. SAMPLE.AD supplies two-operator overflow voices."
         ],
-        "sha256": "3d469990155510a3e612b3e406de5516ad9b2ed950d09881c7088e58a127c7d7"
+        "sha256": "6ef4324e03bbc25a9f7f97d128e4006e08ca937dbf4a09baae56fd5f726160f7"
       },
       {
         "id": 9,
@@ -8041,10 +8041,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
-          "GAME09.XMI. Miles AIL 3, SBPRO2.MDI and SAMPLE.OPL."
+          "denjhang, codex",
+          "GAME09.XMI. Expanded dual OPL3 playback. Original SBPRO2.MDI voices and pitch response."
         ],
-        "sha256": "51085ff1223a5a781c1b27693aa3f930eaa2f3099af6b04a2e4c720519a68d59"
+        "sha256": "68fbbe1aa20197602158d514b61028ddc98c676c57b214e6ae1419f7a9bffbb4"
       },
       {
         "id": 10,
@@ -8059,10 +8059,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
-          "GAME10.XMI. Miles AIL 3, SBPRO2.MDI and SAMPLE.OPL."
+          "denjhang, codex",
+          "GAME10.XMI. Expanded dual OPL3 playback. Original SBPRO2.MDI voices and pitch response. SAMPLE.AD supplies two-operator overflow voices."
         ],
-        "sha256": "bf01df7ea2745115690c7a096b2958afc5196bebfaaad29c0e7243a8edebe7e5"
+        "sha256": "9a63fad2a2c228737e09aada041dea745afdaecde1e42d02db02afa70748f130"
       },
       {
         "id": 11,
@@ -8077,10 +8077,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
-          "GAME07.XMI. Miles AIL 3, SBPRO2.MDI and SAMPLE.OPL."
+          "denjhang, codex",
+          "GAME07.XMI. Expanded dual OPL3 playback. Original SBPRO2.MDI voices and pitch response. SAMPLE.AD supplies two-operator overflow voices."
         ],
-        "sha256": "50c3804e65842f4223a782c3aa5301d54fe7197c7e6f6ec182cd2b35b00e0282"
+        "sha256": "7332119b9988657e30e58e0cebcf35fb6791f479549fb6af8f86888cc4a90be6"
       },
       {
         "id": 12,
@@ -8095,10 +8095,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
-          "GAME13.XMI. Miles AIL 3, SBPRO2.MDI and SAMPLE.OPL."
+          "denjhang, codex",
+          "GAME13.XMI. Expanded dual OPL3 playback. Original SBPRO2.MDI voices and pitch response."
         ],
-        "sha256": "5973fb3410e757eefcf86cdd8c2a049b449829f52c44cdabceec0c45b336069e"
+        "sha256": "75f4cf2f6065d4cf1f2c3343f466fe0a78e7ee9855337ce0e93af48a542c0e38"
       },
       {
         "id": 13,
@@ -8113,10 +8113,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
-          "GAME05.XMI. Miles AIL 3, SBPRO2.MDI and SAMPLE.OPL."
+          "denjhang, codex",
+          "GAME05.XMI. Expanded dual OPL3 playback. Original SBPRO2.MDI voices and pitch response."
         ],
-        "sha256": "fb56161ad902e720e935534c4e17b5ebd5687183222b6fd1291a2895b1d6131e"
+        "sha256": "b7eb409bfabf652c35b2976453493c743688ad9cbf9666fff62910415d562a93"
       },
       {
         "id": 14,
@@ -8131,10 +8131,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
-          "GAME21.XMI. Miles AIL 3, SBPRO2.MDI and SAMPLE.OPL."
+          "denjhang, codex",
+          "GAME21.XMI. Expanded dual OPL3 playback. Original SBPRO2.MDI voices and pitch response."
         ],
-        "sha256": "4e46e4917644c4195441ef7f30328eee9949a805c218a85f720c404716164c4f"
+        "sha256": "ed3e73f477f9b5908e8d847857f6d3c4b24be25a20f58f5976619b481a5ba5f1"
       },
       {
         "id": 15,
@@ -8149,10 +8149,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
-          "GAME22.XMI. Miles AIL 3, SBPRO2.MDI and SAMPLE.OPL."
+          "denjhang, codex",
+          "GAME22.XMI. Expanded dual OPL3 playback. Original SBPRO2.MDI voices and pitch response."
         ],
-        "sha256": "675b3bf2c2d506f30357f3d20d2777cea10e4034d9ef56969f0a4e5f9c03a947"
+        "sha256": "e8cc655d07db335a4d1faadc397dcb625a1e97c8cd683c41bef736ce971e8d57"
       },
       {
         "id": 16,
@@ -8167,10 +8167,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
-          "GAME23.XMI. Miles AIL 3, SBPRO2.MDI and SAMPLE.OPL."
+          "denjhang, codex",
+          "GAME23.XMI. Expanded dual OPL3 playback. Original SBPRO2.MDI voices and pitch response. SAMPLE.AD supplies two-operator overflow voices."
         ],
-        "sha256": "fb1f343a79103055b3d261b4f620b4dc4b044d0e2c090fdf3cc116952510cb06"
+        "sha256": "96c44cb95df1ca8f35b91ab01c5a9ed9cfc9d7996dc8b24278f5522d2fc62c21"
       },
       {
         "id": 17,
@@ -8185,10 +8185,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
-          "GAME24.XMI. Miles AIL 3, SBPRO2.MDI and SAMPLE.OPL."
+          "denjhang, codex",
+          "GAME24.XMI. Expanded dual OPL3 playback. Original SBPRO2.MDI voices and pitch response. SAMPLE.AD supplies two-operator overflow voices."
         ],
-        "sha256": "62d7ecfd530b67c5c18cdf8d8ff33bf7bf907e484c8c9ccf253d2a8ce33de50d"
+        "sha256": "f2809dd600a91d45489c25faa1c35044d3f5874d1462ffa4172152e723181108"
       },
       {
         "id": 18,
@@ -8203,10 +8203,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
-          "GAME08.XMI. Miles AIL 3, SBPRO2.MDI and SAMPLE.OPL."
+          "denjhang, codex",
+          "GAME08.XMI. Expanded dual OPL3 playback. Original SBPRO2.MDI voices and pitch response. SAMPLE.AD supplies two-operator overflow voices."
         ],
-        "sha256": "dd623728fb28f8fba4cdd7f0d6007368f276ae836100d5f2c5fe72c202f94d04"
+        "sha256": "0752f6b0278b05039c6201fc66ec4ffc48dfbdf07586af21531a05133851dd07"
       },
       {
         "id": 19,
@@ -8221,10 +8221,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
-          "GAME14.XMI. Miles AIL 3, SBPRO2.MDI and SAMPLE.OPL."
+          "denjhang, codex",
+          "GAME14.XMI. Expanded dual OPL3 playback. Original SBPRO2.MDI voices and pitch response."
         ],
-        "sha256": "cdd985e0f2fa0fbc3524ba92116a3c3b45a5c21d4caf65a22173bbc8d4a5155c"
+        "sha256": "a9c4feef41da92226fb4276998c6098e5fbbc73ec118515601455de239f26205"
       },
       {
         "id": 20,
@@ -8239,10 +8239,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
-          "GAME11.XMI. Miles AIL 3, SBPRO2.MDI and SAMPLE.OPL."
+          "denjhang, codex",
+          "GAME11.XMI. Expanded dual OPL3 playback. Original SBPRO2.MDI voices and pitch response."
         ],
-        "sha256": "837c830a4ff8a1331eb7e7d79b25bdfa50b0e3a5c7875ce0d4b03831cae21a19"
+        "sha256": "5715a0ac53dce56c5510c3175a47a639689f52ac01db3e1fd90b108df2549e85"
       },
       {
         "id": 21,
@@ -8257,10 +8257,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
-          "GAME04.XMI. Miles AIL 3, SBPRO2.MDI and SAMPLE.OPL."
+          "denjhang, codex",
+          "GAME04.XMI. Expanded dual OPL3 playback. Original SBPRO2.MDI voices and pitch response."
         ],
-        "sha256": "7c51b1f92591e7232e3f59c206c7048d7bda459ea14ee3c883c96773a9803cb6"
+        "sha256": "961570954e8ea1cf4f00f8363636c007b16625676b8962e88775b95eded15755"
       },
       {
         "id": 22,
@@ -8275,10 +8275,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
-          "GAME15.XMI. Miles AIL 3, SBPRO2.MDI and SAMPLE.OPL."
+          "denjhang, codex",
+          "GAME15.XMI. Expanded dual OPL3 playback. Original SBPRO2.MDI voices and pitch response."
         ],
-        "sha256": "b8c6d79847dc3dd73c9c5380b03372010815bbcc725d3319c21e3f5b55f88639"
+        "sha256": "d604be324644da001448750ad3e8bb010120abee36d13304e52a0bf4fbcf3ad2"
       },
       {
         "id": 23,
@@ -8293,10 +8293,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
-          "GAME16.XMI. Miles AIL 3, SBPRO2.MDI and SAMPLE.OPL."
+          "denjhang, codex",
+          "GAME16.XMI. Expanded dual OPL3 playback. Original SBPRO2.MDI voices and pitch response."
         ],
-        "sha256": "53bba79956d9ddfef9d5a40addfcba5edf33b5628ab5d38add5b763cda7b16e2"
+        "sha256": "dffd7b6d003bfbc3216faccf1825d6518454fef7cf0da22511365cf40c9dd208"
       },
       {
         "id": 24,
@@ -8311,10 +8311,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
-          "GAME18.XMI. Miles AIL 3, SBPRO2.MDI and SAMPLE.OPL."
+          "denjhang, codex",
+          "GAME18.XMI. Expanded dual OPL3 playback. Original SBPRO2.MDI voices and pitch response. SAMPLE.AD supplies two-operator overflow voices."
         ],
-        "sha256": "42d8eaa958a23e4552db3d1d9104647b4bb5aa006db3cec06624ba02fbeff7da"
+        "sha256": "a18625bc715a363831a69316cd62e576e06a7ab375cf2b7a1e6303b89b200a7f"
       },
       {
         "id": 25,
@@ -8329,10 +8329,10 @@
           "Chih-Chan Tsai",
           "蔡志展",
           "1996",
-          "denjhang",
-          "GAME19.XMI. Miles AIL 3, SBPRO2.MDI and SAMPLE.OPL."
+          "denjhang, codex",
+          "GAME19.XMI. Expanded dual OPL3 playback. Original SBPRO2.MDI voices and pitch response."
         ],
-        "sha256": "1ad97110202e5becf6076106e8ea8775d9610716e15ee267768aefd7ed104e0d"
+        "sha256": "1b586a7eaa6217ead082dbaf5892ad42c681a5f381eeaf956ede90c38d5f52c9"
       }
     ]
   },
@@ -24445,7 +24445,7 @@
     ],
     "extras": {
       "Xuan-Yuan Sword.m3u": "8d18d5bb6f96d017c76588b1042ca649f80cc4884711153e197f1ba8a0fea165",
-      "Xuan-Yuan Sword.txt": "fb5457b8269790304957c3a94fca57de8eb64ff623361a3cb9b25e5a6efa6804",
+      "Xuan-Yuan Sword.txt": "90633c0a6bef30a6e808eb4557265a1c2d4c0bf097390aaafea18d4eb938e0b6",
       "Xuan-Yuan Sword.png": "0d4b5f8ba3a9c8ca8e408d5165fe737cb61e4aa2a30a3c9fa074d456ab90e7dc"
     }
   },
@@ -25211,7 +25211,7 @@
       }
     ],
     "extras": {
-      "Xuan-Yuan Sword II.txt": "359b66103343ad4c483ad01f8e3493d8de65932a69baba776e6e912582e32e8e",
+      "Xuan-Yuan Sword II.txt": "c96b58996c4640124a73ee0a3d5c37b98897d6d4baba7ae4d292649dd1a23c19",
       "Xuan-Yuan Sword II.m3u": "05123864da4107ef948b125c1edcad423897d22863bed72248fcc8b17d740a1b",
       "Xuan-Yuan Sword II.png": "205fcf2ead6b0e99165ec7235323d26b33799671c445358a4798169be9b6c8bb"
     }
@@ -26572,7 +26572,7 @@
       }
     ],
     "extras": {
-      "Xuan-Yuan Sword - Maple Dance.txt": "c1414c7be9a6928e608968be019d65c6b0d6901da01580c3af3f6725994a439c",
+      "Xuan-Yuan Sword - Maple Dance.txt": "99ba6f1a1385a163d2b71495110d74ca4522cfa6652d0b462450f88320470388",
       "Xuan-Yuan Sword - Maple Dance.m3u": "4f1ab05e756c30c49131f6e7d719498c90b0dc090b61debad38111c99418f066",
       "Xuan-Yuan Sword - Maple Dance.png": "e03bd4cc8290a937f030afe96914eda133b8dc2514e7ccf5d690362796695b75"
     }
@@ -26853,9 +26853,57 @@
       }
     ],
     "extras": {
-      "Flame Dragon Knights II.txt": "69f7d4f87e3cfcb9231cc629eca848d797e967e5cb678312dfa3ebee14596d0f",
+      "Flame Dragon Knights II.txt": "f7f124b5b23494d33ebcd6a2f29a244e22b11f0ed5f969006c4193dea1ffc4a6",
       "Flame Dragon Knights II.m3u": "1c1c8cdcfd0b92ec2539e980402f74fefcaffe77a6d6b53239b37b8c74ecad9b",
       "Flame Dragon Knights II.png": "2d015f682dd95da5bcf4bf2d6280d75e6f5508ab3cd15558cb26a5195c43cd41"
     }
+  },
+  "Whale's Voyage - CD Opening (IBM PC, SCSP)": {
+    "folder": "Whale's Voyage - CD Opening (IBM PC, SCSP)",
+    "screenshot": true,
+    "require_gzip": true,
+    "extras": {
+      "Whale's Voyage - CD Opening.m3u": "bdbf89b0b10aa2c807cb18dcc64a9143718c2eb330d35cefdb6902d6d72a7d67",
+      "Whale's Voyage - CD Opening.txt": "f130be8ccb44ddd74dfd411efffd98e56b9abae6dc51d2e0dd7c1ba1cab33a35",
+      "Whale's Voyage - CD Opening.png": "1f7c3eaedb727b23f28d220723cab6d852a243e698d229107533e4a2fe39d979"
+    },
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 CD Opening - Part 1.vgz",
+        "gd3": [
+          "CD Opening - Part 1",
+          "",
+          "Whale's Voyage - CD Opening",
+          "",
+          "IBM PC / AT",
+          "",
+          "Hannes Seifert, Oliver Leeds",
+          "",
+          "1993",
+          "denjhang, codex",
+          "English DOS CD edition. CD-DA track 02. Stereo 44100 Hz, 16-bit PCM via YMF292."
+        ],
+        "sha256": "fa6ec997f1ef6d9395d4a28262cfb6e3bb8217c5da8536ebac2c257bab544d8a"
+      },
+      {
+        "id": 2,
+        "filename": "02 CD Opening - Part 2.vgz",
+        "gd3": [
+          "CD Opening - Part 2",
+          "",
+          "Whale's Voyage - CD Opening",
+          "",
+          "IBM PC / AT",
+          "",
+          "Hannes Seifert, Oliver Leeds",
+          "",
+          "1993",
+          "denjhang, codex",
+          "English DOS CD edition. CD-DA track 02. Stereo 44100 Hz, 16-bit PCM via YMF292."
+        ],
+        "sha256": "e03c0b189eaa1393fb857e059a989f156afa4542c2e8354ee52255557b7dabbc"
+      }
+    ]
   }
 }
