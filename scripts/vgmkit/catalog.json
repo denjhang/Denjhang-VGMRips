@@ -7875,13 +7875,13 @@
       }
     ]
   },
-  "Heroes of Jin Yong (IBM PC, OPL3)": {
-    "folder": "Heroes of Jin Yong (IBM PC, OPL3)",
+  "Heroes of Jin Yong (IBM PC, 2xOPL3)": {
+    "folder": "Heroes of Jin Yong (IBM PC, 2xOPL3)",
     "screenshot": true,
     "extras": {
-      "Heroes of Jin Yong.m3u": "8c1b40b4c6fe525e59d89d5f0657ffe05d5030850c9d435758c13ff111129ea7",
-      "Heroes of Jin Yong.png": "0809c26b5ffe384e8ebf65fc7efb71687e3d6db68c17ce443d2d658c9b44a6b8",
-      "Heroes of Jin Yong.txt": "5b7cef613e3d4ab343f72e523370e854812738e14a25f4220e79cde753495d87"
+      "Heroes of Jin Yong - 2xOPL3.m3u": "8c1b40b4c6fe525e59d89d5f0657ffe05d5030850c9d435758c13ff111129ea7",
+      "Heroes of Jin Yong - 2xOPL3.png": "0809c26b5ffe384e8ebf65fc7efb71687e3d6db68c17ce443d2d658c9b44a6b8",
+      "Heroes of Jin Yong - 2xOPL3.txt": "2fe8802603c9a32f9172dffd92ceb0f9efdcbc2258f92deee2acffdfb516256b"
     },
     "tracks": [
       {
