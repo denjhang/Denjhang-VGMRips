@@ -10118,5 +10118,6212 @@
       "Rusty Genesis.m3u": "8c70363e1613414cd5698b7a7028f82c2739275cbb3c5d426be2779f8c55599f"
     },
     "require_gzip": true
+  },
+  "Twinkle Tale CN": {
+    "folder": "Twinkle Tale CN",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Opening Theme.vgz",
+        "gd3": [
+          "Opening Theme",
+          "オープニング",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "c7f122e5338f9b268ff50bf49bdb6c74f3b846591741a77c607b4c6182819687"
+      },
+      {
+        "id": 2,
+        "filename": "02 Introduction.vgz",
+        "gd3": [
+          "Introduction",
+          "序章",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "7ee22c50734a983ef2b139083222ea133daa035d5c21d4807c10aeaa1a36b306"
+      },
+      {
+        "id": 3,
+        "filename": "03 Map Screen.vgz",
+        "gd3": [
+          "Map Screen",
+          "マップ画面",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "90c8019169b50d6bb41729102e577344bab8074814d33fc5e65a71a4c28e65a3"
+      },
+      {
+        "id": 4,
+        "filename": "04 Stage 1.vgz",
+        "gd3": [
+          "Stage 1",
+          "ステージ1",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "7795d98b5afa4d4f36c6e34679b8b18656e3f7b1c667b4c13e38817cb2f5d633"
+      },
+      {
+        "id": 5,
+        "filename": "05 Boss Theme 1.vgz",
+        "gd3": [
+          "Boss Theme 1",
+          "ボス戦1",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "ce4e5ba820acacd17f46aeab9f8d000f1cb671b4560f8d6441c1dfc80ab98d32"
+      },
+      {
+        "id": 6,
+        "filename": "06 Stage Clear.vgz",
+        "gd3": [
+          "Stage Clear",
+          "ステージクリア",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "72a04a598b505a1ba92bbf518c42a43b3cea3e2137470e1d6573a2eb16d72cc5"
+      },
+      {
+        "id": 7,
+        "filename": "07 Stage 2.vgz",
+        "gd3": [
+          "Stage 2",
+          "ステージ2",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "ad05727948d6b79715abefee6e5b5063c1cb37e5568bf965911b9adfc7728cc8"
+      },
+      {
+        "id": 8,
+        "filename": "08 Mid-Boss Theme.vgz",
+        "gd3": [
+          "Mid-Boss Theme",
+          "中ボス戦",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "fb783d1b717f8e2fa3e0576947a04e69eae053857918aca1e81a190f512de4fe"
+      },
+      {
+        "id": 9,
+        "filename": "09 Boss Theme 2.vgz",
+        "gd3": [
+          "Boss Theme 2",
+          "ボス戦2",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "9d1bd22939be49c8830675df6fac0dd51927a0e004af27a9070a229a054b630e"
+      },
+      {
+        "id": 10,
+        "filename": "10 Saved a Royal Court Member.vgz",
+        "gd3": [
+          "Saved a Royal Court Member",
+          "王宮の人を救出",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "8214f45787d3776fbc9ff62f131728d3659e126871180c5c986ada54995c36a5"
+      },
+      {
+        "id": 11,
+        "filename": "11 Stage 3.vgz",
+        "gd3": [
+          "Stage 3",
+          "ステージ3",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "91610ba3e15ee35b37e21cbe90021c2f667d258e6ae457734ba5ca70c3e37510"
+      },
+      {
+        "id": 12,
+        "filename": "12 Stage 4.vgz",
+        "gd3": [
+          "Stage 4",
+          "ステージ4",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "7c6f5b0b4b6b4b008c022d9de57cff445b7589b88743ea7c0f4569e5586e2941"
+      },
+      {
+        "id": 13,
+        "filename": "13 Stage 5.vgz",
+        "gd3": [
+          "Stage 5",
+          "ステージ5",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "55ec77d2f52902830560cc5bdf2e4ff0b4568283a696a695990b6d7ab474ae18"
+      },
+      {
+        "id": 14,
+        "filename": "14 Stage 6.vgz",
+        "gd3": [
+          "Stage 6",
+          "ステージ6",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "dc678c93db981c225ce78aafd2713cc58ea06e3bc14208b9160629eebe45e25a"
+      },
+      {
+        "id": 15,
+        "filename": "15 Stage 7.vgz",
+        "gd3": [
+          "Stage 7",
+          "ステージ7",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "7f5cd1eb5325fa45e92cbe248d2774a51350c3eebb8e8664059b0a40a9f2a446"
+      },
+      {
+        "id": 16,
+        "filename": "16 Boss Theme 3.vgz",
+        "gd3": [
+          "Boss Theme 3",
+          "ボス戦3",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "5e8b71a9dbea02ff4e91291ad812a1dd5f855cf5f1886647dd44e0186771efd9"
+      },
+      {
+        "id": 17,
+        "filename": "17 Emergency.vgz",
+        "gd3": [
+          "Emergency",
+          "緊急事態",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "a39cf3b240861b0bd6aef161495c4444f3271c608d81e4408b753476e0187da2"
+      },
+      {
+        "id": 18,
+        "filename": "18 Stage 8.vgz",
+        "gd3": [
+          "Stage 8",
+          "ステージ8",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "80415272fcf3ad31abed636aa565a64258c418b989519b885639f4d41a974a09"
+      },
+      {
+        "id": 19,
+        "filename": "19 Gate of no Return.vgz",
+        "gd3": [
+          "Gate of no Return",
+          "帰らずの門",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "b24d90950bc618c0f6299815124de4bde57a8d7d71a81ac36379ffa1f5133393"
+      },
+      {
+        "id": 20,
+        "filename": "20 A Meeting With Evil.vgz",
+        "gd3": [
+          "A Meeting With Evil",
+          "邪悪なる者との対面",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "7a97e4093f6a17887a742a378c757904fba2f36086f30bb6c8f9d8442597ff8e"
+      },
+      {
+        "id": 21,
+        "filename": "21 Final Boss Theme.vgz",
+        "gd3": [
+          "Final Boss Theme",
+          "最終ボス戦",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "0a31708608cb9b802daf2b260fe2cbe012d348ff36a6ea0e2b4973c43e72a99f"
+      },
+      {
+        "id": 22,
+        "filename": "22 Ending Theme.vgz",
+        "gd3": [
+          "Ending Theme",
+          "エンディング",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "b5f890f9480c5b94a3b2665dfd09a66fc3b69034e2e44f18d7c30b96918e7890"
+      },
+      {
+        "id": 23,
+        "filename": "23 Staff Roll.vgz",
+        "gd3": [
+          "Staff Roll",
+          "スタッフロール",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "c29a5ee0de45f9b3adbf239037ef6cccee357da02fca9d3bf4b444a817b34ec7"
+      },
+      {
+        "id": 24,
+        "filename": "24 Game Over.vgz",
+        "gd3": [
+          "Game Over",
+          "ゲームオーバー",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "e7556be44add777eb5e1f0bbfbba58d0d1cbbad6d078d714dedfa84e970be54f"
+      },
+      {
+        "id": 25,
+        "filename": "25 Continue.vgz",
+        "gd3": [
+          "Continue",
+          "コンティニュー",
+          "Twinkle Tale",
+          "ツインクルテール",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroshi Nishikawa",
+          "西川浩史",
+          "1992-07-24",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "328c848eb9361d49f4ca00b12238ac03b60e37f58ac1c602b5dc610588ede4e4"
+      }
+    ],
+    "extras": {
+      "Twinkle Tale CN.m3u": "090e1c43abc5f65d3152fc97f0c1f466ae69cfea26e22f901e5839ee0a0192d0",
+      "Twinkle Tale CN.txt": "653b2f1e73c508cc9e74853ef69695c29103c6903197709d736aaea500747119",
+      "Twinkle Tale CN.png": "153658b438af048fc2eeb748d6de4c0bd4d34715de9bd14e685c58ae836a18c1"
+    },
+    "require_gzip": true
+  },
+  "Musha Aleste CN": {
+    "folder": "Musha Aleste CN",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Theme of Musha Aleste.vgz",
+        "gd3": [
+          "Theme of Musha Aleste",
+          "タイトルとオープニング",
+          "Musha Aleste",
+          "武者アレスタ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Toshiaki Sakoda",
+          "迫田敏明",
+          "1990-12-21",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "3bb36b9df05dde03d96e1583989719dee8385019cd14b2c3391c34deb7e4db51"
+      },
+      {
+        "id": 2,
+        "filename": "02 Fullmetal Fighter.vgz",
+        "gd3": [
+          "Fullmetal Fighter",
+          "第1面",
+          "Musha Aleste",
+          "武者アレスタ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Toshiaki Sakoda",
+          "迫田敏明",
+          "1990-12-21",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "68a08bde9be569332f564ed33f7ebb43a17365c17dc724ca058fab42b4701e5d"
+      },
+      {
+        "id": 3,
+        "filename": "03 Vanish Into the Night.vgz",
+        "gd3": [
+          "Vanish Into the Night",
+          "第1・3面ボス",
+          "Musha Aleste",
+          "武者アレスタ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Toshiaki Sakoda",
+          "迫田敏明",
+          "1990-12-21",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "a950eb6839935f1304ec6f05d9916c8b72bfef6ca855d30e04a20a988833ffa5"
+      },
+      {
+        "id": 4,
+        "filename": "04 Round Clear.vgz",
+        "gd3": [
+          "Round Clear",
+          "ラウンドクリア",
+          "Musha Aleste",
+          "武者アレスタ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Toshiaki Sakoda",
+          "迫田敏明",
+          "1990-12-21",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "eae148de09cab6937f418658cb07ac6ea3d2a4e4707556ee4c6991f9e42ef523"
+      },
+      {
+        "id": 5,
+        "filename": "05 Galvanic Gear.vgz",
+        "gd3": [
+          "Galvanic Gear",
+          "第2面",
+          "Musha Aleste",
+          "武者アレスタ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Toshiaki Sakoda",
+          "迫田敏明",
+          "1990-12-21",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "286f03ad3b2bfedfc54aeee092bb5e3324f5bd35e62b7b467b36a3b0d8d9f633"
+      },
+      {
+        "id": 6,
+        "filename": "06 Phase of the Phantom.vgz",
+        "gd3": [
+          "Phase of the Phantom",
+          "第2面ボス",
+          "Musha Aleste",
+          "武者アレスタ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Toshiaki Sakoda",
+          "迫田敏明",
+          "1990-12-21",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "791f07d5d99642468ba210de642b2ae3d3954a1db8c899a8d5a63e5df5265de4"
+      },
+      {
+        "id": 7,
+        "filename": "07 Armed Armor.vgz",
+        "gd3": [
+          "Armed Armor",
+          "第3面",
+          "Musha Aleste",
+          "武者アレスタ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Toshiaki Sakoda",
+          "迫田敏明",
+          "1990-12-21",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "26896f0b0c4ee656922a14d6dc37f4232c794e9cbdedc7bf2d629a5245d727b0"
+      },
+      {
+        "id": 8,
+        "filename": "08 Divine Devise.vgz",
+        "gd3": [
+          "Divine Devise",
+          "第4面",
+          "Musha Aleste",
+          "武者アレスタ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Toshiaki Sakoda",
+          "迫田敏明",
+          "1990-12-21",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "2caddc73fd09899aa91ce422c0f9b992f0cab3d597c03f147a4adbdb674f9317"
+      },
+      {
+        "id": 9,
+        "filename": "09 Stratospheric Struggle.vgz",
+        "gd3": [
+          "Stratospheric Struggle",
+          "第4～6面ボス・最終ボス",
+          "Musha Aleste",
+          "武者アレスタ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Toshiaki Sakoda",
+          "迫田敏明",
+          "1990-12-21",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "8ab230436872634de8a4d1a1d53fe7c4613bbcae677c0cddfc81dfff9a2efc80"
+      },
+      {
+        "id": 10,
+        "filename": "10 Noh Specter.vgz",
+        "gd3": [
+          "Noh Specter",
+          "第5面",
+          "Musha Aleste",
+          "武者アレスタ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Toshiaki Sakoda",
+          "迫田敏明",
+          "1990-12-21",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "5b2251b355799e02b32e564406d3ad6002a1cbee0b86b52d0721edee598639e0"
+      },
+      {
+        "id": 11,
+        "filename": "11 Offensive Overdrive.vgz",
+        "gd3": [
+          "Offensive Overdrive",
+          "第6面",
+          "Musha Aleste",
+          "武者アレスタ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Toshiaki Sakoda",
+          "迫田敏明",
+          "1990-12-21",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "d8ef1f249afd41e16feedb9f953864ed3f7c18e4a8dc85266e80f58672f8efde"
+      },
+      {
+        "id": 12,
+        "filename": "12 Aggressive Attack.vgz",
+        "gd3": [
+          "Aggressive Attack",
+          "第7面",
+          "Musha Aleste",
+          "武者アレスタ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Toshiaki Sakoda",
+          "迫田敏明",
+          "1990-12-21",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "af74567ed72dada01cfffe0a6a2f52597c0b99c3afe306130b5c9e494fc30f2a"
+      },
+      {
+        "id": 13,
+        "filename": "13 Pressure Power.vgz",
+        "gd3": [
+          "Pressure Power",
+          "第7面中ボス",
+          "Musha Aleste",
+          "武者アレスタ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Toshiaki Sakoda",
+          "迫田敏明",
+          "1990-12-21",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "7dbc86e08e0381cd4c2494eda17c8e2b8eae3b10ee853188c1400acde8be5ebc"
+      },
+      {
+        "id": 14,
+        "filename": "14 Alpha Wave.vgz",
+        "gd3": [
+          "Alpha Wave",
+          "エンディング",
+          "Musha Aleste",
+          "武者アレスタ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Toshiaki Sakoda",
+          "迫田敏明",
+          "1990-12-21",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "9abdb4f82a95f712953acc7c8098162dcee2d45abfe17db3133fe9ab1b19fc1d"
+      },
+      {
+        "id": 15,
+        "filename": "15 For the Love of.vgz",
+        "gd3": [
+          "For the Love of...",
+          "スタッフロール",
+          "Musha Aleste",
+          "武者アレスタ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Toshiaki Sakoda",
+          "迫田敏明",
+          "1990-12-21",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "fb6fa9b822203f93ee1af2e54a14d481ca373a6df8edf7e09fcb00668a8fe64a"
+      },
+      {
+        "id": 16,
+        "filename": "16 Game Over.vgz",
+        "gd3": [
+          "Game Over",
+          "ゲームオーバー",
+          "Musha Aleste",
+          "武者アレスタ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Toshiaki Sakoda",
+          "迫田敏明",
+          "1990-12-21",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "ef9e4b9f0a113fda7c12a1e23ffa8bf9e93c63056fdee60ab824232be25481e1"
+      },
+      {
+        "id": 17,
+        "filename": "17 Extra Life.vgz",
+        "gd3": [
+          "Extra Life",
+          "エクステンド",
+          "Musha Aleste",
+          "武者アレスタ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Masanobu Tsukamoto",
+          "塚本雅信",
+          "1990-12-21",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "410f2653c006bda2497bd31cd971ba9755ca391bbdffd9cf8c85d91f0bbd8470"
+      }
+    ],
+    "extras": {
+      "Musha Aleste CN.m3u": "93e89073f58e2c0b0c3b6274c47864881ce88a831d22636d6f51b7e2a73defa1",
+      "Musha Aleste CN.txt": "f2030f9780b3d649c61082fc2dea129480807d19b26ac3a35b6c8601d7bd58a4",
+      "Musha Aleste CN.png": "3de85832097ec28ab4de8eb7ce59a0466f9a368320ecc14386be6a1a8b8ca1c2"
+    },
+    "require_gzip": true
+  },
+  "Souhou - Blue Phoenix MD": {
+    "folder": "Souhou - Blue Phoenix MD",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Introduction.vgz",
+        "gd3": [
+          "Introduction",
+          "イントロダクション",
+          "Souhou - Blue Phoenix",
+          "蒼鳳 ブルーフェニックス",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hidefumi Saito, R. IVY",
+          "斉藤秀史, R. IVY",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "226803231c99d9caf332f9d80416853d674050dfd400261d9f6e6959ee963e13"
+      },
+      {
+        "id": 2,
+        "filename": "02 Stage 4 - Taste Version.vgz",
+        "gd3": [
+          "Stage 4 - Taste Version",
+          "ステージ4（テイスト版）",
+          "Souhou - Blue Phoenix",
+          "蒼鳳 ブルーフェニックス",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hidefumi Saito, R. IVY",
+          "斉藤秀史, R. IVY",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "6591a9f7ff7f905fb5a20594a1ebf7c2aa15ebda65aabfc4d6e79ef0c9dfc4dc"
+      },
+      {
+        "id": 3,
+        "filename": "03 Titleback.vgz",
+        "gd3": [
+          "Titleback",
+          "タイトルバック",
+          "Souhou - Blue Phoenix",
+          "蒼鳳 ブルーフェニックス",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hidefumi Saito, R. IVY",
+          "斉藤秀史, R. IVY",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "3461310c3e5c685c1317046172853f871ad78d555a9cf71a4606c9121dcba43d"
+      },
+      {
+        "id": 4,
+        "filename": "04 Stages 1 and 3.vgz",
+        "gd3": [
+          "Stages 1 and 3",
+          "ステージ1・3",
+          "Souhou - Blue Phoenix",
+          "蒼鳳 ブルーフェニックス",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hidefumi Saito, R. IVY",
+          "斉藤秀史, R. IVY",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "6b43eaade3781c0281d33a94f7636e0a97d5f2a0e889af4304a9b1ee0733d2b6"
+      },
+      {
+        "id": 5,
+        "filename": "05 Boss.vgz",
+        "gd3": [
+          "Boss",
+          "ボス",
+          "Souhou - Blue Phoenix",
+          "蒼鳳 ブルーフェニックス",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hidefumi Saito, R. IVY",
+          "斉藤秀史, R. IVY",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "1d91372bd98c26fdd2217388531a6e3d84db922de54d2906bc463e27dd60ffc4"
+      },
+      {
+        "id": 6,
+        "filename": "06 Stage Clear.vgz",
+        "gd3": [
+          "Stage Clear",
+          "ステージクリア",
+          "Souhou - Blue Phoenix",
+          "蒼鳳 ブルーフェニックス",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hidefumi Saito, R. IVY",
+          "斉藤秀史, R. IVY",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "011ff4193f7955aa6afe229642d5ea73d08c1a414276e051434ec80cbeb9b423"
+      },
+      {
+        "id": 7,
+        "filename": "07 Stages 2 and 4.vgz",
+        "gd3": [
+          "Stages 2 and 4",
+          "ステージ2・4",
+          "Souhou - Blue Phoenix",
+          "蒼鳳 ブルーフェニックス",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hidefumi Saito, R. IVY",
+          "斉藤秀史, R. IVY",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "6fe4c35705f2dc8c841adeb4aadf321f758539070110249f1db3a456faea328f"
+      },
+      {
+        "id": 8,
+        "filename": "08 Final Stage.vgz",
+        "gd3": [
+          "Final Stage",
+          "最終ステージ",
+          "Souhou - Blue Phoenix",
+          "蒼鳳 ブルーフェニックス",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hidefumi Saito, R. IVY",
+          "斉藤秀史, R. IVY",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "e6bd7ce9d03e117f5c0e4723e5e7a1b514c3242aaf9e11c4c4844e6acb3ad00f"
+      },
+      {
+        "id": 9,
+        "filename": "09 Staff Roll.vgz",
+        "gd3": [
+          "Staff Roll",
+          "スタッフロール",
+          "Souhou - Blue Phoenix",
+          "蒼鳳 ブルーフェニックス",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hidefumi Saito, R. IVY",
+          "斉藤秀史, R. IVY",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "1ae2a1579c5b87950e0e135fde247638dcb972987d9573a8cc39317d847029dc"
+      },
+      {
+        "id": 10,
+        "filename": "10 Ranking.vgz",
+        "gd3": [
+          "Ranking",
+          "ランキング",
+          "Souhou - Blue Phoenix",
+          "蒼鳳 ブルーフェニックス",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hidefumi Saito, R. IVY",
+          "斉藤秀史, R. IVY",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "e2661beff05bb5e18b443a992bb7a5a0a70f5610c1cde262623007e6ca00bb03"
+      },
+      {
+        "id": 11,
+        "filename": "11 Game Over.vgz",
+        "gd3": [
+          "Game Over",
+          "ゲームオーバー",
+          "Souhou - Blue Phoenix",
+          "蒼鳳 ブルーフェニックス",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hidefumi Saito, R. IVY",
+          "斉藤秀史, R. IVY",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "a685c3e070164cad06f5d1cd53187a9e7a857f258adab15d55772d87ce971eb9"
+      }
+    ],
+    "extras": {
+      "Souhou - Blue Phoenix MD.m3u": "730cbe8056f62d213b9511e75ae28f3459e51e52db38fc3f7fc9ec43901d21e0",
+      "Souhou - Blue Phoenix MD.txt": "a69fd93f503e8fd944035884cf76d8d51c89cc0ba549a445be1b9161e7ca9769",
+      "Souhou - Blue Phoenix MD.png": "9750168fdf61ab2191aad68e3346308989ee8364a0256353247d593df6409722"
+    },
+    "require_gzip": true
+  },
+  "Puzzle Uo Poko MD": {
+    "folder": "Puzzle Uo Poko MD",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Title.vgz",
+        "gd3": [
+          "Title",
+          "タイトル",
+          "Puzzle Uo Poko",
+          "魚ポコ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuichi Yabuki, MegaDriveRob",
+          "矢吹隆一, MegaDriveRob",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "f756a42501576acb69ec9c6758c6a6e57e620d6482b350571506bf832792fa92"
+      },
+      {
+        "id": 2,
+        "filename": "02 Mode Select.vgz",
+        "gd3": [
+          "Mode Select",
+          "モードセレクト",
+          "Puzzle Uo Poko",
+          "魚ポコ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuichi Yabuki, MegaDriveRob",
+          "矢吹隆一, MegaDriveRob",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "4e90ca15da3c9f3f384250a688421dcedd8708083a83fdda4d96b56a953eca92"
+      },
+      {
+        "id": 3,
+        "filename": "03 Stages 1-6.vgz",
+        "gd3": [
+          "Stages 1-6",
+          "第1話～第6話",
+          "Puzzle Uo Poko",
+          "魚ポコ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuichi Yabuki, MegaDriveRob",
+          "矢吹隆一, MegaDriveRob",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "c06df01c6086267cc7f30297e800658d1601c2c54d81cdab3b04700a9a6825ca"
+      },
+      {
+        "id": 4,
+        "filename": "04 Stage Clear.vgz",
+        "gd3": [
+          "Stage Clear",
+          "ステージクリア",
+          "Puzzle Uo Poko",
+          "魚ポコ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuichi Yabuki, MegaDriveRob",
+          "矢吹隆一, MegaDriveRob",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "59de0e8748d3394daffc89105896bc485b68c2c1653afa87d267a38500460217"
+      },
+      {
+        "id": 5,
+        "filename": "05 Stages 7-12.vgz",
+        "gd3": [
+          "Stages 7-12",
+          "第7話～第12話",
+          "Puzzle Uo Poko",
+          "魚ポコ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuichi Yabuki, MegaDriveRob",
+          "矢吹隆一, MegaDriveRob",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "fcc570c590b1e90e018878a6bc9804feabb195dd0f8b3e5792a363275a27426b"
+      },
+      {
+        "id": 6,
+        "filename": "06 Stages 13-18.vgz",
+        "gd3": [
+          "Stages 13-18",
+          "第13話～第18話",
+          "Puzzle Uo Poko",
+          "魚ポコ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuichi Yabuki, MegaDriveRob",
+          "矢吹隆一, MegaDriveRob",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "b667e74402004d68d805e7584b266e22889e4ad024601f251019fed622288ba2"
+      },
+      {
+        "id": 7,
+        "filename": "07 Stages 19-24.vgz",
+        "gd3": [
+          "Stages 19-24",
+          "第19話～第24話",
+          "Puzzle Uo Poko",
+          "魚ポコ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuichi Yabuki, MegaDriveRob",
+          "矢吹隆一, MegaDriveRob",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "b4cf85e118a1c94c93917a18cf60a212494908b8e453273442f11fa0c472d94f"
+      },
+      {
+        "id": 8,
+        "filename": "08 Stages 25-28.vgz",
+        "gd3": [
+          "Stages 25-28",
+          "第25話～第28話",
+          "Puzzle Uo Poko",
+          "魚ポコ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuichi Yabuki, MegaDriveRob",
+          "矢吹隆一, MegaDriveRob",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "c58836b8eb77cb855cd373941a0e9a0c3648b7eef0a658b82fa45b158054bc3d"
+      },
+      {
+        "id": 9,
+        "filename": "09 Stages 29-30.vgz",
+        "gd3": [
+          "Stages 29-30",
+          "第29話～第30話",
+          "Puzzle Uo Poko",
+          "魚ポコ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuichi Yabuki, MegaDriveRob",
+          "矢吹隆一, MegaDriveRob",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "f268f8c928b2bdfa555dbb018008a04bc308b38e9a3a55fb0f010472a5fad337"
+      },
+      {
+        "id": 10,
+        "filename": "10 Theme of Crunch.vgz",
+        "gd3": [
+          "Theme of Crunch",
+          "ピンチのテーマ",
+          "Puzzle Uo Poko",
+          "魚ポコ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuichi Yabuki, MegaDriveRob",
+          "矢吹隆一, MegaDriveRob",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "9ad0543a062bd9b24c70f67b3dc8c14ce71b481339669c0b3451f4d22427aa9f"
+      },
+      {
+        "id": 11,
+        "filename": "11 Continue.vgz",
+        "gd3": [
+          "Continue",
+          "コンティニュー？",
+          "Puzzle Uo Poko",
+          "魚ポコ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuichi Yabuki, MegaDriveRob",
+          "矢吹隆一, MegaDriveRob",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "8254ff725e2d48ad34112e1466cf4cba7e2a2c74de26d31e4d2d1d7886aa0256"
+      },
+      {
+        "id": 12,
+        "filename": "12 Ending.vgz",
+        "gd3": [
+          "Ending",
+          "エンディング",
+          "Puzzle Uo Poko",
+          "魚ポコ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuichi Yabuki, MegaDriveRob",
+          "矢吹隆一, MegaDriveRob",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "f48894c45d4c67497868d055c68d99737c677ff95fb2d664a25d0d15eae09448"
+      },
+      {
+        "id": 13,
+        "filename": "13 Name Entry.vgz",
+        "gd3": [
+          "Name Entry",
+          "ネームエントリー",
+          "Puzzle Uo Poko",
+          "魚ポコ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuichi Yabuki, MegaDriveRob",
+          "矢吹隆一, MegaDriveRob",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "7453505175debad0e4fac3f7838e65c2fd929aef737ba5507c3a450f9964aeab"
+      },
+      {
+        "id": 14,
+        "filename": "14 Extra Stage Theme.vgz",
+        "gd3": [
+          "Extra Stage Theme",
+          "追加ステージ曲",
+          "Puzzle Uo Poko",
+          "魚ポコ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuichi Yabuki, MegaDriveRob",
+          "矢吹隆一, MegaDriveRob",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "c6e7aba9ea3378ccf0b541e82529f1fa21ad908d7fe0c3c51d1a72446173c711"
+      }
+    ],
+    "extras": {
+      "Puzzle Uo Poko MD.m3u": "f1de2013e6933ae6734671207882de4b3d5357c140651bdbd6bf5208d02e416d",
+      "Puzzle Uo Poko MD.txt": "d88b6296639f1eda484f806884e8979f72a1f09fb063408cf53eaaab6df2cb02",
+      "Puzzle Uo Poko MD.png": "b62a46fc5ca0acef642926a81c0b9b6be1cf285cdbce588f19a82e21847481a6"
+    },
+    "require_gzip": true
+  },
+  "Battletoads Amiga MD": {
+    "folder": "Battletoads Amiga MD",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Title and Prologue.vgz",
+        "gd3": [
+          "Title and Prologue",
+          "タイトルとプロローグ",
+          "Battletoads - Amiga Edition",
+          "バトルトード アミーガ版",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Wise, Mark Knight, vova791",
+          "デビッド・ワイズ, マーク・ナイト, vova791",
+          "2026-12-30",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "112489b0ae0b843b7d8d8f2dc1ddfffe827044b13a88197153898ed69feb67a9"
+      },
+      {
+        "id": 2,
+        "filename": "02 Mission Briefing.vgz",
+        "gd3": [
+          "Mission Briefing",
+          "作戦説明とダーククイーンの挑発",
+          "Battletoads - Amiga Edition",
+          "バトルトード アミーガ版",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Wise, Mark Knight, vova791",
+          "デビッド・ワイズ, マーク・ナイト, vova791",
+          "2026-12-30",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "6e8b33e8b0a0a6b83d4dbeb4c3d4373cfef00756b6e182ca8d9448788ccea853"
+      },
+      {
+        "id": 3,
+        "filename": "03 Stage Map.vgz",
+        "gd3": [
+          "Stage Map",
+          "ステージマップ",
+          "Battletoads - Amiga Edition",
+          "バトルトード アミーガ版",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Wise, Mark Knight, vova791",
+          "デビッド・ワイズ, マーク・ナイト, vova791",
+          "2026-12-30",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "23bb8689a0b3d826504d0773b088b014de26ee20c77a3da5411bc512ef164372"
+      },
+      {
+        "id": 4,
+        "filename": "04 Ragnarok's Canyon.vgz",
+        "gd3": [
+          "Ragnarok's Canyon",
+          "ラグナロク渓谷",
+          "Battletoads - Amiga Edition",
+          "バトルトード アミーガ版",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Wise, Mark Knight, vova791",
+          "デビッド・ワイズ, マーク・ナイト, vova791",
+          "2026-12-30",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "e849568da2c143352abf2b0c2ebe760b6d93b370fb60b60a5e4d261b7b0dfa27"
+      },
+      {
+        "id": 5,
+        "filename": "05 Boss Battle - Armageddon.vgz",
+        "gd3": [
+          "Boss Battle - Armageddon",
+          "ボス戦・アルマゲドン",
+          "Battletoads - Amiga Edition",
+          "バトルトード アミーガ版",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Wise, Mark Knight, vova791",
+          "デビッド・ワイズ, マーク・ナイト, vova791",
+          "2026-12-30",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "2ded8f9482f0bb750baa3bb67c403ea733fa2d529ca0a1c4ef093c72ccea365b"
+      },
+      {
+        "id": 6,
+        "filename": "06 Level Complete.vgz",
+        "gd3": [
+          "Level Complete",
+          "ステージクリア",
+          "Battletoads - Amiga Edition",
+          "バトルトード アミーガ版",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Wise, Mark Knight, vova791",
+          "デビッド・ワイズ, マーク・ナイト, vova791",
+          "2026-12-30",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "8e236ea54aeb0c2048915e2076952be691762a21051f0990599f5766449c795c"
+      },
+      {
+        "id": 7,
+        "filename": "07 Warp.vgz",
+        "gd3": [
+          "Warp",
+          "ワープ",
+          "Battletoads - Amiga Edition",
+          "バトルトード アミーガ版",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Wise, Mark Knight, vova791",
+          "デビッド・ワイズ, マーク・ナイト, vova791",
+          "2026-12-30",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "7e54b6573d63ae556dcf5f02b7d59ef434a8402d966954914d424f2f842a38e0"
+      },
+      {
+        "id": 8,
+        "filename": "08 Wookie Hole.vgz",
+        "gd3": [
+          "Wookie Hole",
+          "ウォーキーの穴",
+          "Battletoads - Amiga Edition",
+          "バトルトード アミーガ版",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Wise, Mark Knight, vova791",
+          "デビッド・ワイズ, マーク・ナイト, vova791",
+          "2026-12-30",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "9e4100b857c4f11f84c9e18b88f5fbd9d1bccaa147af8089136a9ab933cf6787"
+      },
+      {
+        "id": 9,
+        "filename": "09 Pot Holing.vgz",
+        "gd3": [
+          "Pot Holing",
+          "地底トンネル",
+          "Battletoads - Amiga Edition",
+          "バトルトード アミーガ版",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Wise, Mark Knight, vova791",
+          "デビッド・ワイズ, マーク・ナイト, vova791",
+          "2026-12-30",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "5db85c0a77b6a7193bc32f71d5d5026153bd074750f13202d4bdd0194a47680e"
+      },
+      {
+        "id": 10,
+        "filename": "10 Arctic Caverns.vgz",
+        "gd3": [
+          "Arctic Caverns",
+          "氷の洞窟",
+          "Battletoads - Amiga Edition",
+          "バトルトード アミーガ版",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Wise, Mark Knight, vova791",
+          "デビッド・ワイズ, マーク・ナイト, vova791",
+          "2026-12-30",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "ebc33f20879fb94b6125e5b87e59db4f66934b53c81070cd5014d4a2c2316c0e"
+      },
+      {
+        "id": 11,
+        "filename": "11 Backpackin'.vgz",
+        "gd3": [
+          "Backpackin'",
+          "空中戦",
+          "Battletoads - Amiga Edition",
+          "バトルトード アミーガ版",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Wise, Mark Knight, vova791",
+          "デビッド・ワイズ, マーク・ナイト, vova791",
+          "2026-12-30",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "bcf55f1ecda5587350f23660d3f0195f0df765d1683af9b6e83c32d87651e7da"
+      },
+      {
+        "id": 12,
+        "filename": "12 Karnath's Lair.vgz",
+        "gd3": [
+          "Karnath's Lair",
+          "カーナスの巣",
+          "Battletoads - Amiga Edition",
+          "バトルトード アミーガ版",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Wise, Mark Knight, vova791",
+          "デビッド・ワイズ, マーク・ナイト, vova791",
+          "2026-12-30",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "51b79a295f484ed04a6a26032b7210c3c2af7567d09aa4f057c1442b9d4f8a44"
+      },
+      {
+        "id": 13,
+        "filename": "13 Volkmire's Inferno.vgz",
+        "gd3": [
+          "Volkmire's Inferno",
+          "ヴォルクマイアの地獄",
+          "Battletoads - Amiga Edition",
+          "バトルトード アミーガ版",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Wise, Mark Knight, vova791",
+          "デビッド・ワイズ, マーク・ナイト, vova791",
+          "2026-12-30",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "59b311416946adda1877e8020025a6fd9e3605cc1752e630335fd8b5781a2a7f"
+      },
+      {
+        "id": 14,
+        "filename": "14 Rat Race.vgz",
+        "gd3": [
+          "Rat Race",
+          "ネズミとの競走",
+          "Battletoads - Amiga Edition",
+          "バトルトード アミーガ版",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Wise, Mark Knight, vova791",
+          "デビッド・ワイズ, マーク・ナイト, vova791",
+          "2026-12-30",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "69ae7d7631748fb13c3e99d0c21686e27c9a53bd8900859d8e5c4fde06843a86"
+      },
+      {
+        "id": 15,
+        "filename": "15 Clinger-Winger.vgz",
+        "gd3": [
+          "Clinger-Winger",
+          "クリンガーウィンガー",
+          "Battletoads - Amiga Edition",
+          "バトルトード アミーガ版",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Wise, Mark Knight, vova791",
+          "デビッド・ワイズ, マーク・ナイト, vova791",
+          "2026-12-30",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "632dd790383a74555ae06d5fc6ddd59e976d71c832c3eadbb7258098dd13e863"
+      },
+      {
+        "id": 16,
+        "filename": "16 The Revolution.vgz",
+        "gd3": [
+          "The Revolution",
+          "回転塔",
+          "Battletoads - Amiga Edition",
+          "バトルトード アミーガ版",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Wise, Mark Knight, vova791",
+          "デビッド・ワイズ, マーク・ナイト, vova791",
+          "2026-12-30",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "93da8ec3863d0883529b5ab91a293fdfa5140099bc39bad3c0c2d8c5c69821ed"
+      },
+      {
+        "id": 17,
+        "filename": "17 Game Over - Continue.vgz",
+        "gd3": [
+          "Game Over - Continue?",
+          "ゲームオーバー・コンティニュー",
+          "Battletoads - Amiga Edition",
+          "バトルトード アミーガ版",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Wise, Mark Knight, vova791",
+          "デビッド・ワイズ, マーク・ナイト, vova791",
+          "2026-12-30",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "5eb7b54208e43be54f83878a2e0617efaf44f489c1ae48e38f826ae8a54361d0"
+      }
+    ],
+    "extras": {
+      "Battletoads Amiga MD.m3u": "959296620cbe63997778dc531b39fc5f57ca764ff43b24dcbe248fadc0c1b5f6",
+      "Battletoads Amiga MD.txt": "8641f7b55c00a9c4d157f92397c23b5c6b24c9e55b7dda968cf6e76b59b9944e",
+      "Battletoads Amiga MD.png": "a207116243c3f11c33c6ad8ad9882cc40b3165f24083277140e68dac76536a57"
+    },
+    "require_gzip": true
+  },
+  "Super Star Shooter MD": {
+    "folder": "Super Star Shooter MD",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Theme of Tiny Game System.vgz",
+        "gd3": [
+          "Theme of Tiny Game System",
+          "タイニーゲームシステムのテーマ",
+          "Super Star Shooter",
+          "スーパースターシューター",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "POMP THE BASS, R. IVY",
+          "POMP THE BASS, R. IVY",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "69c97f5f49c00eccaf701acac40c6977d8483367594ffb9717dd907150ca2d8c"
+      },
+      {
+        "id": 2,
+        "filename": "02 Welcome to Tiny Game World.vgz",
+        "gd3": [
+          "Welcome to Tiny Game World",
+          "タイニーゲームワールドへようこそ",
+          "Super Star Shooter",
+          "スーパースターシューター",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "POMP THE BASS, R. IVY",
+          "POMP THE BASS, R. IVY",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "9e691f8767d1cc69779ee6c858fb28ced84385814c718c8bf1b167ebce61d939"
+      },
+      {
+        "id": 3,
+        "filename": "03 Dark Blue - Vector '91.vgz",
+        "gd3": [
+          "Dark Blue - Vector '91",
+          "ダークブルー（2分モード）",
+          "Super Star Shooter",
+          "スーパースターシューター",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "POMP THE BASS, R. IVY",
+          "POMP THE BASS, R. IVY",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "115fb31cf8375b2d8160c3fb99df56913220630cc919b815ae185b4320a63ac2"
+      },
+      {
+        "id": 4,
+        "filename": "04 Let's Go Submarine.vgz",
+        "gd3": [
+          "Let's Go Submarine",
+          "いえろ～さぶまりん",
+          "Super Star Shooter",
+          "スーパースターシューター",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "POMP THE BASS, R. IVY",
+          "POMP THE BASS, R. IVY",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "49261874ce037421aa76aefcb6c1d5261b954667151dc0f44f1b0e51caddf0a7"
+      },
+      {
+        "id": 5,
+        "filename": "05 Galaxy.vgz",
+        "gd3": [
+          "Galaxy",
+          "ギャラクシー（5分モード）",
+          "Super Star Shooter",
+          "スーパースターシューター",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "POMP THE BASS, R. IVY",
+          "POMP THE BASS, R. IVY",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "4db7409dfcac357ff670ff32881226730c9df253146de2e536dc25bb84eca397"
+      },
+      {
+        "id": 6,
+        "filename": "06 Borderline.vgz",
+        "gd3": [
+          "Borderline",
+          "ボーダーライン（中ボス）",
+          "Super Star Shooter",
+          "スーパースターシューター",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "POMP THE BASS, R. IVY",
+          "POMP THE BASS, R. IVY",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "cb9c448cbec3c7dd4e4862d9bcbf72f5cdcf94ad964dcad092e87944b16a1a41"
+      },
+      {
+        "id": 7,
+        "filename": "07 Dash Dash Dash.vgz",
+        "gd3": [
+          "Dash Dash Dash",
+          "ダッシュ・ダッシュ・ダッシュ（ボス）",
+          "Super Star Shooter",
+          "スーパースターシューター",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "POMP THE BASS, R. IVY",
+          "POMP THE BASS, R. IVY",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "cc0bab2e2dfae9630187976210acb3ddf84e79d3bc04e528bc61fa26a11fb9c9"
+      },
+      {
+        "id": 8,
+        "filename": "08 Go to Dream - Stage Clear.vgz",
+        "gd3": [
+          "Go to Dream - Stage Clear",
+          "夢へ（ステージクリア）",
+          "Super Star Shooter",
+          "スーパースターシューター",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "POMP THE BASS, R. IVY",
+          "POMP THE BASS, R. IVY",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "836ce3b2114de98e62b68109d423488ac89b3d2410f4c558a5582fbda0267a72"
+      },
+      {
+        "id": 9,
+        "filename": "09 After Battle - Game Over.vgz",
+        "gd3": [
+          "After Battle - Game Over",
+          "戦いの後（ゲームオーバー）",
+          "Super Star Shooter",
+          "スーパースターシューター",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "POMP THE BASS, R. IVY",
+          "POMP THE BASS, R. IVY",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "d936aed26c1f7792b11193af17606ca82880281511f508dfb5074a4668398bd7"
+      },
+      {
+        "id": 10,
+        "filename": "10 Endless Game - Score Table.vgz",
+        "gd3": [
+          "Endless Game - Score Table",
+          "エンドレスゲーム（スコア表）",
+          "Super Star Shooter",
+          "スーパースターシューター",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "POMP THE BASS, R. IVY",
+          "POMP THE BASS, R. IVY",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "7e02d085271962325a18fd8d795cc10871e6f38b7b7c5076fae793217b4db661"
+      },
+      {
+        "id": 11,
+        "filename": "11 Sky Blue - Unused.vgz",
+        "gd3": [
+          "Sky Blue - Unused",
+          "スカイブルー（未使用）",
+          "Super Star Shooter",
+          "スーパースターシューター",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "POMP THE BASS, R. IVY",
+          "POMP THE BASS, R. IVY",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "a3b390ad594070ea17a9e9af904a5f3f08bc9a927cac3fa83d6a6343cdc311d6"
+      },
+      {
+        "id": 12,
+        "filename": "12 Fall in Hole - Unused.vgz",
+        "gd3": [
+          "Fall in Hole - Unused",
+          "フォール・イン・ホール（未使用）",
+          "Super Star Shooter",
+          "スーパースターシューター",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "POMP THE BASS, R. IVY",
+          "POMP THE BASS, R. IVY",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "a4c24827dd3ddb5726abb2ecb3795aca5e440df307335062170d62494bde4a83"
+      }
+    ],
+    "extras": {
+      "Super Star Shooter MD.m3u": "bea34f763fb036402ac1a22cda504ed33fbfd3cf00a282f868dc1f07adb63ce4",
+      "Super Star Shooter MD.txt": "5aa5765aca4c066ebe0f713805bc1e61b9856ab0678d99e7db710b2e24168283",
+      "Super Star Shooter MD.png": "c4c9eddb666ad55ad52ef8cd7f5e7a4b5b759905914223be4ea042cae4b3e258"
+    },
+    "require_gzip": true
+  },
+  "Space Manbow MD": {
+    "folder": "Space Manbow MD",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Konami Logo.vgz",
+        "gd3": [
+          "Konami Logo",
+          "コナミロゴ",
+          "Space Manbow MD",
+          "スペースマンボウ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Konami Kukeiha Club, Morpheu",
+          "コナミ矩形波倶楽部, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "7010e625238ab2a0fff15e1752d5447c95c893375fbc107e15a59087e1eb50c5"
+      },
+      {
+        "id": 2,
+        "filename": "02 Beyond the Darkness - Opening.vgz",
+        "gd3": [
+          "Beyond the Darkness - Opening",
+          "オープニング",
+          "Space Manbow MD",
+          "スペースマンボウ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Michiru Yamane, Tsuyoshi Sekito, Morpheu",
+          "山根ミチル, 関戸剛, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "e1c4d4f9352177e1f973514060809b4a32a6126a6be28be6f1407fcdedd2a558"
+      },
+      {
+        "id": 3,
+        "filename": "03 Battle Ship - Stage 1.vgz",
+        "gd3": [
+          "Battle Ship - Stage 1",
+          "ステージ１",
+          "Space Manbow MD",
+          "スペースマンボウ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Tsuyoshi Sekito, Morpheu",
+          "関戸剛, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "b4f0ee8112683501231cfeb0b6becf75083a90829f08128afd5a40ffeac7dd04"
+      },
+      {
+        "id": 4,
+        "filename": "04 Hydra - Boss.vgz",
+        "gd3": [
+          "Hydra - Boss",
+          "通常ボス",
+          "Space Manbow MD",
+          "スペースマンボウ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Tsuyoshi Sekito, Morpheu",
+          "関戸剛, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "71f350f174d0cc3f716194ebc7f23f7dfe807eb3cb77bdeda56a0bde6f3a0a58"
+      },
+      {
+        "id": 5,
+        "filename": "05 Stage Clear.vgz",
+        "gd3": [
+          "Stage Clear",
+          "ステージクリア",
+          "Space Manbow MD",
+          "スペースマンボウ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Konami Kukeiha Club, Morpheu",
+          "コナミ矩形波倶楽部, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "b29868b180f9d496ca6d50df50cc61b72ac39512c12ab20445dddcd5b10cdd3f"
+      },
+      {
+        "id": 6,
+        "filename": "06 Providence - Stage 2.vgz",
+        "gd3": [
+          "Providence - Stage 2",
+          "ステージ２",
+          "Space Manbow MD",
+          "スペースマンボウ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Tsuyoshi Sekito, Morpheu",
+          "関戸剛, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "ebab2b9ad07c17bff3457cc3920dadeca3e9b51a7afc998866794789c883cff7"
+      },
+      {
+        "id": 7,
+        "filename": "07 Aquarium - Stage 3.vgz",
+        "gd3": [
+          "Aquarium - Stage 3",
+          "ステージ３",
+          "Space Manbow MD",
+          "スペースマンボウ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yuko Kurahashi, Morpheu",
+          "倉橋裕子, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "5c1f37cc5e883fd608a1b95ccee44e04cc193ee017a5a3f2b03e34dcacf91460"
+      },
+      {
+        "id": 8,
+        "filename": "08 Parallel Space - Stage 4.vgz",
+        "gd3": [
+          "Parallel Space - Stage 4",
+          "ステージ４",
+          "Space Manbow MD",
+          "スペースマンボウ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Tsuyoshi Sekito, Morpheu",
+          "関戸剛, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "82aa43b299fb802875b9c36735a7f274211c151bce1e913c65e4fdeedd07eea6"
+      },
+      {
+        "id": 9,
+        "filename": "09 Zone 5150 - Stage 5.vgz",
+        "gd3": [
+          "Zone 5150 - Stage 5",
+          "ステージ５",
+          "Space Manbow MD",
+          "スペースマンボウ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Tsuyoshi Sekito, Morpheu",
+          "関戸剛, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "86f07cdf350e9b7e592fe77271905fa2582a6c0c0512fc3c67780246987cccaa"
+      },
+      {
+        "id": 10,
+        "filename": "10 Dust-Dust-Dust - Stage 6.vgz",
+        "gd3": [
+          "Dust-Dust-Dust - Stage 6",
+          "ステージ６",
+          "Space Manbow MD",
+          "スペースマンボウ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Tsuyoshi Sekito, Morpheu",
+          "関戸剛, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "371bb4b8ad9f8e1093593a531b9a10c6b463297ac1156e25d219dc0bb3b5e975"
+      },
+      {
+        "id": 11,
+        "filename": "11 Fire Warning - Stage 7.vgz",
+        "gd3": [
+          "Fire Warning - Stage 7",
+          "ステージ７",
+          "Space Manbow MD",
+          "スペースマンボウ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Tsuyoshi Sekito, Morpheu",
+          "関戸剛, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "aab16a57bf626ada7f6ab3e4e6bfdf59ed309e23a592ff314e6b06c003425bde"
+      },
+      {
+        "id": 12,
+        "filename": "12 Psychopathy - Warp Demo.vgz",
+        "gd3": [
+          "Psychopathy - Warp Demo",
+          "ワープデモ",
+          "Space Manbow MD",
+          "スペースマンボウ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yuji Takenouchi, Morpheu",
+          "竹ノ内裕治, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "c3095e7705e82e28e79d11f9b9d2e5beeeba49f7abd6ace0f8b527b7bcf14bc9"
+      },
+      {
+        "id": 13,
+        "filename": "13 Brilliance - Stage 8.vgz",
+        "gd3": [
+          "Brilliance - Stage 8",
+          "ステージ８",
+          "Space Manbow MD",
+          "スペースマンボウ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Tsuyoshi Sekito, Morpheu",
+          "関戸剛, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "8f95f5a482911d6900d0d540acef80f21f355228973174532356230174fa436d"
+      },
+      {
+        "id": 14,
+        "filename": "14 Moan - Final Boss.vgz",
+        "gd3": [
+          "Moan - Final Boss",
+          "最終ボス",
+          "Space Manbow MD",
+          "スペースマンボウ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Tsuyoshi Sekito, Morpheu",
+          "関戸剛, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "2c5c42fea53a38587ef1293b399da1f4a2516d1d1725fd241face630e724ef48"
+      },
+      {
+        "id": 15,
+        "filename": "15 Memoire - Ending.vgz",
+        "gd3": [
+          "Memoire - Ending",
+          "エンディング",
+          "Space Manbow MD",
+          "スペースマンボウ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yuji Takenouchi, Morpheu",
+          "竹ノ内裕治, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "54b64866118a7148799aaa3c253c3172296026bea2fbc4da37579ec69e805e10"
+      },
+      {
+        "id": 16,
+        "filename": "16 Disappearance - Game Over.vgz",
+        "gd3": [
+          "Disappearance - Game Over",
+          "ゲームオーバー",
+          "Space Manbow MD",
+          "スペースマンボウ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Tsuyoshi Sekito, Morpheu",
+          "関戸剛, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "81315439bed74530d1ac2ccb30474cdc600a1cd89bb2646591534d3118278351"
+      }
+    ],
+    "extras": {
+      "Space Manbow MD.m3u": "f513d5d108fb742a0d9e8ee759e7c1eec80070783fe46fa03db6488733d78018",
+      "Space Manbow MD.txt": "5ba6e41e0fd1986cb88370936d09ff80d5188f325143e0c9cb33ca17c30030cf",
+      "Space Manbow MD.png": "a58837850b48158080b8030e0efc23007b11aa55a1e10aa5759e20d6c32faf4e"
+    },
+    "require_gzip": true
+  },
+  "Star Trader MD": {
+    "folder": "Star Trader MD",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Launching - Title.vgz",
+        "gd3": [
+          "Launching - Title",
+          "出撃（タイトル）",
+          "Star Trader",
+          "スタートレーダー",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Mieko Ishikawa, Keishi Yonao, Yasuo Ito, R. IVY",
+          "石川三恵子, 与猶啓至, 伊藤康夫, R. IVY",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "058928d20b24db3171c64a2cc48e37582bbaf364adfae4c5a1b4d4addb4511a0"
+      },
+      {
+        "id": 2,
+        "filename": "02 The Logic of Shooters - Stage 1.vgz",
+        "gd3": [
+          "The Logic of Shooters - Stage 1",
+          "シューティングの論理（ステージ1）",
+          "Star Trader",
+          "スタートレーダー",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Keishi Yonao, Yasuo Ito, R. IVY",
+          "与猶啓至, 伊藤康夫, R. IVY",
+          "2026-12",
+          "denjhang, codex",
+          "Stage 1 Zone Silva"
+        ],
+        "sha256": "4752c3bcb87be924a58b301b8c9a24839ee00730b0fd52e31b0875b1e1f1a29d"
+      },
+      {
+        "id": 3,
+        "filename": "03 Ugly Beauty - Stage 2.vgz",
+        "gd3": [
+          "Ugly Beauty - Stage 2",
+          "醜悪なる美（ステージ2）",
+          "Star Trader",
+          "スタートレーダー",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Keishi Yonao, Yasuo Ito, R. IVY",
+          "与猶啓至, 伊藤康夫, R. IVY",
+          "2026-12",
+          "denjhang, codex",
+          "Stage 2 Zone Oguma"
+        ],
+        "sha256": "342a830d40647588422f596440fa9f99e8ae4ede71051fd128468e3558294312"
+      },
+      {
+        "id": 4,
+        "filename": "04 Moon Space - Stage 3.vgz",
+        "gd3": [
+          "Moon Space - Stage 3",
+          "月の空間（ステージ3）",
+          "Star Trader",
+          "スタートレーダー",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Mieko Ishikawa, Keishi Yonao, Yasuo Ito, R. IVY",
+          "石川三恵子, 与猶啓至, 伊藤康夫, R. IVY",
+          "2026-12",
+          "denjhang, codex",
+          "Stage 3 Zone Lufa"
+        ],
+        "sha256": "a0734c820d4b37307cd1d77d4444a579ed64a055332434f28b4f9295108f29ca"
+      },
+      {
+        "id": 5,
+        "filename": "05 The Vision - Stage 4.vgz",
+        "gd3": [
+          "The Vision - Stage 4",
+          "幻影（ステージ4）",
+          "Star Trader",
+          "スタートレーダー",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Keishi Yonao, Yasuo Ito, R. IVY",
+          "与猶啓至, 伊藤康夫, R. IVY",
+          "2026-12",
+          "denjhang, codex",
+          "Stage 4 Zone Vaha"
+        ],
+        "sha256": "31124f54a76c4d497dd74a51e5d282757caa7ad9a12111395110b8e936c9d014"
+      },
+      {
+        "id": 6,
+        "filename": "06 Else - Stage 5.vgz",
+        "gd3": [
+          "Else - Stage 5",
+          "もうひとつの世界（ステージ5）",
+          "Star Trader",
+          "スタートレーダー",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Keishi Yonao, Yasuo Ito, R. IVY",
+          "与猶啓至, 伊藤康夫, R. IVY",
+          "2026-12",
+          "denjhang, codex",
+          "Stage 5 Zone Molgana"
+        ],
+        "sha256": "f101e4c8ad541176ceef48dcba5faf07c9eba4bf1ffb0ea2fae199181b1543fe"
+      },
+      {
+        "id": 7,
+        "filename": "07 Tyle - Stage 6.vgz",
+        "gd3": [
+          "Tyle - Stage 6",
+          "ステージ6",
+          "Star Trader",
+          "スタートレーダー",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Keishi Yonao, Yasuo Ito, R. IVY",
+          "与猶啓至, 伊藤康夫, R. IVY",
+          "2026-12",
+          "denjhang, codex",
+          "Stage 6 Zone Fire"
+        ],
+        "sha256": "37404e4a61d5ddbb7d51a9b73a844a15732a32dc9dca35c560729794f5ac74df"
+      },
+      {
+        "id": 8,
+        "filename": "08 Half Tone - Stage 7.vgz",
+        "gd3": [
+          "Half Tone - Stage 7",
+          "ハーフトーン（ステージ7）",
+          "Star Trader",
+          "スタートレーダー",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Keishi Yonao, Yasuo Ito, R. IVY",
+          "与猶啓至, 伊藤康夫, R. IVY",
+          "2026-12",
+          "denjhang, codex",
+          "Stage 7 Zone Hugi"
+        ],
+        "sha256": "9428a40aba618c9cad75120c2bff31a803b2ebd2b8a1f30b006240cc3860023b"
+      },
+      {
+        "id": 9,
+        "filename": "09 Intention to Mystery - Staff Roll.vgz",
+        "gd3": [
+          "Intention to Mystery - Staff Roll",
+          "神秘への意向（スタッフロール）",
+          "Star Trader",
+          "スタートレーダー",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Keishi Yonao, Yasuo Ito, R. IVY",
+          "与猶啓至, 伊藤康夫, R. IVY",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "d308f7f35e50fe1550c41cfa4f9f7023291268b0c9034326f0d78c4591b05007"
+      },
+      {
+        "id": 10,
+        "filename": "10 Game Over.vgz",
+        "gd3": [
+          "Game Over",
+          "ゲームオーバー",
+          "Star Trader",
+          "スタートレーダー",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Keishi Yonao, Yasuo Ito, R. IVY",
+          "与猶啓至, 伊藤康夫, R. IVY",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "4cfdc86242d171e4db6d2cbde4288fb91857362bee0b157b701f1bcf98df0b1f"
+      },
+      {
+        "id": 11,
+        "filename": "11 Unused Theme.vgz",
+        "gd3": [
+          "Unused Theme",
+          "未使用曲",
+          "Star Trader",
+          "スタートレーダー",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Keishi Yonao, Yasuo Ito, R. IVY",
+          "与猶啓至, 伊藤康夫, R. IVY",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "9db2dd111caa17b4b8c1bed690cc6ccc4878365e3989c0788498749aabf4c790"
+      }
+    ],
+    "extras": {
+      "Star Trader MD.m3u": "d62c43b1e603dff349da91e803ee8d5b60698a00c416d15de674590ac1d63013",
+      "Star Trader MD.txt": "9d74ac8b8feae5ce84765751e5ef732418eaad1024acc700b41391e658a57564",
+      "Star Trader MD.png": "309034253db0928ca184db8703e3bf680dd6bec0b48171d2a66083ff8d460e58"
+    },
+    "require_gzip": true
+  },
+  "Chip 'n Dale Rescue Rangers MD": {
+    "folder": "Chip 'n Dale Rescue Rangers MD",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Rescue Rangers Theme - Title.vgz",
+        "gd3": [
+          "Rescue Rangers Theme - Title",
+          "チップとデールのテーマ（タイトル）",
+          "Chip 'n Dale Rescue Rangers",
+          "チップとデールの大作戦",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Mark Mueller, Harumi Fujita, TZAR",
+          "マーク・ミューラー, 藤田晴美, TZAR",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "7317e1868613a8f6c70ea543e0f72748f87e7c1f1c9f484133b34fb6b9495050"
+      },
+      {
+        "id": 2,
+        "filename": "02 Zone 0.vgz",
+        "gd3": [
+          "Zone 0",
+          "ゾーン0",
+          "Chip 'n Dale Rescue Rangers",
+          "チップとデールの大作戦",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Harumi Fujita, TZAR",
+          "藤田晴美, TZAR",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "1eeeeaa97507b163e3af62426e75dd334961295bfda11c4394f955bbe6a61c8d"
+      },
+      {
+        "id": 3,
+        "filename": "03 Map.vgz",
+        "gd3": [
+          "Map",
+          "マップ",
+          "Chip 'n Dale Rescue Rangers",
+          "チップとデールの大作戦",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Harumi Fujita, TZAR",
+          "藤田晴美, TZAR",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "844cf5b7f01f38bb6a8edea8ecc93e703536ca2b19efc2bb3e65cc4d37d98287"
+      },
+      {
+        "id": 4,
+        "filename": "04 Zones A, C and E.vgz",
+        "gd3": [
+          "Zones A, C and E",
+          "ゾーンA・C・E",
+          "Chip 'n Dale Rescue Rangers",
+          "チップとデールの大作戦",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Harumi Fujita, TZAR",
+          "藤田晴美, TZAR",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "0cb4b47246667a358a19b2ab54007e3b9b9fe22b60a846c3a09f0bccd4c76a36"
+      },
+      {
+        "id": 5,
+        "filename": "05 Zone B.vgz",
+        "gd3": [
+          "Zone B",
+          "ゾーンB",
+          "Chip 'n Dale Rescue Rangers",
+          "チップとデールの大作戦",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Harumi Fujita, TZAR",
+          "藤田晴美, TZAR",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "838703c3e5f54ffdc1046ef89c4ac63130b824c92b7e523f097f0a704782a91a"
+      },
+      {
+        "id": 6,
+        "filename": "06 Zone D.vgz",
+        "gd3": [
+          "Zone D",
+          "ゾーンD",
+          "Chip 'n Dale Rescue Rangers",
+          "チップとデールの大作戦",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Harumi Fujita, TZAR",
+          "藤田晴美, TZAR",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "83a08ca739ba27dbd1081d388e8cdc6f55ddba08c3be65b9e0a110341211ddc0"
+      },
+      {
+        "id": 7,
+        "filename": "07 Zones F, H and I.vgz",
+        "gd3": [
+          "Zones F, H and I",
+          "ゾーンF・H・I",
+          "Chip 'n Dale Rescue Rangers",
+          "チップとデールの大作戦",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Harumi Fujita, TZAR",
+          "藤田晴美, TZAR",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "7f0125241380aad774e10d931534abfb99d2a91f62ea97568ba3f471007af963"
+      },
+      {
+        "id": 8,
+        "filename": "08 Zone G.vgz",
+        "gd3": [
+          "Zone G",
+          "ゾーンG",
+          "Chip 'n Dale Rescue Rangers",
+          "チップとデールの大作戦",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Harumi Fujita, TZAR",
+          "藤田晴美, TZAR",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "064471dcbb159ca5e170d2b8514f2910b56834657e41fcc278a63aa57fa838b8"
+      },
+      {
+        "id": 9,
+        "filename": "09 Zone J.vgz",
+        "gd3": [
+          "Zone J",
+          "ゾーンJ",
+          "Chip 'n Dale Rescue Rangers",
+          "チップとデールの大作戦",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Harumi Fujita, TZAR",
+          "藤田晴美, TZAR",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "c849a51567c3832b70274c3a33814a5dd25b2f01b73b329e2ed5a3904c1ad597"
+      },
+      {
+        "id": 10,
+        "filename": "10 Power Up.vgz",
+        "gd3": [
+          "Power Up",
+          "パワーアップ",
+          "Chip 'n Dale Rescue Rangers",
+          "チップとデールの大作戦",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Harumi Fujita, TZAR",
+          "藤田晴美, TZAR",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "8d18594f6044f9ca83e044b275ad178bbdb6827477548b5f22918ffb939470ea"
+      },
+      {
+        "id": 11,
+        "filename": "11 Boss.vgz",
+        "gd3": [
+          "Boss",
+          "ボス",
+          "Chip 'n Dale Rescue Rangers",
+          "チップとデールの大作戦",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Harumi Fujita, TZAR",
+          "藤田晴美, TZAR",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "d1b0f67608c3323b0863ba59496e3db46babe42ecc76c7b1eee615598175f820"
+      },
+      {
+        "id": 12,
+        "filename": "12 Zone Clear.vgz",
+        "gd3": [
+          "Zone Clear",
+          "ゾーンクリア",
+          "Chip 'n Dale Rescue Rangers",
+          "チップとデールの大作戦",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Harumi Fujita, TZAR",
+          "藤田晴美, TZAR",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "0fd7303bcb38fb0a057491d67f3cfaa77a49415c80307738226f7cd7d7825ddf"
+      },
+      {
+        "id": 13,
+        "filename": "13 Bonus.vgz",
+        "gd3": [
+          "Bonus",
+          "ボーナス",
+          "Chip 'n Dale Rescue Rangers",
+          "チップとデールの大作戦",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Harumi Fujita, TZAR",
+          "藤田晴美, TZAR",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "35348eccc2ac1eb21adef9fb6badd05b261f7cb2cae99178a6be3d31631e2f08"
+      },
+      {
+        "id": 14,
+        "filename": "14 Ending.vgz",
+        "gd3": [
+          "Ending",
+          "エンディング",
+          "Chip 'n Dale Rescue Rangers",
+          "チップとデールの大作戦",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Harumi Fujita, TZAR",
+          "藤田晴美, TZAR",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "649ac18032ea3114dc48b7af73912e64f459025117cf03708892752dc10c1ca8"
+      },
+      {
+        "id": 15,
+        "filename": "15 Game Over.vgz",
+        "gd3": [
+          "Game Over",
+          "ゲームオーバー",
+          "Chip 'n Dale Rescue Rangers",
+          "チップとデールの大作戦",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Harumi Fujita, TZAR",
+          "藤田晴美, TZAR",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "0a64a9b2fabc69ebf76ec21b66316c8c1cb3e088284d27685e1253c785299eb3"
+      }
+    ],
+    "extras": {
+      "Chip 'n Dale Rescue Rangers MD.m3u": "5ca29116c5c772550911390b44cab4829009d13820cc14f09f726a6d0e3e8ee6",
+      "Chip 'n Dale Rescue Rangers MD.txt": "b1cba06b1bf263225985f9c222fd41ab499ca8f6c6cc8d803cc2730bd3161dcc",
+      "Chip 'n Dale Rescue Rangers MD.png": "d82d1843bcb83385b3bd43ce0dc947b4ff4a4a7e673b14c4d41fbf3927a709bd"
+    },
+    "require_gzip": true
+  },
+  "Mega Raptor": {
+    "folder": "Mega Raptor",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Raptor Intro.vgz",
+        "gd3": [
+          "Raptor Intro",
+          "オープニング",
+          "Mega Raptor - Call of the Shadows",
+          "メガラプター",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Matt Murphy, Morpheu",
+          "マット・マーフィー, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "1d92009e4701196e45fc882fc3b9158786dfe9117e3f81ee84b29eec52a55323"
+      },
+      {
+        "id": 2,
+        "filename": "02 Main Menu.vgz",
+        "gd3": [
+          "Main Menu",
+          "メインメニュー",
+          "Mega Raptor - Call of the Shadows",
+          "メガラプター",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Matt Murphy, Morpheu",
+          "マット・マーフィー, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "9fb95ff5b3ef19627dea5a9cf29299db18d11b2f9a855916e96e6079710d78b1"
+      },
+      {
+        "id": 3,
+        "filename": "03 Hangar.vgz",
+        "gd3": [
+          "Hangar",
+          "格納庫",
+          "Mega Raptor - Call of the Shadows",
+          "メガラプター",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Matt Murphy, Morpheu",
+          "マット・マーフィー, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "1550092f8b1e0ed839a3f3a26be927419d616aa6d2f704a52e1c43b5d7768637"
+      },
+      {
+        "id": 4,
+        "filename": "04 Wave Music 1.vgz",
+        "gd3": [
+          "Wave Music 1",
+          "ウェーブ１",
+          "Mega Raptor - Call of the Shadows",
+          "メガラプター",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Matt Murphy, Morpheu",
+          "マット・マーフィー, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "6b40444b440c38d87552cbf92ad9b0ab10e18a462339bc0018ff3524c1bd8d52"
+      },
+      {
+        "id": 5,
+        "filename": "05 Wave Music 2.vgz",
+        "gd3": [
+          "Wave Music 2",
+          "ウェーブ２",
+          "Mega Raptor - Call of the Shadows",
+          "メガラプター",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Matt Murphy, Morpheu",
+          "マット・マーフィー, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "8fec0997e9d7350b561b4e40f75468138138e70f18d2dcc809f94d54d563d7e1"
+      },
+      {
+        "id": 6,
+        "filename": "06 Wave Music 3.vgz",
+        "gd3": [
+          "Wave Music 3",
+          "ウェーブ３",
+          "Mega Raptor - Call of the Shadows",
+          "メガラプター",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Matt Murphy, Morpheu",
+          "マット・マーフィー, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "f506719b838494074db1de24ae1cc47f4ee2ded61b97295ae2236927516cdb06"
+      },
+      {
+        "id": 7,
+        "filename": "07 Wave Music 4.vgz",
+        "gd3": [
+          "Wave Music 4",
+          "ウェーブ４",
+          "Mega Raptor - Call of the Shadows",
+          "メガラプター",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Matt Murphy, Morpheu",
+          "マット・マーフィー, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "673bc7f60118b3050c3ef5efa046db33701da2238494e6521b7f1bda87a83113"
+      },
+      {
+        "id": 8,
+        "filename": "08 Wave Music 5.vgz",
+        "gd3": [
+          "Wave Music 5",
+          "ウェーブ５",
+          "Mega Raptor - Call of the Shadows",
+          "メガラプター",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Matt Murphy, Morpheu",
+          "マット・マーフィー, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "6a710c8fda36f3077778057054015f59b2e6ab95d1b54e54b17ce7a9e50f6e76"
+      },
+      {
+        "id": 9,
+        "filename": "09 Wave Music 6.vgz",
+        "gd3": [
+          "Wave Music 6",
+          "ウェーブ６",
+          "Mega Raptor - Call of the Shadows",
+          "メガラプター",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Matt Murphy, Morpheu",
+          "マット・マーフィー, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "620da85b7285bdfcc76866276a5aecdffb39e8ad6483974439a98aa3c15b3fe2"
+      },
+      {
+        "id": 10,
+        "filename": "10 Night Waves.vgz",
+        "gd3": [
+          "Night Waves",
+          "夜間作戦",
+          "Mega Raptor - Call of the Shadows",
+          "メガラプター",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Matt Murphy, Morpheu",
+          "マット・マーフィー, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "02f4ca6df8bca3f37208b905429c3ae86e6c3580b3ba3feffb3bef7dc2d3650c"
+      },
+      {
+        "id": 11,
+        "filename": "11 Game Over.vgz",
+        "gd3": [
+          "Game Over",
+          "ゲームオーバー",
+          "Mega Raptor - Call of the Shadows",
+          "メガラプター",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Matt Murphy, Morpheu",
+          "マット・マーフィー, Morpheu",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "541e310ee7f3a0d1c12804c39525ceb6e6722fbb7354d4f992d69adcba20e6d4"
+      }
+    ],
+    "extras": {
+      "Mega Raptor.m3u": "48c90041bf020b63a2bc1b6540d96197dac85ae24fea5d36e5841ac043fef2f2",
+      "Mega Raptor.txt": "05eacdeed8c36a1f071c3a5f5aa844723c7fd30d4294e022befdbfd9a638cf5b",
+      "Mega Raptor.png": "d031268964d6cede18f97a7f540a26aafcf006c4ac325a252fd84e4f6fc25aff"
+    },
+    "require_gzip": true
+  },
+  "Mystic Quest MD": {
+    "folder": "Mystic Quest MD",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Mystic Quest.vgz",
+        "gd3": [
+          "Mystic Quest",
+          "ミスティック クエスト",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuji Sasai, Cyberdeous",
+          "笹井隆司, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "61df9e443e85a65896a10f1e5b59613bb7958d0375b4484e84c639dd1dd1ff36"
+      },
+      {
+        "id": 2,
+        "filename": "02 Hill of Fate.vgz",
+        "gd3": [
+          "Hill of Fate",
+          "運命の丘",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuji Sasai, Cyberdeous",
+          "笹井隆司, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "5719a3923fbd3f7d415dd94d6715ed7fb745f32a29d3dd807848f133cbef66b1"
+      },
+      {
+        "id": 3,
+        "filename": "03 World.vgz",
+        "gd3": [
+          "World",
+          "ワールド",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuji Sasai, Cyberdeous",
+          "笹井隆司, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "baec9dba7688ea4c934ca3eb6c96c656cd0512270fcd34349c8d034dc3041d40"
+      },
+      {
+        "id": 4,
+        "filename": "04 Beautiful Forest.vgz",
+        "gd3": [
+          "Beautiful Forest",
+          "麓の森",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yasuhiro Kawakami, Cyberdeous",
+          "川上泰広, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "44eaab74d90e837cad105ab82471d6ba5cf6732875d45dd9fc7c3ad3d1608bc7"
+      },
+      {
+        "id": 5,
+        "filename": "05 Battle 1.vgz",
+        "gd3": [
+          "Battle 1",
+          "バトル1",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuji Sasai, Cyberdeous",
+          "笹井隆司, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "9257af194b52167d620a168c1df9f1af8d949b74885105d1d0ab390759f8c7df"
+      },
+      {
+        "id": 6,
+        "filename": "06 Victory Fanfare.vgz",
+        "gd3": [
+          "Victory Fanfare",
+          "勝利のファンファーレ",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yasuhiro Kawakami, Cyberdeous",
+          "川上泰広, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "6b20528819238a01199a411442aa785e5e5940b5486b6bbb85163ac2e3065768"
+      },
+      {
+        "id": 7,
+        "filename": "07 City of Forest - Foresta.vgz",
+        "gd3": [
+          "City of Forest - Foresta",
+          "森の町（フォレスタ）",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yasuhiro Kawakami, Cyberdeous",
+          "川上泰広, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "494700211d0f1fbb17970b7af9ce6c7231aace028f2c0271848839e7b39e3648"
+      },
+      {
+        "id": 8,
+        "filename": "08 Fossil Labyrinth.vgz",
+        "gd3": [
+          "Fossil Labyrinth",
+          "化石の迷宮",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuji Sasai, Cyberdeous",
+          "笹井隆司, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "8c0ab0c645597690a1e46acf1344831a6be9921b4f3420159db5ca92fa7413e7"
+      },
+      {
+        "id": 9,
+        "filename": "09 Battle 2.vgz",
+        "gd3": [
+          "Battle 2",
+          "バトル2",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuji Sasai, Cyberdeous",
+          "笹井隆司, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "51e1fa229a9d9f64096c33c7b8c9e3122f441f2f8b5cef68f598b57c0b1325cf"
+      },
+      {
+        "id": 10,
+        "filename": "10 Middle Tower.vgz",
+        "gd3": [
+          "Middle Tower",
+          "中央の塔",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuji Sasai, Cyberdeous",
+          "笹井隆司, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "c82a1b291e025f7f8e031fe5ccdd174dffc49f27b7c626d697c1caaeb0da80bf"
+      },
+      {
+        "id": 11,
+        "filename": "11 Shrine of Light.vgz",
+        "gd3": [
+          "Shrine of Light",
+          "光のほこら",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yasuhiro Kawakami, Cyberdeous",
+          "川上泰広, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "ad3350a5fe7eb9499fd2f52ef66ebcd4e89b5bdcd0549c3e5078eb73a578f744"
+      },
+      {
+        "id": 12,
+        "filename": "12 Rock Theme.vgz",
+        "gd3": [
+          "Rock Theme",
+          "ロックのテーマ",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yasuhiro Kawakami, Cyberdeous",
+          "川上泰広, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "c6353700e36ceb4a0b38ceedb6e0f443ecc6c0158bc01ac9efcfa52cc1454a30"
+      },
+      {
+        "id": 13,
+        "filename": "13 Fanfare of Friendship.vgz",
+        "gd3": [
+          "Fanfare of Friendship",
+          "友情のファンファーレ",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuji Sasai, Cyberdeous",
+          "笹井隆司, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "5cbfec90df7d9e2da54746d59695f18cbd285e4c487feb87426dfd644c44472c"
+      },
+      {
+        "id": 14,
+        "filename": "14 Aquaria.vgz",
+        "gd3": [
+          "Aquaria",
+          "水の町（アクエリア）",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yasuhiro Kawakami, Cyberdeous",
+          "川上泰広, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "7ac771104a79b1c500de3921ad1f85a2fb84b1ec08cdea38155eea247e76e20f"
+      },
+      {
+        "id": 15,
+        "filename": "15 Dungeon of Ice.vgz",
+        "gd3": [
+          "Dungeon of Ice",
+          "氷の洞窟",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yasuhiro Kawakami, Cyberdeous",
+          "川上泰広, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "135c294f69ed37b35224f43b48ae5e3eded147ea4d771eaf755e0e41cf5eae1c"
+      },
+      {
+        "id": 16,
+        "filename": "16 Dungeon and Waterfall.vgz",
+        "gd3": [
+          "Dungeon and Waterfall",
+          "洞窟と滝",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yasuhiro Kawakami, Cyberdeous",
+          "川上泰広, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "14554761d69dc5c82772549da2100f77bf7efee01d3ed91c284ffbb8283386eb"
+      },
+      {
+        "id": 17,
+        "filename": "17 City of Fire - Fireburg.vgz",
+        "gd3": [
+          "City of Fire - Fireburg",
+          "火の町（フェイリア）",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yasuhiro Kawakami, Cyberdeous",
+          "川上泰広, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "199d0df082900279e17e2e2ec407500fae4c65f7609f359b7a4536e512985d7f"
+      },
+      {
+        "id": 18,
+        "filename": "18 Rock 'n' Roll.vgz",
+        "gd3": [
+          "Rock 'n' Roll",
+          "ロックンロール",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuji Sasai, Cyberdeous",
+          "笹井隆司, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "d44f453c87ffde55dbc7294944b0c92ef07e2bcd559978481c70b58526eabe3b"
+      },
+      {
+        "id": 19,
+        "filename": "19 Lava Dome.vgz",
+        "gd3": [
+          "Lava Dome",
+          "溶岩ドーム",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuji Sasai, Cyberdeous",
+          "笹井隆司, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "395431e1a5559b57a942e6064ea9e36c0f17ba9fdeac18a389fe0cbe4ffbb50d"
+      },
+      {
+        "id": 20,
+        "filename": "20 City of Wind - Windia.vgz",
+        "gd3": [
+          "City of Wind - Windia",
+          "風の町（ウィンディア）",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yasuhiro Kawakami, Cyberdeous",
+          "川上泰広, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "1215edfadf093531ebe608aa48ea7118e40c5f0b5fd91055f1bf288a84dc4c7f"
+      },
+      {
+        "id": 21,
+        "filename": "21 Mountain Range of Whirlwinds.vgz",
+        "gd3": [
+          "Mountain Range of Whirlwinds",
+          "疾風の山脈",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuji Sasai, Cyberdeous",
+          "笹井隆司, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "57b01d66dfd19651ae108fe80dd1c8ec6a62d824d7275b211e46b4934b00e20e"
+      },
+      {
+        "id": 22,
+        "filename": "22 The Crystal.vgz",
+        "gd3": [
+          "The Crystal",
+          "クリスタル登場",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuji Sasai, Cyberdeous",
+          "笹井隆司, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "b174f74484b5ad70c9d1c60741870cb1793301c549578c43eb41dc2ebab8e5f8"
+      },
+      {
+        "id": 23,
+        "filename": "23 Last Castle.vgz",
+        "gd3": [
+          "Last Castle",
+          "最後の城",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuji Sasai, Cyberdeous",
+          "笹井隆司, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "ac5942e01d288ea0706a731d9fd7a2ad3a7f4a1d679965acb64e241273afa237"
+      },
+      {
+        "id": 24,
+        "filename": "24 Battle 3.vgz",
+        "gd3": [
+          "Battle 3",
+          "バトル3",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuji Sasai, Cyberdeous",
+          "笹井隆司, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "e287dd526d6b69cc5e14dfbb91e57839f56e610c36838365fc6311849e012eb5"
+      },
+      {
+        "id": 25,
+        "filename": "25 Mystic Ballad.vgz",
+        "gd3": [
+          "Mystic Ballad",
+          "ミスティック バラード",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yasuhiro Kawakami, Cyberdeous",
+          "川上泰広, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "bd0fa77b86490e1f5e5522d8d6dbd7c171c9c7e4fe32f3e7ba8c34a4f24591a3"
+      },
+      {
+        "id": 26,
+        "filename": "26 Ending.vgz",
+        "gd3": [
+          "Ending",
+          "エンディング",
+          "Final Fantasy Mystic Quest MD",
+          "ファイナルファンタジーＵＳＡ ミスティッククエスト ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ryuji Sasai, Cyberdeous",
+          "笹井隆司, Cyberdeous",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "c964df48e85e5e95627eeaedf40069e316bfdcdf5c6b38033cbc1a722733a1aa"
+      }
+    ],
+    "extras": {
+      "Mystic Quest MD.m3u": "fd15ed0f7f4d8956e72a80524af647a8e528e538123ce125de3fb021d49bb3ee",
+      "Mystic Quest MD.txt": "9dca52d0da57e134ec8ffaaa86cb437adb298c9617e677559322a945e5e8eec0",
+      "Mystic Quest MD.png": "9da4bc3ac04d8dee36dfa6722b3a341ce17fdbb81ef64fc0a3ce80516f2f791b"
+    },
+    "require_gzip": true
+  },
+  "X-Men Arcade MD": {
+    "folder": "X-Men Arcade MD",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 All That X-Men - Title Demo 1.vgz",
+        "gd3": [
+          "All That X-Men - Title Demo 1",
+          "タイトルデモ前編",
+          "X-Men Arcade",
+          "エックスメン",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Seiichi Fukami",
+          "深見 誠一",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "28c4c0e329fdc0b8811ce7d0655bbfee4f8accac8ff970973448515c9b93e890"
+      },
+      {
+        "id": 2,
+        "filename": "02 All That X-Men - Title Demo 2.vgz",
+        "gd3": [
+          "All That X-Men - Title Demo 2",
+          "タイトルデモ後編",
+          "X-Men Arcade",
+          "エックスメン",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Seiichi Fukami",
+          "深見 誠一",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "beedf37b81f09e1219f43d60ad659b3d7bfb308a58f8d0bb22023845713cc5aa"
+      },
+      {
+        "id": 3,
+        "filename": "03 They Come from Hell - Start Demo.vgz",
+        "gd3": [
+          "They Come from Hell - Start Demo",
+          "スタートデモ",
+          "X-Men Arcade",
+          "エックスメン",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yuji Takenouchi",
+          "竹ノ内 裕治",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "6af3fc9d6074c96473de81247ab2106ecf096434d9b0576096a687be3763be3f"
+      },
+      {
+        "id": 4,
+        "filename": "04 Here Comes the Hero - Stage 1.vgz",
+        "gd3": [
+          "Here Comes the Hero - Stage 1",
+          "ステージ1",
+          "X-Men Arcade",
+          "エックスメン",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Seiichi Fukami",
+          "深見 誠一",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "f0aca53f04ec66c5d6da9134a956b083984da4647958b031c9aeb574afc21533"
+      },
+      {
+        "id": 5,
+        "filename": "05 Do the Right Thing - Boss.vgz",
+        "gd3": [
+          "Do the Right Thing - Boss",
+          "ボス",
+          "X-Men Arcade",
+          "エックスメン",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Seiichi Fukami",
+          "深見 誠一",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "716cc3e7e4e4addefb0b8bd3d8de6d18b2877c0dda6a1ed9d685a93da0c7f486"
+      },
+      {
+        "id": 6,
+        "filename": "06 Premonition - Stage Clear.vgz",
+        "gd3": [
+          "Premonition - Stage Clear",
+          "ステージクリア",
+          "X-Men Arcade",
+          "エックスメン",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yuji Takenouchi",
+          "竹ノ内 裕治",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "f0c83ea80455d8e2df77700f901f3deec7bd6e4ff0cb28331f7716c80827fa30"
+      },
+      {
+        "id": 7,
+        "filename": "07 Junk Factory - Stage 2.vgz",
+        "gd3": [
+          "Junk Factory - Stage 2",
+          "ステージ2",
+          "X-Men Arcade",
+          "エックスメン",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Seiichi Fukami",
+          "深見 誠一",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "3c703d18eda67bcf741adcf223efff54a4e82598554fa0200329620d1bcbbc02"
+      },
+      {
+        "id": 8,
+        "filename": "08 Midway Demo 1A.vgz",
+        "gd3": [
+          "Midway Demo 1A",
+          "中間デモ1前編",
+          "X-Men Arcade",
+          "エックスメン",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yuji Takenouchi",
+          "竹ノ内 裕治",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "c5c02b46276b306c47d36e9ac967a1aa757a444b482272c1891022c9eb70fbdd"
+      },
+      {
+        "id": 9,
+        "filename": "09 Midway Demo 1B.vgz",
+        "gd3": [
+          "Midway Demo 1B",
+          "中間デモ1後編",
+          "X-Men Arcade",
+          "エックスメン",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yuji Takenouchi",
+          "竹ノ内 裕治",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "b3471f6507547147f8bf4dd47ca104c55bb4daea29f444e2e5c7f1a5f9081dd4"
+      },
+      {
+        "id": 10,
+        "filename": "10 Dance with a Crocodile - Stage 3.vgz",
+        "gd3": [
+          "Dance with a Crocodile - Stage 3",
+          "ステージ3",
+          "X-Men Arcade",
+          "エックスメン",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Seiichi Fukami",
+          "深見 誠一",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "85d92b0e2bc3722bd7498815e3911017380bc7b856d659e95bd1b7d0a11a1f5d"
+      },
+      {
+        "id": 11,
+        "filename": "11 Ambience of the Underground - Stage 4.vgz",
+        "gd3": [
+          "Ambience of the Underground - Stage 4",
+          "ステージ4",
+          "X-Men Arcade",
+          "エックスメン",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yuji Takenouchi",
+          "竹ノ内 裕治",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "03f3268a35d23f803327fdddf3b84b10991cab8e5bb80a7ba1092175e976fc17"
+      },
+      {
+        "id": 12,
+        "filename": "12 Midway Demo 2.vgz",
+        "gd3": [
+          "Midway Demo 2",
+          "中間デモ2",
+          "X-Men Arcade",
+          "エックスメン",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yuji Takenouchi",
+          "竹ノ内 裕治",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "7191f970c2fa7f5c451e70681bd65131b594147307f78a55ca657d7fe102ce2e"
+      },
+      {
+        "id": 13,
+        "filename": "13 Mountain Top - Stage 5.vgz",
+        "gd3": [
+          "Mountain Top - Stage 5",
+          "ステージ5",
+          "X-Men Arcade",
+          "エックスメン",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Seiichi Fukami",
+          "深見 誠一",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "da6a1b2abf480c388550080b07c23a967f184fcf5993836586738029e93606e0"
+      },
+      {
+        "id": 14,
+        "filename": "14 Ethnic Cave and Flame - Stage 6.vgz",
+        "gd3": [
+          "Ethnic Cave and Flame - Stage 6",
+          "ステージ6",
+          "X-Men Arcade",
+          "エックスメン",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yuji Takenouchi",
+          "竹ノ内 裕治",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "8d11df903a0670784f503e306e61ee254bd52d01869e6dba1845488fcf9e6a98"
+      },
+      {
+        "id": 15,
+        "filename": "15 Midway Demo 4A.vgz",
+        "gd3": [
+          "Midway Demo 4A",
+          "中間デモ4前編",
+          "X-Men Arcade",
+          "エックスメン",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yuji Takenouchi",
+          "竹ノ内 裕治",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "6ee838bae2187454089988b8b71ab917c3642c5744a382905bc7fbf59c8c604d"
+      },
+      {
+        "id": 16,
+        "filename": "16 Midway Demo 4B.vgz",
+        "gd3": [
+          "Midway Demo 4B",
+          "中間デモ4後編",
+          "X-Men Arcade",
+          "エックスメン",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yuji Takenouchi",
+          "竹ノ内 裕治",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "c997d9222bac58b51b1ca700d6e7da7a9eb0909aa6958b0cebe7e6cfcd7972ec"
+      },
+      {
+        "id": 17,
+        "filename": "17 I'll Keep on Fighting - Stage 7.vgz",
+        "gd3": [
+          "I'll Keep on Fighting - Stage 7",
+          "ステージ7",
+          "X-Men Arcade",
+          "エックスメン",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Junya Nakano, Yuji Takenouchi",
+          "仲野 順也, 竹ノ内 裕治",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "d3dd6c61d107ec1f7063de839a6735d6e98bcea4a1d06896eaf6549a6e025c67"
+      },
+      {
+        "id": 18,
+        "filename": "18 Nightmarish Fight - Final Boss.vgz",
+        "gd3": [
+          "Nightmarish Fight - Final Boss",
+          "最終ボス",
+          "X-Men Arcade",
+          "エックスメン",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Junya Nakano, Yuji Takenouchi",
+          "仲野 順也, 竹ノ内 裕治",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "0ebd6cef2389720f3057fdc14a781af12c246b9ce2f5fda7787c9510077e2536"
+      },
+      {
+        "id": 19,
+        "filename": "19 Fake Dance - Ranking.vgz",
+        "gd3": [
+          "Fake Dance - Ranking",
+          "ランキング",
+          "X-Men Arcade",
+          "エックスメン",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yuji Takenouchi",
+          "竹ノ内 裕治",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "f41cc1013cd9456ea5a1f74a8a385034958ab6c6a58059a6c39d1b32c9f88ee7"
+      },
+      {
+        "id": 20,
+        "filename": "20 They Are Peaceful Living People - Ending.vgz",
+        "gd3": [
+          "They Are Peaceful Living People - Ending",
+          "エンディング",
+          "X-Men Arcade",
+          "エックスメン",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Junya Nakano, Yuji Takenouchi",
+          "仲野 順也, 竹ノ内 裕治",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "68ca61966e9f627cb23ddd173a8c607ec33531a8f8cff4e9f45fb289a2c46bf5"
+      }
+    ],
+    "extras": {
+      "X-Men Arcade MD.m3u": "be63dacc37829eef8ce7f3c1694a1aef2270c9c3c2cc08c7a57776d315417bc3",
+      "X-Men Arcade MD.txt": "05f14fcb5083528a6e85904e398d44a7b59551d4e09ff1cb807f3c3f8eef8f61",
+      "X-Men Arcade MD.png": "7cd6ffd7b329c74e0db16bfa4a644d69f9c07ef2b32d2ed9c8e8bedf3deb63c2"
+    },
+    "require_gzip": true
+  },
+  "Tough Turf MD": {
+    "folder": "Tough Turf MD",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Game Start.vgz",
+        "gd3": [
+          "Game Start",
+          "ゲームスタート",
+          "Tough Turf",
+          "タフターフ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Shinichi Seya, Shinobiz",
+          "瀬谷辰宇, Shinobiz",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "b673b0c720be33e80fb529bc11775674a4c3fb3011dc450a62e3f99e8b968530"
+      },
+      {
+        "id": 2,
+        "filename": "02 Stage 1.vgz",
+        "gd3": [
+          "Stage 1",
+          "ステージ1",
+          "Tough Turf",
+          "タフターフ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Shinichi Seya, Shinobiz",
+          "瀬谷辰宇, Shinobiz",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "a448b8e0b429674d0558275b5eaab5127ac00dc4ea8a10437e09336ffbb8f723"
+      },
+      {
+        "id": 3,
+        "filename": "03 Stage Clear.vgz",
+        "gd3": [
+          "Stage Clear",
+          "ステージクリア",
+          "Tough Turf",
+          "タフターフ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Shinichi Seya, Shinobiz",
+          "瀬谷辰宇, Shinobiz",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "eea455daaeb2fad1231d6100590f450fbd7f913bd6fdfe14c12a80cd23612896"
+      },
+      {
+        "id": 4,
+        "filename": "04 Stage 2.vgz",
+        "gd3": [
+          "Stage 2",
+          "ステージ2",
+          "Tough Turf",
+          "タフターフ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Shinichi Seya, Shinobiz",
+          "瀬谷辰宇, Shinobiz",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "bb3b19266bb444ee40e3f3d9d5966b8fe55cbc6acbe71c7bcbf250f62b176f10"
+      },
+      {
+        "id": 5,
+        "filename": "05 Stage 3.vgz",
+        "gd3": [
+          "Stage 3",
+          "ステージ3",
+          "Tough Turf",
+          "タフターフ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Shinichi Seya, Shinobiz",
+          "瀬谷辰宇, Shinobiz",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "75a79c4c4eb919c0816076ff8486b24d74362c6acd221e3e24219d7587f56538"
+      },
+      {
+        "id": 6,
+        "filename": "06 Stage 4.vgz",
+        "gd3": [
+          "Stage 4",
+          "ステージ4",
+          "Tough Turf",
+          "タフターフ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Shinichi Seya, Shinobiz",
+          "瀬谷辰宇, Shinobiz",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "de7204414b5e39b1ba44add7490f4f1964b680b54c61052f72366e6755d7e1e6"
+      },
+      {
+        "id": 7,
+        "filename": "07 Stage 5.vgz",
+        "gd3": [
+          "Stage 5",
+          "ステージ5",
+          "Tough Turf",
+          "タフターフ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Shinichi Seya, Shinobiz",
+          "瀬谷辰宇, Shinobiz",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "cbc8c831e67f813105f8b2489700d194942bea8a71807d3ea1924d14e1b52a57"
+      },
+      {
+        "id": 8,
+        "filename": "08 Stage 6.vgz",
+        "gd3": [
+          "Stage 6",
+          "ステージ6",
+          "Tough Turf",
+          "タフターフ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Shinichi Seya, Shinobiz",
+          "瀬谷辰宇, Shinobiz",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "f0e293d4558ab54885cc98cfce210d5b47b69a42c55c9299a5aed0a7472598a1"
+      },
+      {
+        "id": 9,
+        "filename": "09 Stage 7.vgz",
+        "gd3": [
+          "Stage 7",
+          "ステージ7",
+          "Tough Turf",
+          "タフターフ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Shinichi Seya, Shinobiz",
+          "瀬谷辰宇, Shinobiz",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "966ba8e4b9e80241fcf75187c2a7f73a977fca9d176751524d80fa8620935c8e"
+      },
+      {
+        "id": 10,
+        "filename": "10 Stage 7 Boss.vgz",
+        "gd3": [
+          "Stage 7 Boss",
+          "ステージ7 ボス",
+          "Tough Turf",
+          "タフターフ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Shinichi Seya, Shinobiz",
+          "瀬谷辰宇, Shinobiz",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "98ad2b2f4416ff4537229b7c488d31207e80762501a70523b81412fa53d7e50d"
+      },
+      {
+        "id": 11,
+        "filename": "11 Stage 8.vgz",
+        "gd3": [
+          "Stage 8",
+          "ステージ8",
+          "Tough Turf",
+          "タフターフ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Shinichi Seya, Shinobiz",
+          "瀬谷辰宇, Shinobiz",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "af1029aa96628247991f6e294b549a3b3e08022f3a5a4dd6273f4834b065d219"
+      },
+      {
+        "id": 12,
+        "filename": "12 Final Scene.vgz",
+        "gd3": [
+          "Final Scene",
+          "最終場面",
+          "Tough Turf",
+          "タフターフ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Shinichi Seya, Shinobiz",
+          "瀬谷辰宇, Shinobiz",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "f9dc4f7c805a7f6337f871fb92cfe73b6321f5adef342c85d80d007aacb8f46e"
+      },
+      {
+        "id": 13,
+        "filename": "13 Ending.vgz",
+        "gd3": [
+          "Ending",
+          "エンディング",
+          "Tough Turf",
+          "タフターフ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Shinichi Seya, Shinobiz",
+          "瀬谷辰宇, Shinobiz",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "411708b1db747b1d11099c42ff5f35061c7b09f8ec64c74ab257281404973a30"
+      },
+      {
+        "id": 14,
+        "filename": "14 Continue.vgz",
+        "gd3": [
+          "Continue",
+          "コンティニュー",
+          "Tough Turf",
+          "タフターフ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Shinichi Seya, Shinobiz",
+          "瀬谷辰宇, Shinobiz",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "7b93af82fc1a8a2b223942f15f7f643013a38787e15312a9e199a658be215df2"
+      },
+      {
+        "id": 15,
+        "filename": "15 Game Over.vgz",
+        "gd3": [
+          "Game Over",
+          "ゲームオーバー",
+          "Tough Turf",
+          "タフターフ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Shinichi Seya, Shinobiz",
+          "瀬谷辰宇, Shinobiz",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "04b7ab3c607af0e33c9a0384e242020401b7a88487b84357c2488d97fef19be2"
+      }
+    ],
+    "extras": {
+      "Tough Turf MD.m3u": "05f21de55860c87422de2756927b603022a515d2294f85a3d89660b9ebc1ce27",
+      "Tough Turf MD.txt": "753fe49555fb919f7c63bef33827fa72c0c25b34c6382bea7a19c603aecf4640",
+      "Tough Turf MD.png": "29f1fe9d82c9afe562902c5afc415fa8deb54ea5a1d2461bfcde9496bf34823a"
+    },
+    "require_gzip": true
+  },
+  "Silk Worm MD": {
+    "folder": "Silk Worm MD",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Credit.vgz",
+        "gd3": [
+          "Credit",
+          "クレジット",
+          "Silk Worm",
+          "シルクワーム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ichiro Nakagawa, Shinobiz",
+          "中川一郎, Shinobiz",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "8b7f0722f5eee2acaf210e49854a42c28cd54246c5ff48a37b5f41703d211958"
+      },
+      {
+        "id": 2,
+        "filename": "02 Start and Main Theme.vgz",
+        "gd3": [
+          "Start and Main Theme",
+          "スタート～メインテーマ",
+          "Silk Worm",
+          "シルクワーム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ichiro Nakagawa, Shinobiz",
+          "中川一郎, Shinobiz",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "5642ca312faeb092d86dae60a22253d5625475c7c8cebe07b1f2409d9124e78e"
+      },
+      {
+        "id": 3,
+        "filename": "03 Boss.vgz",
+        "gd3": [
+          "Boss",
+          "ボス",
+          "Silk Worm",
+          "シルクワーム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ichiro Nakagawa, Shinobiz",
+          "中川一郎, Shinobiz",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "978264044b2158b6ca4d7ca26ed4c488cfc6a97bc9be598f7bbbf2480db85d61"
+      },
+      {
+        "id": 4,
+        "filename": "04 Wave Clear.vgz",
+        "gd3": [
+          "Wave Clear",
+          "ウェーブクリア",
+          "Silk Worm",
+          "シルクワーム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ichiro Nakagawa, Shinobiz",
+          "中川一郎, Shinobiz",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "21634f48b4f18d2feee0c013832eb0046e6b682e3758ddaac4e1669204b26828"
+      },
+      {
+        "id": 5,
+        "filename": "05 Name Entry.vgz",
+        "gd3": [
+          "Name Entry",
+          "ネームエントリー",
+          "Silk Worm",
+          "シルクワーム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ichiro Nakagawa, Shinobiz",
+          "中川一郎, Shinobiz",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "9f5327c72f5756e42e266967f0eb56318e2e984a88056cfca81058b2fd6056cb"
+      },
+      {
+        "id": 6,
+        "filename": "06 Alternate Start.vgz",
+        "gd3": [
+          "Alternate Start",
+          "別バージョンのスタート",
+          "Silk Worm",
+          "シルクワーム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ichiro Nakagawa, Shinobiz",
+          "中川一郎, Shinobiz",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "a57064466fe99da900856557069da2881ed5ef830b4842e65b38fc61f401bb0c"
+      },
+      {
+        "id": 7,
+        "filename": "07 Unused Theme.vgz",
+        "gd3": [
+          "Unused Theme",
+          "未使用曲",
+          "Silk Worm",
+          "シルクワーム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ichiro Nakagawa, Shinobiz",
+          "中川一郎, Shinobiz",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "89c9254407317eb8437e504d01ec967a47a1811e7f0097658339761d3da612e2"
+      },
+      {
+        "id": 8,
+        "filename": "08 Unused Jingle.vgz",
+        "gd3": [
+          "Unused Jingle",
+          "未使用のジングル",
+          "Silk Worm",
+          "シルクワーム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ichiro Nakagawa, Shinobiz",
+          "中川一郎, Shinobiz",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "0e43820fd08f30bbae8102ec75ab3e06a656172a8fd4f511982bcb4a3a682300"
+      },
+      {
+        "id": 9,
+        "filename": "09 Percussion Sequence.vgz",
+        "gd3": [
+          "Percussion Sequence",
+          "打楽器のフレーズ",
+          "Silk Worm",
+          "シルクワーム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Ichiro Nakagawa, Shinobiz",
+          "中川一郎, Shinobiz",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "48bffecc875b1cf84c6ecbeba4a9c4f5f1d75c55b2b029ddd04ccbfd165b6bfd"
+      }
+    ],
+    "extras": {
+      "Silk Worm MD.m3u": "74c5def5e7340e121e350ca37e1a93d33031103479f1a6d0d5203bfbae6b0a76",
+      "Silk Worm MD.txt": "c9fb41a994bcac4d21a651989564929fa8049c96279c0465de5f23a4bafccc8a",
+      "Silk Worm MD.png": "58dc0316bbd767fa84d2b0ca23b8900ffd1b29c0f27c06f113d8395f8d4d825e"
+    },
+    "require_gzip": true
+  },
+  "Double Dragon Arcade MD": {
+    "folder": "Double Dragon Arcade MD",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Double Dragon - Opening.vgz",
+        "gd3": [
+          "Double Dragon - Opening",
+          "オープニング（双截龍）",
+          "Double Dragon Arcade",
+          "双截龍",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Kazunaka Yamane",
+          "山根一央",
+          "2026-11",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "1ea1a3545c5df3e63f4d99afc822d7d9f4d4e8cbf6b546e9ec6a46d5aa64ebe8"
+      },
+      {
+        "id": 2,
+        "filename": "02 Slums.vgz",
+        "gd3": [
+          "Slums",
+          "スラム街",
+          "Double Dragon Arcade",
+          "双截龍",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Kazunaka Yamane",
+          "山根一央",
+          "2026-11",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "9ad54fd3494a5b2b723006c7d3e84c920ba72abc08d349a81fa6576a8d1ed632"
+      },
+      {
+        "id": 3,
+        "filename": "03 The Entrance of Abobo.vgz",
+        "gd3": [
+          "The Entrance of Abobo",
+          "アボボの登場",
+          "Double Dragon Arcade",
+          "双截龍",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Kazunaka Yamane",
+          "山根一央",
+          "2026-11",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "907d7ed9a1191364107b605f73def2a27cc7c5834dc1042a9345f4fe443d7136"
+      },
+      {
+        "id": 4,
+        "filename": "04 Mission Complete.vgz",
+        "gd3": [
+          "Mission Complete",
+          "ミッションクリア",
+          "Double Dragon Arcade",
+          "双截龍",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Kazunaka Yamane",
+          "山根一央",
+          "2026-11",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "f38ef52bcf384ca1e9a21fd650ca040152abbb60c544261da76fef3df22eabbf"
+      },
+      {
+        "id": 5,
+        "filename": "05 Departure.vgz",
+        "gd3": [
+          "Departure",
+          "出発",
+          "Double Dragon Arcade",
+          "双截龍",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Kazunaka Yamane",
+          "山根一央",
+          "2026-11",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "79bfbed5dfa227ce6e73f4552cc90016cd174325fd1e21e35a422a6abc8b2386"
+      },
+      {
+        "id": 6,
+        "filename": "06 Industrial Area.vgz",
+        "gd3": [
+          "Industrial Area",
+          "工業地帯",
+          "Double Dragon Arcade",
+          "双截龍",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Kazunaka Yamane",
+          "山根一央",
+          "2026-11",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "92b02b86feaa4af08498a088ba213897329d7832f0d1d1c788206b773739ddda"
+      },
+      {
+        "id": 7,
+        "filename": "07 Woods.vgz",
+        "gd3": [
+          "Woods",
+          "森林",
+          "Double Dragon Arcade",
+          "双截龍",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Kazunaka Yamane",
+          "山根一央",
+          "2026-11",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "3086e18e2f1629e36c6bb5cfea5da8dba769978afb6bbb1efb4229aecb8427dd"
+      },
+      {
+        "id": 8,
+        "filename": "08 Enemy Headquarters.vgz",
+        "gd3": [
+          "Enemy Headquarters",
+          "敵の本拠地",
+          "Double Dragon Arcade",
+          "双截龍",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Kazunaka Yamane",
+          "山根一央",
+          "2026-11",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "4754b8c0b5504c81b20dc65eb571593d8a1260f60ac491bf9519862518ed220c"
+      },
+      {
+        "id": 9,
+        "filename": "09 Reunion with Marian.vgz",
+        "gd3": [
+          "Reunion with Marian",
+          "マリアンとの再会",
+          "Double Dragon Arcade",
+          "双截龍",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Kazunaka Yamane",
+          "山根一央",
+          "2026-11",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "c8e20377484f239c7016ec53ab1c8822bece1149c46a986af5e9a4d1eb276543"
+      }
+    ],
+    "extras": {
+      "Double Dragon Arcade MD.m3u": "ab5f04fceea4e6aa9b4a19d1bab2ab3eb41522699e4b9b84dc0ffb4da8268bf9",
+      "Double Dragon Arcade MD.txt": "b912eae6bef0796a60147877a88a7e1e7d652971fd2a853e68c0805d2de01717",
+      "Double Dragon Arcade MD.png": "e90f6c2e8207f2c88d639da160402b11484ddafbcc0be076de2bcb420de3eabd"
+    },
+    "require_gzip": true
+  },
+  "Ufouria MD": {
+    "folder": "Ufouria MD",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Hebereke - Title Screen.vgz",
+        "gd3": [
+          "Hebereke - Title Screen",
+          "へべれけ",
+          "Ufouria MD",
+          "へべれけ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Naoki Kodaka, Retroplaying BCN",
+          "小高直樹, Retroplaying BCN",
+          "2026-12-29",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "ecb6bf59a7235d0f0f4e1d58115d9d270c85bf94a130d8339be85cb3ad81d536"
+      },
+      {
+        "id": 2,
+        "filename": "02 Hebe's Great Adventure.vgz",
+        "gd3": [
+          "Hebe's Great Adventure",
+          "へべの大冒険",
+          "Ufouria MD",
+          "へべれけ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Naoki Kodaka, Retroplaying BCN",
+          "小高直樹, Retroplaying BCN",
+          "2026-12-29",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "3bb5b191ec127ff23550489d673cd144a5e9bcce8db9793ad7165e0e5e3074b0"
+      },
+      {
+        "id": 3,
+        "filename": "03 Under Hebe.vgz",
+        "gd3": [
+          "Under Hebe",
+          "あんだーへべ",
+          "Ufouria MD",
+          "へべれけ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Naoki Kodaka, Retroplaying BCN",
+          "小高直樹, Retroplaying BCN",
+          "2026-12-29",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "c195048cc8345077be1736450ca00446425b0b88150c542399df9b86ddcfb99c"
+      },
+      {
+        "id": 4,
+        "filename": "04 Hebe Sky.vgz",
+        "gd3": [
+          "Hebe Sky",
+          "へべすかい",
+          "Ufouria MD",
+          "へべれけ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Naoki Kodaka, Retroplaying BCN",
+          "小高直樹, Retroplaying BCN",
+          "2026-12-29",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "a7df7bb137184a31eb2a2a6761db6b9bcd44cc8b8bdfd24dcffcdd077fdb26a3"
+      },
+      {
+        "id": 5,
+        "filename": "05 Cold Hebe.vgz",
+        "gd3": [
+          "Cold Hebe",
+          "こーるどへべ",
+          "Ufouria MD",
+          "へべれけ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Naoki Kodaka, Retroplaying BCN",
+          "小高直樹, Retroplaying BCN",
+          "2026-12-29",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "1248ba118568c1ac543e976b3a5d4d7a5951f2c15ed0affb17d6e3cf45e8b49e"
+      },
+      {
+        "id": 6,
+        "filename": "06 Parallel Hebe.vgz",
+        "gd3": [
+          "Parallel Hebe",
+          "ぱられるへべ",
+          "Ufouria MD",
+          "へべれけ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Naoki Kodaka, Retroplaying BCN",
+          "小高直樹, Retroplaying BCN",
+          "2026-12-29",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "118e409a64978b6c02e90522b8d4d90659976c2d93b8b938d6fcabdb551aea90"
+      },
+      {
+        "id": 7,
+        "filename": "07 Decisive Battle.vgz",
+        "gd3": [
+          "Decisive Battle",
+          "けっせん",
+          "Ufouria MD",
+          "へべれけ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Naoki Kodaka, Retroplaying BCN",
+          "小高直樹, Retroplaying BCN",
+          "2026-12-29",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "c9ab9639f700e1445a794c493c34e1312652bb2e85a749a92c93069849b47c6a"
+      },
+      {
+        "id": 8,
+        "filename": "08 Unyoon Appears.vgz",
+        "gd3": [
+          "Unyoon Appears",
+          "うにょーんあらわる",
+          "Ufouria MD",
+          "へべれけ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Naoki Kodaka, Retroplaying BCN",
+          "小高直樹, Retroplaying BCN",
+          "2026-12-29",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "3fcc78a364e3abc4da6507ee05842cc678a1df017adbdc10c6917781eb9470e9"
+      },
+      {
+        "id": 9,
+        "filename": "09 Muneko Brothers.vgz",
+        "gd3": [
+          "Muneko Brothers",
+          "むうネコぶらざーず",
+          "Ufouria MD",
+          "へべれけ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Naoki Kodaka, Retroplaying BCN",
+          "小高直樹, Retroplaying BCN",
+          "2026-12-29",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "b196800ceb30ca6140993821dcf6a431a3cb702c1ef490dc15c3742e8e3e9f2c"
+      },
+      {
+        "id": 10,
+        "filename": "10 Boo-yah - Boss Clear.vgz",
+        "gd3": [
+          "Boo-yah - Boss Clear",
+          "へへんだー",
+          "Ufouria MD",
+          "へべれけ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Naoki Kodaka, Retroplaying BCN",
+          "小高直樹, Retroplaying BCN",
+          "2026-12-29",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "7515e44382391e5a4daa15fcbca196cdc98a8de8715157a34be13c6a4d42c286"
+      },
+      {
+        "id": 11,
+        "filename": "11 Game Over.vgz",
+        "gd3": [
+          "Game Over",
+          "でぎょぴー",
+          "Ufouria MD",
+          "へべれけ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Naoki Kodaka, Retroplaying BCN",
+          "小高直樹, Retroplaying BCN",
+          "2026-12-29",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "e777201d5043d8016edaf4c7cbfbaa0638237bf77cbe7de9eb1435d6274a242c"
+      },
+      {
+        "id": 12,
+        "filename": "12 Continue.vgz",
+        "gd3": [
+          "Continue",
+          "こんちにゅー",
+          "Ufouria MD",
+          "へべれけ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Naoki Kodaka, Retroplaying BCN",
+          "小高直樹, Retroplaying BCN",
+          "2026-12-29",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "5d7b0ff401f75ccce428967987581ee9ecba3352f372c6b1cda9d09a28c60687"
+      },
+      {
+        "id": 13,
+        "filename": "13 Hebe of Glory - Ending.vgz",
+        "gd3": [
+          "Hebe of Glory - Ending",
+          "えいこーのへべ",
+          "Ufouria MD",
+          "へべれけ ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Naoki Kodaka, Retroplaying BCN",
+          "小高直樹, Retroplaying BCN",
+          "2026-12-29",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "506427bd3e92ee1dabc254a34bd734447f2718d623693fcf50b2a66c89b42da2"
+      }
+    ],
+    "extras": {
+      "Ufouria MD.m3u": "b40e4e2ce93f14b941f239ab9b906b2c537a9a0f4b55018af8491ba32104687c",
+      "Ufouria MD.txt": "737c74bb06c1dffc630bb0a8282a27abeded31d16346968ea751926a11f803bc",
+      "Ufouria MD.png": "c5a0a0ff66c198e96a25c1a263b60018223aa978b28e7b2581df5d694619e492"
+    },
+    "require_gzip": true
+  },
+  "VTennis MD": {
+    "folder": "VTennis MD",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Title Screen.vgz",
+        "gd3": [
+          "Title Screen",
+          "タイトル画面",
+          "VTennis MD",
+          "Ｖテニス ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "RetroReal Games",
+          "RetroReal Games",
+          "2026-12-18",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "412374226f7976bb36ddc06a453d1edaabd8e324f13740e4dc4af20a4fedb949"
+      },
+      {
+        "id": 2,
+        "filename": "02 Round Won.vgz",
+        "gd3": [
+          "Round Won",
+          "ラウンド勝利",
+          "VTennis MD",
+          "Ｖテニス ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "RetroReal Games",
+          "RetroReal Games",
+          "2026-12-18",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "c51626a250eacdb54778dcf4ee52a549891629dbacf438bf47ad9f9816b4499c"
+      },
+      {
+        "id": 3,
+        "filename": "03 Round Over.vgz",
+        "gd3": [
+          "Round Over",
+          "ラウンド終了",
+          "VTennis MD",
+          "Ｖテニス ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "RetroReal Games",
+          "RetroReal Games",
+          "2026-12-18",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "a74e02a3a98c5fc2778c41e0932e13aee044891ebb4ee433f1a7218855678f52"
+      },
+      {
+        "id": 4,
+        "filename": "04 Tournament Won.vgz",
+        "gd3": [
+          "Tournament Won",
+          "トーナメント優勝",
+          "VTennis MD",
+          "Ｖテニス ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "RetroReal Games",
+          "RetroReal Games",
+          "2026-12-18",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "966b963b69975a9d2d10da15fd7dc22c219fc083234700d428673087441a6010"
+      }
+    ],
+    "extras": {
+      "VTennis MD.m3u": "cdf384028ad9aad6737b09c69a3e53404792d90b6e4ec9f21d4cc522bdf3d069",
+      "VTennis MD.txt": "d5683d8d1ea4794a2fcb607ab34eb32d466a7aa22f2bf59ba63ea997531c622e",
+      "VTennis MD.png": "935d8ec7c0228ac30d27915f60a81fb22988b4295a56fa2a8ffb822279860392"
+    },
+    "require_gzip": true
+  },
+  "Shadow Dancer A500 Edition": {
+    "folder": "Shadow Dancer A500 Edition",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 High Scores and Title.vgz",
+        "gd3": [
+          "High Scores and Title",
+          "ハイスコア・タイトル",
+          "Shadow Dancer A500 Edition",
+          "シャドー・ダンサー Ａ５００版",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Matthew Simmonds, Master Linkuei",
+          "マシュー・シモンズ, Master Linkuei",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "034aba6ae7933aeaa5e83afcb849ada47181866bd828950b7623a62384212414"
+      },
+      {
+        "id": 2,
+        "filename": "02 Stage 1-1 - Airport.vgz",
+        "gd3": [
+          "Stage 1-1 - Airport",
+          "ステージ１－１　空港",
+          "Shadow Dancer A500 Edition",
+          "シャドー・ダンサー Ａ５００版",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Matthew Simmonds, Master Linkuei",
+          "マシュー・シモンズ, Master Linkuei",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "1fafc3f5709ade5812b3663cbe39d162b02f7630e58cbd2a564a3f01f5ea9e32"
+      },
+      {
+        "id": 3,
+        "filename": "03 Stage 1-2 - Cargo Area.vgz",
+        "gd3": [
+          "Stage 1-2 - Cargo Area",
+          "ステージ１－２　貨物エリア",
+          "Shadow Dancer A500 Edition",
+          "シャドー・ダンサー Ａ５００版",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Matthew Simmonds, Master Linkuei",
+          "マシュー・シモンズ, Master Linkuei",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "096f2cf6df2ac527c77b48e0541a90e84ef0ab7dd24c15ddeee61712c73963ac"
+      },
+      {
+        "id": 4,
+        "filename": "04 Stage 1-3 - Boss Battle.vgz",
+        "gd3": [
+          "Stage 1-3 - Boss Battle",
+          "ステージ１－３　ボス戦",
+          "Shadow Dancer A500 Edition",
+          "シャドー・ダンサー Ａ５００版",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Matthew Simmonds, Master Linkuei",
+          "マシュー・シモンズ, Master Linkuei",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "115d7b9998c3d74afcad19fde1d065ca2cba70ceb657745dbaeef81a016ff909"
+      },
+      {
+        "id": 5,
+        "filename": "05 Bonus Stage.vgz",
+        "gd3": [
+          "Bonus Stage",
+          "ボーナスステージ",
+          "Shadow Dancer A500 Edition",
+          "シャドー・ダンサー Ａ５００版",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Matthew Simmonds, Master Linkuei",
+          "マシュー・シモンズ, Master Linkuei",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "ca78038545fa8f4fa3d6d6717da78bc482b99ddecf117f4764723c44dd60dfc9"
+      },
+      {
+        "id": 6,
+        "filename": "06 Stage 2-1 - Railway.vgz",
+        "gd3": [
+          "Stage 2-1 - Railway",
+          "ステージ２－１　鉄道",
+          "Shadow Dancer A500 Edition",
+          "シャドー・ダンサー Ａ５００版",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Matthew Simmonds, Master Linkuei",
+          "マシュー・シモンズ, Master Linkuei",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "55486fec77d2fa020eeb79c26a4a6bbee20a547f6f776e7fcc7dfb81c5078219"
+      }
+    ],
+    "extras": {
+      "Shadow Dancer A500 Edition.m3u": "bc6b5ad924b4d5363b9d1859e9c41336bf95aa8091adfb324d1491d683d70a5e",
+      "Shadow Dancer A500 Edition.txt": "5457572b36e7bac292f97382a314da616b73c1ddc4920dbfdba6d9e58fa0d894",
+      "Shadow Dancer A500 Edition.png": "1863fa1f066b60c34ce5c998db4f4335d7606578216b3ae15343c2a9a8010c1b"
+    },
+    "require_gzip": true
+  },
+  "Quartet 2 MD": {
+    "folder": "Quartet 2 MD",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Miami Samba Machine - Introduction.vgz",
+        "gd3": [
+          "Miami Samba Machine - Introduction",
+          "マイアミ・サンバ・マシーン（イントロ）",
+          "Quartet 2",
+          "カルテット2",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Katsuhiro Hayashi, ShinobiZ",
+          "林 克洋, ShinobiZ",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "3e339180d8c8dcd8e746036d574d1a133c57267efa0b9105e31b1fcbbdbbe263"
+      },
+      {
+        "id": 2,
+        "filename": "02 Quartet Theme.vgz",
+        "gd3": [
+          "Quartet Theme",
+          "カルテットのテーマ",
+          "Quartet 2",
+          "カルテット2",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Katsuhiro Hayashi, ShinobiZ",
+          "林 克洋, ShinobiZ",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "64207550c2094cdd6513e1fa50c8a0ef65ee0e5e9854e7b2e4b0d45a5a46fb78"
+      },
+      {
+        "id": 3,
+        "filename": "03 Stage Clear.vgz",
+        "gd3": [
+          "Stage Clear",
+          "ステージクリア",
+          "Quartet 2",
+          "カルテット2",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Katsuhiro Hayashi, ShinobiZ",
+          "林 克洋, ShinobiZ",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "20346740f6a5c6e53c69315a768e5a102724b886b2f6c7c46bc25416e12ab28f"
+      },
+      {
+        "id": 4,
+        "filename": "04 FM Funk.vgz",
+        "gd3": [
+          "FM Funk",
+          "FMファンク",
+          "Quartet 2",
+          "カルテット2",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Katsuhiro Hayashi, ShinobiZ",
+          "林 克洋, ShinobiZ",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "563cb0230f275fc284bf2c22722399ab360222bb3f18f27e48e78d814aad4491"
+      },
+      {
+        "id": 5,
+        "filename": "05 Sky.vgz",
+        "gd3": [
+          "Sky",
+          "スカイ",
+          "Quartet 2",
+          "カルテット2",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Katsuhiro Hayashi, ShinobiZ",
+          "林 克洋, ShinobiZ",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "ad2688f7537cb9dc765305d45ba9a27a809913c951934015c7a2f89163066034"
+      },
+      {
+        "id": 6,
+        "filename": "06 OKI Rap.vgz",
+        "gd3": [
+          "OKI Rap",
+          "オキ・ラップ",
+          "Quartet 2",
+          "カルテット2",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Katsuhiro Hayashi, ShinobiZ",
+          "林 克洋, ShinobiZ",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "b05ca454f7fc31603b4f74349ff96affa7c3addb1c9e91ab53eef19a5eba82da"
+      },
+      {
+        "id": 7,
+        "filename": "07 Game Over.vgz",
+        "gd3": [
+          "Game Over",
+          "ゲームオーバー",
+          "Quartet 2",
+          "カルテット2",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Katsuhiro Hayashi, ShinobiZ",
+          "林 克洋, ShinobiZ",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "f80560c0041d217ebac305108334d9281f12c4b9c10e7b78cd1e40ef2712cc9f"
+      },
+      {
+        "id": 8,
+        "filename": "08 Unused - FM and PSG.vgz",
+        "gd3": [
+          "Unused - FM and PSG",
+          "未使用曲（FM・PSG）",
+          "Quartet 2",
+          "カルテット2",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Katsuhiro Hayashi, ShinobiZ",
+          "林 克洋, ShinobiZ",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "d139221b02661455a578a8822b1886b0045608a40205eac47589a8257fd574be"
+      },
+      {
+        "id": 9,
+        "filename": "09 Unused - FM, PSG and Drums.vgz",
+        "gd3": [
+          "Unused - FM, PSG and Drums",
+          "未使用曲（FM・PSG・ドラム）",
+          "Quartet 2",
+          "カルテット2",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Katsuhiro Hayashi, ShinobiZ",
+          "林 克洋, ShinobiZ",
+          "2026-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "dabdf65a2a6f83620b890ca711bd49ce04cb8d247c71adc3ef651500a9e7952e"
+      }
+    ],
+    "extras": {
+      "Quartet 2 MD.m3u": "769ba5a5b21d377e16d46eda404050b0386761db068ddabe3426a80c3318bf7b",
+      "Quartet 2 MD.txt": "480a7ed0384e877a592d34cd723e7b6d6d944f76a04beff9dcee34d3b6d7a3eb",
+      "Quartet 2 MD.png": "dedcdcbba6113ff13cea10510e41832851384ac607d4f5d2d8f19ac87fd00c5d"
+    },
+    "require_gzip": true
+  },
+  "Dragon Ball MD": {
+    "folder": "Dragon Ball MD",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Opening Theme.vgz",
+        "gd3": [
+          "Opening Theme",
+          "タイトル",
+          "Dragon Ball MD",
+          "ドラゴンボール ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Shinji Amagishi, Asshii, Yoko Mizuta, PAC",
+          "あまやんぐ, あっしー, よこやんま, PAC",
+          "2026",
+          "denjhang, codex",
+          "Source: Dragon Ball Z: Bu Yuu Retsuden."
+        ],
+        "sha256": "b6c86b2e3982379fb941a7ed7f79600af2ca52db38d9c3e37ef69892982a5dd4"
+      },
+      {
+        "id": 2,
+        "filename": "02 Introduction 2.vgz",
+        "gd3": [
+          "Introduction 2",
+          "オープニング２",
+          "Dragon Ball MD",
+          "ドラゴンボール ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Shinji Amagishi, Asshii, Yoko Mizuta, PAC",
+          "あまやんぐ, あっしー, よこやんま, PAC",
+          "2026",
+          "denjhang, codex",
+          "Source: Dragon Ball Z: Bu Yuu Retsuden."
+        ],
+        "sha256": "587642c946aad0c7a15058b90e420e6d4b60550459e67c0bb9de9d74618084a8"
+      },
+      {
+        "id": 3,
+        "filename": "03 Character Select.vgz",
+        "gd3": [
+          "Character Select",
+          "キャラクター選択",
+          "Dragon Ball MD",
+          "ドラゴンボール ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Shinji Amagishi, Asshii, Yoko Mizuta, PAC",
+          "あまやんぐ, あっしー, よこやんま, PAC",
+          "2026",
+          "denjhang, codex",
+          "Source: Dragon Ball Z: Bu Yuu Retsuden."
+        ],
+        "sha256": "1a879e66e6a8060fbdf4c37ac26fbb8c4bc330c32c29dfd7e2bee724c2ee793e"
+      },
+      {
+        "id": 4,
+        "filename": "04 Eye Catch.vgz",
+        "gd3": [
+          "Eye Catch",
+          "アイキャッチ",
+          "Dragon Ball MD",
+          "ドラゴンボール ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Shinji Amagishi, Asshii, Yoko Mizuta, PAC",
+          "あまやんぐ, あっしー, よこやんま, PAC",
+          "2026",
+          "denjhang, codex",
+          "Source: Dragon Ball Z: Bu Yuu Retsuden."
+        ],
+        "sha256": "61c6fd4f2368d303408b24ccbc5d0e34c3709594c44371b69c1ac4d744883f17"
+      },
+      {
+        "id": 5,
+        "filename": "05 Field - Dragon Slayer.vgz",
+        "gd3": [
+          "Field - Dragon Slayer",
+          "フィールド（英雄伝説）",
+          "Dragon Ball MD",
+          "ドラゴンボール ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Mieko Ishikawa, Masaaki Kawai, PAC",
+          "石川 三恵子, 川合 将明, PAC",
+          "2026",
+          "denjhang, codex",
+          "Source: Dragon Slayer: Eiyuu Densetsu."
+        ],
+        "sha256": "fc31b5e5919fe50107a8e094754b5106b5787a97759291ec7170de59ed3b7b9d"
+      },
+      {
+        "id": 6,
+        "filename": "06 Event Theme 1.vgz",
+        "gd3": [
+          "Event Theme 1",
+          "イベント曲１",
+          "Dragon Ball MD",
+          "ドラゴンボール ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Mieko Ishikawa, Masaaki Kawai, PAC",
+          "石川 三恵子, 川合 将明, PAC",
+          "2026",
+          "denjhang, codex",
+          "Source: Dragon Slayer: Eiyuu Densetsu."
+        ],
+        "sha256": "170140549d91d61ef0e21bbd02d40619e9b0314d68a10c22e30ca0328da9fc26"
+      },
+      {
+        "id": 7,
+        "filename": "07 Out of Gravity.vgz",
+        "gd3": [
+          "Out of Gravity",
+          "重力圏外（ラウンド４）",
+          "Dragon Ball MD",
+          "ドラゴンボール ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Tatsuya Watanabe, PAC",
+          "渡辺達也, PAC",
+          "2026",
+          "denjhang, codex",
+          "Source: Air Buster."
+        ],
+        "sha256": "040ad4cb3175da548c65531315bbd0bf966d4d294e6dd95491b855e073a0c9d0"
+      },
+      {
+        "id": 8,
+        "filename": "08 Field - Dragon Slayer II.vgz",
+        "gd3": [
+          "Field - Dragon Slayer II",
+          "フィールド（英雄伝説II）",
+          "Dragon Ball MD",
+          "ドラゴンボール ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Mieko Ishikawa, Atsushi Shirakawa, PAC",
+          "石川 三恵子, 白川 篤史, PAC",
+          "2026",
+          "denjhang, codex",
+          "Source: Dragon Slayer: Eiyuu Densetsu II."
+        ],
+        "sha256": "6097013f07f859fb5114d86f303206556964f3c9ca15270b629ec7509d821359"
+      },
+      {
+        "id": 9,
+        "filename": "09 Hope.vgz",
+        "gd3": [
+          "Hope",
+          "希望",
+          "Dragon Ball MD",
+          "ドラゴンボール ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Yuzo Koshiro, PAC",
+          "古代祐三, PAC",
+          "2026",
+          "denjhang, codex",
+          "Source: Slap Fight MD."
+        ],
+        "sha256": "58b44f45eb3860a4cf3f70c80e82f28c031f1ddd0180fcc73f186a151cff4473"
+      },
+      {
+        "id": 10,
+        "filename": "10 Stage 5 - Trouble Shooter.vgz",
+        "gd3": [
+          "Stage 5 - Trouble Shooter",
+          "ステージ５",
+          "Dragon Ball MD",
+          "ドラゴンボール ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroto Kanno, PAC",
+          "菅野博人, PAC",
+          "2026",
+          "denjhang, codex",
+          "Source: Battle Mania (Trouble Shooter)."
+        ],
+        "sha256": "711641f5b3eae2c35ddeddeba9844bdc5082b2bbf9c00b77a2bb9b190428b712"
+      },
+      {
+        "id": 11,
+        "filename": "11 Final Boss - Part 1.vgz",
+        "gd3": [
+          "Final Boss - Part 1",
+          "最終ボス（前半）",
+          "Dragon Ball MD",
+          "ドラゴンボール ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Hiroto Kanno, PAC",
+          "菅野博人, PAC",
+          "2026",
+          "denjhang, codex",
+          "Source: Battle Mania (Trouble Shooter)."
+        ],
+        "sha256": "e20387f5fdd0a83a95caf3e535383595d49ce1bca013631a1c999b72edc04f89"
+      },
+      {
+        "id": 12,
+        "filename": "12 Creeping Thing.vgz",
+        "gd3": [
+          "Creeping Thing",
+          "忍び寄るもの",
+          "Dragon Ball MD",
+          "ドラゴンボール ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Shigenori Masuko, Yoko Suzuki, Fumito Tamayama, PAC",
+          "益子重徳, 鈴木陽子, 玉山文人, PAC",
+          "2026",
+          "denjhang, codex",
+          "Source: Battle Mania Daiginjou."
+        ],
+        "sha256": "50658b670cdd614b8406d62c72e3cde2c942bf48d49f055a8fe5783ff406bf93"
+      },
+      {
+        "id": 13,
+        "filename": "13 Battle Theme 2.vgz",
+        "gd3": [
+          "Battle Theme 2",
+          "戦闘曲２",
+          "Dragon Ball MD",
+          "ドラゴンボール ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Izuho Numata, PAC",
+          "沼田 出穂, PAC",
+          "2026",
+          "denjhang, codex",
+          "Source: Honoo no Toukyuuji: Dodge Danpei."
+        ],
+        "sha256": "9d2a34097b2f0708ce73b42d9d1d65b7b4eae1aa30a918cc60c735f54ab274a2"
+      },
+      {
+        "id": 14,
+        "filename": "14 Brawing Up.vgz",
+        "gd3": [
+          "Brawing Up",
+          "乱闘",
+          "Dragon Ball MD",
+          "ドラゴンボール ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Shigenori Masuko, Yoko Suzuki, Fumito Tamayama, PAC",
+          "益子重徳, 鈴木陽子, 玉山文人, PAC",
+          "2026",
+          "denjhang, codex",
+          "Source: Battle Mania Daiginjou."
+        ],
+        "sha256": "d9dc2f92e1503041f945c63a18a70a32fac95fa701edd2f09ff42a2b02df7cda"
+      },
+      {
+        "id": 15,
+        "filename": "15 Unused Theme - Legend of Heroes II.vgz",
+        "gd3": [
+          "Unused Theme - Legend of Heroes II",
+          "未使用曲（英雄伝説IIのタイトル曲）",
+          "Dragon Ball MD",
+          "ドラゴンボール ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Mieko Ishikawa, Masaaki Kawai, PAC",
+          "石川 三恵子, 川合 将明, PAC",
+          "2026",
+          "denjhang, codex",
+          "Source: Dragon Slayer: Eiyuu Densetsu."
+        ],
+        "sha256": "90162c95341385accbcc326d75fbb7946dd960ed07d74e6bbc775f0cfbc1a1e1"
+      },
+      {
+        "id": 16,
+        "filename": "16 Boss Theme.vgz",
+        "gd3": [
+          "Boss Theme",
+          "ボス戦",
+          "Dragon Ball MD",
+          "ドラゴンボール ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Mieko Ishikawa, Masaaki Kawai, PAC",
+          "石川 三恵子, 川合 将明, PAC",
+          "2026",
+          "denjhang, codex",
+          "Source: Dragon Slayer: Eiyuu Densetsu."
+        ],
+        "sha256": "dfd7152099fcd5bfc23023d36095470f156e9a1318409994505d3fd2c08e85a1"
+      },
+      {
+        "id": 17,
+        "filename": "17 Dragon!!.vgz",
+        "gd3": [
+          "Dragon!!",
+          "ドラゴン",
+          "Dragon Ball MD",
+          "ドラゴンボール ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Shigeru Tomita, PAC",
+          "冨田茂, PAC",
+          "2026",
+          "denjhang, codex",
+          "Source: Super Hydlide."
+        ],
+        "sha256": "6cfa5381b14c3d34b7894dfd21c9e4ebc362a370ffb77f008f63aad8b07f3638"
+      },
+      {
+        "id": 18,
+        "filename": "18 Battle Theme 9.vgz",
+        "gd3": [
+          "Battle Theme 9",
+          "戦闘曲９",
+          "Dragon Ball MD",
+          "ドラゴンボール ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Izuho Numata, PAC",
+          "沼田 出穂, PAC",
+          "2026",
+          "denjhang, codex",
+          "Source: Honoo no Toukyuuji: Dodge Danpei."
+        ],
+        "sha256": "56e4164b54cfe8117f750df3c3e81981b6f7a15d6ba2774c282df3fb7c74fc1a"
+      },
+      {
+        "id": 19,
+        "filename": "19 Battle Theme 10.vgz",
+        "gd3": [
+          "Battle Theme 10",
+          "戦闘曲10",
+          "Dragon Ball MD",
+          "ドラゴンボール ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Izuho Numata, PAC",
+          "沼田 出穂, PAC",
+          "2026",
+          "denjhang, codex",
+          "Source: Honoo no Toukyuuji: Dodge Danpei."
+        ],
+        "sha256": "e0efc52f163cbef9244184987a904b20b623b041731e6031dd90e0cb555e920b"
+      },
+      {
+        "id": 20,
+        "filename": "20 Present - Staff Roll.vgz",
+        "gd3": [
+          "Present - Staff Roll",
+          "スタッフロール",
+          "Dragon Ball MD",
+          "ドラゴンボール ＭＤ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Toshiharu Yamanishi, PAC",
+          "山西利治, PAC",
+          "2026",
+          "denjhang, codex",
+          "Source: Thunder Force III."
+        ],
+        "sha256": "890829e003fc1dd05c8528ad4e77015cc6fc44e05f0ee623bf338bf9813ef884"
+      }
+    ],
+    "extras": {
+      "Dragon Ball MD.m3u": "a2b46c699257994c7b062c0cf1dd83f46e3fd9b1d014262426fc3a3a609e09d1",
+      "Dragon Ball MD.txt": "c91131579c9448a6c31f075ed8afb691e21ad21347b15ba01af9175e9eb9251d",
+      "Dragon Ball MD.png": "902ff5ddfecc73a2c3389fa6ec0c5f58aac2725e5dea0a17f8d2b750d1c0364a"
+    },
+    "require_gzip": true
+  },
+  "Paprium": {
+    "folder": "Paprium",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Dark Bounce.vgz",
+        "gd3": [
+          "Dark Bounce",
+          "ダーク・バウンス",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Opening and Deep Storage"
+        ],
+        "sha256": "81aa6ab78a0ea19c703a7b99b16d5df3a36df681f78a8e70b5fa08924b9d12a7"
+      },
+      {
+        "id": 2,
+        "filename": "02 Theme Of Paprium.vgz",
+        "gd3": [
+          "Theme Of Paprium",
+          "パプリウムのテーマ",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Title"
+        ],
+        "sha256": "68cba381741f95e834eb9459867c1a0e258e62715f3227b00f81e78b823ae647"
+      },
+      {
+        "id": 3,
+        "filename": "03 Bad Dudes Vs The Paprium.vgz",
+        "gd3": [
+          "Bad Dudes Vs The Paprium",
+          "バッドデュード対パプリウム",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Options"
+        ],
+        "sha256": "0a8cc58b5b96e23b975ea057388882c6345099b12900bcfd467530fc68563724"
+      },
+      {
+        "id": 4,
+        "filename": "04 90's Acid Dubstep.vgz",
+        "gd3": [
+          "90's Acid Dubstep",
+          "90年代のアシッド・ダブステップ",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Character Select"
+        ],
+        "sha256": "e47ed55cf2fb736f225be54f0fd9e160475ba774109adb7a6de0475fb0874858"
+      },
+      {
+        "id": 5,
+        "filename": "05 Bone Crusher.vgz",
+        "gd3": [
+          "Bone Crusher",
+          "ボーン・クラッシャー",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Block 888"
+        ],
+        "sha256": "b7a55bc0c6742d5a0e8d5e3270164012690346ea5e00b27e08a189848ac19022"
+      },
+      {
+        "id": 6,
+        "filename": "06 Drum & Bass Boss.vgz",
+        "gd3": [
+          "Drum & Bass Boss",
+          "ドラムンベース・ボス",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Boss Battle"
+        ],
+        "sha256": "1ce877177c6f2d5d740e6e8432b3f9a279a122d64ff2f5e8fff3580236a755f7"
+      },
+      {
+        "id": 7,
+        "filename": "07 Stage Clear.vgz",
+        "gd3": [
+          "Stage Clear",
+          "ステージクリア",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Stage Complete and Interrupted"
+        ],
+        "sha256": "64443a411e2a8777aa488ae4eee983d33752c37b78afe6b2914cd91308b147c7"
+      },
+      {
+        "id": 8,
+        "filename": "08 Asian Chill.vgz",
+        "gd3": [
+          "Asian Chill",
+          "アジアン・チル",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Intercom"
+        ],
+        "sha256": "c1137481e4b8b5382a59248e5b39496a4508a483bc605a5c761f85a0378ca3b2"
+      },
+      {
+        "id": 9,
+        "filename": "09 Techno Beats.vgz",
+        "gd3": [
+          "Techno Beats",
+          "テクノビート",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "MTS"
+        ],
+        "sha256": "1e79e628dff42199fff1ca34a18f3eda086959fe024ace216391602eb8261929"
+      },
+      {
+        "id": 10,
+        "filename": "10 Cool Groove (Enhanced Mix).vgz",
+        "gd3": [
+          "Cool Groove (Enhanced Mix)",
+          "クール・グルーヴ（強化版）",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Bion Mart"
+        ],
+        "sha256": "bc82aebe44c61145c3f57ce94b213bb694e9ed2850c1056744804ff10ba4345e"
+      },
+      {
+        "id": 11,
+        "filename": "11 Bion Mart Secret Room.vgz",
+        "gd3": [
+          "Bion Mart Secret Room",
+          "バイオンマートの隠し部屋",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Bion Mart Secret Room"
+        ],
+        "sha256": "72a31032ff53c6dc775953bfd0af243274cd2f24b4358799eb844fe9c5fa7147"
+      },
+      {
+        "id": 12,
+        "filename": "12 Dubstep Groove.vgz",
+        "gd3": [
+          "Dubstep Groove",
+          "ダブステップ・グルーヴ",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton",
+          "デビッド・バートン",
+          "2020-12",
+          "denjhang, codex",
+          "Bonus Stage"
+        ],
+        "sha256": "c4017a22856dc06a9ac98ea5981b6f97d4d354ed37a77b670941e5fd11af7cee"
+      },
+      {
+        "id": 13,
+        "filename": "13 90's Dance.vgz",
+        "gd3": [
+          "90's Dance",
+          "90年代のダンス",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Roof-Top"
+        ],
+        "sha256": "5da2ee6dc077cddcb8f8a7169df3ea4ba7c176f9878c5627a7fdc0fa78c40a83"
+      },
+      {
+        "id": 14,
+        "filename": "14 Retro Beat.vgz",
+        "gd3": [
+          "Retro Beat",
+          "レトロ・ビート",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Police HQ"
+        ],
+        "sha256": "2d5e8888407b0878be972cce496f8b037225e1aedfc63720a6d14f932f61c0a5"
+      },
+      {
+        "id": 15,
+        "filename": "15 Spiral.vgz",
+        "gd3": [
+          "Spiral",
+          "螺旋",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Police HQ, second area"
+        ],
+        "sha256": "e70eabfe7459a2661255fe25a5d3669349c4dbffffb663cf14d5b88cfa1e3c80"
+      },
+      {
+        "id": 16,
+        "filename": "16 Cyberpunk Interlude.vgz",
+        "gd3": [
+          "Cyberpunk Interlude",
+          "サイバーパンク間奏曲",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Police HQ, Golden of Seas and Bohpal B-2"
+        ],
+        "sha256": "8d203bf8cafbcf7f3c932a496a65d92c6a3c14b0ceac0e9598831c1e632a0b93"
+      },
+      {
+        "id": 17,
+        "filename": "17 Hardcore Boss Part 3 - Police HQ.vgz",
+        "gd3": [
+          "Hardcore Boss Part 3 - Police HQ",
+          "ハードコア・ボス 第３部（警察本部）",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Police HQ and Bohpal B-2 Boss"
+        ],
+        "sha256": "8f5276b619ecd98155fd59715f69d11ba3ad9f62691a6b2ea68615558c93639a"
+      },
+      {
+        "id": 18,
+        "filename": "18 Neon Rider.vgz",
+        "gd3": [
+          "Neon Rider",
+          "ネオン・ライダー",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Ice Factory and alternate staff roll"
+        ],
+        "sha256": "0f0598d46b82133a3b4229f588e16d4aa6ff23b701a7e858379692e56b09f3a0"
+      },
+      {
+        "id": 19,
+        "filename": "19 Hard Rock.vgz",
+        "gd3": [
+          "Hard Rock",
+          "ハードロック",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Reformatory"
+        ],
+        "sha256": "89ecc900237daf7759a57b1da6be3789cf9b1589907733bb0c7b176071878428"
+      },
+      {
+        "id": 20,
+        "filename": "20 Bladerunner FM.vgz",
+        "gd3": [
+          "Bladerunner FM",
+          "ブレードランナーＦＭ",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Reformatory and Deep Storage, second area"
+        ],
+        "sha256": "2050e665d80a9cd73eb2d478c6149ad927e9575cfce2c4b7a0a442a9664fb480"
+      },
+      {
+        "id": 21,
+        "filename": "21 Electro Acid Funk.vgz",
+        "gd3": [
+          "Electro Acid Funk",
+          "エレクトロ・アシッド・ファンク",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Sanophix P.U."
+        ],
+        "sha256": "efd16985836b5bcc79fd4d8f9cbdf5375db23c5a9728554ddcc449c5af00eba0"
+      },
+      {
+        "id": 22,
+        "filename": "22 Jazzy Shuffle.vgz",
+        "gd3": [
+          "Jazzy Shuffle",
+          "ジャジー・シャッフル",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Central Park"
+        ],
+        "sha256": "0a7c5b744d0aa349b25e12f71408e5ab88edfdb141c33270be1f4a969f302ca3"
+      },
+      {
+        "id": 23,
+        "filename": "23 Indian Shuffle.vgz",
+        "gd3": [
+          "Indian Shuffle",
+          "インディアン・シャッフル",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Central Park, second area"
+        ],
+        "sha256": "82f5fa6f674aecbdeec943cecaf1de4c3c1d18f90cdb68e59674f41892246351"
+      },
+      {
+        "id": 24,
+        "filename": "24 Slow Asian Beat.vgz",
+        "gd3": [
+          "Slow Asian Beat",
+          "スロー・アジアン・ビート",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton",
+          "デビッド・バートン",
+          "2020-12",
+          "denjhang, codex",
+          "Green Cross"
+        ],
+        "sha256": "f8bed3795055862053f32cca3cfcdce9d58e361a27961bb1e58f719b639d611d"
+      },
+      {
+        "id": 25,
+        "filename": "25 Neo Metal.vgz",
+        "gd3": [
+          "Neo Metal",
+          "ネオメタル",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "The Docks"
+        ],
+        "sha256": "e1805d61dd056bd605328cf4aba71a7aa74bedc5954a81b93a7ac608ba315a34"
+      },
+      {
+        "id": 26,
+        "filename": "26 Sadness.vgz",
+        "gd3": [
+          "Sadness",
+          "悲しみ",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton",
+          "デビッド・バートン",
+          "2020-12",
+          "denjhang, codex",
+          "The Docks, second area"
+        ],
+        "sha256": "e587a470a9b39329aa1c91f467994df0877c0912d934930ea35194d6c47e8f1d"
+      },
+      {
+        "id": 27,
+        "filename": "27 Cyborg Invasion.vgz",
+        "gd3": [
+          "Cyborg Invasion",
+          "サイボーグの侵略",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Golden of Seas"
+        ],
+        "sha256": "b64ba4be7d54b0b886563ed2c5c39924f72e60feefe4f794137b64d55ec7384d"
+      },
+      {
+        "id": 28,
+        "filename": "28 Hardcore Boss Part 1.vgz",
+        "gd3": [
+          "Hardcore Boss Part 1",
+          "ハードコア・ボス 第１部",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Golden of Seas Boss"
+        ],
+        "sha256": "0c444d1da5c928bbf62b7ade4658a8e19aed7e93ffadac7c67ea0d248a4e5bdc"
+      },
+      {
+        "id": 29,
+        "filename": "29 Indian Breakbeat.vgz",
+        "gd3": [
+          "Indian Breakbeat",
+          "インディアン・ブレイクビーツ",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Aquaworld"
+        ],
+        "sha256": "23d593fef415f483e3081e9dc1c537be6af6f7bea58aaa50bba527f3f6c3a2cc"
+      },
+      {
+        "id": 30,
+        "filename": "30 Club Shuffle.vgz",
+        "gd3": [
+          "Club Shuffle",
+          "クラブ・シャッフル",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Blue Bar"
+        ],
+        "sha256": "a90ab910db5777bfb52d9f0bb07d5139ce23ea470807d7d318eba7b31d2da9e0"
+      },
+      {
+        "id": 31,
+        "filename": "31 Dark Rock.vgz",
+        "gd3": [
+          "Dark Rock",
+          "ダーク・ロック",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Blue Bar, second area"
+        ],
+        "sha256": "1028ae92c0b4e3c80dac9b4bb62cc3c641d8a89b209bef3583ebddcf69099194"
+      },
+      {
+        "id": 32,
+        "filename": "32 Evolve.vgz",
+        "gd3": [
+          "Evolve",
+          "進化",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Powder-Zone"
+        ],
+        "sha256": "5ce6257d1938980bcfb62701cb3be94c10bccc7ec31aad6097a5259e7dbcf104"
+      },
+      {
+        "id": 33,
+        "filename": "33 Dark & Powerful Madness.vgz",
+        "gd3": [
+          "Dark & Powerful Madness",
+          "闇に渦巻く狂気",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Bohpal B-2"
+        ],
+        "sha256": "5babdf6c80d539959fabba0cc5b42da70354914b88610e21e091c36cd41b7861"
+      },
+      {
+        "id": 34,
+        "filename": "34 Summer Evening Breeze.vgz",
+        "gd3": [
+          "Summer Evening Breeze",
+          "夏の夕風",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Juvanium"
+        ],
+        "sha256": "1cf21b6e82b890ec9e9a16a3ee8bd078e493966d31f5887fb730d2980e4d1573"
+      },
+      {
+        "id": 35,
+        "filename": "35 Funk (Enhanced mix).vgz",
+        "gd3": [
+          "Funk (Enhanced mix)",
+          "ファンク（強化版）",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Sky Spa"
+        ],
+        "sha256": "9f00b84ae4ecf02495e3d79c4f024513345128caba9e1061647b651f57d78299"
+      },
+      {
+        "id": 36,
+        "filename": "36 Trance Bonus.vgz",
+        "gd3": [
+          "Trance Bonus",
+          "トランス・ボーナス",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Digniti KTV"
+        ],
+        "sha256": "51659a1c91b363016992ef7ce54e4b10cf6a3faefaab066e14123c246c4905e2"
+      },
+      {
+        "id": 37,
+        "filename": "37 CyberFunk.vgz",
+        "gd3": [
+          "CyberFunk",
+          "サイバー・ファンク",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "The Vault"
+        ],
+        "sha256": "47fb9e1f0a9ea9fe9eb0a04cec56c91ba422ceba998dccceed96002db6693375"
+      },
+      {
+        "id": 38,
+        "filename": "38 Cyber Ninja.vgz",
+        "gd3": [
+          "Cyber Ninja",
+          "サイバー忍者",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Sanophix Labs"
+        ],
+        "sha256": "85d10948740de0b6465130e52c2d042410a11764a52dcbcaff4a74a8cd4f447e"
+      },
+      {
+        "id": 39,
+        "filename": "39 Gothic.vgz",
+        "gd3": [
+          "Gothic",
+          "ゴシック",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "The Solarium"
+        ],
+        "sha256": "f49238d3096a93adbb6bda4559e679ecaff07b03ecddb56cc1637ff8509c68af"
+      },
+      {
+        "id": 40,
+        "filename": "40 Urban.vgz",
+        "gd3": [
+          "Urban",
+          "都会",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "The Solarium, second area"
+        ],
+        "sha256": "f6d25b2d51d3fdc5269ee0ac1d89f00f5d793f5dcd1c5511a41aaf23569e9fe6"
+      },
+      {
+        "id": 41,
+        "filename": "41 Hardcore Boss Part 3 - The Solarium.vgz",
+        "gd3": [
+          "Hardcore Boss Part 3 - The Solarium",
+          "ハードコア・ボス 第３部（ソラリウム）",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "The Solarium Boss"
+        ],
+        "sha256": "b9d90e46bb430f1eed8b00662375bae843fcb2457c8243105bb042ea5aeb8ce7"
+      },
+      {
+        "id": 42,
+        "filename": "42 Continue (Alternative).vgz",
+        "gd3": [
+          "Continue (Alternative)",
+          "コンティニュー（別バージョン）",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Continue"
+        ],
+        "sha256": "9e3edd8eb127d602f48d6e449a96bb32487d5b50b8b7b2a34028696897827505"
+      },
+      {
+        "id": 43,
+        "filename": "43 Game Over - The End.vgz",
+        "gd3": [
+          "Game Over - The End?",
+          "ゲームオーバー（結末？）",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "The End?"
+        ],
+        "sha256": "b880023282630601fe0f3e5ce610041f7d7a492d633e3ac2042740ec5ebc46fc"
+      },
+      {
+        "id": 44,
+        "filename": "44 Arcade Staff Roll.vgz",
+        "gd3": [
+          "Arcade Staff Roll",
+          "アーケードモードのスタッフロール",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Arcade Staff Roll"
+        ],
+        "sha256": "ac76a5731d0ba3cb6dde3a36dfa9c151c3b75842f6ab40f7db17a4421cd2002c"
+      },
+      {
+        "id": 45,
+        "filename": "45 Tough Guy.vgz",
+        "gd3": [
+          "Tough Guy",
+          "タフガイ",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Original Mode Staff Roll"
+        ],
+        "sha256": "104fb662ccd248f6bc769a1c12f4509eb68d615b75d25fcfd4030b3f5ad6d77e"
+      },
+      {
+        "id": 46,
+        "filename": "46 Hi-Score.vgz",
+        "gd3": [
+          "Hi-Score",
+          "ハイスコア",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          "Hall of Fame"
+        ],
+        "sha256": "a3aa54b9846d586499525fe53021b138d123e10df2eb9cdd56d012f3bda50b85"
+      },
+      {
+        "id": 47,
+        "filename": "47 Waterfront Beat.vgz",
+        "gd3": [
+          "Waterfront Beat",
+          "水辺のビート",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "12e3906776e9051a73f9d0ac7a91b9ed18365c2aca5332de4c06bd0baeedcd00"
+      },
+      {
+        "id": 48,
+        "filename": "48 Water.vgz",
+        "gd3": [
+          "Water",
+          "水",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "4a46ac6f2f27c93999f0b55b8828cb0a0b4b3df1078358c0279fc07467cd6c75"
+      },
+      {
+        "id": 49,
+        "filename": "49 House.vgz",
+        "gd3": [
+          "House",
+          "ハウス",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "b02adcaca8b3ddb2c9531a8be8600fb623c825849b7d412f3183398405e4edfb"
+      },
+      {
+        "id": 50,
+        "filename": "50 Slow Mood.vgz",
+        "gd3": [
+          "Slow Mood",
+          "スロー・ムード",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton",
+          "デビッド・バートン",
+          "2020-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "112ec23cfd1f940af1fd408ba1f3c25548ebb5635c9d24547f1d072af2b6609a"
+      },
+      {
+        "id": 51,
+        "filename": "51 Dark Alley (Cyberpunk).vgz",
+        "gd3": [
+          "Dark Alley (Cyberpunk)",
+          "暗い路地（サイバーパンク）",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "0db9bda572a512d63b6a35b749e93b91eeb7e08c3a994adf3a16a5e13f8d6238"
+      },
+      {
+        "id": 52,
+        "filename": "52 Tension.vgz",
+        "gd3": [
+          "Tension",
+          "緊張",
+          "Paprium",
+          "パプリウム",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Burton, Trevin Hughes",
+          "デビッド・バートン, トレヴィン・ヒューズ",
+          "2020-12",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "e320bed09606f55501df2dbbc511b89c49dce04d42fd1702fdc5ede1dbc0dc02"
+      }
+    ],
+    "extras": {
+      "Paprium.m3u": "0cec724de22a76b8ec02d1f08538ce3a8be6a3f996ef29e7fbfbc49a36a06147",
+      "Paprium.txt": "afc1d4f0a19e2504250cf6cfe7e7611deba308e62ad4decbcd77316cf3e54719",
+      "Paprium.png": "9c4f33454850d63c59efac94b3aca973f137d3da22da3c6414602cec16317ab9"
+    },
+    "require_gzip": true
   }
 }
