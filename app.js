@@ -1,5 +1,5 @@
 import {readTrack, readRangeTrack, readVgm} from './zip.js'
-import {aliases} from './aliases.js?v=nes-100'
+import {aliases} from './aliases.js?v=md21-27cba17b060f'
 import {createChipPanel} from './chip-panel.js?v=solo-1'
 import {chipOrder} from './chip-view.js?v=solo-1'
 import {createQueue} from './queue.js?v=ps1-1'
@@ -1004,7 +1004,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=md102-ed06711e8d',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=md21-27cba17b060f',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))
