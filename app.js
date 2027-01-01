@@ -3,7 +3,8 @@ import {aliases} from './aliases.js?v=dos-43faab95d3af'
 import {createChipPanel} from './chip-panel.js?v=solo-1'
 import {chipOrder} from './chip-view.js?v=solo-1'
 import {createQueue} from './queue.js?v=ps1-1'
-import {currentPacks, latestPerGame, listedPacks, ownerRating, versionTree} from './editions.js?v=catalog-2'
+import {currentPacks, latestPerGame, listedPacks, ownerRating, versionTree, catalogueSystem, packSystems, matchingTracks} from './editions.js?v=catalog-3'
+import {idleLayout} from './chip-layout.js?v=nes-100'
 
 const $ = id => document.getElementById(id)
 const root = $('content')
@@ -104,7 +105,7 @@ function prepare(a) {
   if (!a.musicians.length) a.musicians = people
   a.devices = unique(a.tracks.flatMap(t=>t.chips)).sort(chipOrder)
   a.groups = {
-    games:[a.game], systems:unique([a.platform,...a.tracks.map(t=>t.sourceSystem)]), chips:unique(a.devices.map(chipName)),
+    games:[a.game], systems:packSystems(a), chips:unique(a.devices.map(chipName)),
     composers:unique([...a.musicians,...people]),
     companies:unique([...companies(a.developer),...companies(a.publisher)]),
     authors:credits(a.creator).map(x=>/^denjhang$/i.test(x)?'denjhang':x)
@@ -114,7 +115,7 @@ function prepare(a) {
     a.developer,a.publisher,a.id,a.release.tag,a.releaseDate,a.version,a.attribution,a.collection,a.archiveKey,
     ...a.history.map(r=>r.tag),...a.groups.chips,...otherNames].join(' '))
   for (const [i,t] of a.tracks.entries()) {
-    t.search = normalize([t.title,t.titleJa,t.credit,t.creditJa,t.section,t.sourceSystem,t.issue,...t.chips].join(' '))
+    t.search = normalize([t.title,t.titleJa,t.credit,t.creditJa,t.section,t.sourceSystem,catalogueSystem(t.sourceSystem),t.issue,...t.chips].join(' '))
     // N64 and PlayStation playlists retain source numbers across gaps and split packs.
     const sourceNumber = ['Nintendo 64','Sony PlayStation','Sony PlayStation 2'].includes(a.platform) && /^(\d+) /.exec(t.member)
     t.number = sourceNumber ? sourceNumber[1] : String(i+1).padStart(a.tracks.length>=100?3:2,'0')
@@ -151,13 +152,13 @@ function metadata(a, full = false) {
     dl.append(el('dt',label + ':'),data)
   }
   row(full ? 'Sound chips':'Chips','chips',a.devices)
-  if (full) row('Systems','systems',[a.platform])
+  if (full) row('Systems','systems',a.groups.systems)
   const role=a.creditRole || (/Voices/.test(a.variant)?'Voice cast':/Sound Effects/.test(a.variant)?'Sound':'Music')
   if (full) row(role,'composers',a.musicians)
   row(a.developerRole || 'Developer','companies',companies(a.developer))
   row(a.publisherRole || 'Publisher','companies',companies(a.publisher))
   if (!full) {
-    row('Systems','systems',[a.platform])
+    row('Systems','systems',a.groups.systems)
     row(role,'composers',a.musicians)
   }
   row(a.creatorRole || 'Pack author','authors',a.groups.authors)
@@ -208,10 +209,55 @@ function rating(a) {
 }
 const releasePage = asset => asset.tag==='naruto archive' ? '#/naruto' : repo+'/releases/tag/'+asset.tag
 
+function updates() {
+  const page=el('article',null,'updates')
+  page.append(el('h1','Updates'))
+  const collections=db.albums.filter(a=>a.collection==='naruto')
+  const repairs=db.albums.filter(a=>a.tracks.some(t=>publishedTrack.has(t)))
+  const count=albums=>albums.reduce((sum,a)=>sum+a.tracks.length,0)
+  const revised=repairs.reduce((sum,a)=>sum+a.tracks.filter(t=>publishedTrack.has(t)).length,0)
+  const dos=db.albums.filter(a=>a.release.tag==='dos-v1.00')
+  function heading(date,label) {
+    const day=el('time',label)
+    day.dateTime=date
+    page.append(day)
+  }
+  function entry(title,url,description,packs,tracks) {
+    const row=link('',url,'update-entry')
+    const item=el('div')
+    item.append(el('h2',title),el('p',description))
+    row.append(item,el('small',packs+' packs · '+tracks+' tracks'))
+    page.append(row)
+  }
+  if (dos.length) {
+    heading('2027-01-02','2 January 2027')
+    entry('DOS · OPL2',hash({systems:'DOS',sort:'latest',q:'dos-v1.00'}),
+      'Xuan-Yuan Sword I, II, The Dance of the Maple Leaves and Flame Dragon 2.',dos.length,count(dos))
+  }
+  if (collections.length || revised) heading('2027-01-01','1 January 2027')
+  if (collections.length) entry('naruto archive','#/naruto',
+    'Private Atelier “Ｎ” and Hello! KSS♪',collections.length,count(collections))
+  if (revised) entry('Mega Drive repair previews','#/repairs',
+    'Compare the revised tracks with the original recordings.',repairs.length,revised)
+  page.append(link('Browse recent releases','#/latest?sort=latest','matches'))
+  root.append(page)
+}
+
+// Run within the click, before the user gesture expires. Text links still
+// open a pack silently and can be bookmarked or opened in a new tab.
+function packPlay(a,url) {
+  if (!a.tracks.some(t=>canPlay(a,t)) || db.audio==='none') return null
+  return action('Play '+displayName(a),()=>{
+    history.pushState(null,'',url)
+    route()
+    if (current===a && transport) transport.play(transport.entries[0][1])
+  },'play','pack-play')
+}
+
 function narutoArchive() {
   const albums = db.albums.filter(a=>a.collection==='naruto').sort((a,b)=>a.archiveOrder-b.archiveOrder)
   const count = albums.reduce((sum,a)=>sum+a.tracks.length,0)
-  const head=el('header',null,'artist-head')
+  const head=el('div',null,'artist-head')
   head.append(el('h1','naruto • Kazuhiko Naruse'),el('p','成瀬和彦  /  なると  /  naruto2413   ·   '+albums.length+' albums   ·   '+count+' tracks'))
   root.append(head)
   for (const [key,label] of [['root','Private Atelier “Ｎ”'],['kss','Hello! KSS♪']]) {
@@ -220,7 +266,7 @@ function narutoArchive() {
     if (!records.length) continue
     const aside=el('div',null,'archive-origin')
     const picture=key==='root' ? records[0] : records.find(a=>a.archiveKey==='SF_BGM') || records[0]
-    const anchor=link('',packUrl(records[0]))
+    const anchor=link('',packUrl(picture))
     anchor.append(bodyImage(picture))
     aside.append(anchor)
     const list=el('div')
@@ -228,11 +274,14 @@ function narutoArchive() {
       'Famicom, PC Engine, MSX and PC-98 in the order of the original site. The two VRC6 studies use SCC for the expansion parts.' :
       'Each release follows a separate KSS file, from the MSX-FAN disk themes to four PSG arrangements.','muted'))
     for (const a of records) {
-      const item=link('',packUrl(a),'archive-entry')
+      const item=el('div',null,'archive-entry')
+      const play=packPlay(a,packUrl(a))
+      const info=link('',packUrl(a),'archive-info')
       const title=el('span',a.game.replace('Hello! KSS♪ - ',''))
       title.append(el('small',[a.gameJa,a.devices.map(chipText).join(' + ')].filter(Boolean).join('   ·   ')))
       const total=a.tracks.reduce((sum,t)=>sum+t.samples,0)
-      item.append(icon('play'),title,el('span',a.tracks.length+(a.tracks.length===1?' track':' tracks')),el('time',duration(total)))
+      info.append(title,el('span',a.tracks.length+(a.tracks.length===1?' track':' tracks')),el('time',duration(total)))
+      item.append(play || el('span'),info)
       list.append(item)
     }
     section.append(aside,list)
@@ -241,10 +290,10 @@ function narutoArchive() {
   root.append(link('More music by naruto',group('composers','naruto'),'matches'))
 }
 
-function summary(a) {
+function summary(a,url=packUrl(a)) {
   const row = el('article',null,'pack-row')
   const side = el('div',null,'pack-art')
-  const cover = link('',packUrl(a),'thumbnail')
+  const cover = link('',url,'thumbnail')
   cover.append(bodyImage(a))
   if(a.screenCredit) {
     cover.append(el('span',a.screenCredit.label,'screen-label'))
@@ -253,11 +302,12 @@ function summary(a) {
   side.append(cover,rating(a))
   const main = el('div',null,'pack-info')
   const title = el('h2',null,'pack-title')
-  const name = link(displayName(a),packUrl(a))
-  name.prepend(icon('play'))
+  const name = link(displayName(a),url)
+  const play=packPlay(a,url)
   const download = link(countLabel(a)+' • '+size(a.release.size),a.release.url,'mini-download')
   download.append(icon('download'))
   download.title = 'Download pack '+a.version+' • '+a.release.tag+' • '+a.release.name
+  if (play) title.append(play)
   title.append(name,download)
   const stats = el('small',null,'stats')
   const downloads = a.release.download_count
@@ -349,16 +399,15 @@ function listing(p) {
   const heading = p.q ? 'Search results for “'+p.q+'”' : p.games || p.composers || p.systems || p.chips ||
     p.companies || p.authors || (p.sort==='latest'?'Recent releases':'Top rated packs')
   root.append(el('h1',heading))
-  if (!p.q && !Object.keys(sections).some(k=>p[k]) && !p.page)
-    root.append(link('naruto archive · 54 tracks','#/naruto','matches'), '  ·  ', link('Mega Drive repair previews · 41 tracks','#/repairs','matches'))
   const base = {...p,page:null}
   const active = Object.keys(sections).filter(k=>p[k])
   root.append(filtersFor(p))
   root.append(alphabet(p.letter,letter=>hash({...base,letter})))
   let albums = available.filter(a=>starts(a.game,p.letter) && active.every(k=>a.groups[k].includes(p[k])))
+  if (p.systems) albums=albums.filter(a=>matchingTracks(a,p).length)
   if (p.q) {
     const exact = p.q.length<=2 && albums.some(a=>normalize(a.game)===normalize(p.q))
-    albums = albums.filter(a=>exact ? normalize(a.game)===normalize(p.q) : findTracks(a,p.q).length)
+    albums = albums.filter(a=>exact ? normalize(a.game)===normalize(p.q) : matchingTracks(a,p,findTracks(a,p.q)).length)
   }
   albums = listedPacks(albums,p,presets)
   const pages = Math.ceil(albums.length/pageSize)
@@ -373,14 +422,17 @@ function listing(p) {
   if (pages>1) root.append(pagination(page,pages,base))
   const rows = el('div',null,'rows')
   for (const a of albums.slice(start,end)) {
-    const row = summary(a)
-    if (p.q) {
-      const matches = findTracks(a,p.q)
-      if (matches.length<a.tracks.length) {
-        const result = link(matches.length+' matching track'+(matches.length===1?'':'s')+' • '+matches[0].title,
-          packUrl(a)+'?'+new URLSearchParams({q:p.q}),'matches')
-        row.querySelector('.pack-info').append(result)
-      }
+    const scoped=p.systems && p.systems!==catalogueSystem(a.platform)
+    const params=new URLSearchParams()
+    if (scoped) params.set('systems',p.systems)
+    if (scoped && p.chips) params.set('chips',p.chips)
+    const row = summary(a,packUrl(a)+(scoped?'?'+params:''))
+    const matches=matchingTracks(a,p,p.q?findTracks(a,p.q):a.tracks)
+    if (matches.length && matches.length<a.tracks.length) {
+      if (p.q) params.set('q',p.q)
+      const result = link(matches.length+' matching track'+(matches.length===1?'':'s')+' • '+matches[0].title,
+        packUrl(a)+'?'+params,'matches')
+      row.querySelector('.pack-info').append(result)
     }
     rows.append(row)
   }
@@ -404,6 +456,9 @@ function stop() {
     }
   }
   $('now').hidden = true
+}
+function checkAbort(signal) {
+  if (signal?.aborted) throw new DOMException('Playback cancelled','AbortError')
 }
 async function loadSong(a, t, options, fileOverride=file) {
   if (fileOverride) {
@@ -442,10 +497,11 @@ async function loadSong(a, t, options, fileOverride=file) {
       if (failures.length) options.progress?.('Trying backup '+failures.length+' of '+(sources.length-1)+'…')
       const controller=new AbortController()
       const abort=()=>controller.abort()
-      options.signal?.throwIfAborted()
+      checkAbort(options.signal)
       options.signal?.addEventListener('abort',abort,{once:true})
       // Keep the first attempt on Pages. A stalled mirror must not block the queue.
       const timeout=setTimeout(abort,md ? [8000,6000,4000,5000][failures.length] :
+        a.collection==='naruto' ? (failures.length ? 18000 : 12000) :
         ps2 && !failures.length ? (moved ? 45000 : 12000) : 45000)
       try {
         const r=await fetch(url,{mode:url.startsWith('https://')?'cors':'same-origin',credentials:'omit',headers,
@@ -454,11 +510,11 @@ async function loadSong(a, t, options, fileOverride=file) {
         const blob=await r.blob()
         options.progress?.('Verifying track…')
         const bytes=await readVgm(blob,t.sha256)
-        options.signal?.throwIfAborted()
+        checkAbort(options.signal)
         if (options.original && !url.includes('/packed/')) return new Uint8Array(await blob.arrayBuffer())
         return bytes
       } catch (error) {
-        options.signal?.throwIfAborted()
+        checkAbort(options.signal)
         failures.push(controller.signal.aborted?'timeout':error.message)
       } finally {
         clearTimeout(timeout)
@@ -528,11 +584,17 @@ async function downloadTrack(a,t,button) {
   } finally { button.disabled = false }
 }
 let context
+function unlockOutput() {
+  if (context && context.state!=='running' && context.state!=='closed') {
+    try { context.resume().catch(()=>{}) } catch { /* startAudio handles blocked output */ }
+  }
+}
 function toggleAudio(audio) {
   if (!audio.paused) return audio.pause()
-  if (context?.state==='suspended') context.resume().catch(()=>{})
+  if (!playing?.element) unlockOutput()
   audio.play().catch(e=>{
-    if (e.name!=='AbortError' && playing?.audio===audio) status('Press play to resume')
+    if (e.name==='AbortError' || playing?.audio!==audio) return
+    status(e.name==='NotAllowedError' ? 'Allow sound for this site, then press Play.' : e.message)
   })
 }
 function advance(cursor,direction=1,follow=true) {
@@ -574,11 +636,16 @@ async function playTrack(cursor,automatic=false,local=file) {
   try {
     let audio, registers
     // Unlock audio during the first click and reuse it across all packs.
-    if (!context || context.state==='closed') context = new AudioContext()
-    if (context.state==='suspended') context.resume().catch(()=>{})
+    if (!context || context.state==='closed') {
+      const Ctx = globalThis.AudioContext || globalThis.webkitAudioContext
+      try { context = Ctx ? new Ctx() : null } catch { context=null }
+    }
+    unlockOutput()
+    const progress=message=>{if (generation===id && !signal.aborted && message) status(message)}
     if (t.rendered) {
       const {createRecording}=await import('./rendered.js?v=1')
-      signal.throwIfAborted()
+      checkAbort(signal)
+      if (!context) throw Error('Enable Web Audio to play this recording.')
       audio=await createRecording(context,'./rendered/'+t.sha256+'.mp3',t,signal)
       if (signal.aborted) return audio.close()
       audio.onerror=failed
@@ -586,35 +653,53 @@ async function playTrack(cursor,automatic=false,local=file) {
       // commands only when its keyboard is opened.
       registers=()=>loadSong(a,t,{signal},local)
     } else {
-      const progress=message=>{if (generation===id && !signal.aborted) status(message)}
       const [{createStream},bytes] = await Promise.all([
-        import('./wasm/stream.js?v=nrt-pce1'),
+        import('./wasm/stream.js?v=output-2'),
         loadSong(a,t,{signal,progress},local).then(bytes=>{progress('Starting player…');return bytes})
       ])
-      signal.throwIfAborted()
+      checkAbort(signal)
       registers=bytes
-      audio = createStream(context,bytes,{
-        onerror:failed,
-        onstatus:message=>{if(generation===id && message) status(message)}
-      })
+      if (context) audio=createStream(context,bytes,{onerror:failed,onstatus:progress})
     }
-    playing.audio = audio
-    playing.registers = registers
-    audio.volume = 0.65
-    audio.muted = muted
-    audio.onended = ()=>{
-      if (generation===id && playing?.audio===audio) advance(cursor,1,!!playing.button)
+    async function startAudio(output,source) {
+      playing.audio = output
+      playing.registers = source
+      output.volume = 0.65
+      output.muted = muted
+      output.onended = ()=>{
+        if (generation===id && playing.audio===output) advance(cursor,1,!!playing.button)
+      }
+      output.onplay = output.onpause = output.onplaying = ()=>{
+        if (generation===id && playing.audio===output) syncPlayback()
+      }
+      output.ontimeupdate = ()=>{
+        if (generation===id && playing.audio===output && playing.button) transport.sync(output)
+      }
+      if (playing.button) transport.bind(output,source)
+      await output.play()
     }
-    audio.onplay = audio.onpause = audio.onplaying = ()=>{
-      if (generation===id) syncPlayback()
+    if (audio) {
+      try { return await startAudio(audio,registers) }
+      catch (e) {
+        checkAbort(signal)
+        if (e.name!=='NotAllowedError') throw e
+        if (t.rendered) return progress('Allow sound for this site, then press Play.')
+      }
+      // Some browsers leave resume() pending even during a user gesture.
+      // Reuse the verified bytes without fetching another copy of the track.
+      audio.close()
+      playing.audio=null
+      playing.registers=null
+      if (playing.button) transport.bind(null,null)
     }
-    audio.ontimeupdate = ()=>{
-      if (generation===id && playing.button) transport.sync(audio)
-    }
-    if (playing.button) transport.bind(audio,registers)
-    await audio.play().catch(e=>{
-      if (e.name !== 'NotAllowedError') throw e
-      if (generation===id) status('Press play to listen')
+    progress('Web Audio suspended. Preparing standard playback…')
+    const {createElementPlayer}=await import('./wasm/element.js?v=nrt-element1')
+    checkAbort(signal)
+    playing.element=true
+    const element=createElementPlayer(registers,{onerror:failed,onstatus:progress})
+    await startAudio(element,null).catch(e=>{
+      if (e.name!=='NotAllowedError') throw e
+      progress('Press Play again to allow audio.')
     })
   } catch (e) { failed(e) }
 }
@@ -751,6 +836,7 @@ function toolbar(entries) {
   let selected = 0
   const bar = el('section',null,'transport')
   let panel
+  const hasLanes = ()=>idleLayout(entries[selected][1].chips).length>0
   const mount = ()=>createChipPanel(bar,getData('dmg.open',true)!==false,value=>save('dmg.open',value),entries[selected][1],
     signal=>loadSong(...entries[selected],{signal}))
   const top = el('div',null,'transport-top')
@@ -795,6 +881,7 @@ function toolbar(entries) {
     seek.value = String(pct*1000)
     seek.style.setProperty('--pct',(pct*100)+'%')
     if (audio) {
+      hint.classList.remove('notice')
       const clock = duration(Math.floor(audio.currentTime||0)*44100)+' / '+
         duration(audio.duration ? audio.duration*44100 : playLength(entries[selected][1]))
       hint.textContent = clock
@@ -811,6 +898,7 @@ function toolbar(entries) {
     dispose() { panel?.dispose() },
     reset() {
       panel?.bind(null,null)
+      hint.classList.remove('notice')
       hint.textContent='0:00 / '+duration(playLength(entries[selected][1]))
     },
     status(t,text) {
@@ -818,10 +906,12 @@ function toolbar(entries) {
         selected = Math.max(0,entries.findIndex(([,entry])=>entry===t))
         line.textContent=t.title
       }
+      hint.classList.add('notice')
       hint.textContent=text
     },
     bind(audio,registers) {
-      if(registers) {
+      // The keyboard supports fewer devices than the audio decoder.
+      if(registers && hasLanes()) {
         panel ??= mount()
         panel.bind(audio,registers,entries[selected][1])
       } else if(panel) {
@@ -833,7 +923,7 @@ function toolbar(entries) {
   }
   top.append(toggle,line,hint,controls)
   bar.append(top,seek)
-  if(db.audio!=='preview') panel=mount()
+  if(db.audio!=='preview' && hasLanes()) panel=mount()
   return bar
 }
 function images(a) {
@@ -980,7 +1070,7 @@ function pack(a,p) {
   heading.title = [a.title,a.gameJa,a.hardware].filter(Boolean).join(' • ')
   if (a.collection==='naruto') left.append(link('‹  naruto archive','#/naruto','artist-back'))
   left.append(heading)
-  const matched = p.q ? findTracks(a,p.q) : []
+  const matched = matchingTracks(a,p,p.q?findTracks(a,p.q):a.tracks)
   const revised=a.tracks.filter(t=>publishedTrack.has(t))
   const original=p.audio==='published' && revised.length>0
   const selected=revised.find(t=>t.number===p.track)
@@ -1090,11 +1180,14 @@ function route() {
   const [path,query]=location.hash.slice(1).split('?')
   const [,key,id]=path.split('/')
   const p=Object.fromEntries(new URLSearchParams(query))
+  if (p.systems) p.systems=catalogueSystem(p.systems)
   $('query').value=p.q||''
   root.replaceChildren()
   try {
-    if (key && key!=='latest' && key!=='about' && key!=='repairs' && key!=='naruto') root.append(filtersFor())
+    if (key && !['latest','about','repairs','naruto','updates'].includes(key))
+      root.append(filtersFor(key==='pack' && p.systems ? {systems:p.systems,chips:p.chips} : {}))
     if (key==='about') about()
+    else if (key==='updates') updates()
     else if (Object.hasOwn(sections,key)) directory(key,p)
     else if (key==='repairs') repairsPage()
     else if (key==='naruto') narutoArchive()
@@ -1125,7 +1218,7 @@ async function start() {
   nextCursor=createQueue(listedPacks(available,{},presets),canPlay)
   for(const key of saved) if(!library.has(key)) saved.delete(key)
   $('totals').textContent=unique(db.albums.map(a=>a.game)).length+' games • '+db.albums.length+' packs • '+
-    fmt(library.size)+' tracks • '+unique(db.albums.map(a=>a.platform)).length+' systems'
+    fmt(library.size)+' tracks • '+unique(db.albums.flatMap(a=>a.groups.systems)).length+' systems'
   updateCount()
   $('searchForm').onsubmit=e=>{
     e.preventDefault()
@@ -1137,11 +1230,24 @@ async function start() {
   }
   $('now').querySelector('button').onclick=stop
   $('gallery').onclick=e=>{if(e.target.tagName!=='IMG')$('gallery').close()}
-  document.addEventListener('click',e=>{
-    if(!e.target.closest('#browse summary')) $('browse').open=false
-  })
-  document.addEventListener('keydown',e=>{if(e.key==='Escape') $('browse').open=false})
   window.onhashchange=route
   route()
 }
+const browse=$('browse')
+document.addEventListener('click',e=>{
+  if(!browse.contains(e.target)) browse.open=false
+})
+browse.addEventListener('click',e=>{
+  const a=e.target.closest('a')
+  if (!a || e.defaultPrevented) return
+  // A link to the current page emits no hashchange.
+  if (a.href===location.href) window.scrollTo(0,0)
+  setTimeout(()=>{browse.open=false},0)
+})
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && browse.open) {
+    browse.open=false
+    browse.querySelector('summary').focus()
+  }
+})
 start().catch(e=>{root.textContent='Could not load the archive. '+e.message})

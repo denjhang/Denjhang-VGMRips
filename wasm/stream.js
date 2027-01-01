@@ -168,6 +168,11 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
           await Promise.race([context.resume(), new Promise((_,reject)=>{
             timeout=setTimeout(()=>reject(new DOMException('Audio output is suspended', 'NotAllowedError')),3500)
           })])
+          if (context.state!=='running') throw new Error('Audio output is suspended')
+        } catch (e) {
+          if (closed || e.name==='AbortError') throw new DOMException('Player closed', 'AbortError')
+          // Keep device activation errors distinct from decoder failures.
+          throw new DOMException(e.message || 'Audio output is suspended', 'NotAllowedError')
         } finally { clearTimeout(timeout) }
       }
       if (closed) throw new DOMException('Player closed', 'AbortError')

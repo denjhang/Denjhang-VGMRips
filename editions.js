@@ -2,6 +2,28 @@
 // arrangements and supplementary discs remain available as alternate packs.
 const replacements = new Map([['If_FM_Towns_2025','If_FM_Towns']])
 
+// Keep the original hardware names in the credits and old links, but use
+// the same system filters for a compilation and a single-system pack.
+const systemAliases = new Map([
+  ['Nintendo Family Computer','Nintendo Entertainment System'],
+  ['Famicom','Nintendo Entertainment System'], ['NES','Nintendo Entertainment System'],
+  ['NEC PC-9801','PC-98'], ['PC-9801','PC-98'],
+  ['PC Engine','NEC PC Engine'], ['PCE','NEC PC Engine']
+])
+
+export const catalogueSystem = name => systemAliases.get(name) || name
+
+export function packSystems(album) {
+  return [...new Set([album.platform, ...album.tracks.map(t=>t.sourceSystem)].filter(Boolean).map(catalogueSystem))]
+}
+
+export function matchingTracks(album, {systems, chips}, tracks=album.tracks) {
+  const system = catalogueSystem(systems)
+  if (!system || system===catalogueSystem(album.platform)) return tracks
+  return tracks.filter(t=>catalogueSystem(t.sourceSystem)===system &&
+    (!chips || t.chips.some(c=>c.replace(' ×2','').replace(/^DMG$/, 'Game Boy DMG')===chips)))
+}
+
 export function ownerRating(album, ratings) {
   const score = ratings[album.id]
   return [3,4,4.5].includes(score) ? score : 3
