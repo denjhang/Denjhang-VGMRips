@@ -1,0 +1,46 @@
+--- a/player/vgmplayer.cpp
++++ b/player/vgmplayer.cpp
+@@ -2011,6 +2011,43 @@
+ 
+ UINT8 VGMPlayer::Seek(UINT8 unit, UINT32 pos)
+ {
++	// Parsing FM key events alone cannot recover oscillator, envelope,
++	// resampler or noise state. Only opt in for MD-family chip sets.
++	bool md = !_devices.empty();
++	for (size_t i = 0; i < _devices.size(); ++i)
++	{
++		UINT8 id = _devices[i].chipType;
++		if (id != DEVID_YM2612 && id != DEVID_SN76496 && id != DEVID_32X_PWM)
++			md = false;
++	}
++	if (md && (_playState & PLAYSTATE_PLAY) && (unit == PLAYPOS_SAMPLE || unit == PLAYPOS_TICK))
++	{
++		const UINT32 dest = unit == PLAYPOS_SAMPLE ? pos : Tick2Sample(pos);
++		if (dest <= Tick2Sample(_fileHdr.numTicks))
++		{
++			WAVE_32BS scratch[2048] = {};
++			_playState |= PLAYSTATE_SEEK;
++			if (dest < _playSmpl || (_playState & PLAYSTATE_END))
++			{
++				for (size_t i = 0; i < _devices.size(); ++i)
++					FreeDeviceTree(&_devices[i].base, 0);
++				InitDevices();
++				Reset();
++			}
++			while (_playSmpl < dest && ! (_playState & PLAYSTATE_END))
++			{
++				UINT32 count = dest - _playSmpl;
++				if (count > 2048)
++					count = 2048;
++				memset(scratch, 0, count * sizeof(scratch[0]));
++				if (! Render(count, scratch))
++					break;
++			}
++			_playState &= ~PLAYSTATE_SEEK;
++			return 0x00;
++		}
++	}
++
+ 
+ 	// Parsing commands alone leaves sample addresses at the pre-seek
+ 	// position. For a paged SCSP stream this reads the wrong half of RAM.
