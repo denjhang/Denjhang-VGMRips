@@ -89,6 +89,15 @@ window.addEventListener('storage',e=>{
 })
 const saved = new Set(getData('playlist',[]))
 const library = new Map()
+const publishedTrack = new WeakMap()
+function repairChoice(t) {
+  if (!t.repair) return t
+  // Keep the published song's playlist identity while using the preview's timing and bytes.
+  const preview = {...t,...t.repair,libraryKey:t.libraryKey ?? t.sha256,
+    mediaSite:false,mdAudio:false,pageEncoding:null}
+  publishedTrack.set(preview,t)
+  return preview
+}
 function prepare(a) {
   const people = unique(a.tracks.flatMap(t=>t.creditRole ? [] : credits(t.credit)))
   a.musicians = credits(a.credit)
@@ -109,7 +118,9 @@ function prepare(a) {
     // N64 and PlayStation playlists retain source numbers across gaps and split packs.
     const sourceNumber = ['Nintendo 64','Sony PlayStation','Sony PlayStation 2'].includes(a.platform) && /^(\d+) /.exec(t.member)
     t.number = sourceNumber ? sourceNumber[1] : String(i+1).padStart(a.tracks.length>=100?3:2,'0')
-    library.set(trackKey(a,t),[a,t])
+    const chosen=repairChoice(t)
+    a.tracks[i]=chosen
+    library.set(trackKey(a,chosen),[a,chosen])
   }
 }
 
@@ -303,6 +314,8 @@ function listing(p) {
   const heading = p.q ? 'Search results for “'+p.q+'”' : p.games || p.composers || p.systems || p.chips ||
     p.companies || p.authors || (p.sort==='latest'?'Recent releases':'Top rated packs')
   root.append(el('h1',heading))
+  if (!p.q && !Object.keys(sections).some(k=>p[k]) && !p.page)
+    root.append(link('Mega Drive repair previews · 41 tracks','#/repairs','matches'))
   const base = {...p,page:null}
   const active = Object.keys(sections).filter(k=>p[k])
   root.append(filtersFor(p))
@@ -600,7 +613,7 @@ function updateCount() {
   $('saved').textContent = saved.size ? String(saved.size) : ''
   save('playlist',[...saved])
 }
-function tracks(items, inPlaylist=false) {
+function tracks(items, inPlaylist=false, review=false) {
   const table = el('table',null,'tracks')
   const body = table.createTBody()
   let total=0, loops=0
@@ -625,6 +638,15 @@ function tracks(items, inPlaylist=false) {
     title.append(times)
     times.append(duration(t.samples))
     if (t.loop) times.append(el('span',' + '+duration(t.loop)))
+    if (publishedTrack.has(t)) {
+      const note=el('small',t.repair.note+' ','track-credit')
+      const compare=link('Listen to original',packUrl(a)+'?audio=published&track='+t.number)
+      note.prepend(el('strong','Repair preview · '))
+      note.append(compare)
+      title.append(note)
+    } else if (t.repair) {
+      title.append(link('Listen to repair preview',packUrl(a)+'?track='+t.number,'matches'))
+    }
     if (!inPlaylist && (t.creditRole || t.credit!==a.credit)) title.append(el('small',by,'track-credit'))
     const tools = cell('tools')
     if (db.player) {
@@ -636,7 +658,7 @@ function tracks(items, inPlaylist=false) {
       if (saved.has(key)) saved.delete(key)
       else saved.add(key)
       updateCount()
-      if (inPlaylist) route()
+      if (inPlaylist && !review) route()
       else draw()
     })
     function draw() {
@@ -658,6 +680,14 @@ function tracks(items, inPlaylist=false) {
   return table
 }
 
+function repairsPage() {
+  const albums=db.albums.filter(a=>a.tracks.some(t=>publishedTrack.has(t)))
+    .sort((a,b)=>sort(a.game,b.game))
+  const list=albums.flatMap(a=>a.tracks.filter(t=>publishedTrack.has(t)).map(t=>[a,t]))
+  root.append(el('h1','Mega Drive repair previews'),
+    el('p',list.length+' revised tracks from '+albums.length+' packs. Play or download each revision here. The original ZIPs are unchanged.','muted'))
+  if (list.length) root.append(toolbar(list),tracks(list,true,true))
+}
 function playlist() {
   root.append(el('h1','My playlist'))
   const list = [...saved].map(key=>library.get(key)).filter(Boolean)
@@ -902,7 +932,22 @@ function pack(a,p) {
   heading.title = [a.title,a.gameJa,a.hardware].filter(Boolean).join(' • ')
   left.append(heading)
   const matched = p.q ? findTracks(a,p.q) : []
-  const entries = matched.length ? matched : a.tracks
+  const revised=a.tracks.filter(t=>publishedTrack.has(t))
+  const original=p.audio==='published' && revised.length>0
+  const selected=revised.find(t=>t.number===p.track)
+  let entries=selected ? [selected] : matched.length ? matched : a.tracks
+  if (original) entries=entries.map(t=>publishedTrack.get(t) || t)
+  if (revised.length) {
+    const note=el('p',original ? 'Playing the original release. ' :
+      'Repair previews available for '+revised.length+(revised.length===1?' track. ':' tracks. '),'muted')
+    const params=new URLSearchParams(p)
+    if (original) params.delete('audio')
+    else params.set('audio','published')
+    const query=params.toString()
+    note.append(link(original?'Use repair previews':'Use original tracks',packUrl(a)+(query?'?'+query:'')),
+      ' · ',link('All repair previews','#/repairs'),' · ZIP contains the original release.')
+    left.append(note)
+  }
   const playable = entries.filter(t=>canPlay(a,t)).map(t=>[a,t])
   if(playable.length) {
     view.classList.add('with-dmg')
@@ -920,7 +965,7 @@ function pack(a,p) {
     left.append(versions)
   }
   left.append(treePanel(a,p.tree==='1'))
-  if(entries.length!==a.tracks.length) left.append(link('Show all '+a.tracks.length+' tracks',packUrl(a),'matches'))
+  if(entries.length!==a.tracks.length) left.append(link('Show all '+a.tracks.length+' tracks',packUrl(a)+(original?'?audio=published':''),'matches'))
   left.append(tracks(entries.map(t=>[a,t])))
   if(db.player && !db.webCore) left.append(localFiles())
   if(a.packageHistory) left.append(el('h2','Pack history'),el('pre',a.packageHistory,'changes'))
@@ -985,6 +1030,8 @@ function about() {
   root.append(page)
 }
 function route() {
+  if (playing && playing.track.repair && playing.cursor.url!==location.hash &&
+      (location.hash.startsWith(packUrl(playing.album)+'?') || location.hash===packUrl(playing.album))) stop()
   if (playing) playing.button=null
   transport?.dispose()
   current=null
@@ -997,9 +1044,10 @@ function route() {
   $('query').value=p.q||''
   root.replaceChildren()
   try {
-    if (key && key!=='latest' && key!=='about') root.append(filtersFor())
+    if (key && key!=='latest' && key!=='about' && key!=='repairs') root.append(filtersFor())
     if (key==='about') about()
     else if (Object.hasOwn(sections,key)) directory(key,p)
+    else if (key==='repairs') repairsPage()
     else if (key==='playlist') playlist()
     else if (key==='pack'||(path && !path.startsWith('/'))) {
       const album=db.albums.find(a=>a.id===decodeURIComponent(id||path))
@@ -1016,7 +1064,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=media-7d39538304be',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=md-repairs-41-v1',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))
