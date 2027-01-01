@@ -2301,3 +2301,5 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 NES update includes the NSFPlay APU, DMC and FDS, K051649 (SCC and SCC+, Bryan McPhail, BSD-3-Clause) and WonderSwan cores from libvgm faa326b. FDS modulation phase resets on writes to $4085. The additional devices support audio playback without individual scope lanes.
+
+HuC6280 playback uses the MAME sound core from libvgm faa326b (c6280_mame.c, Charles MacDonald, BSD-3-Clause). Individual scope lanes are unavailable for this device.

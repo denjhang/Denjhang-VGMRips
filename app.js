@@ -104,17 +104,17 @@ function prepare(a) {
   if (!a.musicians.length) a.musicians = people
   a.devices = unique(a.tracks.flatMap(t=>t.chips)).sort(chipOrder)
   a.groups = {
-    games:[a.game], systems:[a.platform], chips:unique(a.devices.map(chipName)),
+    games:[a.game], systems:unique([a.platform,...a.tracks.map(t=>t.sourceSystem)]), chips:unique(a.devices.map(chipName)),
     composers:unique([...a.musicians,...people]),
     companies:unique([...companies(a.developer),...companies(a.publisher)]),
     authors:credits(a.creator).map(x=>/^denjhang$/i.test(x)?'denjhang':x)
   }
   const otherNames = Object.entries(aliases).filter(([k])=>a.game.includes(k)||a.platform===k).map(([,v])=>v)
   a.search = normalize([a.title,a.game,a.gameJa,a.system,a.platform,a.variant,a.hardware,a.credit,a.creator,
-    a.developer,a.publisher,a.id,a.release.tag,a.releaseDate,a.version,a.attribution,
+    a.developer,a.publisher,a.id,a.release.tag,a.releaseDate,a.version,a.attribution,a.collection,a.archiveKey,
     ...a.history.map(r=>r.tag),...a.groups.chips,...otherNames].join(' '))
   for (const [i,t] of a.tracks.entries()) {
-    t.search = normalize([t.title,t.titleJa,t.credit,t.creditJa,...t.chips].join(' '))
+    t.search = normalize([t.title,t.titleJa,t.credit,t.creditJa,t.section,t.sourceSystem,t.issue,...t.chips].join(' '))
     // N64 and PlayStation playlists retain source numbers across gaps and split packs.
     const sourceNumber = ['Nintendo 64','Sony PlayStation','Sony PlayStation 2'].includes(a.platform) && /^(\d+) /.exec(t.member)
     t.number = sourceNumber ? sourceNumber[1] : String(i+1).padStart(a.tracks.length>=100?3:2,'0')
@@ -206,6 +206,41 @@ function rating(a) {
   box.append(line,label)
   return box
 }
+const releasePage = asset => asset.tag==='naruto archive' ? '#/naruto' : repo+'/releases/tag/'+asset.tag
+
+function narutoArchive() {
+  const albums = db.albums.filter(a=>a.collection==='naruto').sort((a,b)=>a.archiveOrder-b.archiveOrder)
+  const count = albums.reduce((sum,a)=>sum+a.tracks.length,0)
+  const head=el('header',null,'artist-head')
+  head.append(el('h1','naruto • Kazuhiko Naruse'),el('p','成瀬和彦  /  なると  /  naruto2413   ·   '+albums.length+' albums   ·   '+count+' tracks'))
+  root.append(head)
+  for (const [key,label] of [['root','Private Atelier “Ｎ”'],['kss','Hello! KSS♪']]) {
+    const section=el('section',null,'artist-set')
+    const records=albums.filter(a=>(a.archiveKey==='root')===(key==='root'))
+    if (!records.length) continue
+    const aside=el('div',null,'archive-origin')
+    const picture=key==='root' ? records[0] : records.find(a=>a.archiveKey==='SF_BGM') || records[0]
+    const anchor=link('',packUrl(records[0]))
+    anchor.append(bodyImage(picture))
+    aside.append(anchor)
+    const list=el('div')
+    list.append(el('h2',label),el('p',key==='root' ?
+      'Famicom, PC Engine, MSX and PC-98 in the order of the original site. The two VRC6 studies use SCC for the expansion parts.' :
+      'Each release follows a separate KSS file, from the MSX-FAN disk themes to four PSG arrangements.','muted'))
+    for (const a of records) {
+      const item=link('',packUrl(a),'archive-entry')
+      const title=el('span',a.game.replace('Hello! KSS♪ - ',''))
+      title.append(el('small',[a.gameJa,a.devices.map(chipText).join(' + ')].filter(Boolean).join('   ·   ')))
+      const total=a.tracks.reduce((sum,t)=>sum+t.samples,0)
+      item.append(icon('play'),title,el('span',a.tracks.length+(a.tracks.length===1?' track':' tracks')),el('time',duration(total)))
+      list.append(item)
+    }
+    section.append(aside,list)
+    root.append(section)
+  }
+  root.append(link('More music by naruto',group('composers','naruto'),'matches'))
+}
+
 function summary(a) {
   const row = el('article',null,'pack-row')
   const side = el('div',null,'pack-art')
@@ -228,7 +263,7 @@ function summary(a) {
   const downloads = a.release.download_count
   if (downloads != null) stats.append(downloadCount(downloads)+' • ')
   stats.append('uploaded ' + date(a.release.published_at) + ' • pack ' + a.version + ' • ',
-    link(a.release.tag,repo+'/releases/tag/'+a.release.tag))
+    link(a.release.tag,releasePage(a.release)))
   if (a.siblings.length>1) stats.append(' • ',link(a.siblings.length+' versions',hash({games:a.game,versions:'all'})))
   if (a.family.length>1 || a.history.length || a.archived.length)
     stats.append(' • ',link('Version tree',packUrl(a)+'?tree=1'))
@@ -315,7 +350,7 @@ function listing(p) {
     p.companies || p.authors || (p.sort==='latest'?'Recent releases':'Top rated packs')
   root.append(el('h1',heading))
   if (!p.q && !Object.keys(sections).some(k=>p[k]) && !p.page)
-    root.append(link('Mega Drive repair previews · 41 tracks','#/repairs','matches'))
+    root.append(link('naruto archive · 54 tracks','#/naruto','matches'), '  ·  ', link('Mega Drive repair previews · 41 tracks','#/repairs','matches'))
   const base = {...p,page:null}
   const active = Object.keys(sections).filter(k=>p[k])
   root.append(filtersFor(p))
@@ -553,7 +588,7 @@ async function playTrack(cursor,automatic=false,local=file) {
     } else {
       const progress=message=>{if (generation===id && !signal.aborted) status(message)}
       const [{createStream},bytes] = await Promise.all([
-        import('./wasm/stream.js?v=nes-100'),
+        import('./wasm/stream.js?v=nrt-pce1'),
         loadSong(a,t,{signal,progress},local).then(bytes=>{progress('Starting player…');return bytes})
       ])
       signal.throwIfAborted()
@@ -616,8 +651,15 @@ function updateCount() {
 function tracks(items, inPlaylist=false, review=false) {
   const table = el('table',null,'tracks')
   const body = table.createTBody()
-  let total=0, loops=0
+  let total=0, loops=0, section=''
   for (const [a,t] of items) {
+    if (!inPlaylist && t.section && t.section!==section) {
+      section=t.section
+      const header=el('th',section,'track-section')
+      header.colSpan=4
+      header.scope='rowgroup'
+      body.insertRow().append(header)
+    }
     total += t.samples
     loops += t.loop
     const row = body.insertRow()
@@ -634,6 +676,8 @@ function tracks(items, inPlaylist=false, review=false) {
     track.title = [t.titleJa,by,t.creditJa,[...t.chips].sort(chipOrder).map(chipText).join(' + ')].filter(Boolean).join(' • ')
     title.append(track)
     if (!inPlaylist && t.titleJa && t.titleJa!==t.title) title.append(el('small',t.titleJa,'native-title'))
+    if (!inPlaylist && (t.issue || t.section))
+      title.append(el('small',t.issue || t.chips.map(chipText).join(' + '),'source-info'))
     const times = el('span',null,'time')
     title.append(times)
     times.append(duration(t.samples))
@@ -799,6 +843,10 @@ function images(a) {
   function show() {
     photo.replaceChildren(bodyImage(a,a.images[i]))
     photo.title = 'View original image'
+    if (a.collection==='naruto' && a.sources?.[i]) {
+      photo.querySelector('img').alt=a.sources[i][0]
+      photo.title=a.sources[i][0]
+    }
     prev.disabled = i===0
     next.disabled = i===a.images.length-1
     if(a.images.length>1) photo.setAttribute('aria-label','View '+(a.images[i].endsWith('.png')?'screenshot':'cover')+' '+(i+1)+' of '+a.images.length)
@@ -837,8 +885,8 @@ function sidebar(a) {
   const zip=link(a.replacedBy?'Archived ZIP':'Download',a.release.url,'btn')
   zip.prepend(icon('download'))
   zip.title = 'Download pack '+a.version+' • '+a.release.tag+' • '+a.release.name
-  const version=link(a.release.tag,repo+'/releases/tag/'+a.release.tag,'btn')
-  version.title='View GitHub release'
+  const version=link(a.release.tag,releasePage(a.release),'btn')
+  version.title=a.collection==='naruto'?'View all eight albums':'View GitHub release'
   buttons.append(zip,version,action('Copy link', async e=>{
     const b=e.currentTarget
     try{await navigator.clipboard.writeText(location.href);b.textContent='Copied'}catch{b.textContent='Use address bar'}
@@ -888,7 +936,7 @@ function revisionRow(item,selected) {
   const uploaded=el('time',asset.published_at.slice(0,10))
   uploaded.dateTime=asset.published_at
   uploaded.title='GitHub release · '+asset.published_at
-  batch.append(link(asset.tag,repo+'/releases/tag/'+asset.tag),uploaded)
+  batch.append(link(asset.tag,releasePage(asset)),uploaded)
   const zip=link('ZIP · '+size(asset.size),asset.url,'revision-zip')
   zip.prepend(icon('download'))
   zip.title=asset.name+' • SHA-256 '+asset.sha256
@@ -930,6 +978,7 @@ function pack(a,p) {
   const left=el('section',null,'primary')
   const heading=el('h1',displayName(a),'pixel')
   heading.title = [a.title,a.gameJa,a.hardware].filter(Boolean).join(' • ')
+  if (a.collection==='naruto') left.append(link('‹  naruto archive','#/naruto','artist-back'))
   left.append(heading)
   const matched = p.q ? findTracks(a,p.q) : []
   const revised=a.tracks.filter(t=>publishedTrack.has(t))
@@ -1044,10 +1093,11 @@ function route() {
   $('query').value=p.q||''
   root.replaceChildren()
   try {
-    if (key && key!=='latest' && key!=='about' && key!=='repairs') root.append(filtersFor())
+    if (key && key!=='latest' && key!=='about' && key!=='repairs' && key!=='naruto') root.append(filtersFor())
     if (key==='about') about()
     else if (Object.hasOwn(sections,key)) directory(key,p)
     else if (key==='repairs') repairsPage()
+    else if (key==='naruto') narutoArchive()
     else if (key==='playlist') playlist()
     else if (key==='pack'||(path && !path.startsWith('/'))) {
       const album=db.albums.find(a=>a.id===decodeURIComponent(id||path))
@@ -1064,7 +1114,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=md-repairs-41-v1',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=naruto-22dcddc7ef',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))

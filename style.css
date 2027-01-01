@@ -472,3 +472,27 @@ body:has(.dmg-dialog[open]){overflow:hidden}
  .st-dual .st-body,.dmg-dialog .st-dual .st-body{height:max(288px,calc(100dvh - 196px))}
  .st-tools,.st-bar{padding-block:2px}
 }
+
+/* Artist collections */
+.artist-head{background:none;border:0;position:static;padding:8px 0 20px;height:auto}
+.artist-head h1{margin:10px 0;font-size:clamp(24px,4vw,38px)}
+.artist-head p{margin:0;color:#bec6d0;letter-spacing:.02em}
+.artist-set{display:grid;grid-template-columns:minmax(175px,23%) 1fr;align-items:start;gap:30px;border-top:1px solid #494949;padding:24px 0}
+.artist-set h2{margin:0;color:#f1b7d4;font-size:21px}
+.artist-set p{line-height:1.5;margin:8px 0 16px}
+.archive-origin img{width:100%;display:block;border:1px solid #484848}
+.archive-entry{display:grid;grid-template-columns:18px minmax(0,1fr) auto 48px;align-items:center;gap:13px;border-top:1px solid #444;padding:12px 0;font-size:16px}
+.archive-entry small,.archive-entry span+span,.archive-entry time{color:#c3c5ca;font-size:12px}
+.archive-entry time{text-align:right;font-variant-numeric:tabular-nums}
+.archive-entry small{display:block;margin-top:4px}
+.archive-entry:hover span:first-of-type{text-decoration:underline}
+.artist-back{display:inline-block;margin-bottom:10px}
+.track-section{padding:16px 4px 5px;border-bottom:1px solid #444;text-align:left;color:#efb4d2;font-size:13px;letter-spacing:.04em}
+.source-info{margin-left:10px;color:#b3bdc6;font-size:11px}
+@media(max-width:680px){
+  .artist-set{grid-template-columns:1fr;gap:12px}
+  .archive-origin{display:none}
+  .archive-entry{gap:7px;font-size:14px}
+  .archive-entry small{font-size:11px;line-height:1.45}
+  .source-info{display:block;margin-left:0}
+}
