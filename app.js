@@ -1,5 +1,5 @@
 import {readTrack, readRangeTrack, readVgm} from './zip.js'
-import {aliases} from './aliases.js?v=ps2-101'
+import {aliases} from './aliases.js?v=md-6f369e63d4'
 import {createChipPanel} from './chip-panel.js?v=studio-2'
 import {chipOrder} from './chip-view.js?v=studio-2'
 import {createQueue} from './queue.js?v=ps1-1'
@@ -366,15 +366,18 @@ async function loadSong(a, t, options, fileOverride=file) {
   if (db.audio==='zip') return readRangeTrack('./audio/'+a.release.sha256+'.zip',a.release.size,t.member,t.sha256,options)
   if (db.audio==='vgz') {
     const ps2 = a.release.tag==='ps2-v1.01'
+    const md = t.mdAudio===true && (a.platform==='Mega Drive' || a.platform==='32X')
+    const remoteAudio = ps2 || md
     if (!/^[a-f0-9]{64}$/.test(t.sha256)) throw Error('Invalid VGZ reference')
     const path='audio/'+t.sha256+'.vgz'
     const sources=[]
-    if (ps2) {
+    if (remoteAudio) {
       if (t.onPages) sources.push(['./'+path])
       const repo='denjhang/Denjhang-VGMRips/'
       const raw='https://raw.githubusercontent.com/'+repo
-      if (/^[a-f0-9]{40}$/.test(db.ps2Revision)) sources.push([raw+db.ps2Revision+'/'+path])
-      sources.push([raw+'refs/heads/codex/ps2-audio/'+path])
+      const revision=md ? db.mdRevision : db.ps2Revision
+      if (/^[a-f0-9]{40}$/.test(revision)) sources.push([raw+revision+'/'+path])
+      sources.push([raw+(md ? 'refs/heads/codex/md-audio/' : 'refs/heads/codex/ps2-audio/')+path])
       if (/^[a-f0-9]{40}$/.test(t.gitBlob)) {
         sources.push(['https://api.github.com/repos/'+repo+'git/blobs/'+t.gitBlob, {Accept:'application/vnd.github.raw+json'}])
       }
@@ -385,9 +388,9 @@ async function loadSong(a, t, options, fileOverride=file) {
       const abort=()=>controller.abort()
       options.signal?.throwIfAborted()
       options.signal?.addEventListener('abort',abort,{once:true})
-      const timeout=setTimeout(abort,ps2 && !failures.length ? 12000 : 45000)
+      const timeout=setTimeout(abort,remoteAudio && !failures.length ? 12000 : 45000)
       try {
-        const r=await fetch(url,{mode:ps2?'cors':'same-origin',credentials:'omit',headers,
+        const r=await fetch(url,{mode:remoteAudio?'cors':'same-origin',credentials:'omit',headers,
           cache:failures.length?'reload':'default',redirect:'error',signal:controller.signal})
         if (!r.ok) throw Error('HTTP '+r.status)
         const blob=await r.blob()
@@ -995,7 +998,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=ps2-102',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=md-6f369e63d4',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))
