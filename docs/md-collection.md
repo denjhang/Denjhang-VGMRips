@@ -75,3 +75,22 @@ at 44.1 kHz. The patch is optional for continuous playback.
 | Yie Ar Kung Fu MD | 16 | 1.01 | 256 × 224 |
 | Aero Fighters 2 32X | 30 | 1.01 | 320 × 224 |
 | Xevious 32X | 5 | 1.01 | 320 × 224 |
+
+## Mega Drive follow-up, VGMKit 0.8.1
+
+[Release and downloads](https://github.com/denjhang/Denjhang-VGMRips/releases/tag/md-v1.00)
+
+- Rusty Genesis retains the nine tracks in the original order. During
+  inactivity the game can play a cat sound starting at ROM offset 0x12A73C.
+  It occurred even when the stage's music sequence was silent. The corrected
+  capture isolates the effect queue before the Z80 plays it, preserving music
+  percussion and all loop lengths. Track 03 was unaffected.
+- Enduro has three music selections in Enhanced mode. The port credits
+  Paulo Manrique for the Enhanced edition. See the package notes for the
+  developer's description of the music.
+- Pitfall! 2600 and River Raid have separate sound effect sets of
+  seven and nine entries. The former starts directly in the game, so its
+  screenshot is the opening playfield.
+
+All four PNG files are original PicoDrive captures. The previous Rusty
+edition remains verifiable with the earlier catalog.

@@ -9570,5 +9570,553 @@
       "Xevious 32X.png": "000fd1238eec67d21aef2f8d6ce4fc9ab13ab92d9a2c29a2600fa07930d1bf90"
     },
     "require_gzip": true
+  },
+  "Enduro MD": {
+    "folder": "Enduro MD",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Redline.vgz",
+        "gd3": [
+          "Redline",
+          "レッドライン",
+          "Enduro",
+          "エンデューロ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Paulo Manrique",
+          "パウロ・マンリケ",
+          "2026-12-18",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "180246ba358354d751d132608f25702f8d974059e9fd214126ceaa6e87acaaa7"
+      },
+      {
+        "id": 2,
+        "filename": "02 Night Grid.vgz",
+        "gd3": [
+          "Night Grid",
+          "ナイトグリッド",
+          "Enduro",
+          "エンデューロ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Paulo Manrique",
+          "パウロ・マンリケ",
+          "2026-12-18",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "c38164ee12a0f75ff0adf0f693d8961ed6be7c64c1cc1072e1672f81c1a0b2fc"
+      },
+      {
+        "id": 3,
+        "filename": "03 Overdrive.vgz",
+        "gd3": [
+          "Overdrive",
+          "オーバードライブ",
+          "Enduro",
+          "エンデューロ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Paulo Manrique",
+          "パウロ・マンリケ",
+          "2026-12-18",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "ed547cce322ad415885031de5e1b1bc16a7f378df09903680f9bf86698c23976"
+      }
+    ],
+    "extras": {
+      "Enduro MD.m3u": "1f0fcc66eb03f8359c6fbb23b366c05883e3ea71e7ceec66e2e36890fb90c8fd",
+      "Enduro MD.txt": "b75d352e8c9c83f856aaac9848112ea1d60d36cddc10982474ea7bf6021f6a6d",
+      "Enduro MD.png": "45da2aeb4c2e5127db0ad94ecef20d309095e8361b09984e2a0a93b7b1bc2f07"
+    },
+    "require_gzip": true
+  },
+  "Pitfall 2600 (Sound Effects)": {
+    "folder": "Pitfall 2600 (Sound Effects)",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Catch the Vine.vgz",
+        "gd3": [
+          "Catch the Vine",
+          "ツタにつかまる",
+          "Pitfall! 2600",
+          "ピットフォール！2600",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Crane, Paulo Manrique",
+          "デイビッド・クレイン, パウロ・マンリケ",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "f54b078629f66a6945cc1dbf07d8407ac03046e9944510838c5d74ae25106f4c"
+      },
+      {
+        "id": 2,
+        "filename": "02 Jump.vgz",
+        "gd3": [
+          "Jump",
+          "ジャンプ",
+          "Pitfall! 2600",
+          "ピットフォール！2600",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Crane, Paulo Manrique",
+          "デイビッド・クレイン, パウロ・マンリケ",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "bfa9b870e3b6b0a908123ae4b6b0763a0e24ca542ac598637e27c6f2ceba4376"
+      },
+      {
+        "id": 3,
+        "filename": "03 Treasure Found.vgz",
+        "gd3": [
+          "Treasure Found",
+          "宝物を獲得",
+          "Pitfall! 2600",
+          "ピットフォール！2600",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Crane, Paulo Manrique",
+          "デイビッド・クレイン, パウロ・マンリケ",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "b067afc5ee4ebe69902cd05012de93b05d811f51c72fb06f4c276177b6a8018c"
+      },
+      {
+        "id": 4,
+        "filename": "04 Life Lost.vgz",
+        "gd3": [
+          "Life Lost",
+          "ミス",
+          "Pitfall! 2600",
+          "ピットフォール！2600",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Crane, Paulo Manrique",
+          "デイビッド・クレイン, パウロ・マンリケ",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "67f4c765c55f1cd3b7d159eddeab6317bc1ef6c6bb10ef84e6a64ece68b78e0b"
+      },
+      {
+        "id": 5,
+        "filename": "05 Fall into a Tunnel.vgz",
+        "gd3": [
+          "Fall into a Tunnel",
+          "地下道に落ちる",
+          "Pitfall! 2600",
+          "ピットフォール！2600",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Crane, Paulo Manrique",
+          "デイビッド・クレイン, パウロ・マンリケ",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "7e1fc850b07ba41a5915d9f4046e1dd08ee97bb338c41160aeaea7d9186aed54"
+      },
+      {
+        "id": 6,
+        "filename": "06 Log Collision.vgz",
+        "gd3": [
+          "Log Collision",
+          "丸太に接触",
+          "Pitfall! 2600",
+          "ピットフォール！2600",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Crane, Paulo Manrique",
+          "デイビッド・クレイン, パウロ・マンリケ",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "1bfc791e92163b1ea2908928329ebe78e6674d5010971a5f92e0dd85ba5e9d69"
+      },
+      {
+        "id": 7,
+        "filename": "07 Push Against a Wall.vgz",
+        "gd3": [
+          "Push Against a Wall",
+          "壁を押す",
+          "Pitfall! 2600",
+          "ピットフォール！2600",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "David Crane, Paulo Manrique",
+          "デイビッド・クレイン, パウロ・マンリケ",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "717ba418ef0f2e39cf5c3030658acb21d00fbe7ced7aa7162cfd9575abebe0b3"
+      }
+    ],
+    "extras": {
+      "Pitfall 2600 (Sound Effects).m3u": "47830def4e366e7c7d7b2dd84b0ef1d1660d13278ce9017663b70ba0c49d4ec6",
+      "Pitfall 2600 (Sound Effects).txt": "9458142910b57b63d63b1787649c33ebd40f37b891799f10be867abe291190a5",
+      "Pitfall 2600 (Sound Effects).png": "14da7d05fb33dc0cc790e9ba062f11fe71f26ad707acac9e27065cde05a6ed21"
+    },
+    "require_gzip": true
+  },
+  "River Raid MD Sound Effects": {
+    "folder": "River Raid MD Sound Effects",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Jet Engine.vgz",
+        "gd3": [
+          "Jet Engine",
+          "ジェットエンジン",
+          "River Raid",
+          "リバーレイド",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Carol Shaw, Paulo Manrique",
+          "キャロル・ショウ、パウロ・マンリケ",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "28933bbf882876177e4e95e0fd833029baa0fd5cf60e4e0c717625ff977dbcf3"
+      },
+      {
+        "id": 2,
+        "filename": "02 Missile Launch.vgz",
+        "gd3": [
+          "Missile Launch",
+          "ミサイル発射",
+          "River Raid",
+          "リバーレイド",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Carol Shaw, Paulo Manrique",
+          "キャロル・ショウ、パウロ・マンリケ",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "68bf6939219af2be3234581beb3d88d9738b6edf116df678ea6bd688ebc6b073"
+      },
+      {
+        "id": 3,
+        "filename": "03 Target Explosion.vgz",
+        "gd3": [
+          "Target Explosion",
+          "標的の爆発",
+          "River Raid",
+          "リバーレイド",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Carol Shaw, Paulo Manrique",
+          "キャロル・ショウ、パウロ・マンリケ",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "af1abb0aee1863eb5472764fad045791477e1b760b034c271fefb1d169c633f5"
+      },
+      {
+        "id": 4,
+        "filename": "04 Refueling.vgz",
+        "gd3": [
+          "Refueling",
+          "給油中",
+          "River Raid",
+          "リバーレイド",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Carol Shaw, Paulo Manrique",
+          "キャロル・ショウ、パウロ・マンリケ",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "9a1989ba25d8b0aedf777acb1e1ac7ed967d119bc55e09c4076182dc12f4d7cc"
+      },
+      {
+        "id": 5,
+        "filename": "05 Tank Full.vgz",
+        "gd3": [
+          "Tank Full",
+          "満タン",
+          "River Raid",
+          "リバーレイド",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Carol Shaw, Paulo Manrique",
+          "キャロル・ショウ、パウロ・マンリケ",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "9097010eb3e828fe18fc92f35eeaace14556678bb834893f2a301cc0c81369bc"
+      },
+      {
+        "id": 6,
+        "filename": "06 Aircraft Crash.vgz",
+        "gd3": [
+          "Aircraft Crash",
+          "自機墜落",
+          "River Raid",
+          "リバーレイド",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Carol Shaw, Paulo Manrique",
+          "キャロル・ショウ、パウロ・マンリケ",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "606f4dfad9b27332969283089d88915b916fc8dba964b50d29c79561e1087b9c"
+      },
+      {
+        "id": 7,
+        "filename": "07 Low Fuel.vgz",
+        "gd3": [
+          "Low Fuel",
+          "燃料不足警報",
+          "River Raid",
+          "リバーレイド",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Carol Shaw, Paulo Manrique",
+          "キャロル・ショウ、パウロ・マンリケ",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "bc8664114230ce68546818ab9cbb95decd214f0447eebce1100013b5ab50d17f"
+      },
+      {
+        "id": 8,
+        "filename": "08 Fuel Critical.vgz",
+        "gd3": [
+          "Fuel Critical",
+          "燃料切れ直前",
+          "River Raid",
+          "リバーレイド",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Carol Shaw, Paulo Manrique",
+          "キャロル・ショウ、パウロ・マンリケ",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "92d2d760adc87ac2eecd3aed504d781b8f6b070f018edfaf193648f16704d479"
+      },
+      {
+        "id": 9,
+        "filename": "09 Out of Fuel.vgz",
+        "gd3": [
+          "Out of Fuel",
+          "燃料切れ",
+          "River Raid",
+          "リバーレイド",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Carol Shaw, Paulo Manrique",
+          "キャロル・ショウ、パウロ・マンリケ",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "44fe54bb68733b918ffd5d80a6661707f6bb1ba2d563b8b1ee29e8e5e1f348d3"
+      }
+    ],
+    "extras": {
+      "River Raid MD Sound Effects.m3u": "85db1b3da5c4bded3454012cffba648447a0817bedc555428f32e3525ec64b79",
+      "River Raid MD Sound Effects.txt": "e1173741a8bfbe16f2b6b6d64b7574e2f52d16bf458c5b710628687b715e17fd",
+      "River Raid MD Sound Effects.png": "59e601c9ba43b829cf35eedda5c252076bd2838767886ce4198eac0b89e967f3"
+    },
+    "require_gzip": true
+  },
+  "Rusty Genesis": {
+    "folder": "Rusty Genesis",
+    "tracks": [
+      {
+        "id": 1,
+        "filename": "01 Queen in the Dark Night.vgz",
+        "gd3": [
+          "Queen in the Dark Night (Round 1)",
+          "ＱＵＥＥＮ ＩＮ ＴＨＥ ＤＡＲＫ ＮＩＧＨＴ",
+          "Rusty Genesis",
+          "ラスティ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Kenichi Arakawa, G.S.Collectibles",
+          "荒川憲一, G.S.Collectibles",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "ed4b6cd9809e5c0425542233c25d0f77dcb29d6fb136ba41fbb69f53308c59bd"
+      },
+      {
+        "id": 2,
+        "filename": "02 I'll Destroy Your Mind.vgz",
+        "gd3": [
+          "I'll Destroy Your Mind (Boss 1)",
+          "Ｉ＇ＬＬ ＤＥＳＴＲＯＹ ＹＯＵＲ ＭＩＮＤ",
+          "Rusty Genesis",
+          "ラスティ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Masahiro Kajihara, G.S.Collectibles",
+          "梶原正裕, G.S.Collectibles",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "90aa062b3472e60737d6448dcb3b4599b61cf8b28c5ed1a87a1f0ca3450ae232"
+      },
+      {
+        "id": 3,
+        "filename": "03 Dance Dance.vgz",
+        "gd3": [
+          "Dance Dance (Clear)",
+          "ＤＡＮＣＥ ＤＡＮＣＥ",
+          "Rusty Genesis",
+          "ラスティ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Masahiro Kajihara, G.S.Collectibles",
+          "梶原正裕, G.S.Collectibles",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "96bea2ddecd83fea2ed30ca9282eab6dcb0170f12be1cac53fd2c2b09ae9714a"
+      },
+      {
+        "id": 4,
+        "filename": "04 Silent Cemetery.vgz",
+        "gd3": [
+          "Silent Cemetery (Round 2)",
+          "ＳＩＬＥＮＴ ＣＥＭＥＴＥＲＹ",
+          "Rusty Genesis",
+          "ラスティ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Masahiro Kajihara, G.S.Collectibles",
+          "梶原正裕, G.S.Collectibles",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "9bc6e0255b0058caa11859125da74b43616244e2bda67e6c1a0e1f1595935d9f"
+      },
+      {
+        "id": 5,
+        "filename": "05 Mysterious Chapel.vgz",
+        "gd3": [
+          "Mysterious Chapel (Round 3)",
+          "ＭＹＳＴＥＲＩＯＵＳ ＣＨＡＰＥＬ",
+          "Rusty Genesis",
+          "ラスティ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Kenichi Arakawa, G.S.Collectibles",
+          "荒川憲一, G.S.Collectibles",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "dd95b1473426045e105a2ac79bc3e3142fbbba9e3d5fdee85517d1a0112a7a83"
+      },
+      {
+        "id": 6,
+        "filename": "06 Dead End.vgz",
+        "gd3": [
+          "Dead End (Round 4)",
+          "ＤＥＡＤ ＥＮＤ",
+          "Rusty Genesis",
+          "ラスティ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Masahiro Kajihara, G.S.Collectibles",
+          "梶原正裕, G.S.Collectibles",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "3ba857ca930d9c86b08e11d4069eb00c30eb0fde87fb67e3f7bd9e145fe05829"
+      },
+      {
+        "id": 7,
+        "filename": "07 Rhythm of Dark.vgz",
+        "gd3": [
+          "Rhythm of Dark (Boss 2)",
+          "ＲＨＹＴＨＭ ＯＦ ＤＡＲＫ",
+          "Rusty Genesis",
+          "ラスティ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Kenichi Arakawa, G.S.Collectibles",
+          "荒川憲一, G.S.Collectibles",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "98811ea4c1267c700ea274125368b44d097f22d17198a92b2aa98d90a4bc06c1"
+      },
+      {
+        "id": 8,
+        "filename": "08 Earth Hole.vgz",
+        "gd3": [
+          "Earth Hole (Round 5-1)",
+          "ＥＡＲＴＨ ＨＯＬＥ",
+          "Rusty Genesis",
+          "ラスティ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Kenichi Arakawa, G.S.Collectibles",
+          "荒川憲一, G.S.Collectibles",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "15e311a49cfb46c7f09a093b6e88d2ae6457211fe75044749f2b9c73ff17097b"
+      },
+      {
+        "id": 9,
+        "filename": "09 Hell's Strike.vgz",
+        "gd3": [
+          "Hell's Strike (Round 5-2)",
+          "ＨＥＬＬ＇Ｓ ＳＴＲＩＫＥ",
+          "Rusty Genesis",
+          "ラスティ",
+          "Sega Mega Drive",
+          "セガメガドライブ",
+          "Kenichi Arakawa, G.S.Collectibles",
+          "荒川憲一, G.S.Collectibles",
+          "2026",
+          "denjhang, codex",
+          ""
+        ],
+        "sha256": "f5f9d7a2f90c6d3e940736be938d0ab08916cc0b12222f68871814ae23f70d0c"
+      }
+    ],
+    "extras": {
+      "Rusty Genesis.txt": "66863b4b56eb4a7e4ae754b7f3259e4f4abe137c7a02042c58814fdebc4d5867",
+      "Rusty Genesis.png": "1c2753041df7257513bee0325f064b0bec33143821f8168679c89283a557b8f6",
+      "Rusty Genesis.m3u": "8c70363e1613414cd5698b7a7028f82c2739275cbb3c5d426be2779f8c55599f"
+    },
+    "require_gzip": true
   }
 }
