@@ -366,7 +366,7 @@ function updates() {
   ]
   for (const [title,key,description] of musicSets) {
     const group=db.albums.filter(a=>a.series?.includes(key))
-    if (group.length) entry(title,group.length===1?'#/pack/'+group[0].id:hash({q:key,sort:'latest'}),description,group.length,count(group))
+    if (group.length) entry(title,group.length===1?'#/pack/'+group[0].id:hash({q:key,sort:'latest',series:key}),description,group.length,count(group))
   }
   if (dos.length) {
     entry('DOS · OPL2',hash({systems:'DOS',sort:'latest',q:'dos-v1.00'}),
@@ -572,6 +572,7 @@ function listing(p) {
     const exact = p.q.length<=2 && albums.some(a=>normalize(a.game)===normalize(p.q))
     albums = albums.filter(a=>exact ? normalize(a.game)===normalize(p.q) : matchingTracks(a,p,findTracks(a,p.q)).length)
   }
+  if (p.series) albums = albums.filter(a=>a.series?.includes(p.series))
   albums = listedPacks(albums,p,presets)
   const pages = Math.ceil(albums.length/pageSize)
   if (!pages) {
@@ -1427,7 +1428,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=dos5-b72445139c74',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=albums-93f3226c10da',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))
