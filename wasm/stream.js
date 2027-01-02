@@ -3,6 +3,9 @@ const rate = 44100
 // Three 1/30 s blocks bound the old mix to 100 ms of PCM. A channel
 // change can leave the decoder and its sample transfers running in place.
 const limit = 3
+// Keep the last 48 envelope columns plus the register worker's display lag.
+// This does not extend the scheduled audio queue.
+const traceWindow = 72 * scopeStep
 
 export function createStream(context, bytes, {onended, onerror, onstatus} = {}) {
   if (!(bytes instanceof Uint8Array) || bytes.length < 64 || bytes.length > 32 * 1024 * 1024) {
@@ -12,10 +15,11 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
   if (header.getUint32(0, true) !== 0x206d6756) throw new Error('Invalid VGM file')
   let total = header.getUint32(0x18, true)
   if (header.getUint32(0x1c,true)) total += header.getUint32(0x20,true)
-  const worker = new Worker(new URL('./stream-worker.js?v=keys-1', import.meta.url), {type: 'module'})
+  const worker = new Worker(new URL('./stream-worker.js?v=scope-077032a555b2', import.meta.url), {type: 'module'})
   const gain = context.createGain()
   gain.connect(context.destination)
   const queue = []
+  const traces = []
   let ready = false, closed = false, paused = true, muted = false, volume = 1
   let mark = 0, origin = null, serial = 0, pending = false, status = ''
   let timer, starting, wantFrame=false
@@ -42,6 +46,16 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
     worker.postMessage({id: ++serial, start})
   }
 
+  // A register frame can arrive after onended has retired its audio block.
+  // Keep only the worker's independent visual buffers, never the AudioBuffer
+  // or source node. A pause can retire blocks before onended runs, too.
+  function retire() {
+    const {start, end, waves, stride, eg} = queue.shift()
+    traces.push({start, end, waves, stride, eg})
+    while (traces.length && traces[0].end <= end - traceWindow) traces.shift()
+    return end
+  }
+
   function schedule(item) {
     const from = Math.max(mark, item.start)
     if (origin === null || origin + from / rate < context.currentTime) {
@@ -55,7 +69,7 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
       if (item.source !== source || closed) return
       source.disconnect()
       item.done = true
-      while (queue[0]?.done) mark = queue.shift().end
+      while (queue[0]?.done) mark = retire()
       if (mark === total) return finish()
       if (!queue.length) {
         origin = null
@@ -111,9 +125,17 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
 
   // Match both traces to the audible buffer, not the prefetched chip state.
   function frameAt(sample, envelope) {
-    const item=queue.find(b=>sample>=b.start && sample<b.end)
+    // The panel reads floor(currentTime * rate). Avoid dropping the very
+    // first frame after a seek when that round trip loses a single sample.
+    if (sample === mark-1 && Math.floor(mark/rate*rate) === sample && !traces.length) sample = mark
+    const covers = b => sample >= b.start && sample < b.end
+    const item = queue.find(covers) || traces.find(covers)
     if (!item) {
-      if (!closed && !queue.length && sample>=0 && sample<total) { wantFrame=true;fill() }
+      // A missing historical column must never initiate another decode.
+      if (!closed && !queue.length && !wantFrame && sample === mark && mark < total) {
+        wantFrame = true
+        fill()
+      }
       return null
     }
     const data = envelope ? item.eg : item.waves
@@ -138,6 +160,8 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
       serial++
       pending = false
       queue.length = 0
+      traces.length = 0
+      wantFrame = false
       if (!paused && mark === total) return finish()
       if (!paused) report('Seeking…')
       audio.ontimeupdate?.()
@@ -177,7 +201,10 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
       }
       if (closed) throw new DOMException('Player closed', 'AbortError')
       if (!paused) return starting?.promise
-      if (mark === total) mark = 0
+      if (mark === total) {
+        mark = 0
+        traces.length = 0
+      }
       paused = false
       starting = {}
       starting.promise = new Promise((resolve,reject)=>Object.assign(starting,{resolve,reject}))
@@ -199,7 +226,7 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
       paused = true
       clearInterval(timer)
       unschedule()
-      while (queue.length && queue[0].end <= mark) queue.shift()
+      while (queue.length && queue[0].end <= mark) retire()
       starting?.reject(new DOMException('Playback paused', 'AbortError'))
       starting = null
       report('')
@@ -214,6 +241,7 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
       worker.terminate()
       unschedule()
       queue.length = 0
+      traces.length = 0
       gain.disconnect()
       starting?.reject(new DOMException('Player closed', 'AbortError'))
       starting = null
@@ -244,7 +272,10 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
       const item = {start,end:start+left.length,buffer,waves,stride,eg}
       queue.push(item)
       wantFrame=false
-      audio.onscope?.()
+      // The register worker drives ordinary repaints. Prefetching the next
+      // block (including one in flight at pause) changes no visible frame.
+      const now = position()
+      if (start <= now && now < item.end) audio.onscope?.()
       if (!paused) {
         schedule(item)
         if (queue.length === 1) playing()

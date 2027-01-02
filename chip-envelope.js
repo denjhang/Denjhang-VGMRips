@@ -155,6 +155,23 @@ function ssg(env,line,mark) {
   mark(hold?Math.min(1,position/4):(position%4)/4,0.8-0.6*level)
 }
 
+// The YMZ280B has a gain register, but no ADSR. Use the peak captured before
+// scope auto-gain. Look up each block once for all lanes on the chip. Keeping
+// history on the audio time axis makes redraws, pauses and seeks deterministic.
+export function withPcmPeaks(rows,audio,sample) {
+  if(sample<0 || !audio?.envelopeAt) return rows
+  const peaks=rows.map(()=>new Uint8Array(ticks))
+  for(let i=ticks-1,at=sample;i>=0 && at>=0;i--,at-=interval) {
+    const eg=audio.envelopeAt(at)
+    if(!eg) continue
+    for(let j=0;j<rows.length;j++) {
+      const offset=rows[j].lane*2
+      if(eg[offset]===0x80) peaks[j][i]=eg[offset+1]
+    }
+  }
+  return rows.map((row,i)=>({...row,r:{...row.r,pcmPeaks:peaks[i]}}))
+}
+
 export function createEnvelopePainter() {
   return (ctx,row,lane,sample,eg,x,y,width,height)=>{
     if(width<2 || height<2) return
@@ -201,21 +218,26 @@ export function createEnvelopePainter() {
       }
       return
     }
-    if(row.history) {
-      const cursor=Math.floor(sample/interval)%ticks
-      const levels=row.history
-      if(!levels.some(Boolean)) return line([0,1,1,1],guide)
-      // Break the strip immediately after the current write head. Joining
-      // its newest and oldest levels would draw a non-existent transition.
-      for(const [from,to] of [[0,cursor],[cursor+1,ticks-1]]) {
-        if(from>=to) continue
-        const points=[from/(ticks-1),1-levels[from]/255]
-        for(let i=from+1;i<=to;i++) if(levels[i]!==levels[i-1])
-          points.push(i/(ticks-1),1-levels[i-1]/255,i/(ticks-1),1-levels[i]/255)
-        points.push(to/(ticks-1),1-levels[to]/255)
-        line(points,from?'#8696b3':ink)
+    if(row.pcmPeaks || row.history) {
+      // Scroll from right to left. A fixed write head avoids a full-strip
+      // colour change when a register ring buffer wraps every 800 ms.
+      const levels=row.pcmPeaks || row.history
+      const start=row.pcmPeaks ? 0 : (Math.floor(sample/interval)+1)%ticks
+      const points=[]
+      let last=1
+      line([0,1,1,1],guide)
+      if(!levels.some(Boolean)) return
+      for(let i=0;i<ticks;i++) {
+        const x=i/(ticks-1)
+        const level=levels[(i+start)%ticks]/255
+        // Give quiet sample tails enough vertical resolution in a 16px row.
+        const y=1-(row.pcmPeaks ? Math.sqrt(level) : level)
+        if(i && !row.pcmPeaks && last!==y) points.push(x,last)
+        points.push(x,y)
+        last=y
       }
-      mark(cursor/(ticks-1),1-levels[cursor]/255)
+      line(points)
+      if(last<1) mark(1,last)
       return
     }
     line([0,1,1,1],guide)

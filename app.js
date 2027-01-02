@@ -1,6 +1,6 @@
 import {readTrack, readRangeTrack, readVgm} from './zip.js?v=md-local-1'
-import {aliases} from './aliases.js?v=dm-babca3895bea'
-import {createChipPanel} from './chip-panel.js?v=keys-1'
+import {aliases} from './aliases.js?v=scope-077032a555b2'
+import {createChipPanel} from './chip-panel.js?v=scope-077032a555b2'
 import {chipOrder} from './chip-view.js?v=keys-1'
 import {createQueue} from './queue.js?v=ps1-1'
 import {currentPacks, latestPerGame, listedPacks, ownerRating, versionTree, catalogueSystem, msxSystem, packSystems, matchingTracks,
@@ -25,7 +25,13 @@ const sortChips = (a,b)=>{
   const base = c=>chipModel(c).replace(/^YMF292$/,'YMF292 (SCSP)')
   return chipOrder(base(a),base(b)) || sort(base(a),base(b)) || a.length-b.length
 }
-const filterLabel = c=>chipModel(c)==='YMF292' ? c+' (SCSP)' : c
+const nesSystem = catalogueSystem('NES')
+const nesApu = 'NES APU'
+const isNesSystem = name=>/^(?:nes|nintendo entertainment system(?:\s*\(nes\))?)$/i.test((name||'').trim())
+const isNesApu = name=>/^(?:nes|(?:rp)?2a03|nes\s*apu(?:\s*\(2a03\))?)$/i.test((name||'').trim())
+const nesLabel = (key,value)=>key==='chips' && value===nesApu ? 'NES APU (2A03)' :
+  key==='systems' && value===nesSystem ? nesSystem+' (NES)' : value
+const filterLabel = c=>chipModel(c)==='YMF292' ? c+' (SCSP)' : nesLabel('chips',c)
 const credits = s => (s || '').split(/,\s*/).map(s=>s.trim()).filter(Boolean)
 const companies = s => (s || '').replaceAll('\u00a0',' ').split(/,\s*(?!LLC\b|Inc\b|Ltd\b|Co\b)/i).filter(Boolean)
 const trackKey = (a,t) => a.id + '/' + (t.libraryKey ?? t.sha256)
@@ -262,7 +268,7 @@ function bodyImage(a, url = a.images[0]) {
   return img
 }
 function addTags(parent, key, values, limit = 999, album) {
-  for (const v of values.slice(0,limit)) parent.append(link(key==='composers'?()=>groupLabel(key,v,album):v,
+  for (const v of values.slice(0,limit)) parent.append(link(key==='composers'?()=>groupLabel(key,v,album):nesLabel(key,v),
     group(key,v),'tag'))
   if (values.length>limit) {
     const more = action('+' + (values.length-limit),()=>{more.remove();addTags(parent,key,values.slice(limit),999,album)},null,'tag')
@@ -339,12 +345,22 @@ const releaseLabel = asset => asset.tag==='naruto archive' ? 'naruto collection'
 const siteReleaseTag = asset => /(?:^|[-_])(?:19|20)\d{2}(?:[-_]\d{2}){1,2}$/.test(asset.tag) ? 'Release' : releaseLabel(asset)
 const releasePage = asset => asset.sourcePage || (asset.tag==='naruto archive' ? '#/naruto' : repo+'/releases/tag/'+asset.tag)
 
+const mapper666 = {
+  expanded:'Castlevania_-_Symphony_of_the_Night_NES_RC666',
+  standard:'Castlevania_-_Symphony_of_the_Night_NES_2A03'
+}
+function editionLabel(a,expanded,standard='Original') {
+  if (a.id===mapper666.expanded) return 'Mapper 666 · RC666'
+  if (a.id===mapper666.standard) return 'Standard · 2A03'
+  return expanded ? 'Enhanced · '+a.variant : standard
+}
+
 function enhancedEditions() {
-  return db.albums.filter(a=>a.enhancedFrom || a.release.tag.startsWith('md-ymz-'))
+  return db.albums.filter(a=>a.id===mapper666.expanded || a.enhancedFrom || a.release.tag.startsWith('md-ymz-'))
 }
 
 function originalFor(a) {
-  const id=a.enhancedFrom || a.id.replace(/_YMZ280B$/,'')
+  const id=a.id===mapper666.expanded ? mapper666.standard : a.enhancedFrom || a.id.replace(/_YMZ280B$/,'')
   return db.albums.find(b=>b.id===id && b!==a)
 }
 
@@ -352,8 +368,8 @@ function enhancedPage() {
   const page=el('article',null,'updates enhanced-editions')
   page.append(link('‹  Updates','#/updates','artist-back'),el('h1','Enhanced Editions'))
   page.append(el('h2','Why we make these editions','edition-why'))
-  page.append(el('p','We make these mixes so you can hear individual sounds more clearly when several samples play at once. Each original recording stays available for comparison.'))
-  page.append(el('p','On the Mega Drive, these games mix several PCM voices into the single 8-bit DAC on the YM2612. We take the voices before that step and play the original samples separately on a YMZ280B, keeping the FM and PSG parts intact.'))
+  page.append(el('p','We make these editions so you can hear individual parts more clearly and compare different versions of the same music.'))
+  page.append(el('p','On the Mega Drive, Paprium and Earthion mix several PCM voices into the single 8-bit DAC on the YM2612. We take the voices before that step and play the original samples separately on a YMZ280B, keeping the FM and PSG parts intact.'))
   for (const a of enhancedEditions()) {
     const original=originalFor(a)
     const row=el('section',null,'edition-pair')
@@ -371,9 +387,11 @@ function enhancedPage() {
       details.append(el('p','All 52 tracks use separate PCM voices. In 15 tracks, up to five voices briefly overlap.'))
     else if (a.id==='Earthion_YMZ280B' && separate===29)
       details.append(el('p',separate+' tracks use separate PCM voices. The other '+(a.tracks.length-separate)+' have no PCM and keep the original recording.'))
+    else if (a.id===mapper666.expanded)
+      details.append(el('p','The NES game includes two arrangements of the same music. Press Select on the title screen to switch between the Mapper 666 expansion (RC666) and the standard 2A03 soundtrack.'))
     const actions=el('div',null,'edition-links')
-    actions.append(link('Enhanced · '+a.variant,packUrl(a),'btn'))
-    if (original) actions.append(link('Original',packUrl(original),'btn subtle'))
+    actions.append(link(editionLabel(a,true),packUrl(a),'btn'))
+    if (original) actions.append(link(editionLabel(original,false),packUrl(original),'btn subtle'))
     details.append(actions)
     row.append(details)
     page.append(row)
@@ -389,7 +407,7 @@ function editionNav(a) {
   nav.append(link('‹  Enhanced Editions','#/enhanced','artist-back'))
   for (const match of matches) {
     const alt=match===a ? originalFor(a) : match
-    if (alt) nav.append(link(match===a ? 'Original version' : 'Enhanced · '+alt.variant,packUrl(alt)))
+    if (alt) nav.append(link(editionLabel(alt,alt===match,'Original version'),packUrl(alt)))
   }
   root.append(nav)
 }
@@ -412,7 +430,7 @@ function updates() {
   const enhanced=enhancedEditions()
   if (enhanced.length)
     entry('Enhanced Editions','#/enhanced',
-      'Hear separate PCM voices on YMZ280B and compare the original mixes.',enhanced.length,count(enhanced))
+      'Compare the Mapper 666 and 2A03 arrangements of Castlevania on NES, or hear separate PCM voices on YMZ280B in Paprium and Earthion.',enhanced.length,count(enhanced))
   if (collections.length) {
     const news=[]
     if (collections.some(a=>a.archiveKey==='jig'))
@@ -638,7 +656,7 @@ function directory(key,p) {
   entries.sort(([a,x],[b,y])=>key==='chips'?sortChips(a,b):['systems','authors'].includes(key)? y-x || sort(a,b) : sort(a,b))
   for (const [value,count] of entries) {
     if (!starts(value,p.letter)) continue
-    const item = link(()=>key==='chips'?filterLabel(value):groupLabel(key,value),group(key,value))
+    const item = link(()=>key==='chips'?filterLabel(value):nesLabel(key,groupLabel(key,value)),group(key,value))
     item.append(el('b',count))
     grid.append(item)
   }
@@ -651,7 +669,7 @@ function filtersFor(params={}) {
     choose.setAttribute('aria-label',sections[key])
     choose.add(new Option('All '+sections[key].toLowerCase(),''))
     for (const v of unique(available.flatMap(a=>a.groups[key])).sort(key==='chips'?sortChips:sort)) {
-      const option = new Option(v,v)
+      const option = new Option(nesLabel(key,v),v)
       if (key==='chips') option.title=filterLabel(v)
       choose.add(option)
     }
@@ -667,7 +685,7 @@ function filtersFor(params={}) {
   return filters
 }
 function listing(p) {
-  const heading = p.q ? 'Search results for “'+p.q+'”' : p.games || p.composers || p.systems || p.chips ||
+  const heading = p.q ? 'Search results for “'+p.q+'”' : p.games || p.composers || nesLabel('systems',p.systems) || nesLabel('chips',p.chips) ||
     p.companies || p.authors || (p.sort==='latest'?'Recent releases':'Top rated packs')
   root.append(el('h1',()=>p.q ? heading : groupLabel(p.games?'games':p.composers?'composers':'',heading)))
   const base = {...p,page:null}
@@ -681,7 +699,13 @@ function listing(p) {
     albums = albums.filter(a=>exact ? normalize(a.game)===normalize(p.q) : matchingTracks(a,p,findTracks(a,p.q)).length)
   }
   if (p.series) albums = albums.filter(a=>a.series?.includes(p.series))
+  const showNES = p.systems===nesSystem || p.chips===nesApu ||
+    /(?:^|\s)mapper[\s-]*666(?:$|\s)/.test(normalize(p.q || ''))
+  const isMapperPack = a=>a.id===mapper666.expanded || a.id===mapper666.standard
+  const pair = showNES ? albums.filter(isMapperPack) : []
   albums = listedPacks(albums,p,presets)
+  if (pair.length===2 && albums.filter(isMapperPack).length===1)
+    albums.splice(albums.findIndex(isMapperPack),1,...pair)
   const pages = Math.ceil(albums.length/pageSize)
   if (!pages) {
     root.append(el('p','No matching packs. Try another search or choose a different letter.','message'),link('View all packs','#/latest'))
@@ -689,7 +713,7 @@ function listing(p) {
   }
   const page = Math.min(pages,Math.max(1,parseInt(p.page,10)||1))
   const start = (page-1)*pageSize, end = Math.min(albums.length,start+pageSize)
-  const count = ((p.games && p.versions==='all') || albums.some(a=>a.part)?'Packs ':'Games ')+(start+1)+'–'+end+' of '+albums.length
+  const count = (showNES || (p.games && p.versions==='all') || albums.some(a=>a.part)?'Packs ':'Games ')+(start+1)+'–'+end+' of '+albums.length
   root.append(labelRow(count,'result-count'))
   if (pages>1) root.append(pagination(page,pages,base))
   const rows = el('div',null,'rows')
@@ -927,7 +951,7 @@ async function playTrack(cursor,automatic=false,local=file) {
       registers=()=>loadSong(a,t,{signal},local)
     } else {
       const [{createStream},bytes] = await Promise.all([
-        import('./wasm/stream.js?v=keys-1'),
+        import('./wasm/stream.js?v=scope-077032a555b2'),
         loadSong(a,t,{signal,progress},local).then(bytes=>{progress('Starting player…');return bytes})
       ])
       checkAbort(signal)
@@ -964,7 +988,7 @@ async function playTrack(cursor,automatic=false,local=file) {
       playing.audio=null
     }
     progress('Web Audio suspended. Preparing standard playback…')
-    const {createElementPlayer}=await import('./wasm/element.js?v=keys-1')
+    const {createElementPlayer}=await import('./wasm/element.js?v=scope-077032a555b2')
     checkAbort(signal)
     playing.element=true
     const element=createElementPlayer(registers,{onerror:failed,onstatus:progress})
@@ -1475,7 +1499,7 @@ function about() {
     el('p','Original packs are available from GitHub Releases. Track order follows each pack’s M3U playlist. Credits come from the pack notes and GD3 tags.'))
   page.append(el('h2','Channel keyboards'),
     el('p','Select a chip to inspect it, or choose All to compare devices. Registers shows the settings of each voice. PAN shows routing or left and right gain. VOL estimates activity from the channel controls. SCOPE shows each voice before the stereo mix, scaled to fit.'),
-    el('p','Tap S on any number of channels to hear them together, even across chips. Tap S again to remove a channel. Clearing the last solo restores your mutes. Tap M to mute a channel or Reset mix to clear all selections. Oscilloscope shows the channels together. The envelope cursor follows the active phase where supported. Sample channels without an envelope show a short history of volume writes. Stereo recordings have a fixed mix.'),
+    el('p','Tap S on any number of channels to hear them together, even across chips. Tap S again to remove a channel. Clearing the last solo restores your mutes. Tap M to mute a channel or Reset mix to clear all selections. Oscilloscope shows the channels together. The envelope cursor follows the active phase where supported. On YMZ280B, ENV shows the peak output of each voice over the last 0.8 seconds. Other sample channels without an envelope show volume writes. Stereo recordings have a fixed mix.'),
     el('p','Studio opens on the full arrangement. Tap a track, then Piano Roll to open its notes. Drag the divider to resize, drag either view to pan or use the zoom buttons. Follow returns to playback. Auto estimates tempo and beat alignment from note attacks. Set BPM or a fixed step to override it. Bars estimate pitch and duration from register states sampled 60 times a second. Very short hits and repeated notes of the same pitch can merge or be missed.'),
     el('p','Sample keys show relative playback speed. Noise keys indicate the clock setting. DAC and drum sounds without pitch controls have no note label. SCSP slots routed through the DSP show the input to the effect.'))
   if (db.webCore) section('Player & credits',[
@@ -1505,7 +1529,18 @@ function route() {
     if (/^msx2 $/i.test(p[key]) && new RegExp('(?:^|&)'+key+'=msx2[+](?:&|$)','i').test(query))
       p[key]='MSX2+'
   }
-  if (p.systems) p.systems=catalogueSystem(p.systems)
+  if (p.systems) p.systems=isNesSystem(p.systems) ? nesSystem : catalogueSystem(p.systems)
+  if ((!p.systems || p.systems===nesSystem) && isNesSystem(p.q)) {
+    p.systems=nesSystem
+    delete p.q
+  }
+  // Exact chip names select all APU recordings, including expansions.
+  // Keep compound queries in the regular title and track search.
+  if (p.chips && isNesApu(p.chips)) p.chips=nesApu
+  if ((!p.chips || p.chips===nesApu) && isNesApu(p.q)) {
+    p.chips=nesApu
+    delete p.q
+  }
   if (!p.systems && msxSystem(p.q)) {
     p.systems=msxSystem(p.q)
     delete p.q

@@ -86,7 +86,7 @@ self.onmessage = async ({data}) => {
     } else if (data.bytes) {
       mask = [0, 0]
       lib = await createLibVgm(import.meta.url.startsWith('file:') ? {} : {
-        locateFile: file => new URL(file+'?v=keys-1',import.meta.url).href
+        locateFile: file => new URL(file+'?v=scope-077032a555b2',import.meta.url).href
       })
       size = data.bytes.length
       input = lib._malloc(size)

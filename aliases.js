@@ -30,7 +30,7 @@ export const aliases = {
   "VTennis": "网球 網球",
   "Quartet 2": "四重奏",
 
-  "Castlevania: Symphony of the Night": "恶魔城 月下夜想曲 惡魔城 月下夜想曲 Mapper 666 RC666 SotN NES",
+  "Castlevania: Symphony of the Night": "恶魔城 月下夜想曲 惡魔城 月下夜想曲 Mapper 666 Mapper666 Mapper-666 SotN NES",
   "32X": "Sega 32X 世嘉32X",
   "Area 88": "战区88 戰區88 战斗机中队",
   "Aero Fighters": "音速战机 音速戰機",

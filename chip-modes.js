@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import {smallText} from './dmg-panel.js?v=studio-2'
-import {drawChannel} from './chip-display.js?v=studio-2'
+import {smallText} from './dmg-panel.js?v=scope-077032a555b2'
+import {drawChannel} from './chip-display.js?v=scope-077032a555b2'
 import {scopeWidth} from './chip-layout.js?v=keys-1'
 import {channelQuiet} from './chip-view.js?v=keys-1'
 
@@ -114,15 +114,25 @@ export function scopeView(canvas,img) {
       out.strokeRect(x+0.5,y+0.5,w-1,h-1)
       drawChannel(out,img,label,x+5,y+11,2)
       const half=(h-38)/2,mid=y+34+half
-      const muted=channelQuiet(mix,lane)
-      out.strokeStyle=muted ? '#485362' : traceColors[chipIndex%traceColors.length]
+      // Silence is only the dim zero reference. Do not overpaint it with
+      // the channel colour when audio is missing or a voice rests.
+      const left=x+5,right=x+w-5
+      out.fillStyle='#34445b'
+      out.fillRect(left,Math.floor(mid),right-left,1)
+      const base=lane*scopeWidth
+      if(!waves || base+scopeWidth>waves.length) continue
+      out.strokeStyle=channelQuiet(mix,lane) ? '#718098' : traceColors[chipIndex%traceColors.length]
       out.lineWidth=1.6
+      out.lineJoin='round'
       out.beginPath()
-      for(let j=0;j<scopeWidth;j++) {
-        const py=mid-(waves?.[lane*scopeWidth+j]||0)*half/128
-        const px=x+5+j*(w-10)/(scopeWidth-1)
-        if(j) out.lineTo(px,py)
-        else out.moveTo(px,py)
+      let drawing=false
+      for(let j=1;j<scopeWidth;j++) {
+        const prev=waves[base+j-1],next=waves[base+j]
+        if(!prev && !next) { drawing=false; continue }
+        const step=(right-left)/(scopeWidth-1)
+        if(!drawing) out.moveTo(left+(j-1)*step,mid-prev*half/128)
+        out.lineTo(left+j*step,mid-next*half/128)
+        drawing=true
       }
       out.stroke()
     }

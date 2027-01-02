@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // DMG display adapted from kuma4649's MDPlayer STBL449 (frmDMG and DrawBuff).
 // The original PNG sheets and their license are in ./mdplayer/.
-import {createEnvelopePainter} from './chip-envelope.js?v=studio-2'
+import {createEnvelopePainter} from './chip-envelope.js?v=scope-077032a555b2'
 
 const sheets = ['planeDMG','rFont_01','rFont_02','rFont_03','rKBD_01','rPan_01','rPan2_01',
   'rType_01','rVol_01','rWavGraph','rNESDMC']
@@ -162,7 +162,7 @@ export function stereoMeter(img) {
 
 export function drawScope(ctx,waves,lane,x,y,width,height) {
   const mid=y+Math.floor(height/2)
-  ctx.fillStyle='#1a2242'
+  ctx.fillStyle='#34445b'
   ctx.fillRect(x,mid,width,1)
   if(!waves || (lane+1)*64>waves.length) return
   let last=mid

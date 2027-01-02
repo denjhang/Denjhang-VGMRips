@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import {artworkSheets,dmgRenderer} from './dmg-panel.js?v=studio-2'
-import {voiceRenderer} from './chip-display.js?v=studio-2'
+import {artworkSheets,dmgRenderer} from './dmg-panel.js?v=scope-077032a555b2'
+import {withPcmPeaks} from './chip-envelope.js?v=scope-077032a555b2'
+import {voiceRenderer} from './chip-display.js?v=scope-077032a555b2'
 import {channelRows,chipOrder,keyboardBox,mixer,toggleChannel,channelMask,pruneSolo} from './chip-view.js?v=keys-1'
-import {registerView,scopeGrid,scopeView} from './chip-modes.js?v=keys-1'
+import {registerView,scopeGrid,scopeView} from './chip-modes.js?v=scope-077032a555b2'
 import {idleLayout,scopeStep,scopeWidth} from './chip-layout.js?v=keys-1'
 import {createStudio} from './chip-studio.js?v=keys-1'
 import {idleFrames} from './chip-state.js?v=keys-1'
@@ -223,7 +224,8 @@ export function createChipPanel(bar,open,remember,initial,readInitial) {
         positionControls(p.surface,p.buttons.get(row.lane),box.buttons(n),box.width,box.height))
       const displayScale=width/box.width
       const scale=Math.max(1,Math.min(narrow?3:4,Math.floor(displayScale*window.devicePixelRatio)))
-      p.paint(rows,narrow,at,scale,waves,box,displayScale,eg,state)
+      const visibleRows=p.d.type===15 ? withPcmPeaks(rows,audio,at) : rows
+      p.paint(visibleRows,narrow,at,scale,waves,box,displayScale,eg,state)
     }
     if(mode==='studio') {
       studio.index(source && typeof source!=='function'?()=>source:readInitial)

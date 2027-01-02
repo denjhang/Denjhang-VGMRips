@@ -49,7 +49,7 @@ async function decode(bytes, mask) {
       ? import('../web/chip-layout.js?v=keys-1')
       : import('../chip-layout.js?v=keys-1'))
   const lib = await createLibVgm(import.meta.url.startsWith('file:') ? {} : {
-    locateFile: file => new URL(file+'?v=keys-1', import.meta.url).href
+    locateFile: file => new URL(file+'?v=scope-077032a555b2', import.meta.url).href
   })
   const input = lib._malloc(bytes.length)
   if (!input) throw new Error('Not enough memory to decode this track.')
