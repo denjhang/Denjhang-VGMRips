@@ -346,23 +346,18 @@ function updates() {
     row.append(item,el('small',packs+(packs===1?' pack':' packs')+' · '+tracks+(tracks===1?' track':' tracks')))
     page.append(row)
   }
-  const revision=collections.find(a=>a.archiveKey==='root' && a.version==='1.01')
-  if (revision) entry(()=>gd3(revision,'game')+' · 1.01',narutoUrl(revision),
-    'Corrected the drum timing in HuSIC DEMO 003. Open the pack to hear track 09.',1,revision.tracks.length)
+  if (collections.length) {
+    const news=[]
+    if (collections.some(a=>a.archiveKey==='iml'))
+      news.push('Interpreter Music Library#1 and new artwork from MSX-FAN and NV Magazine.')
+    if (collections.some(a=>a.archiveKey==='root' && a.version==='1.01'))
+      news.push('Private Atelier “Ｎ” 1.01 fixes the drum timing in HuSIC DEMO 003.')
+    entry('naruto archive','#/naruto',news.join(' ') || 'Browse albums by naruto.',collections.length,count(collections))
+  }
   if (dos.length) {
     entry('DOS · OPL2',hash({systems:'DOS',sort:'latest',q:'dos-v1.00'}),
       'Xuan-Yuan Sword I, II, The Dance of the Maple Leaves and Flame Dragon 2.',dos.length,count(dos))
   }
-  if (collections.length) entry('naruto archive','#/naruto',
-    collections.some(a=>a.archiveGroup==='disk') ?
-      'Interpreter Music Library#1 • 59 tracks from the original MSX disk, plus new artwork from MSX-FAN and NV Magazine.' :
-    collections.some(a=>a.archiveGroup==='nv') ?
-      'NV Magazine, November 1996 • Eight OPX tracks from Disk A. The MSX-MUSIC album now includes 20 bonus tracks.' :
-    collections.some(a=>a.archiveGroup==='bandcamp') ?
-      'Three Bandcamp albums in original track order, alongside Private Atelier “Ｎ” and Hello! KSS♪.' :
-    collections.some(isAtelierMSX) ?
-      'Two MSX albums join Private Atelier “Ｎ”. Battle Stations features music by naruto and SHO. Cream Soda includes all six tracks.' :
-      'Private Atelier “Ｎ” and all 11 Hello! KSS♪ albums. MSX-FAN now includes all 37 tracks in the original order.',collections.length,count(collections))
   if (revised) entry('Mega Drive repair previews','#/repairs',
     'Compare the revised tracks with the original recordings.',repairs.length,revised)
   page.append(link('Browse recent releases','#/latest?sort=latest','matches'))
@@ -387,14 +382,8 @@ function narutoArchive() {
   const atelier=['root','BB','CS']
   const albums = db.albums.filter(a=>a.collection==='naruto').sort((a,b)=>a.archiveOrder-b.archiveOrder)
   const count = albums.reduce((sum,a)=>sum+a.tracks.length,0)
-  const listItems=albums.flatMap(a=>a.tracks.filter(t=>canPlay(a,t)).map(t=>[a,t]))
   const head=el('div',null,'artist-head')
   const bio=el('p','成瀬和彦  /  なると  /  naruto2413   ·   '+albums.length+' albums   ·   '+count+' tracks')
-  const player=listItems.length ? toolbar(listItems) : null
-  if (player) bio.append('   ·   ',action('Collection player',()=>{
-    player.scrollIntoView({block:'start'})
-    player.querySelector('button')?.focus({preventScroll:true})
-  }))
   head.append(el('h1','naruto • Kazuhiko Naruse'),bio)
   root.append(head)
   for (const [key,label] of [['root','Private Atelier “Ｎ”'],['kss','Hello! KSS♪'],['bandcamp','Bandcamp albums'],['nv','NV Magazine'],['disk','MSX music disks']]) {
@@ -441,7 +430,6 @@ function narutoArchive() {
     root.append(section)
   }
   root.append(link('More music by naruto',group('composers','naruto'),'matches'))
-  if (player) root.append(el('h2','Collection player'),player,tracks(listItems,{inPlaylist:true,review:true,artist:true}))
 }
 
 function summary(a,url=packUrl(a),tracks=a.tracks) {
@@ -1181,7 +1169,7 @@ function sidebar(a,artist) {
   zip.prepend(icon('download'))
   zip.title = 'Download pack '+a.version+' • '+siteReleaseTag(a.release)+' • '+a.release.name
   const version=link(siteReleaseTag(a.release),releasePage(a.release),'btn')
-  version.title=a.collection==='naruto'?'Open the collection player':'View GitHub release'
+  version.title=a.collection==='naruto'?'Browse the naruto archive':'View GitHub release'
   buttons.append(zip,version,action('Copy link', async e=>{
     const b=e.currentTarget
     try{await navigator.clipboard.writeText(location.href);b.textContent='Copied'}catch{b.textContent='Use address bar'}
