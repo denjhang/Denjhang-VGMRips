@@ -1,5 +1,9 @@
 // Input aliases only. Original GD3 strings remain available to the search index.
 export const aliases = {
+  "Richman 3": "大富翁3 大富翁三 大富翁III Richman III Da Fu Weng 3",
+  "Stardom": "明星志愿 明星志願 Star Dream",
+  "The Return of the Condor Heroes": "神雕侠侣 神鵰俠侶 神雕俠侶 杨过 楊過 Shen Diao Xia Lv",
+  "The Deer and the Cauldron": "鹿鼎记 鹿鼎記 鹿鼎記之皇城爭霸 皇城争霸 韦小宝 韋小寶 Lu Ding Ji",
   "Richman 2": "大富翁2 大富翁二 大富翁II Richman II Da Fu Weng 2",
   "Xuan-Yuan Sword": "轩辕剑 軒轅劍 轩辕剑系列 Xuanyuanjian Xuan Yuan Jian",
   "Xuan-Yuan Sword II": "轩辕剑贰 轩辕剑2 轩辕剑二 軒轅劍二 軒轅劍2",
