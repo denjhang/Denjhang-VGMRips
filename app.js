@@ -984,7 +984,7 @@ async function playTrack(cursor,automatic=false,local=file) {
       playing.audio=null
     }
     progress('Web Audio suspended. Preparing standard playback…')
-    const {createElementPlayer}=await import('./wasm/element.js?v=scope-077032a555b2')
+    const {createElementPlayer}=await import('./wasm/element.js?v=blocks-6fee424a99c7')
     checkAbort(signal)
     playing.element=true
     const element=createElementPlayer(registers,{onerror:failed,onstatus:progress})

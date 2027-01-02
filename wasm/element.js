@@ -3,6 +3,7 @@
 const rate = 44100
 const header = 44
 const frameBytes = 4
+const maxWaveMiB = 128
 const traceLimit = 24 * 1024 ** 2
 
 function frameCount(bytes) {
@@ -13,19 +14,19 @@ function frameCount(bytes) {
   if (u32(0) !== 0x206d6756) throw new Error('Invalid VGM file')
   const first = u32(0x18), loop = u32(0x1c) ? u32(0x20) : 0
   if (!first || loop > first) throw new Error('Invalid VGM duration')
-  if (header + (first + loop) * frameBytes > 96 * 1024 ** 2)
-    throw new Error('This track exceeds the 96 MiB audio fallback limit.')
+  if (header + (first + loop) * frameBytes > maxWaveMiB * 1024 ** 2)
+    throw new Error(`This track exceeds the ${maxWaveMiB} MiB audio fallback limit.`)
   return first + loop
 }
 
-function wave(frames) {
+function waveHeader(frames) {
   const pcm = frames * frameBytes
-  const bytes = new Uint8Array(header + pcm)
+  const bytes = new Uint8Array(header)
   const view = new DataView(bytes.buffer)
   const u32 = (offset, value) => view.setUint32(offset, value, true)
   const u16 = (offset, value) => view.setUint16(offset, value, true)
   u32(0, 0x46464952) // RIFF
-  u32(4, bytes.length - 8)
+  u32(4, header + pcm - 8)
   u32(8, 0x45564157) // WAVE
   u32(12, 0x20746d66) // fmt
   u32(16, 16)
@@ -69,7 +70,11 @@ async function decode(bytes, mask) {
     const interval = skip * scopeStep
     const count = Math.ceil(frames / interval)
     const waves = new Int8Array(count * stride), eg = new Uint8Array(count * egStride)
-    const wav = wave(frames)
+    // The Blob snapshots each completed part. Reuse a small PCM buffer so
+    // long tracks do not require a second full-length copy of the WAV.
+    const parts = [waveHeader(frames)]
+    const partFrames = scopeStep * 256
+    const part = new Uint8Array(Math.min(frames, partFrames) * frameBytes)
     let next = 0
     for (let i = 0; i < frames;) {
       const count = Math.min(scopeStep - i % scopeStep, frames - i)
@@ -89,14 +94,17 @@ async function decode(bytes, mask) {
       // A sample upload may replace the heap view. WASM PCM is little-endian.
       const p = lib._song_pcm(), heap = lib.HEAPU8
       if (p < 0 || p + n * frameBytes > heap.length) throw new Error('Invalid PCM buffer.')
-      wav.set(heap.subarray(p, p + n * frameBytes), header + i * frameBytes)
+      const offset = i % partFrames
+      part.set(heap.subarray(p, p + n * frameBytes), offset * frameBytes)
       i += n
+      if (offset + n === partFrames || i === frames)
+        parts.push(new Blob([part.subarray(0, (offset + n) * frameBytes)]))
       if (i >= next && i < frames) {
         self.postMessage({progress: Math.floor(100 * i / frames)})
         next = i + Math.ceil(frames / 40)
       }
     }
-    return {blob:new Blob([wav], {type:'audio/wav'}), waves, eg, stride, egStride, interval}
+    return {blob:new Blob(parts, {type:'audio/wav'}), waves, eg, stride, egStride, interval}
   } finally {
     lib._song_close()
     lib._free(input)
