@@ -1,5 +1,5 @@
 import {readTrack, readRangeTrack, readVgm} from './zip.js?v=md-local-1'
-import {aliases} from './aliases.js?v=dos5-b72445139c74'
+import {aliases} from './aliases.js?v=dm-babca3895bea'
 import {createChipPanel} from './chip-panel.js?v=keys-1'
 import {chipOrder} from './chip-view.js?v=keys-1'
 import {createQueue} from './queue.js?v=ps1-1'
@@ -236,7 +236,7 @@ function prepare(a) {
   }
   const otherNames = Object.entries(aliases).filter(([k])=>a.game.includes(k)||a.platform===k).map(([,v])=>v)
   a.search = normalize([a.title,a.titleJa,a.game,a.gameJa,a.system,a.systemJa,a.creditJa,a.platform,a.variant,a.hardware,a.credit,a.creator,
-    a.developer,a.publisher,a.id,a.release.tag,a.releaseDate,a.version,a.attribution,a.collection,a.archiveKey,a.series,
+    a.developer,a.publisher,a.id,a.release.tag,a.releaseDate,a.version,a.attribution,a.collection,a.archiveKey,a.series,isMDPC(a) ? 'MDPC' : '',
     ...a.history.map(r=>r.tag),...a.groups.chips,...otherNames].join(' '))
   for (const [i,t] of a.tracks.entries()) {
     t.search = normalize([t.title,t.titleJa,t.credit,t.creditJa,t.game,t.gameJa,t.system,t.systemJa,t.section,t.sourceSystem,catalogueSystem(t.sourceSystem),t.issue,...t.chips].join(' '))
@@ -419,11 +419,11 @@ function updates() {
       news.push('Private Atelier “Ｎ” 1.01 fixes the drum timing in HuSIC DEMO 003.')
     entry('naruto archive','#/naruto',news.join(' ') || 'Browse albums by naruto.',collections.length,count(collections))
   }
+  const mdpc=db.albums.filter(isMDPC)
+  if (mdpc.length)
+    entry('MDPC','#/mdpc','DM-SYSTEM2, aro’s MSXplay voice arrangements and μ samples for MSX turbo R.',mdpc.length,count(mdpc))
   const musicSets=[
-    ['μ · MSX turbo R','μ samples','Original μ sample sets, grouped by disk and ROM.'],
     ['MSX music disks','MSX music disks','Out Run, SMS BIOS and Realfun 3.'],
-    ['DM-SYSTEM2','DM-SYSTEM2','Fourteen songs with their separate voice parts.'],
-    ['aro · MSXplay','aro MSXplay','Voice arrangements for MSX-MUSIC, PSG and SCC.'],
     ['mmlbox','mmlbox','MSX arrangements by source package and sound hardware.'],
     ['WING and MUCOM88','MUCOM88','PC-8801 transcriptions and the separate Bare Knuckle samples.']
   ]
@@ -455,6 +455,55 @@ function packPlay(a,url) {
 function isAtelierMSX(a) {
   return a.collection==='naruto' && (a.archiveKey==='BB' || a.archiveKey==='CS')
 }
+function archiveEntry(a,url,readTitle,detail) {
+  const item=el('div',null,'archive-entry')
+  const play=packPlay(a,url)
+  const info=link('',url,'archive-info')
+  musicLabel(info,'title',()=>'Open archive album · '+packLabel(a))
+  const title=el('span',readTitle)
+  title.append(el('small',()=>[detail,localLabels ? '' : a.gameJa,a.devices.join(' + ')].filter(Boolean).join('   ·   ')))
+  const total=a.tracks.reduce((sum,t)=>sum+t.samples,0)
+  info.append(title,el('span',a.tracks.length+(a.tracks.length===1?' track':' tracks')),el('time',duration(total)))
+  item.append(play || el('span'),info)
+  return item
+}
+
+function isMDPC(a) {
+  return a.release.sourcePage?.startsWith('https://mdpc.dousetsu.com/')
+}
+
+function mdpcArchive() {
+  const albums=db.albums.filter(isMDPC)
+  const count=albums.reduce((sum,a)=>sum+a.tracks.length,0)
+  const head=el('div',null,'artist-head')
+  head.append(link('‹  Updates','#/updates','artist-back'),el('h1','MDPC'),
+    el('p',albums.length+' albums   ·   '+count+' tracks'))
+  root.append(head)
+  const sections=new Map([
+    ['DM-SYSTEM2','DM-SYSTEM2 · music.zip'],
+    ['aro MSXplay','aro · MSXplay'],
+    ['μ samples','μ · MSX turbo R']
+  ])
+  for (const a of albums) {
+    if (!sections.has(a.series)) sections.set(a.series,a.series || 'Other albums')
+  }
+  for (const [series,label] of sections) {
+    const records=albums.filter(a=>a.series===series)
+    if (!records.length) continue
+    const first=records[0]
+    const section=el('section',null,'artist-set')
+    const aside=el('div',null,'archive-origin')
+    const cover=link('',packUrl(first))
+    cover.append(bodyImage(first))
+    aside.append(cover)
+    const list=el('div')
+    list.append(el('h2',label))
+    for (const a of records) list.append(archiveEntry(a,packUrl(a),()=>gd3(a,'game'),a.platform))
+    section.append(aside,list)
+    root.append(section)
+  }
+}
+
 function narutoArchive() {
   const atelier=['root','BB','CS']
   const albums = db.albums.filter(a=>a.collection==='naruto').sort((a,b)=>a.archiveOrder-b.archiveOrder)
@@ -492,16 +541,8 @@ function narutoArchive() {
       (records.some(isAtelierMSX) ? ' Battle Stations and Cream Soda each have a separate MSX album.' : '') :
       'The 11 original KSS releases in website order, including all 37 MSX-FAN tracks and all 32 tracks from Yoshida Kensetsu.','muted'))
     for (const a of records) {
-      const item=el('div',null,'archive-entry')
-      const play=packPlay(a,narutoUrl(a))
-      const info=link('',narutoUrl(a),'archive-info')
-      musicLabel(info,'title',()=>'Open archive album · '+packLabel(a))
-      const title=el('span',()=>gd3(a,'game').replace('Hello! KSS♪ - ',''))
-      title.append(el('small',()=>[key==='bandcamp' ? a.releaseDate : '',localLabels ? '' : a.gameJa,a.devices.join(' + ')].filter(Boolean).join('   ·   ')))
-      const total=a.tracks.reduce((sum,t)=>sum+t.samples,0)
-      info.append(title,el('span',a.tracks.length+(a.tracks.length===1?' track':' tracks')),el('time',duration(total)))
-      item.append(play || el('span'),info)
-      list.append(item)
+      list.append(archiveEntry(a,narutoUrl(a),()=>gd3(a,'game').replace('Hello! KSS♪ - ',''),
+        key==='bandcamp' ? a.releaseDate : ''))
     }
     section.append(aside,list)
     root.append(section)
@@ -1473,10 +1514,11 @@ function route() {
   $('query').value=p.q||''
   root.replaceChildren()
   try {
-    if (key && !['latest','about','repairs','naruto','updates','enhanced'].includes(key))
+    if (key && !['latest','about','repairs','naruto','mdpc','updates','enhanced'].includes(key))
       root.append(filtersFor(key==='pack' && (p.systems || p.chips) ? {systems:p.systems,chips:p.chips} : {}))
     if (key==='about') about()
     else if (key==='updates') updates()
+    else if (key==='mdpc') mdpcArchive()
     else if (key==='enhanced') enhancedPage()
     else if (Object.hasOwn(sections,key)) directory(key,p)
     else if (key==='repairs') repairsPage()
@@ -1502,7 +1544,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=mdymz-14d9dfdcff53',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=albums-357767a60c95',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))

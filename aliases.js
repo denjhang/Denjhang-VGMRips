@@ -1,5 +1,6 @@
 // Input aliases only. Original GD3 strings remain available to the search index.
 export const aliases = {
+  "DM-SYSTEM2": "music.zip DM SYSTEM DM SYSTEM2 MUSIC_M.BAS",
   "Richman 3": "大富翁3 大富翁三 大富翁III Richman III Da Fu Weng 3",
   "Stardom": "明星志愿 明星志願 Star Dream",
   "The Return of the Condor Heroes": "神雕侠侣 神鵰俠侶 神雕俠侶 杨过 楊過 Shen Diao Xia Lv",
