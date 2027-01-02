@@ -27367,5 +27367,448 @@
       }
     ],
     "require_gzip": true
+  },
+  "Richman 2 (IBM PC, OPL2)": {
+    "folder": "Richman 2 (IBM PC, OPL2)",
+    "require_gzip": true,
+    "tracks": [
+      {
+        "id": "SS",
+        "filename": "01 Softstar Logo.vgz",
+        "gd3": [
+          "Softstar Logo",
+          "大宇資訊標誌",
+          "Richman 2",
+          "大富翁2",
+          "IBM PC/AT",
+          "",
+          "",
+          "",
+          "1993",
+          "denjhang, codex",
+          "SS.MUS. SS.EXE plays the logo at startup."
+        ],
+        "sha256": "e96a20f0f22289177f29697cd29fefc2879ed39dca2fd23db771db08f7bc0ca2"
+      },
+      {
+        "id": "RICHL",
+        "filename": "02 Password Chart.vgz",
+        "gd3": [
+          "Password Chart",
+          "密碼圖",
+          "Richman 2",
+          "大富翁2",
+          "IBM PC/AT",
+          "",
+          "Nai-Ti Tu",
+          "杜迺迪",
+          "1993",
+          "denjhang, codex",
+          "RICHL.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "9db0408f3bcab2076cf846bbefc14b70bf58e1a88db3bb3e7374c9861b264aae"
+      },
+      {
+        "id": "RICHP",
+        "filename": "03 Opening - Return to Richman City.vgz",
+        "gd3": [
+          "Opening - Return to Richman City",
+          "片頭 重返大富翁城",
+          "Richman 2",
+          "大富翁2",
+          "IBM PC/AT",
+          "",
+          "Nai-Ti Tu",
+          "杜迺迪",
+          "1993",
+          "denjhang, codex",
+          "RICHP.RIX."
+        ],
+        "sha256": "d4c0f0fa7cb77a141a26ff6f029858e9893b79ba996ed9751cdd5843221f0a53"
+      },
+      {
+        "id": "RICHT",
+        "filename": "04 Title Screen - A Stroke of Luck.vgz",
+        "gd3": [
+          "Title Screen - A Stroke of Luck",
+          "標題畫面 好運當頭",
+          "Richman 2",
+          "大富翁2",
+          "IBM PC/AT",
+          "",
+          "Nai-Ti Tu",
+          "杜迺迪",
+          "1993",
+          "denjhang, codex",
+          "RICHT.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "cb8dff6253e008fd1250860a15c0dafdd5290af23dd7425d8a3c6c66b0e00d38"
+      },
+      {
+        "id": "RICHM",
+        "filename": "05 Monthly Statement and Game Help.vgz",
+        "gd3": [
+          "Monthly Statement and Game Help",
+          "每月結算（遊戲說明）",
+          "Richman 2",
+          "大富翁2",
+          "IBM PC/AT",
+          "",
+          "Nai-Ti Tu",
+          "杜迺迪",
+          "1993",
+          "denjhang, codex",
+          "RICHM.RIX. The repeating section spans 4 passes."
+        ],
+        "sha256": "f8854f4ee4014ab87f0b359fae6faf34ee59f5621682c546ca794139ef2ed0fb"
+      },
+      {
+        "id": "RICHA",
+        "filename": "06 Map 01 - Bustling City.vgz",
+        "gd3": [
+          "Map Music 01 - Bustling City",
+          "地圖音樂01 繁華都市",
+          "Richman 2",
+          "大富翁2",
+          "IBM PC/AT",
+          "",
+          "Nai-Ti Tu",
+          "杜迺迪",
+          "1993",
+          "denjhang, codex",
+          "RICHA.RIX. Position 1 in the map rotation."
+        ],
+        "sha256": "7d2d79c61ccf32409097128fab22ebd4d03985e4631c97abaa1e80c7ce513d86"
+      },
+      {
+        "id": "RICHB",
+        "filename": "07 Map 02 - A Beautiful Mistake.vgz",
+        "gd3": [
+          "Map Music 02 - A Beautiful Mistake",
+          "地圖音樂02 美麗的錯誤",
+          "Richman 2",
+          "大富翁2",
+          "IBM PC/AT",
+          "",
+          "Nai-Ti Tu",
+          "杜迺迪",
+          "1993",
+          "denjhang, codex",
+          "RICHB.RIX. Position 2 in the map rotation."
+        ],
+        "sha256": "8eb5766aabf2cb722fcfb5a84558b4347a77c4d34aef36c723f0beed299de824"
+      },
+      {
+        "id": "RICHC",
+        "filename": "08 Map Music 03.vgz",
+        "gd3": [
+          "Map Music 03",
+          "地圖音樂03",
+          "Richman 2",
+          "大富翁2",
+          "IBM PC/AT",
+          "",
+          "Nai-Ti Tu",
+          "杜迺迪",
+          "1993",
+          "denjhang, codex",
+          "RICHC.RIX. Position 3 in the map rotation."
+        ],
+        "sha256": "347d65a65ccd10b4f48b3ead8766e12ab67b719127cd87f35d1f421762ed169a"
+      },
+      {
+        "id": "RICHD",
+        "filename": "09 Map 04 - Satisfaction Guaranteed.vgz",
+        "gd3": [
+          "Map Music 04 - Satisfaction Guaranteed",
+          "地圖音樂04 包君滿意",
+          "Richman 2",
+          "大富翁2",
+          "IBM PC/AT",
+          "",
+          "Nai-Ti Tu",
+          "杜迺迪",
+          "1993",
+          "denjhang, codex",
+          "RICHD.RIX. Position 4 in the map rotation."
+        ],
+        "sha256": "7ec07d68bac809baa652968566209d73e81806d8f1bb965275c6011214be0a85"
+      },
+      {
+        "id": "RICHE",
+        "filename": "10 Map Music 08.vgz",
+        "gd3": [
+          "Map Music 08",
+          "地圖音樂08",
+          "Richman 2",
+          "大富翁2",
+          "IBM PC/AT",
+          "",
+          "Nai-Ti Tu",
+          "杜迺迪",
+          "1993",
+          "denjhang, codex",
+          "RICHE.RIX. Position 5 in the map rotation."
+        ],
+        "sha256": "6c76d36476bd80e2bbe34e668fd195b98d5ea535eb43d49729ce856a04a323b7"
+      },
+      {
+        "id": "RICHF",
+        "filename": "11 Map 05 - Around the World.vgz",
+        "gd3": [
+          "Map Music 05 - Around the World",
+          "地圖音樂05 環遊旅行",
+          "Richman 2",
+          "大富翁2",
+          "IBM PC/AT",
+          "",
+          "Nai-Ti Tu",
+          "杜迺迪",
+          "1993",
+          "denjhang, codex",
+          "RICHF.RIX. Position 6 in the map rotation."
+        ],
+        "sha256": "43f7ffb35b4e599016f0a5a311683882f6d6f741a3d7adfd6654b0f902d539c2"
+      },
+      {
+        "id": "RICHG",
+        "filename": "12 Map 06 - May All Go Well.vgz",
+        "gd3": [
+          "Map Music 06 - May All Go Well",
+          "地圖音樂06 萬事如意",
+          "Richman 2",
+          "大富翁2",
+          "IBM PC/AT",
+          "",
+          "Nai-Ti Tu",
+          "杜迺迪",
+          "1993",
+          "denjhang, codex",
+          "RICHG.RIX. Position 7 in the map rotation."
+        ],
+        "sha256": "358c96245096905f96c135c8c9332c0093c9dd8a3fbbff9492e1919e3f613ada"
+      },
+      {
+        "id": "RICHH",
+        "filename": "13 Map Music 07.vgz",
+        "gd3": [
+          "Map Music 07",
+          "地圖音樂07",
+          "Richman 2",
+          "大富翁2",
+          "IBM PC/AT",
+          "",
+          "Nai-Ti Tu",
+          "杜迺迪",
+          "1993",
+          "denjhang, codex",
+          "RICHH.RIX. Position 8 in the map rotation."
+        ],
+        "sha256": "a13099160e7b490469bf6313c16f578e073eca71044e1017f87febfe65d402e9"
+      },
+      {
+        "id": "RICHZ",
+        "filename": "14 Black Market and Auction.vgz",
+        "gd3": [
+          "Black Market and Bankruptcy Auction",
+          "黑市（倒閉跳樓大拍賣）",
+          "Richman 2",
+          "大富翁2",
+          "IBM PC/AT",
+          "",
+          "Nai-Ti Tu",
+          "杜迺迪",
+          "1993",
+          "denjhang, codex",
+          "RICHZ.RIX. The repeating section spans 1 pass."
+        ],
+        "sha256": "df731cc82c92e7ea83ed6cddf9de0ec7c939923446a22400d7836d0b87847685"
+      },
+      {
+        "id": "RICHO",
+        "filename": "15 Casino.vgz",
+        "gd3": [
+          "Casino",
+          "賭場",
+          "Richman 2",
+          "大富翁2",
+          "IBM PC/AT",
+          "",
+          "Nai-Ti Tu",
+          "杜迺迪",
+          "1993",
+          "denjhang, codex",
+          "RICHO.RIX. The repeating section spans 1 pass."
+        ],
+        "sha256": "515da85ecc5d957a6b2036d99411701e829687fd06c576a7f43ce092aded63d6"
+      },
+      {
+        "id": "RICHN",
+        "filename": "16 Arcade.vgz",
+        "gd3": [
+          "Arcade",
+          "遊樂場",
+          "Richman 2",
+          "大富翁2",
+          "IBM PC/AT",
+          "",
+          "Nai-Ti Tu",
+          "杜迺迪",
+          "1993",
+          "denjhang, codex",
+          "RICHN.RIX. The repeating section spans 2 passes."
+        ],
+        "sha256": "2348044663c1c21b4ad61ab3fcecc873c132badeb22469c6d59c64040e67d3d3"
+      },
+      {
+        "id": "RICHY",
+        "filename": "17 Bankruptcy Stamp.vgz",
+        "gd3": [
+          "Bankruptcy Stamp",
+          "倒閉印章",
+          "Richman 2",
+          "大富翁2",
+          "IBM PC/AT",
+          "",
+          "Nai-Ti Tu",
+          "杜迺迪",
+          "1993",
+          "denjhang, codex",
+          "RICHY.RIX."
+        ],
+        "sha256": "5cc18fc6bc7a1da38d1ee94eb1f50d5c0877931b402657e8850b791f5d6be503"
+      },
+      {
+        "id": "RICHR",
+        "filename": "18 Insolvency.vgz",
+        "gd3": [
+          "Insolvency",
+          "週轉不靈倒閉",
+          "Richman 2",
+          "大富翁2",
+          "IBM PC/AT",
+          "",
+          "Nai-Ti Tu",
+          "杜迺迪",
+          "1993",
+          "denjhang, codex",
+          "RICHR.RIX."
+        ],
+        "sha256": "617795b82c8d41111c3960d1307c0ecfef19ebf2cfe3a3d3e8bd94dfc6e5c8e2"
+      },
+      {
+        "id": "RICHS",
+        "filename": "19 Bankrupt.vgz",
+        "gd3": [
+          "Bankrupt",
+          "破產",
+          "Richman 2",
+          "大富翁2",
+          "IBM PC/AT",
+          "",
+          "Nai-Ti Tu",
+          "杜迺迪",
+          "1993",
+          "denjhang, codex",
+          "RICHS.RIX."
+        ],
+        "sha256": "92586056e1f955c9423a171d3b931e73bcf2a0c5e1d2f70fa9290e195551335e"
+      },
+      {
+        "id": "RICHW",
+        "filename": "20 Dog Chase.vgz",
+        "gd3": [
+          "Dog Chase",
+          "惡犬追逐",
+          "Richman 2",
+          "大富翁2",
+          "IBM PC/AT",
+          "",
+          "Nai-Ti Tu",
+          "杜迺迪",
+          "1993",
+          "denjhang, codex",
+          "RICHW.RIX. The repeating section spans 1 pass."
+        ],
+        "sha256": "b0ecd6ab5c71623f359c2e6c2740cade6ed0834fcce24294ac8436b38505c9e0"
+      },
+      {
+        "id": "RICHX",
+        "filename": "21 One More Try!.vgz",
+        "gd3": [
+          "One More Try!",
+          "我就不相信!!再來一次..",
+          "Richman 2",
+          "大富翁2",
+          "IBM PC/AT",
+          "",
+          "Nai-Ti Tu",
+          "杜迺迪",
+          "1993",
+          "denjhang, codex",
+          "RICHX.RIX."
+        ],
+        "sha256": "a3dc9047412ca69f27addf3b562ff2c56e0587ac7553d754f024b32e4e0a111d"
+      },
+      {
+        "id": "RICHQ",
+        "filename": "22 I'm a Millionaire.vgz",
+        "gd3": [
+          "I'm a Millionaire",
+          "我是大富翁",
+          "Richman 2",
+          "大富翁2",
+          "IBM PC/AT",
+          "",
+          "Nai-Ti Tu",
+          "杜迺迪",
+          "1993",
+          "denjhang, codex",
+          "RICHQ.RIX. The repeating section spans 2 passes."
+        ],
+        "sha256": "adc97d9b6dee3cef82218510fe7ebd5ed9a432cfb1d80ff84788298495f68433"
+      },
+      {
+        "id": "RICHV",
+        "filename": "23 A Triumphant Homecoming.vgz",
+        "gd3": [
+          "A Triumphant Homecoming",
+          "衣錦還鄉",
+          "Richman 2",
+          "大富翁2",
+          "IBM PC/AT",
+          "",
+          "Nai-Ti Tu",
+          "杜迺迪",
+          "1993",
+          "denjhang, codex",
+          "RICHV.RIX."
+        ],
+        "sha256": "8b4a1f7f474e232947614a9ff68f915a82d133637db1dba3710299528552d676"
+      },
+      {
+        "id": "RICHU",
+        "filename": "24 Staff Credits.vgz",
+        "gd3": [
+          "Staff Credits",
+          "工作人員名單",
+          "Richman 2",
+          "大富翁2",
+          "IBM PC/AT",
+          "",
+          "Nai-Ti Tu",
+          "杜迺迪",
+          "1993",
+          "denjhang, codex",
+          "RICHU.RIX. The repeating section spans 1 pass."
+        ],
+        "sha256": "9eabc9dade9b718b42cea60585ddf00640fc02733ba7b535b030ee601f614990"
+      }
+    ],
+    "extras": {
+      "Richman 2.txt": "687bc9d585e21656efa703d99eaaaf70b37dea7c8eb8da5c630c8479b9adea5e",
+      "Richman 2.m3u": "aa5cfbb788455d732740a103e5f3758e9d94e741c16725c4716dc4144a829671",
+      "Richman 2.png": "1cb08f086eee5fd8547159574c1725aa0090ffab5a609748bf7af2eb4eb5ecdf"
+    }
   }
 }
