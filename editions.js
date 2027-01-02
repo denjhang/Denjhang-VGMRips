@@ -11,7 +11,16 @@ const systemAliases = new Map([
   ['PC Engine','NEC PC Engine'], ['PCE','NEC PC Engine']
 ])
 
-export const catalogueSystem = name => systemAliases.get(name) || name
+export function msxSystem(name) {
+  if (!name) return
+  const key = name.replace(/[\s_-]/g,'').toUpperCase()
+  if (key==='MSX' || key==='MSX1') return 'MSX'
+  if (key==='MSX2') return 'MSX2'
+  if (key==='MSX2+' || key==='MSX2PLUS') return 'MSX2+'
+  if (key==='MSXTR' || key==='MSXTURBOR') return 'MSXTR'
+}
+
+export const catalogueSystem = name => msxSystem(name) || systemAliases.get(name) || name
 
 export function packSystems(album) {
   return [...new Set([album.platform, ...album.tracks.map(t=>t.sourceSystem)].filter(Boolean).map(catalogueSystem))]
@@ -51,10 +60,11 @@ export function packChips(tracks) {
 
 export function matchingTracks(album, {systems, chips}, tracks=album.tracks) {
   const system = catalogueSystem(systems)
-  const filterSystem = system && system!==catalogueSystem(album.platform)
+  const filterSystem = system && (system!==catalogueSystem(album.platform) ||
+    (msxSystem(system) && album.tracks.some(t=>t.sourceSystem)))
   const chip = chips && chipLabel(chips)
   if (!filterSystem && !chip) return tracks
-  return tracks.filter(t=>(!filterSystem || catalogueSystem(t.sourceSystem)===system) &&
+  return tracks.filter(t=>(!filterSystem || catalogueSystem(t.sourceSystem || album.platform)===system) &&
     (!chip || deviceLabels(t.chips).includes(chip)))
 }
 

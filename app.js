@@ -3,8 +3,8 @@ import {aliases} from './aliases.js?v=dos5-b72445139c74'
 import {createChipPanel} from './chip-panel.js?v=keys-1'
 import {chipOrder} from './chip-view.js?v=keys-1'
 import {createQueue} from './queue.js?v=ps1-1'
-import {currentPacks, latestPerGame, listedPacks, ownerRating, versionTree, catalogueSystem, packSystems, matchingTracks,
-  chipLabel,chipModel,chipQuery,deviceLabels,packChips} from './editions.js?v=chip-count-1'
+import {currentPacks, latestPerGame, listedPacks, ownerRating, versionTree, catalogueSystem, msxSystem, packSystems, matchingTracks,
+  chipLabel,chipModel,chipQuery,deviceLabels,packChips} from './editions.js?v=systems-e856b9015883'
 
 const $ = id => document.getElementById(id)
 const root = $('content')
@@ -23,7 +23,7 @@ const sortChips = (a,b)=>{
 }
 const filterLabel = c=>chipModel(c)==='YMF292' ? c+' (SCSP)' : c
 const credits = s => (s || '').split(/,\s*/).map(s=>s.trim()).filter(Boolean)
-const companies = s => (s || '').replaceAll('\u00a0',' ').split(/,\s*(?!LLC\b|Inc\b|Ltd\b|Co\b)/i)
+const companies = s => (s || '').replaceAll('\u00a0',' ').split(/,\s*(?!LLC\b|Inc\b|Ltd\b|Co\b)/i).filter(Boolean)
 const trackKey = (a,t) => a.id + '/' + (t.libraryKey ?? t.sha256)
 const packUrl = a => '#/pack/' + encodeURIComponent(a.id)
 const narutoUrl = a => '#/naruto/' + encodeURIComponent(a.id)
@@ -76,6 +76,7 @@ function gd3(obj,key) {
   return (localLabels && localField(obj,key)) || obj?.[key] || ''
 }
 function trackField(a,t,key) {
+  if (key==='system' && msxSystem(t.sourceSystem)) return catalogueSystem(t.sourceSystem)
   if (localLabels && localField(t,key)) return localField(t,key)
   if (t[key] && t[key]!==a[key]) return t[key]
   return gd3(a,key)
@@ -235,7 +236,7 @@ function prepare(a) {
   }
   const otherNames = Object.entries(aliases).filter(([k])=>a.game.includes(k)||a.platform===k).map(([,v])=>v)
   a.search = normalize([a.title,a.titleJa,a.game,a.gameJa,a.system,a.systemJa,a.creditJa,a.platform,a.variant,a.hardware,a.credit,a.creator,
-    a.developer,a.publisher,a.id,a.release.tag,a.releaseDate,a.version,a.attribution,a.collection,a.archiveKey,
+    a.developer,a.publisher,a.id,a.release.tag,a.releaseDate,a.version,a.attribution,a.collection,a.archiveKey,a.series,
     ...a.history.map(r=>r.tag),...a.groups.chips,...otherNames].join(' '))
   for (const [i,t] of a.tracks.entries()) {
     t.search = normalize([t.title,t.titleJa,t.credit,t.creditJa,t.game,t.gameJa,t.system,t.systemJa,t.section,t.sourceSystem,catalogueSystem(t.sourceSystem),t.issue,...t.chips].join(' '))
@@ -278,8 +279,8 @@ function metadata(a, full = false, tracks=a.tracks) {
   if (full) row('Systems','systems',a.groups.systems)
   const role=a.creditRole || (/Voices/.test(a.variant)?'Voice cast':/Sound Effects/.test(a.variant)?'Sound':'Music')
   if (full) row(role,'composers',a.musicians)
-  row(a.developerRole || 'Developer','companies',companies(a.developer))
-  row(a.publisherRole || 'Publisher','companies',companies(a.publisher))
+  if (a.developer) row(a.developerRole || 'Developer','companies',companies(a.developer))
+  if (a.publisher) row(a.publisherRole || 'Publisher','companies',companies(a.publisher))
   if (!full) {
     row('Systems','systems',a.groups.systems)
     row(role,'composers',a.musicians)
@@ -593,12 +594,13 @@ function listing(p) {
   if (pages>1) root.append(pagination(page,pages,base))
   const rows = el('div',null,'rows')
   for (const a of albums.slice(start,end)) {
-    const scoped=p.systems && p.systems!==catalogueSystem(a.platform)
+    const scoped=p.systems && (p.systems!==catalogueSystem(a.platform) ||
+      (msxSystem(p.systems) && a.groups.systems.length>1))
     const params=new URLSearchParams()
     if (scoped) params.set('systems',p.systems)
     if (p.chips) params.set('chips',p.chips)
     const matches=matchingTracks(a,p,p.q?findTracks(a,p.q):a.tracks)
-    const row = summary(a,packUrl(a)+(params.size?'?'+params:''),p.chips ? matchingTracks(a,p) : a.tracks)
+    const row = summary(a,packUrl(a)+(params.size?'?'+params:''),p.chips || scoped ? matchingTracks(a,p) : a.tracks)
     if (matches.length && matches.length<a.tracks.length) {
       if (p.q) params.set('q',p.q)
       const result = link(()=>matches.length+' matching track'+(matches.length===1?'':'s')+' • '+gd3(matches[0],'title'),
@@ -1214,7 +1216,6 @@ function catalogueNotes(a) {
   if (a.attribution) box.append(el('p',a.attribution))
   if (a.sources?.length) {
     const refs=el('div',null,'references')
-    refs.append(el('strong','Sources'))
     for (const [label,url] of a.sources) refs.append(link(label,url))
     box.append(refs)
   }
@@ -1312,7 +1313,7 @@ function pack(a,p,artist=false) {
   else if(!entries.length) left.append(el('p','No matching tracks.','message'))
   else if(db.player) left.append(el('p','This build requires the YRW801 sample ROM.'))
   left.append(metadata(a,true,entries))
-  if (a.attribution || a.sources) left.append(catalogueNotes(a))
+  if (a.attribution || a.sources?.length) left.append(catalogueNotes(a))
   if(a.replacedBy) {
     left.append(link('Archived recording • Open the latest pack',packUrl(a.replacedBy),'matches'))
   } else if(a.family.length>1) {
@@ -1398,7 +1399,16 @@ function route() {
   const [path,query]=location.hash.slice(1).split('?')
   const [,key,id]=path.split('/')
   const p=Object.fromEntries(new URLSearchParams(query))
+  // URLSearchParams treats a literal + as a space in hand-typed MSX2+ links.
+  for (const key of ['systems','q']) {
+    if (/^msx2 $/i.test(p[key]) && new RegExp('(?:^|&)'+key+'=msx2\\+(?:&|$)','i').test(query))
+      p[key]='MSX2+'
+  }
   if (p.systems) p.systems=catalogueSystem(p.systems)
+  if (!p.systems && msxSystem(p.q)) {
+    p.systems=msxSystem(p.q)
+    delete p.q
+  }
   if (p.chips || p.q) {
     const chip=chipQuery(p.chips || p.q, unique(available.flatMap(a=>a.groups.chips)))
     if (chip && !p.chips) delete p.q
@@ -1435,7 +1445,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=mdymz-4f0edc5bc611',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=systems-df9aaab7e95d',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))
