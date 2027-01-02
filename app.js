@@ -335,6 +335,61 @@ const releaseLabel = asset => asset.tag==='naruto archive' ? 'naruto collection'
 const siteReleaseTag = asset => /(?:^|[-_])(?:19|20)\d{2}(?:[-_]\d{2}){1,2}$/.test(asset.tag) ? 'Release' : releaseLabel(asset)
 const releasePage = asset => asset.sourcePage || (asset.tag==='naruto archive' ? '#/naruto' : repo+'/releases/tag/'+asset.tag)
 
+function enhancedEditions() {
+  return db.albums.filter(a=>a.enhancedFrom || a.release.tag.startsWith('md-ymz-'))
+}
+
+function originalFor(a) {
+  const id=a.enhancedFrom || a.id.replace(/_YMZ280B$/,'')
+  return db.albums.find(b=>b.id===id && b!==a)
+}
+
+function enhancedPage() {
+  const page=el('article',null,'updates enhanced-editions')
+  page.append(link('‹  Updates','#/updates','artist-back'),el('h1','Enhanced Editions'))
+  page.append(el('h2','Why we make these editions','edition-why'))
+  page.append(el('p','We make these mixes so you can hear individual sounds more clearly when several samples play at once. Each original recording stays available for comparison.'))
+  page.append(el('p','On the Mega Drive, these games mix several PCM voices into the single 8-bit DAC on the YM2612. We take the voices before that step and play the original samples separately on a YMZ280B, keeping the FM and PSG parts intact.'))
+  for (const a of enhancedEditions()) {
+    const original=originalFor(a)
+    const row=el('section',null,'edition-pair')
+    if (a.images?.length) {
+      const art=el('img')
+      art.src=a.images[0]
+      art.alt=''
+      row.append(art)
+    }
+    const details=el('div')
+    details.append(el('small',a.platform+' · '+countLabel(a)), el('h2',()=>gd3(a,'game')))
+    details.append(el('p',()=>gd3(a,'credit')))
+    const separate=a.tracks.filter(t=>t.chips.includes('YMZ280B')).length
+    if (a.id==='Paprium_YMZ280B')
+      details.append(el('p','All 52 tracks use separate PCM voices. In 15 tracks, up to five voices briefly overlap.'))
+    else if (a.id==='Earthion_YMZ280B' && separate===29)
+      details.append(el('p',separate+' tracks use separate PCM voices. The other '+(a.tracks.length-separate)+' have no PCM and keep the original recording.'))
+    const actions=el('div',null,'edition-links')
+    actions.append(link('Enhanced · '+a.variant,packUrl(a),'btn'))
+    if (original) actions.append(link('Original',packUrl(original),'btn subtle'))
+    details.append(actions)
+    row.append(details)
+    page.append(row)
+  }
+  root.append(page)
+}
+
+function editionNav(a) {
+  const matches=enhancedEditions().filter(b=>b===a || originalFor(b)===a)
+  if (!matches.length) return
+  const nav=el('nav',null,'artist-nav edition-nav')
+  nav.setAttribute('aria-label','Recording versions')
+  nav.append(link('‹  Enhanced Editions','#/enhanced','artist-back'))
+  for (const match of matches) {
+    const alt=match===a ? originalFor(a) : match
+    if (alt) nav.append(link(match===a ? 'Original version' : 'Enhanced · '+alt.variant,packUrl(alt)))
+  }
+  root.append(nav)
+}
+
 function updates() {
   const page=el('article',null,'updates')
   page.append(el('h1','Updates'))
@@ -350,10 +405,10 @@ function updates() {
     row.append(item,el('small',packs+(packs===1?' pack':' packs')+' · '+tracks+(tracks===1?' track':' tracks')))
     page.append(row)
   }
-  const ymzPacks=db.albums.filter(a=>a.platform==='Mega Drive' && a.release.tag.startsWith('md-ymz-'))
-  if (ymzPacks.length)
-    entry('Mega Drive · YMZ280B',ymzPacks.length===1?packUrl(ymzPacks[0]):hash({systems:'Mega Drive',q:'md-ymz-',sort:'latest'}),
-      'Separate PCM voices on YMZ280B with the original FM and PSG parts.',ymzPacks.length,count(ymzPacks))
+  const enhanced=enhancedEditions()
+  if (enhanced.length)
+    entry('Enhanced Editions','#/enhanced',
+      'Hear separate PCM voices on YMZ280B and compare the original mixes.',enhanced.length,count(enhanced))
   if (collections.length) {
     const news=[]
     if (collections.some(a=>a.archiveKey==='jig'))
@@ -1277,6 +1332,7 @@ function treePanel(a,open) {
 
 function pack(a,p,artist=false) {
   current=a
+  if (!artist) editionNav(a)
   if (artist) {
     const nav=el('nav',null,'artist-nav')
     nav.setAttribute('aria-label','naruto archive')
@@ -1417,10 +1473,11 @@ function route() {
   $('query').value=p.q||''
   root.replaceChildren()
   try {
-    if (key && !['latest','about','repairs','naruto','updates'].includes(key))
+    if (key && !['latest','about','repairs','naruto','updates','enhanced'].includes(key))
       root.append(filtersFor(key==='pack' && (p.systems || p.chips) ? {systems:p.systems,chips:p.chips} : {}))
     if (key==='about') about()
     else if (key==='updates') updates()
+    else if (key==='enhanced') enhancedPage()
     else if (Object.hasOwn(sections,key)) directory(key,p)
     else if (key==='repairs') repairsPage()
     else if (key==='naruto' && id) {
@@ -1445,7 +1502,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=albums-19f7ea769a34',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=mdymz-14d9dfdcff53',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))

@@ -558,3 +558,19 @@ body:has(.dmg-dialog[open]){overflow:hidden}
   header .container{padding-inline:7px;gap:2px}
   header summary,#random{width:30px}
 }
+
+/* Original and enhanced recordings share a game and keep independent players. */
+.enhanced-editions>.edition-why{font-size:18px;margin:20px 0 6px}
+.enhanced-editions>p{line-height:1.5;color:#ddd;margin:0 0 10px;max-width:73ch}
+.enhanced-editions>p:last-of-type{margin-bottom:22px}
+.edition-pair{display:grid;grid-template-columns:minmax(120px,200px) 1fr;align-items:center;gap:22px;border-top:1px solid var(--line);padding:20px 0}
+.edition-pair img{display:block;width:100%;aspect-ratio:10/7;object-fit:contain;image-rendering:pixelated;background:#000}
+.edition-pair h2{margin:5px 0;font-size:21px}
+.edition-pair p{color:#ddd;margin:0 0 13px;line-height:1.4}
+.edition-links{display:flex;gap:8px;flex-wrap:wrap}
+.edition-nav{flex-wrap:wrap;font-size:14px}
+@media(max-width:560px){
+  .edition-pair{grid-template-columns:1fr;gap:12px}
+  .edition-pair img{max-width:240px}
+  .edition-links .btn,.edition-nav{font-size:13px}
+}
