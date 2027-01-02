@@ -1457,7 +1457,7 @@ function route() {
   const p=Object.fromEntries(new URLSearchParams(query))
   // URLSearchParams treats a literal + as a space in hand-typed MSX2+ links.
   for (const key of ['systems','q']) {
-    if (/^msx2 $/i.test(p[key]) && new RegExp('(?:^|&)'+key+'=msx2\\+(?:&|$)','i').test(query))
+    if (/^msx2 $/i.test(p[key]) && new RegExp('(?:^|&)'+key+'=msx2[+](?:&|$)','i').test(query))
       p[key]='MSX2+'
   }
   if (p.systems) p.systems=catalogueSystem(p.systems)
