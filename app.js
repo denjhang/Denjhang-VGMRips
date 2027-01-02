@@ -356,6 +356,18 @@ function updates() {
       news.push('Private Atelier “Ｎ” 1.01 fixes the drum timing in HuSIC DEMO 003.')
     entry('naruto archive','#/naruto',news.join(' ') || 'Browse albums by naruto.',collections.length,count(collections))
   }
+  const musicSets=[
+    ['μ · MSX turboR','μ samples','Original μ sample sets, grouped by disk and ROM.'],
+    ['MSX music disks','MSX music disks','Out Run, SMS BIOS and Realfun 3.'],
+    ['DM-SYSTEM2','DM-SYSTEM2','Fourteen songs with their separate voice parts.'],
+    ['aro · MSXplay','aro MSXplay','Voice arrangements for MSX-MUSIC, PSG and SCC.'],
+    ['mmlbox','mmlbox','MSX arrangements by source package and sound hardware.'],
+    ['WING and MUCOM88','MUCOM88','PC-8801 transcriptions and the separate Bare Knuckle samples.']
+  ]
+  for (const [title,key,description] of musicSets) {
+    const group=db.albums.filter(a=>a.series?.includes(key))
+    if (group.length) entry(title,group.length===1?'#/pack/'+group[0].id:hash({q:key,sort:'latest'}),description,group.length,count(group))
+  }
   if (dos.length) {
     entry('DOS · OPL2',hash({systems:'DOS',sort:'latest',q:'dos-v1.00'}),
       'Xuan-Yuan Sword I, II, The Dance of the Maple Leaves and Flame Dragon 2.',dos.length,count(dos))
@@ -1415,7 +1427,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=jig-568c198141a3',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=albums-7254d283850f',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))
