@@ -329,7 +329,7 @@ function rating(a) {
 }
 const releaseLabel = asset => asset.tag==='naruto archive' ? 'naruto collection' : asset.tag
 const siteReleaseTag = asset => /(?:^|[-_])(?:19|20)\d{2}(?:[-_]\d{2}){1,2}$/.test(asset.tag) ? 'Release' : releaseLabel(asset)
-const releasePage = asset => asset.tag==='naruto archive' ? '#/naruto' : repo+'/releases/tag/'+asset.tag
+const releasePage = asset => asset.sourcePage || (asset.tag==='naruto archive' ? '#/naruto' : repo+'/releases/tag/'+asset.tag)
 
 function updates() {
   const page=el('article',null,'updates')
@@ -354,6 +354,8 @@ function updates() {
       'Xuan-Yuan Sword I, II, The Dance of the Maple Leaves and Flame Dragon 2.',dos.length,count(dos))
   }
   if (collections.length) entry('naruto archive','#/naruto',
+    collections.some(a=>a.archiveGroup==='nv') ?
+      'NV Magazine, November 1996 • Eight OPX tracks from Disk A. The MSX-MUSIC album now includes 20 bonus tracks.' :
     collections.some(a=>a.archiveGroup==='bandcamp') ?
       'Three Bandcamp albums in original track order, alongside Private Atelier “Ｎ” and Hello! KSS♪.' :
     collections.some(isAtelierMSX) ?
@@ -393,7 +395,7 @@ function narutoArchive() {
   }))
   head.append(el('h1','naruto • Kazuhiko Naruse'),bio)
   root.append(head)
-  for (const [key,label] of [['root','Private Atelier “Ｎ”'],['kss','Hello! KSS♪'],['bandcamp','Bandcamp albums']]) {
+  for (const [key,label] of [['root','Private Atelier “Ｎ”'],['kss','Hello! KSS♪'],['bandcamp','Bandcamp albums'],['nv','NV Magazine']]) {
     const section=el('section',null,'artist-set')
     const records=albums.filter(a=>{
       const group=a.archiveGroup || (atelier.includes(a.archiveKey) ? 'root' : 'kss')
@@ -411,8 +413,10 @@ function narutoArchive() {
     anchor.append(image)
     aside.append(anchor)
     const list=el('div')
-    list.append(el('h2',label),el('p',key==='bandcamp' ?
-      'Three releases by naruto2413, in release order. Each album follows its original track list and uses the original chip data.' :
+    list.append(el('h2',label),el('p',key==='nv' ?
+      'Music from the original Japanese magazine disks, grouped by issue. Disk A features Battle Stations and the Soul Break opening.' :
+      key==='bandcamp' ?
+      'Three albums by naruto2413 in release order. My Early 90s MSX-MUSIC Tracks keeps the original 30 pieces first, followed by 19 OPX tracks and an MSX-FAN arrangement.' :
       key==='root' ?
       'The original 24 tracks cover Famicom, PC Engine, MSX and PC-98. The two VRC6 studies use SCC for the expansion parts.' +
       (records.some(isAtelierMSX) ? ' Battle Stations and Cream Soda each have a separate MSX album.' : '') :
@@ -1373,7 +1377,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=albums-e5ea0e0ceaf2',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=nv-9594c7a7002d',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))
