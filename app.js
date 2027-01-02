@@ -4,7 +4,7 @@ import {createChipPanel} from './chip-panel.js?v=keys-1'
 import {chipOrder} from './chip-view.js?v=keys-1'
 import {createQueue} from './queue.js?v=ps1-1'
 import {currentPacks, latestPerGame, listedPacks, ownerRating, versionTree, catalogueSystem, msxSystem, packSystems, matchingTracks,
-  chipLabel,chipModel,chipQuery,deviceLabels,packChips} from './editions.js?v=systems-e856b9015883'
+  chipLabel,chipModel,chipQuery,deviceLabels,packChips} from './editions.js?v=systems-a390e96fa083'
 
 const $ = id => document.getElementById(id)
 const root = $('content')
@@ -365,7 +365,7 @@ function updates() {
     entry('naruto archive','#/naruto',news.join(' ') || 'Browse albums by naruto.',collections.length,count(collections))
   }
   const musicSets=[
-    ['μ · MSX turboR','μ samples','Original μ sample sets, grouped by disk and ROM.'],
+    ['μ · MSX turbo R','μ samples','Original μ sample sets, grouped by disk and ROM.'],
     ['MSX music disks','MSX music disks','Out Run, SMS BIOS and Realfun 3.'],
     ['DM-SYSTEM2','DM-SYSTEM2','Fourteen songs with their separate voice parts.'],
     ['aro · MSXplay','aro MSXplay','Voice arrangements for MSX-MUSIC, PSG and SCC.'],
@@ -1445,7 +1445,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=systems-df9aaab7e95d',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=systems-52f1870b0a8f',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))

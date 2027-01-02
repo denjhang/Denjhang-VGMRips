@@ -17,7 +17,7 @@ export function msxSystem(name) {
   if (key==='MSX' || key==='MSX1') return 'MSX'
   if (key==='MSX2') return 'MSX2'
   if (key==='MSX2+' || key==='MSX2PLUS') return 'MSX2+'
-  if (key==='MSXTR' || key==='MSXTURBOR') return 'MSXTR'
+  if (key==='MSXTR' || key==='MSXTURBOR') return 'MSX turbo R'
 }
 
 export const catalogueSystem = name => msxSystem(name) || systemAliases.get(name) || name
