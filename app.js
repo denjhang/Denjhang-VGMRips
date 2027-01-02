@@ -1,6 +1,6 @@
 import {readTrack, readRangeTrack, readVgm} from './zip.js?v=md-local-1'
 import {aliases} from './aliases.js?v=scope-077032a555b2'
-import {createChipPanel} from './chip-panel.js?v=scope-077032a555b2'
+import {createChipPanel} from './chip-panel.js?v=op4-5db279d77a92'
 import {chipOrder} from './chip-view.js?v=keys-1'
 import {createQueue} from './queue.js?v=ps1-1'
 import {currentPacks, latestPerGame, listedPacks, ownerRating, versionTree, catalogueSystem, msxSystem, packSystems, matchingTracks,
@@ -123,7 +123,7 @@ function groupLabel(key,name,a) {
   if (key==='composers') return (a ? albumLabels.get(a)?.get(name) : composerLabels.get(name)) || name
   return name
 }
-const canPlay = (a,t) => db.player && (t.rendered || db.embeddedRoms || !t.chips.includes('YMF278B'))
+const canPlay = (a,t) => db.player && (db.embeddedRoms || !t.chips.includes('YMF278B'))
 const downloadCount = n => fmt(n)+' download'+(n===1?'':'s')
 const hash = params => '#/latest?' + new URLSearchParams(Object.entries(params).filter(([,v])=>v))
 const group = (key, value) => hash({[key]:value})
@@ -352,6 +352,7 @@ const mapper666 = {
 function editionLabel(a,expanded,standard='Original') {
   if (a.id===mapper666.expanded) return 'Mapper 666 · RC666'
   if (a.id===mapper666.standard) return 'Standard · 2A03'
+  if (a.id==='OutRun_Music_Player_MSX_MIDI_YMF278B') return 'Enhanced · MIDI · YMF278B'
   return expanded ? 'Enhanced · '+a.variant : standard
 }
 
@@ -387,6 +388,8 @@ function enhancedPage() {
       details.append(el('p','All 52 tracks use separate PCM voices. In 15 tracks, up to five voices briefly overlap.'))
     else if (a.id==='Earthion_YMZ280B' && separate===29)
       details.append(el('p',separate+' tracks use separate PCM voices. The other '+(a.tracks.length-separate)+' have no PCM and keep the original recording.'))
+    else if (a.id==='OutRun_Music_Player_MSX_MIDI_YMF278B')
+      details.append(el('p','The MSX player sends percussion through MIDI. On tracks 1 to 5 the YMF278B plays the drums alongside the original YM2151 parts. Last Wave uses the YM2151 alone.'))
     else if (a.id===mapper666.expanded)
       details.append(el('p','The NES game includes two arrangements of the same music. Press Select on the title screen to switch between the Mapper 666 expansion (RC666) and the standard 2A03 soundtrack.'))
     const actions=el('div',null,'edition-links')
@@ -430,7 +433,7 @@ function updates() {
   const enhanced=enhancedEditions()
   if (enhanced.length)
     entry('Enhanced Editions','#/enhanced',
-      'Compare the Mapper 666 and 2A03 arrangements of Castlevania on NES, or hear separate PCM voices on YMZ280B in Paprium and Earthion.',enhanced.length,count(enhanced))
+      'Compare the MIDI drums in OutRun on MSX, the two arrangements of Castlevania on NES and separate PCM voices in Paprium and Earthion.',enhanced.length,count(enhanced))
   if (collections.length) {
     const news='KARASYS2, Shining Crystal on PSG, 8Bit Music Power Final and two MSXplay arrangements.'
     entry('naruto archive','#/naruto',news,collections.length,count(collections))
@@ -439,7 +442,7 @@ function updates() {
   if (mdpc.length)
     entry(mdpcTitle,'#/mdpc','DM-SYSTEM2, aro’s MSXplay voice arrangements and μ samples for MSX turbo R.',mdpc.length,count(mdpc))
   const musicSets=[
-    ['MSX music disks','MSX music disks','Out Run, SMS BIOS and Realfun 3.'],
+    ['MSX music disks','MSX music disks','OutRun with MSX-MUSIC or MIDI drums, SMS BIOS and Realfun 3.'],
     ['mmlbox','mmlbox','MSX arrangements by source package and sound hardware.'],
     ['WING and MUCOM88','MUCOM88','PC-8801 transcriptions and the separate Bare Knuckle samples.']
   ]
@@ -939,19 +942,9 @@ async function playTrack(cursor,automatic=false,local=file) {
     }
     unlockOutput()
     const progress=message=>{if (generation===id && !signal.aborted && message) status(message)}
-    if (t.rendered) {
-      const {createRecording}=await import('./rendered.js?v=1')
-      checkAbort(signal)
-      if (!context) throw Error('Enable Web Audio to play this recording.')
-      audio=await createRecording(context,'./rendered/'+t.sha256+'.mp3',t,signal)
-      if (signal.aborted) return audio.close()
-      audio.onerror=failed
-      // The recording uses an external wavetable. Read original register
-      // commands only when its keyboard is opened.
-      registers=()=>loadSong(a,t,{signal},local)
-    } else {
+    {
       const [{createStream},bytes] = await Promise.all([
-        import('./wasm/stream.js?v=scope-077032a555b2'),
+        import('./wasm/stream.js?v=op4-73b28e58bf6d'),
         loadSong(a,t,{signal,progress},local).then(bytes=>{progress('Starting player…');return bytes})
       ])
       checkAbort(signal)
@@ -980,7 +973,6 @@ async function playTrack(cursor,automatic=false,local=file) {
       catch (e) {
         checkAbort(signal)
         if (e.name!=='NotAllowedError') throw e
-        if (t.rendered) return progress('Allow sound for this site, then press Play.')
       }
       // Some browsers leave resume() pending even during a user gesture.
       // Reuse the verified bytes without fetching another copy of the track.
@@ -988,7 +980,7 @@ async function playTrack(cursor,automatic=false,local=file) {
       playing.audio=null
     }
     progress('Web Audio suspended. Preparing standard playback…')
-    const {createElementPlayer}=await import('./wasm/element.js?v=blocks-6fee424a99c7')
+    const {createElementPlayer}=await import('./wasm/element.js?v=op4-7d8b804eeb10')
     checkAbort(signal)
     playing.element=true
     const element=createElementPlayer(registers,{onerror:failed,onstatus:progress})
@@ -1317,7 +1309,7 @@ function sidebar(a,artist) {
   zip.prepend(icon('download'))
   zip.title = 'Download pack '+a.version+' • '+siteReleaseTag(a.release)+' • '+a.release.name
   const version=link(siteReleaseTag(a.release),releasePage(a.release),'btn')
-  version.title=a.release.tag==='naruto archive'?'Browse the naruto archive':'View GitHub release'
+  version.title=a.release.tag==='MSX music disks'?'Browse Updates':a.release.tag==='naruto archive'?'Browse the naruto archive':'View GitHub release'
   buttons.append(zip,version,action('Copy link', async e=>{
     const b=e.currentTarget
     try{await navigator.clipboard.writeText(location.href);b.textContent='Copied'}catch{b.textContent='Use address bar'}
@@ -1499,7 +1491,7 @@ function about() {
     el('p','Original packs are available from GitHub Releases. Track order follows each pack’s M3U playlist. Credits come from the pack notes and GD3 tags.'))
   page.append(el('h2','Channel keyboards'),
     el('p','Select a chip to inspect it, or choose All to compare devices. Registers shows the settings of each voice. PAN shows routing or left and right gain. VOL estimates activity from the channel controls. SCOPE shows each voice before the stereo mix, scaled to fit.'),
-    el('p','Tap S on any number of channels to hear them together, even across chips. Tap S again to remove a channel. Clearing the last solo restores your mutes. Tap M to mute a channel or Reset mix to clear all selections. Oscilloscope shows the channels together. The envelope cursor follows the active phase where supported. On YMZ280B, ENV shows the peak output of each voice over the last 0.8 seconds. Other sample channels without an envelope show volume writes. Stereo recordings have a fixed mix.'),
+    el('p','Tap S on any number of channels to hear them together, even across chips. Tap S again to remove a channel. Clearing the last solo restores your mutes. Tap M to mute a channel or Reset mix to clear all selections. Oscilloscope shows the channels together. The envelope cursor follows the active phase where supported. On YMZ280B, ENV shows the peak output of each voice over the last 0.8 seconds. Other sample channels without an envelope show volume writes.'),
     el('p','Studio opens on the full arrangement. Tap a track, then Piano Roll to open its notes. Drag the divider to resize, drag either view to pan or use the zoom buttons. Follow returns to playback. Auto estimates tempo and beat alignment from note attacks. Set BPM or a fixed step to override it. Bars estimate pitch and duration from register states sampled 60 times a second. Very short hits and repeated notes of the same pitch can merge or be missed.'),
     el('p','Sample keys show relative playback speed. Noise keys indicate the clock setting. DAC and drum sounds without pitch controls have no note label. SCSP slots routed through the DSP show the input to the effect.'))
   if (db.webCore) section('Player & credits',[
@@ -1583,7 +1575,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=naruto-28589ee377e1',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=op4-16c0b8c586f8',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))

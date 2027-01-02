@@ -4,7 +4,7 @@ import {withPcmPeaks} from './chip-envelope.js?v=scope-077032a555b2'
 import {voiceRenderer} from './chip-display.js?v=scope-077032a555b2'
 import {channelRows,chipOrder,keyboardBox,mixer,toggleChannel,channelMask,pruneSolo} from './chip-view.js?v=keys-1'
 import {registerView,scopeGrid,scopeView} from './chip-modes.js?v=scope-077032a555b2'
-import {idleLayout,scopeStep,scopeWidth} from './chip-layout.js?v=keys-1'
+import {idleLayout} from './chip-layout.js?v=keys-1'
 import {createStudio} from './chip-studio.js?v=keys-1'
 import {idleFrames} from './chip-state.js?v=keys-1'
 
@@ -13,29 +13,6 @@ function element(tag,cls,text) {
   if(cls) el.className=cls
   if(text) el.textContent=text
   return el
-}
-
-// The OPL4 web recordings contain one pass. Map the second pass back to
-// the same source positions, just as the recording transport does.
-export async function recordingScopes(track,signal) {
-  const response=await fetch('./rendered/'+track.sha256+'.scope.gz',{signal,mode:'same-origin',redirect:'error'})
-  if(!response.ok) throw Error('Recording traces unavailable')
-  const compressed=new Uint8Array(await response.arrayBuffer())
-  const packed=compressed[0]===31 && compressed[1]===139 ? new Uint8Array(await new Response(
-    new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) : compressed
-  const wave=new Int8Array(47*scopeWidth)
-  const step=scopeStep*2
-  if(packed.length!==Math.ceil(track.samples/step)*wave.length/2) throw Error('Invalid recording traces')
-  return sample=>{
-    const time=sample>=track.samples ? sample-track.loop : sample
-    const pos=Math.floor(Math.min(time,track.samples-1)/step)*wave.length/2
-    for(let i=0;i<wave.length;i+=2) {
-      const v=packed[pos+i/2]
-      wave[i]=v<<4
-      wave[i+1]=v&240
-    }
-    return wave
-  }
 }
 
 const mixes=new WeakMap()
@@ -98,7 +75,7 @@ export function createChipPanel(bar,open,remember,initial,readInitial) {
   const marker=document.createComment('player')
   let track=initial,audio=null,source=null,worker=null,epoch=0,frame=0,previous=-1
   let layout,panes=[],loaded=null,busy=false,requested=false,disposed=false,failed=false
-  let selected=-1,mode='keyboard',lastFrames,at=-1,controller=null,recording=null
+  let selected=-1,mode='keyboard',lastFrames,at=-1
   let mix=mixer(),idleRegisters
 
   function visible() { return !disposed && open && !document.hidden && !failed }
@@ -119,7 +96,7 @@ export function createChipPanel(bar,open,remember,initial,readInitial) {
       group.firstChild.setAttribute('aria-pressed',String(solo))
       group.lastChild.setAttribute('aria-pressed',String(!solo && mix.muted.has(lane)))
       group.classList.toggle('excluded',mix.solo.size>0 && !solo)
-      for(const b of group.children) b.disabled=!!track.rendered || !!b.dataset.inactive
+      for(const b of group.children) b.disabled=!!b.dataset.inactive
     }
   }
   function applyMix() {
@@ -144,7 +121,6 @@ export function createChipPanel(bar,open,remember,initial,readInitial) {
     if(before!==mix.solo.size) applyMix()
   }
   function click(lane,solo) {
-    if(track.rendered) return
     toggleChannel(mix,lane,solo)
     applyMix()
     paint()
@@ -175,7 +151,7 @@ export function createChipPanel(bar,open,remember,initial,readInitial) {
   }
   function paint() {
     if(!visible() || !loaded || !lastFrames) return
-    const waves=at<0 ? null : recording?.(at) ?? audio?.scopeAt?.(at)
+    const waves=at<0 ? null : audio?.scopeAt?.(at)
     const eg=at<0 ? null : audio?.envelopeAt?.(at)
     const width=views.clientWidth,narrow=width<590
     if(!width) return
@@ -254,8 +230,7 @@ export function createChipPanel(bar,open,remember,initial,readInitial) {
     panel.classList.toggle('scope-mode',mode==='scope')
     const title=mode==='studio'?'Studio':mode==='scope'?'Oscilloscope':mode==='registers'?'Registers':'Keyboard'
     $('.chip-title').textContent=(panes.length===1?panes[0].d.title:'Chip')+' '+title
-    $('.dmg-caption span').textContent=track.rendered?'Stereo recording · channel mix unavailable':
-      'S · Solo    M · Mute'+(mode==='studio'?'    Drag to pan · Tap the ruler to seek':mode==='keyboard'?(panes[0].d.type===39?'    F/R · Front/rear':
+    $('.dmg-caption span').textContent='S · Solo    M · Mute'+(mode==='studio'?'    Drag to pan · Tap the ruler to seek':mode==='keyboard'?(panes[0].d.type===39?'    F/R · Front/rear':
       panes[0].dmg?'    NOISE · NR43 clock':'    ENV · Envelope'):'')
     views.scrollTop=0
     paint()
@@ -334,12 +309,6 @@ export function createChipPanel(bar,open,remember,initial,readInitial) {
       if(!audio || !source) return
       const data=typeof source==='function' ? await source() : source
       if(id!==epoch || disposed) return
-      if(track.rendered) {
-        controller=new AbortController()
-        recordingScopes(track,controller.signal).then(fn=>{
-          if(id===epoch && !disposed) { recording=fn;paint() }
-        }).catch(()=>{ if(id===epoch && !disposed) $('.dmg-caption span').textContent='Recording traces unavailable' })
-      }
       worker=new Worker(new URL('./chip-worker.js?v=keys-1',import.meta.url),{type:'module'})
       worker.onerror=()=>fail(id)
       worker.onmessage=({data})=>{
@@ -410,8 +379,7 @@ export function createChipPanel(bar,open,remember,initial,readInitial) {
     epoch++
     if(audio) audio.onscope=null
     worker?.terminate()
-    controller?.abort()
-    worker=controller=recording=null
+    worker=null
     busy=requested=failed=false
     at=previous=-1
     lastFrames=null

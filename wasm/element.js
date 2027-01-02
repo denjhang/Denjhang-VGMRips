@@ -43,14 +43,14 @@ function waveHeader(frames) {
 
 async function decode(bytes, mask) {
   const frames = frameCount(bytes)
-  const {default: createLibVgm} = await import('./libvgm.js?v=keys-1')
+  const {default: createLibVgm} = await import('./libvgm.js?v=op4-bd6de92db206')
   // The source tree groups site modules under web/. Pages serves them at its root.
   const {configureScopes,scopeStep,scopeWidth} = await (
     import.meta.url.startsWith('file:') && import.meta.url.includes('/scripts/archive/wasm/')
       ? import('../web/chip-layout.js?v=keys-1')
       : import('../chip-layout.js?v=keys-1'))
   const lib = await createLibVgm(import.meta.url.startsWith('file:') ? {} : {
-    locateFile: file => new URL(file+'?v=scope-077032a555b2', import.meta.url).href
+    locateFile: file => new URL(file+'?v=op4-bd6de92db206', import.meta.url).href
   })
   const input = lib._malloc(bytes.length)
   if (!input) throw new Error('Not enough memory to decode this track.')

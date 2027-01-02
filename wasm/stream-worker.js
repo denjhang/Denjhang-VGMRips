@@ -1,4 +1,4 @@
-import createLibVgm from './libvgm.js?v=keys-1'
+import createLibVgm from './libvgm.js?v=op4-bd6de92db206'
 import {configureScopes,scopeStep,scopeWidth} from '../chip-layout.js?v=keys-1'
 
 // libvgm borrows the input for the life of this track's worker. Only the
@@ -30,6 +30,9 @@ function render(count) {
 
 async function read(id, start) {
   request = id
+  // Render from the same chip and resampler boundary used in linear playback.
+  // schedule() skips the prefix up to the exact requested sample.
+  start -= start % scopeStep
   // Replaying register writes and sample transfers preserves all chip state.
   // Give newer seek requests a chance to interrupt a long fast-forward.
   if (start < cursor) rewind()
@@ -86,7 +89,7 @@ self.onmessage = async ({data}) => {
     } else if (data.bytes) {
       mask = [0, 0]
       lib = await createLibVgm(import.meta.url.startsWith('file:') ? {} : {
-        locateFile: file => new URL(file+'?v=scope-077032a555b2',import.meta.url).href
+        locateFile: file => new URL(file+'?v=op4-bd6de92db206',import.meta.url).href
       })
       size = data.bytes.length
       input = lib._malloc(size)

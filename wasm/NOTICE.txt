@@ -25,7 +25,8 @@ display sampling and browser interface are specific to this player.
 https://github.com/yoyofr/modizer
 
 Music and artwork are separate from the playback engine. The player
-contains no bundled YRW801 wavetable. YM2608 rhythm data comes from
+uses an embedded YRW801 wavetable for OPL4 playback. This sound bank
+is separate from the code licenses. YM2608 rhythm data comes from
 upstream fmopn_2608rom.h, whose header describes the data as derived
 from chip output. YM2608 ADPCM-B data is supplied by the track.
 
