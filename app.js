@@ -224,6 +224,9 @@ function prepare(a) {
   const chips = packChips(a.tracks)
   a.devices = chips.summary.sort(sortChips)
   a.mixedChips = chips.mixed
+  // Mark an edition's extra chip only on tracks that actually use it.
+  if (chips.filters.includes(a.variant) && a.tracks.some(t=>!deviceLabels(t.chips).includes(a.variant)))
+    a.mixedChips.add(chipModel(a.variant))
   a.groups = {
     games:[a.game], systems:packSystems(a), chips:chips.filters,
     composers:unique([...a.musicians,...people]),
@@ -346,6 +349,10 @@ function updates() {
     row.append(item,el('small',packs+(packs===1?' pack':' packs')+' · '+tracks+(tracks===1?' track':' tracks')))
     page.append(row)
   }
+  const ymzPacks=db.albums.filter(a=>a.platform==='Mega Drive' && a.release.tag.startsWith('md-ymz-'))
+  if (ymzPacks.length)
+    entry('Mega Drive · YMZ280B',ymzPacks.length===1?packUrl(ymzPacks[0]):hash({systems:'Mega Drive',q:'md-ymz-',sort:'latest'}),
+      'Separate PCM voices on YMZ280B with the original FM and PSG parts.',ymzPacks.length,count(ymzPacks))
   if (collections.length) {
     const news=[]
     if (collections.some(a=>a.archiveKey==='jig'))
@@ -1428,7 +1435,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=albums-dd15bb640d1c',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=mdymz-4f0edc5bc611',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))
