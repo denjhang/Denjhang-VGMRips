@@ -432,14 +432,8 @@ function updates() {
     entry('Enhanced Editions','#/enhanced',
       'Compare the Mapper 666 and 2A03 arrangements of Castlevania on NES, or hear separate PCM voices on YMZ280B in Paprium and Earthion.',enhanced.length,count(enhanced))
   if (collections.length) {
-    const news=[]
-    if (collections.some(a=>a.archiveKey==='jig'))
-      news.push('JigSaw DEMO 000 brings naruto’s SFG-01 piece to the MSX collection.')
-    if (collections.some(a=>a.archiveKey==='iml'))
-      news.push('Interpreter Music Library#1 and new artwork from MSX-FAN and NV Magazine.')
-    if (collections.some(a=>a.archiveKey==='root' && a.version==='1.01'))
-      news.push('Private Atelier “Ｎ” 1.01 fixes the drum timing in HuSIC DEMO 003.')
-    entry('naruto archive','#/naruto',news.join(' ') || 'Browse albums by naruto.',collections.length,count(collections))
+    const news='All 23 FM Music Hall submissions from three issues of MSX-FAN and 16 SCC arrangements from Rockman.'
+    entry('naruto archive','#/naruto',news,collections.length,count(collections))
   }
   const mdpc=db.albums.filter(isMDPC)
   if (mdpc.length)
@@ -534,7 +528,7 @@ function narutoArchive() {
   const bio=el('p','成瀬和彦  /  なると  /  naruto2413   ·   '+albums.length+' albums   ·   '+count+' tracks')
   head.append(el('h1','naruto • Kazuhiko Naruse'),bio)
   root.append(head)
-  for (const [key,label] of [['root','Private Atelier “Ｎ”'],['kss','Hello! KSS♪'],['bandcamp','Bandcamp albums'],['nv','NV Magazine'],['disk','MSX music disks']]) {
+  for (const [key,label] of [['root','Private Atelier “Ｎ”'],['kss','Hello! KSS♪'],['bandcamp','Bandcamp albums'],['fmhall','MSX-FAN · FM Music Hall'],['nv','NV Magazine'],['disk','MSX music disks']]) {
     const section=el('section',null,'artist-set')
     const records=albums.filter(a=>{
       const group=a.archiveGroup || (atelier.includes(a.archiveKey) ? 'root' : 'kss')
@@ -552,14 +546,16 @@ function narutoArchive() {
     anchor.append(image)
     aside.append(anchor)
     const list=el('div')
-    list.append(el('h2',label),el('p',key==='disk' ?
+    list.append(el('h2',label),el('p',key==='fmhall' ?
+      'Three issues, 23 submissions in program order. Each issue includes one piece by naruto alongside the other contributors.' :
+      key==='disk' ?
       'Interpreter Music Library#1 collects five soundtrack sections and five SWEETEY2 arrangements. A separate BASIC program adds one more track.' :
       key==='nv' ?
-      'Music from the original Japanese magazine disks, grouped by issue. Disk A features Battle Stations and the Soul Break opening.' :
+      'Music from the original magazine disks, grouped by issue. Disk A features Battle Stations and the Soul Break opening.' :
       key==='bandcamp' ?
       'Three albums by naruto2413 in release order. My Early 90s MSX-MUSIC Tracks keeps the original 30 pieces first, followed by 19 OPX tracks and an MSX-FAN arrangement.' :
       key==='root' ?
-      'The original 24 tracks cover Famicom, PC Engine, MSX and PC-98. The two VRC6 studies use SCC for the expansion parts.' +
+      'The original 24 tracks cover Famicom, PC Engine, MSX and PC-98. The two VRC6 studies use SCC for the expansion parts. Rockman has a separate album of 16 SCC arrangements.' +
       (records.some(isAtelierMSX) ? ' Battle Stations and Cream Soda each have a separate MSX album.' : '') :
       'The 11 original KSS releases in website order, including all 37 MSX-FAN tracks and all 32 tracks from Yoshida Kensetsu.','muted'))
     for (const a of records) {
@@ -1583,7 +1579,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=albums-357767a60c95',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=naruto-9d786c9f3b13',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))
