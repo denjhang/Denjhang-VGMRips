@@ -1,5 +1,8 @@
 // Input aliases only. Original GD3 strings remain available to the search index.
 export const aliases = {
+  "Streets of Rage": "怒之铁拳 怒之鐵拳 Bare Knuckle SOR",
+  "Streets of Rage 2": "怒之铁拳2 怒之鐵拳2 怒之铁拳二 Bare Knuckle II SOR2",
+  "Streets of Rage 3": "怒之铁拳3 怒之鐵拳3 怒之铁拳三 Bare Knuckle III SOR3",
   "DM-SYSTEM2": "music.zip DM SYSTEM DM SYSTEM2 MUSIC_M.BAS",
   "Richman 3": "大富翁3 大富翁三 大富翁III Richman III Da Fu Weng 3",
   "Stardom": "明星志愿 明星志願 Star Dream",

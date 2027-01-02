@@ -1,5 +1,5 @@
 import {readTrack, readRangeTrack, readVgm} from './zip.js?v=md-local-1'
-import {aliases} from './aliases.js?v=scope-077032a555b2'
+import {aliases} from './aliases.js?v=sor-f4b67b962bb3'
 import {createChipPanel} from './chip-panel.js?v=op4-5db279d77a92'
 import {chipOrder} from './chip-view.js?v=keys-1'
 import {createQueue} from './queue.js?v=ps1-1'
@@ -350,6 +350,7 @@ const mapper666 = {
   standard:'Castlevania_-_Symphony_of_the_Night_NES_2A03'
 }
 function editionLabel(a,expanded,standard='Original') {
+  if (a.pairedEdition) return a.editionLabel
   if (a.id===mapper666.expanded) return 'Mapper 666 · RC666'
   if (a.id===mapper666.standard) return 'Standard · 2A03'
   if (a.id==='OutRun_Music_Player_MSX_MIDI_YMF278B') return 'Enhanced · MIDI · YMF278B'
@@ -357,7 +358,11 @@ function editionLabel(a,expanded,standard='Original') {
 }
 
 function enhancedEditions() {
-  return db.albums.filter(a=>a.id===mapper666.expanded || a.enhancedFrom || a.release.tag.startsWith('md-ymz-'))
+  return db.albums.filter(a=>a.pairedEdition || a.id===mapper666.expanded || a.enhancedFrom || a.release.tag.startsWith('md-ymz-'))
+}
+
+function pairedEdition(a) {
+  if (a.pairedEdition) return db.albums.find(b=>b.id===a.pairedEdition && b.pairedEdition===a.id)
 }
 
 function originalFor(a) {
@@ -371,8 +376,12 @@ function enhancedPage() {
   page.append(el('h2','Why we make these editions','edition-why'))
   page.append(el('p','We make these editions so you can hear individual parts more clearly and compare different versions of the same music.'))
   page.append(el('p','On the Mega Drive, Paprium and Earthion mix several PCM voices into the single 8-bit DAC on the YM2612. We take the voices before that step and play the original samples separately on a YMZ280B, keeping the FM and PSG parts intact.'))
+  const shown=new Set()
   for (const a of enhancedEditions()) {
-    const original=originalFor(a)
+    if (shown.has(a.id)) continue
+    const pair=pairedEdition(a)
+    if (pair) shown.add(pair.id)
+    const original=pair || originalFor(a)
     const row=el('section',null,'edition-pair')
     if (a.images?.length) {
       const art=el('img')
@@ -381,10 +390,12 @@ function enhancedPage() {
       row.append(art)
     }
     const details=el('div')
-    details.append(el('small',a.platform+' · '+countLabel(a)), el('h2',()=>gd3(a,'game')))
+    details.append(el('small',a.platform+' · '+countLabel(a)+(pair?' per edition':'')), el('h2',()=>gd3(a,'game')))
     details.append(el('p',()=>gd3(a,'credit')))
     const separate=a.tracks.filter(t=>t.chips.includes('YMZ280B')).length
-    if (a.id==='Paprium_YMZ280B')
+    if (pair)
+      details.append(el('p',a.editionDescription))
+    else if (a.id==='Paprium_YMZ280B')
       details.append(el('p','All 52 tracks use separate PCM voices. In 15 tracks, up to five voices briefly overlap.'))
     else if (a.id==='Earthion_YMZ280B' && separate===29)
       details.append(el('p',separate+' tracks use separate PCM voices. The other '+(a.tracks.length-separate)+' have no PCM and keep the original recording.'))
@@ -409,7 +420,7 @@ function editionNav(a) {
   nav.setAttribute('aria-label','Recording versions')
   nav.append(link('‹  Enhanced Editions','#/enhanced','artist-back'))
   for (const match of matches) {
-    const alt=match===a ? originalFor(a) : match
+    const alt=match===a ? pairedEdition(a) || originalFor(a) : match
     if (alt) nav.append(link(editionLabel(alt,alt===match,'Original version'),packUrl(alt)))
   }
   root.append(nav)
@@ -433,7 +444,7 @@ function updates() {
   const enhanced=enhancedEditions()
   if (enhanced.length)
     entry('Enhanced Editions','#/enhanced',
-      'Compare the MIDI drums in OutRun on MSX, the two arrangements of Castlevania on NES and separate PCM voices in Paprium and Earthion.',enhanced.length,count(enhanced))
+      'Compare Mega Drive samples and MUCOM88 drums in the Streets of Rage trilogy on YM2608. Also explore OutRun on MSX, Castlevania on NES, Paprium and Earthion.',enhanced.length,count(enhanced))
   if (collections.length) {
     const news='KARASYS2, Shining Crystal on PSG, 8Bit Music Power Final and two MSXplay arrangements.'
     entry('naruto archive','#/naruto',news,collections.length,count(collections))
@@ -1556,7 +1567,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=op4-16c0b8c586f8',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=sor-d50cd0885b79',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))
