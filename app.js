@@ -10,6 +10,10 @@ const $ = id => document.getElementById(id)
 const root = $('content')
 const repo = 'https://github.com/denjhang/Denjhang-VGMRips'
 const pageSize = 20
+const mdpcTitle = 'MSX研鑚推進委員会 (MDPC)'
+// The site uses the Japanese name. Le Mag de MO5.COM renders it in English this way.
+const mdpcEnglish = 'MSX Development Promotion Committee'
+const mdpcSearch = [mdpcTitle,mdpcEnglish,'MSX研鑽推進委員会','MSX研钻推进委员会','MSX研习推进委员会','MSX研習推進委員會'].join(' ')
 const sections = {games:'Games', systems:'Systems', chips:'Sound chips', composers:'Composers',
   companies:'Companies', authors:'Pack authors'}
 const sort = (a,b) => a.localeCompare(b, 'en', {numeric:true, sensitivity:'base'})
@@ -236,7 +240,7 @@ function prepare(a) {
   }
   const otherNames = Object.entries(aliases).filter(([k])=>a.game.includes(k)||a.platform===k).map(([,v])=>v)
   a.search = normalize([a.title,a.titleJa,a.game,a.gameJa,a.system,a.systemJa,a.creditJa,a.platform,a.variant,a.hardware,a.credit,a.creator,
-    a.developer,a.publisher,a.id,a.release.tag,a.releaseDate,a.version,a.attribution,a.collection,a.archiveKey,a.series,isMDPC(a) ? 'MDPC' : '',
+    a.developer,a.publisher,a.id,a.release.tag,a.releaseDate,a.version,a.attribution,a.collection,a.archiveKey,a.series,isMDPC(a) ? mdpcSearch : '',
     ...a.history.map(r=>r.tag),...a.groups.chips,...otherNames].join(' '))
   for (const [i,t] of a.tracks.entries()) {
     t.search = normalize([t.title,t.titleJa,t.credit,t.creditJa,t.game,t.gameJa,t.system,t.systemJa,t.section,t.sourceSystem,catalogueSystem(t.sourceSystem),t.issue,...t.chips].join(' '))
@@ -421,7 +425,7 @@ function updates() {
   }
   const mdpc=db.albums.filter(isMDPC)
   if (mdpc.length)
-    entry('MDPC','#/mdpc','DM-SYSTEM2, aro’s MSXplay voice arrangements and μ samples for MSX turbo R.',mdpc.length,count(mdpc))
+    entry(mdpcTitle,'#/mdpc','DM-SYSTEM2, aro’s MSXplay voice arrangements and μ samples for MSX turbo R.',mdpc.length,count(mdpc))
   const musicSets=[
     ['MSX music disks','MSX music disks','Out Run, SMS BIOS and Realfun 3.'],
     ['mmlbox','mmlbox','MSX arrangements by source package and sound hardware.'],
@@ -476,8 +480,8 @@ function mdpcArchive() {
   const albums=db.albums.filter(isMDPC)
   const count=albums.reduce((sum,a)=>sum+a.tracks.length,0)
   const head=el('div',null,'artist-head')
-  head.append(link('‹  Updates','#/updates','artist-back'),el('h1','MDPC'),
-    el('p',albums.length+' albums   ·   '+count+' tracks'))
+  head.append(link('‹  Updates','#/updates','artist-back'),el('h1',mdpcTitle),
+    el('p',mdpcEnglish+'   ·   '+albums.length+' albums   ·   '+count+' tracks'))
   root.append(head)
   const sections=new Map([
     ['DM-SYSTEM2','DM-SYSTEM2 · music.zip'],
