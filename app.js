@@ -354,6 +354,8 @@ function updates() {
       'Xuan-Yuan Sword I, II, The Dance of the Maple Leaves and Flame Dragon 2.',dos.length,count(dos))
   }
   if (collections.length) entry('naruto archive','#/naruto',
+    collections.some(a=>a.archiveGroup==='bandcamp') ?
+      'Three Bandcamp albums in original track order, alongside Private Atelier “Ｎ” and Hello! KSS♪.' :
     collections.some(isAtelierMSX) ?
       'Two MSX albums join Private Atelier “Ｎ”. Battle Stations features music by naruto and SHO. Cream Soda includes all six tracks.' :
       'Private Atelier “Ｎ” and all 11 Hello! KSS♪ albums. MSX-FAN now includes all 37 tracks in the original order.',collections.length,count(collections))
@@ -391,14 +393,17 @@ function narutoArchive() {
   }))
   head.append(el('h1','naruto • Kazuhiko Naruse'),bio)
   root.append(head)
-  for (const [key,label] of [['root','Private Atelier “Ｎ”'],['kss','Hello! KSS♪']]) {
+  for (const [key,label] of [['root','Private Atelier “Ｎ”'],['kss','Hello! KSS♪'],['bandcamp','Bandcamp albums']]) {
     const section=el('section',null,'artist-set')
-    const records=albums.filter(a=>atelier.includes(a.archiveKey)===(key==='root'))
+    const records=albums.filter(a=>{
+      const group=a.archiveGroup || (atelier.includes(a.archiveKey) ? 'root' : 'kss')
+      return key===group
+    })
     if (!records.length) continue
     const aside=el('div',null,'archive-origin')
     const picture=key==='root' ? records[0] : records.find(a=>a.archiveKey==='SF_BGM') || records[0]
     const anchor=link('',narutoUrl(picture))
-    // These illustrate the two original sites. Album covers stay independent.
+    // Preserve both site screenshots. Use the first release cover for Bandcamp.
     const siteImage=picture.images.find(url=>url.endsWith('.png')) || picture.images[0]
     const image=bodyImage(picture,siteImage)
     const caption=archiveCredit(picture,picture.images.indexOf(siteImage))
@@ -406,7 +411,9 @@ function narutoArchive() {
     anchor.append(image)
     aside.append(anchor)
     const list=el('div')
-    list.append(el('h2',label),el('p',key==='root' ?
+    list.append(el('h2',label),el('p',key==='bandcamp' ?
+      'Three releases by naruto2413, in release order. Each album follows its original track list and uses the original chip data.' :
+      key==='root' ?
       'The original 24 tracks cover Famicom, PC Engine, MSX and PC-98. The two VRC6 studies use SCC for the expansion parts.' +
       (records.some(isAtelierMSX) ? ' Battle Stations and Cream Soda each have a separate MSX album.' : '') :
       'The 11 original KSS releases in website order, including all 37 MSX-FAN tracks and all 32 tracks from Yoshida Kensetsu.','muted'))
@@ -416,7 +423,7 @@ function narutoArchive() {
       const info=link('',narutoUrl(a),'archive-info')
       musicLabel(info,'title',()=>'Open archive album · '+packLabel(a))
       const title=el('span',()=>gd3(a,'game').replace('Hello! KSS♪ - ',''))
-      title.append(el('small',()=>[localLabels ? '' : a.gameJa,a.devices.join(' + ')].filter(Boolean).join('   ·   ')))
+      title.append(el('small',()=>[key==='bandcamp' ? a.releaseDate : '',localLabels ? '' : a.gameJa,a.devices.join(' + ')].filter(Boolean).join('   ·   ')))
       const total=a.tracks.reduce((sum,t)=>sum+t.samples,0)
       info.append(title,el('span',a.tracks.length+(a.tracks.length===1?' track':' tracks')),el('time',duration(total)))
       item.append(play || el('span'),info)
@@ -1366,7 +1373,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=opx-7e20a68d3cdb',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=albums-e5ea0e0ceaf2',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))
