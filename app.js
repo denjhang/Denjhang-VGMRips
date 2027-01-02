@@ -891,7 +891,7 @@ function unlockOutput() {
 }
 function toggleAudio(audio) {
   if (!audio.paused) return audio.pause()
-  if (!playing?.element) unlockOutput()
+  unlockOutput()
   audio.play().catch(e=>{
     if (e.name==='AbortError' || playing?.audio!==audio) return
     status(e.name==='NotAllowedError' ? 'Allow sound for this site, then press Play.' : e.message)
@@ -934,60 +934,41 @@ async function playTrack(cursor,automatic=false,local=file) {
     }
   }
   try {
-    let audio, registers
-    // Unlock audio during the first click and reuse it across all packs.
+    // Activate Web Audio during the user gesture, before loading the track.
     if (!context || context.state==='closed') {
       const Ctx = globalThis.AudioContext || globalThis.webkitAudioContext
-      try { context = Ctx ? new Ctx() : null } catch { context=null }
+      if (!Ctx) throw Error('This player requires Web Audio.')
+      context = new Ctx()
     }
     unlockOutput()
     const progress=message=>{if (generation===id && !signal.aborted && message) status(message)}
-    {
-      const [{createStream},bytes] = await Promise.all([
-        import('./wasm/stream.js?v=op4-73b28e58bf6d'),
-        loadSong(a,t,{signal,progress},local).then(bytes=>{progress('Starting player…');return bytes})
-      ])
-      checkAbort(signal)
-      registers=bytes
-      if (context) audio=createStream(context,bytes,{onerror:failed,onstatus:progress})
-    }
-    async function startAudio(output,source) {
-      playing.audio = output
-      playing.registers = source
-      output.volume = 0.65
-      output.muted = muted
-      output.onended = ()=>{
-        if (generation===id && playing.audio===output) advance(cursor,1,!!playing.button)
-      }
-      output.onplay = output.onpause = output.onplaying = ()=>{
-        if (generation===id && playing.audio===output) syncPlayback()
-      }
-      output.ontimeupdate = ()=>{
-        if (generation===id && playing.audio===output && playing.button) transport.sync(output)
-      }
-      if (playing.button) transport.bind(output,source)
-      await output.play()
-    }
-    if (audio) {
-      try { return await startAudio(audio,registers) }
-      catch (e) {
-        checkAbort(signal)
-        if (e.name!=='NotAllowedError') throw e
-      }
-      // Some browsers leave resume() pending even during a user gesture.
-      // Reuse the verified bytes without fetching another copy of the track.
-      audio.close()
-      playing.audio=null
-    }
-    progress('Web Audio suspended. Preparing standard playback…')
-    const {createElementPlayer}=await import('./wasm/element.js?v=op4-7d8b804eeb10')
+    const [{createStream},bytes] = await Promise.all([
+      import('./wasm/stream.js?v=live-92ab7f984639'),
+      loadSong(a,t,{signal,progress},local).then(bytes=>{progress('Starting player…');return bytes})
+    ])
     checkAbort(signal)
-    playing.element=true
-    const element=createElementPlayer(registers,{onerror:failed,onstatus:progress})
-    await startAudio(element,registers).catch(e=>{
+    const audio=createStream(context,bytes,{onerror:failed,onstatus:progress})
+    playing.audio = audio
+    playing.registers = bytes
+    audio.volume = 0.65
+    audio.muted = muted
+    audio.onended = ()=>{
+      if (generation===id && playing.audio===audio) advance(cursor,1,!!playing.button)
+    }
+    audio.onplay = audio.onpause = audio.onplaying = ()=>{
+      if (generation===id && playing.audio===audio) syncPlayback()
+    }
+    audio.ontimeupdate = ()=>{
+      if (generation===id && playing.audio===audio && playing.button) transport.sync(audio)
+    }
+    if (playing.button) transport.bind(audio,bytes)
+    try { await audio.play() }
+    catch (e) {
+      checkAbort(signal)
       if (e.name!=='NotAllowedError') throw e
-      progress('Press Play again to allow audio.')
-    })
+      // Keep this decoder paused so the next gesture resumes the same track.
+      if (audio.paused) progress('Allow sound for this site, then press Play.')
+    }
   } catch (e) { failed(e) }
 }
 function localFiles() {
@@ -1211,7 +1192,7 @@ function toolbar(entries) {
   }
   top.append(toggle,line,hint,controls)
   bar.append(top,seek)
-  if(db.audio!=='preview') panel=mount()
+  panel=mount()
   return bar
 }
 function archiveCredit(a,i) {

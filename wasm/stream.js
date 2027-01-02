@@ -1,8 +1,8 @@
 import {scopeStep,scopeWidth} from '../chip-layout.js?v=keys-1'
 const rate = 44100
-// Three 1/30 s blocks bound the old mix to 100 ms of PCM. A channel
-// change can leave the decoder and its sample transfers running in place.
-const limit = 3
+// Normally keep 100 ms in flight. If the main thread misses deadlines,
+// allow up to 300 ms to ride out stalls. Each block is still only 1/30 s.
+const normalDepth = 3, maxDepth = 9, block = 2 * scopeStep
 // Keep the last 48 envelope columns plus the register worker's display lag.
 // This does not extend the scheduled audio queue.
 const traceWindow = 72 * scopeStep
@@ -21,7 +21,9 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
   const queue = []
   const traces = []
   let ready = false, closed = false, paused = true, muted = false, volume = 1
-  let mark = 0, origin = null, serial = 0, pending = false, status = ''
+  const pending = new Set()
+  let mark = 0, origin = null, serial = 0, depth = normalDepth, status = ''
+  let nextRead = 0
   let timer, starting, wantFrame=false
   const initTimer=setTimeout(()=>fail(new Error('Decoder startup timed out. Press Play to retry.')),20000)
   let maskLo = 0, maskHi = 0
@@ -39,11 +41,17 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
   }
 
   function fill() {
-    if (closed || (paused && !wantFrame) || !ready || pending || queue.length >= limit) return
-    const start = queue.length ? queue.at(-1).end : mark
-    if (start >= total) return
-    pending = true
-    worker.postMessage({id: ++serial, start})
+    if (closed || !ready || (paused && !wantFrame)) return
+    // A seek can yield during fast-forward. Wait for that first reply before
+    // pipelining contiguous blocks, which the worker decodes synchronously.
+    if (!queue.length && !pending.size) nextRead = mark
+    const limit = paused || (!queue.length && mark > 0) ? 1 : depth
+    while (queue.length + pending.size < limit && nextRead < total) {
+      const id = ++serial
+      pending.add(id)
+      worker.postMessage({id, start:nextRead})
+      nextRead += block
+    }
   }
 
   // A register frame can arrive after onended has retired its audio block.
@@ -68,11 +76,14 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
     source.onended = () => {
       if (item.source !== source || closed) return
       source.disconnect()
+      if (origin !== null && context.currentTime - (origin + item.end / rate) > 0.012)
+        depth = maxDepth
       item.done = true
       while (queue[0]?.done) mark = retire()
       if (mark === total) return finish()
       if (!queue.length) {
         origin = null
+        depth = maxDepth
         report('Buffering…')
       }
       fill()
@@ -157,8 +168,7 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
       const target = Math.max(0, Math.min(total, Math.round(seconds * rate)))
       unschedule()
       mark = target
-      serial++
-      pending = false
+      pending.clear()
       queue.length = 0
       traces.length = 0
       wantFrame = false
@@ -262,8 +272,7 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
       fill()
       return
     }
-    if (data.id !== serial) return
-    pending = false
+    if (!pending.delete(data.id)) return
     try {
       const {start,left,right,waves,stride,eg} = data
       const buffer = context.createBuffer(2, left.length, rate)
@@ -271,6 +280,7 @@ export function createStream(context, bytes, {onended, onerror, onstatus} = {}) 
       buffer.copyToChannel(right, 1)
       const item = {start,end:start+left.length,buffer,waves,stride,eg}
       queue.push(item)
+      if (!pending.size) nextRead = item.end
       wantFrame=false
       // The register worker drives ordinary repaints. Prefetching the next
       // block (including one in flight at pause) changes no visible frame.
