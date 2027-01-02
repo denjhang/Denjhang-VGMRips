@@ -116,7 +116,7 @@ const canPlay = (a,t) => db.player && (t.rendered || db.embeddedRoms || !t.chips
 const downloadCount = n => fmt(n)+' download'+(n===1?'':'s')
 const hash = params => '#/latest?' + new URLSearchParams(Object.entries(params).filter(([,v])=>v))
 const group = (key, value) => hash({[key]:value})
-const countLabel = a => a.tracks.length + (/Sound Effects|Voices/.test(a.variant) ? ' tracks' : ' songs')
+const countLabel = a => a.tracks.length + (/Sound Effects|Voices/.test(a.variant) ? ' track' : ' song') + (a.tracks.length === 1 ? '' : 's')
 function duration(samples) {
   const secs = Math.round(samples/44100)
   return Math.floor(secs/60) + ':' + String(secs%60).padStart(2,'0')
@@ -348,6 +348,8 @@ function updates() {
   }
   if (collections.length) {
     const news=[]
+    if (collections.some(a=>a.archiveKey==='jig'))
+      news.push('JigSaw DEMO 000 brings naruto’s SFG-01 piece to the MSX collection.')
     if (collections.some(a=>a.archiveKey==='iml'))
       news.push('Interpreter Music Library#1 and new artwork from MSX-FAN and NV Magazine.')
     if (collections.some(a=>a.archiveKey==='root' && a.version==='1.01'))
@@ -1413,7 +1415,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=rich2-87a68912470e',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=jig-568c198141a3',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))
