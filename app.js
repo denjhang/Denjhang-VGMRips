@@ -354,6 +354,8 @@ function updates() {
       'Xuan-Yuan Sword I, II, The Dance of the Maple Leaves and Flame Dragon 2.',dos.length,count(dos))
   }
   if (collections.length) entry('naruto archive','#/naruto',
+    collections.some(a=>a.archiveGroup==='disk') ?
+      'Interpreter Music Library#1 • 59 tracks from the original MSX disk, plus new artwork from MSX-FAN and NV Magazine.' :
     collections.some(a=>a.archiveGroup==='nv') ?
       'NV Magazine, November 1996 • Eight OPX tracks from Disk A. The MSX-MUSIC album now includes 20 bonus tracks.' :
     collections.some(a=>a.archiveGroup==='bandcamp') ?
@@ -395,7 +397,7 @@ function narutoArchive() {
   }))
   head.append(el('h1','naruto • Kazuhiko Naruse'),bio)
   root.append(head)
-  for (const [key,label] of [['root','Private Atelier “Ｎ”'],['kss','Hello! KSS♪'],['bandcamp','Bandcamp albums'],['nv','NV Magazine']]) {
+  for (const [key,label] of [['root','Private Atelier “Ｎ”'],['kss','Hello! KSS♪'],['bandcamp','Bandcamp albums'],['nv','NV Magazine'],['disk','MSX music disks']]) {
     const section=el('section',null,'artist-set')
     const records=albums.filter(a=>{
       const group=a.archiveGroup || (atelier.includes(a.archiveKey) ? 'root' : 'kss')
@@ -413,7 +415,9 @@ function narutoArchive() {
     anchor.append(image)
     aside.append(anchor)
     const list=el('div')
-    list.append(el('h2',label),el('p',key==='nv' ?
+    list.append(el('h2',label),el('p',key==='disk' ?
+      'Interpreter Music Library#1 collects five soundtrack sections and five SWEETEY2 arrangements. A separate BASIC program adds one more track.' :
+      key==='nv' ?
       'Music from the original Japanese magazine disks, grouped by issue. Disk A features Battle Stations and the Soul Break opening.' :
       key==='bandcamp' ?
       'Three albums by naruto2413 in release order. My Early 90s MSX-MUSIC Tracks keeps the original 30 pieces first, followed by 19 OPX tracks and an MSX-FAN arrangement.' :
@@ -1087,39 +1091,83 @@ function archiveCredit(a,i) {
 }
 function images(a,artist) {
   const pane=el('div',null,'slides')
-  let i = 0
-  const photo = el('button',null,'photo')
-  function show() {
-    photo.replaceChildren(bodyImage(a,a.images[i]))
-    const credit=artist && archiveCredit(a,i)
+  const count=a.images.length
+  if (!count) {
+    pane.append(bodyImage(a))
+    return pane
+  }
+  const gallery=$('gallery')
+  const photo=el('button',null,'photo')
+  const caption=n=>a.imageCredits?.[n] ||
+    (a.collection==='naruto' && a.sources?.length===count ? a.sources[n][0] : '')
+  let i=0, picker, choose, prev, next
+  function enlarge() {
+    const image=gallery.querySelector('img')
+    image.alt=photo.querySelector('img').alt
+    image.src=a.images[i]
+  }
+  function show(n) {
+    if (n<0 || n>=count) return
+    i=n
+    const image=bodyImage(a,a.images[i])
+    const credit=caption(i) || (artist && archiveCredit(a,i))
+    if (credit) musicLabel(image,'alt',()=>credit)
     photo.title=credit || 'View original image'
-    if (credit) musicLabel(photo.querySelector('img'),'alt',()=>credit)
-    prev.disabled = i===0
-    next.disabled = i===a.images.length-1
-    if(a.images.length>1) photo.setAttribute('aria-label','View '+(a.images[i].endsWith('.png')?'screenshot':'cover')+' '+(i+1)+' of '+a.images.length)
+    photo.replaceChildren(image)
+    if (picker) {
+      prev.disabled=i===0
+      next.disabled=i===count-1
+      choose.selectedIndex=i
+      choose.title=choose.children[i].textContent
+      photo.setAttribute('aria-label','View image '+(i+1)+' of '+count)
+      if (gallery.open && picker.parentNode===gallery) enlarge()
+    }
+  }
+  function navigate(e) {
+    if (e.target===choose || e.altKey || e.ctrlKey || e.metaKey) return
+    if (e.key==='ArrowLeft' || e.key==='ArrowRight') {
+      e.preventDefault()
+      show(i+(e.key==='ArrowLeft'?-1:1))
+    }
   }
   photo.onclick=()=>{
-    const enlarged=$('gallery').querySelector('img')
-    enlarged.alt=photo.querySelector('img').alt
-    enlarged.src=a.images[i]
-    $('gallery').showModal()
-  }
-  const prev=action('Previous image',()=>{i--;show()},'up')
-  const next=action('Next image',()=>{i++;show()},'down')
-  if (a.images.length) {
-    show()
-    if(a.images.length>1) pane.append(prev,photo,next)
-    else {
-      pane.classList.add('single-slide')
-      pane.append(photo)
-      if(a.screenCredit) {
-        const {source,caption}=a.screenCredit
-        const label=source ? link(caption,source) : el('span',caption)
-        label.className='screen-credit'
-        pane.append(label)
+    enlarge()
+    if (picker) {
+      gallery.append(picker)
+      gallery.onkeydown=navigate
+      gallery.onclose=()=>{
+        pane.append(picker)
+        gallery.onkeydown=gallery.onclose=null
       }
     }
-  } else pane.append(bodyImage(a))
+    gallery.showModal()
+  }
+  pane.append(photo)
+  if (count>1) {
+    pane.classList.add('multi-slide')
+    picker=el('div',null,'image-picker')
+    choose=el('select')
+    choose.setAttribute('aria-label','Choose image')
+    for (const n of a.images.keys()) {
+      const label=caption(n) || 'Image'
+      choose.append(el('option',(n+1)+'/'+count+' · '+label))
+    }
+    choose.onchange=()=>show(choose.selectedIndex)
+    prev=action('Previous image',()=>show(i-1),'up')
+    next=action('Next image',()=>show(i+1),'down')
+    picker.append(prev,choose,next)
+    pane.append(picker)
+    pane.onkeydown=navigate
+  } else {
+    pane.classList.add('single-slide')
+    if(a.screenCredit) {
+      const {source,caption}=a.screenCredit
+      const label=source ? link(caption,source) : el('span',caption)
+      label.className='screen-credit'
+      pane.append(label)
+    }
+  }
+  show(0)
   return pane
 }
 function sidebar(a,artist) {
@@ -1377,7 +1425,7 @@ function route() {
   else window.scrollTo(0,0)
 }
 async function start() {
-  const r=await fetch('./index.json?v=nv-9594c7a7002d',{cache:'no-cache'})
+  const r=await fetch('./index.json?v=iml-95ec52bf7025',{cache:'no-cache'})
   if(!r.ok) throw new Error('Pack index not found')
   db=await r.json()
   presets=await fetch('./ratings.json?v=gbc1').then(response=>response.json()).catch(()=>({}))
@@ -1399,7 +1447,9 @@ async function start() {
     location.hash=packUrl(choices[Math.floor(Math.random()*choices.length)])
   }
   $('now').querySelector('button').onclick=stop
-  $('gallery').onclick=e=>{if(e.target.tagName!=='IMG')$('gallery').close()}
+  const gallery=$('gallery')
+  gallery.querySelector('button').onclick=()=>gallery.close()
+  gallery.onclick=e=>{if(e.target===gallery)gallery.close()}
   window.onhashchange=route
   route()
 }

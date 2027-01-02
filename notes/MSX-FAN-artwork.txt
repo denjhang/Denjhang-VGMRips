@@ -1,0 +1,205 @@
+﻿MSX-FAN • Super Appendix Disk
+Title screens, October 1991 to August 1995
+
+Disks 1–33 in issue order. Both disks for October 1993 have their own artwork.
+The 37 entries on the KSS album follow the music, which can span several disks.
+The music titles identify the corresponding disk tracks.
+Source images are preserved at their original captured dimensions.
+The MSX-FAN gallery also retains the separate Hello! KSS website image.
+Only the disk pictures are in the PNG collection.
+
+Disk 1 • October 1991
+MSX-FAN 01.png
+https://msx.jpn.org/tagoo/s_check.cgi?LINE=2087
+SHA-256 cdb382df8c60a8776b8f3677fbcecf7f9be0040a14117be717f36b76e8e303b0
+
+Disk 2 • November 1991
+MSX-FAN 02.png
+https://msx.jpn.org/tagoo/s_check.cgi?LINE=2088
+Title graphic by Akihiro Kimura
+https://generation-msx.nl/software/tokuma-shoten-intermedia/msxfan-disk-magazine-2/2000
+SHA-256 fa377b66d42479d2444a10c4fe39905a930284413ad52fdec93532c4f6611a11
+
+Disk 3 • December 1991
+MSX-FAN 03.png
+https://msx.jpn.org/tagoo/s_check.cgi?LINE=2089
+Title graphic by Akihiro Kimura
+https://generation-msx.nl/software/tokuma-shoten-intermedia/msxfan-disk-magazine-3/2001
+SHA-256 c053cfdc912995a69ae1fab1b51094e9ba179d2a47892d9258b8387b5eccadf8
+
+Disk 4 • January 1992
+MSX-FAN 04.png
+https://msx.jpn.org/tagoo/s_check.cgi?LINE=2094
+Title graphic by Akihiro Kimura
+https://generation-msx.nl/software/tokuma-shoten-intermedia/msxfan-disk-magazine-4/2002
+SHA-256 bc29e1a593b3d432ebf8c1087825f82ba15a4d0556ff41317fead13b03da737b
+
+Disk 5 • February 1992
+MSX-FAN 05.png
+https://msx.jpn.org/tagoo/s_check.cgi?LINE=2095
+Title graphic by Akihiro Kimura
+https://generation-msx.nl/software/tokuma-shoten-intermedia/msxfan-disk-magazine-5/2003
+SHA-256 d297100020702a7235e3ba324dacf757c015945877de5c73eb06914d67cc94d1
+
+Disk 6 • March 1992
+MSX-FAN 06.png
+https://msx.jpn.org/tagoo/s_check.cgi?LINE=2096
+Title graphic by Akihiro Kimura
+https://generation-msx.nl/software/tokuma-shoten-intermedia/msxfan-disk-magazine-6/2004
+SHA-256 3e3b91d40df911b821edcea55e64d683a61c95a9b2a012fc69900359a4be76d8
+
+Disk 7 • April 1992
+MSX-FAN 07.png
+https://msx.jpn.org/tagoo/s_check.cgi?LINE=2097
+Title graphic by Akihiro Kimura
+https://generation-msx.nl/software/tokuma-shoten-intermedia/msxfan-disk-magazine-7/2005
+SHA-256 8e844b9d676e54020e321cd6ba787dccbb4178f986be161b790a911ae0fc5beb
+
+Disk 8 • May 1992
+MSX-FAN 08.png
+https://msx.jpn.org/tagoo/s_check.cgi?LINE=2098
+Title graphic by Akihiro Kimura
+https://generation-msx.nl/software/tokuma-shoten-intermedia/msxfan-disk-magazine-8/2006
+SHA-256 26b2a252a107617fa8bfbca3397df2a62ddea560cf5d19cececfc58b59533841
+
+Disk 9 • June 1992 • March for Reptiles
+MSX-FAN 09.png
+https://msx.jpn.org/tagoo/s_check.cgi?LINE=2099
+Title graphic by Akihiro Kimura
+https://generation-msx.nl/software/tokuma-shoten-intermedia/msxfan-disk-magazine-9/2007
+SHA-256 cc19d9b15374139d2612a0ef86f2d83d7cf3a293f3f839fe9c8533416eccdfa9
+
+Disk 10 • July 1992 • Super Appendix Disk BGM
+MSX-FAN 10.png
+https://msx.jpn.org/tagoo/s_check.cgi?LINE=2100
+SHA-256 19090b5ce7a43898596f634e327615d092967a8793b58232b8393d6650e3b430
+
+Disk 11 • August 1992 • Hopping Beat
+MSX-FAN 11.png
+https://msx.jpn.org/tagoo/s_check.cgi?LINE=2101
+Title graphic by Akihiro Kimura
+https://generation-msx.nl/software/tokuma-shoten-intermedia/msxfan-disk-magazine-11/2009
+SHA-256 67f752649dd23b840fdef7ac078e52580cb292507995677154fc4123d68d35b6
+
+Disk 12 • September 1992 • Rattatta
+MSX-FAN 12.png
+https://msx.jpn.org/tagoo/s_check.cgi?LINE=2102
+Title graphic by Akihiro Kimura
+https://generation-msx.nl/software/tokuma-shoten-intermedia/msxfan-disk-magazine-12/2010
+SHA-256 2f51838d2fbf6ab0780eeaa6896528364a8fe31fcde4aad5724bfc90f0d34de1
+
+Disk 13 • October 1992 • Magical Dream
+MSX-FAN 13.png
+https://msx.jpn.org/tagoo/s_check.cgi?LINE=2103
+Title graphic by Akihiro Kimura
+https://generation-msx.nl/software/tokuma-shoten-intermedia/msxfan-disk-magazine-13/2011
+SHA-256 26b5772b25d8a2ac5a7fa3add163908c9f26d576f5189da53190c019bec2a58c
+
+Disk 14 • November 1992 • Sapphire of the Desert
+MSX-FAN 14.png
+MSX FAN #14.zip / MSX FAN #14.dsk (MSX･FAN #14), TITLE-11.XS7, openMSX FS-A1WSX title screen at 35 s. Matched to playlist entry 6.
+SHA-256 e13d1b63aa041671bccbd2ae402e8ba003c5de45bb6e454ee58c5b41ec8b85ad
+
+Disk 15 • December 1992 • Octopus & Squid SUPER
+MSX-FAN 15.png
+MSX FAN #15.zip / MSX FAN #15.dsk (MSX･FAN #15), TITLE-12.XS7, openMSX FS-A1WSX title screen at 35 s. Matched to playlist entry 7.
+SHA-256 c44954e91a78a87713e038fcb0de385e3bffc9e5fe77314c4888a8574a3514b0
+
+Disk 16 • January 1993 • Happy Happy
+MSX-FAN 16.png
+MSX FAN #16.zip / MSX FAN #16.dsk (MSX･FAN #16), TITL9301.XS7, openMSX FS-A1WSX title screen at 35 s. Matched to playlist entry 8.
+SHA-256 3a1e188db5caf01ff57000d8130abf7ab79fc17baa5c3c0184d9901cfcd0a506
+
+Disk 17 • February 1993 • Comical Communication
+MSX-FAN 17.png
+MSX FAN #17.zip / MSX FAN #17.dsk (MSX･FAN #17), TITL9302.XS7, openMSX FS-A1WSX title screen at 35 s. Matched to playlist entry 10.
+SHA-256 0c009a4fcac3ac22345272fbf1b1b98d1958f287aaef854c57ad8c64f72056cb
+
+Disk 18 • March 1993 • Boss Theme
+MSX-FAN 18.png
+MSX FAN #18.zip / MSX FAN #18.dsk (MSX･FAN #18), TITL9303.XS7, openMSX FS-A1WSX title screen at 35 s. Matched to playlist entry 11.
+SHA-256 11c3a87aa7d294ba7022b2c7880adbf8748ed96baa634ceb6a52fb5185a3bd78
+
+Disk 19 • April 1993 • Iodized Utopia
+MSX-FAN 19.png
+MSX FAN #19.zip / MSX FAN #19.dsk (MSXFAN19), TITL9304.XS7, openMSX FS-A1WSX title screen at 35 s. Matched to playlist entry 12.
+SHA-256 da2887f0b27aefd567ba24e7104e0a92f8d2711d52f8a2f01a0abc411611188a
+
+Disk 20 • June 1993 • Looking Back on the Future
+MSX-FAN 20.png
+MSX FAN #20.zip / MSX-FAN 20 (MSX-FAN, 1993).dsk (MSX･FAN #20), TITL9306.XS7, openMSX FS-A1WSX title screen at 35 s. Matched to playlist entry 13.
+SHA-256 31ffbeb93386711bbd676ab5f1e41723cfcb35fcc1367cbf03e780d0c27afc56
+
+Disk 21 • August 1993 • Miracle Boys
+MSX-FAN 21.png
+https://msx.jpn.org/tagoo/s_check.cgi?LINE=2111
+Title graphic by Akihiro Kimura
+https://generation-msx.nl/software/tokuma-shoten-intermedia/msxfan-disk-magazine-21/2019
+SHA-256 0d4468bfb14d6fb566af94c42b148833186d93f1fa085868f1f10d32d6ef013f
+
+Disk 22A • October 1993 • JP-Perform
+MSX-FAN 22A.png
+MSX FAN #22a.zip / MSX FAN #22a.dsk (MSX･FAN#22A), TITL9310.XS7, openMSX FS-A1WSX title screen at 35 s. Matched to playlist entry 15.
+SHA-256 0ad1fdf5649a7d87f10cc249a75804feeb7ddb406c73d92fbd603991e0388cef
+
+Disk 22B • October 1993 • Baton Touch!
+MSX-FAN 22B.png
+MSX FAN #22b.zip / MSX FAN #22b.dsk (MSX･FAN#22B), TITL9310.XS7, openMSX FS-A1WSX title screen at 35 s. Matched to playlist entry 15.
+SHA-256 319941ee120f66a2eb0841a77851f71d2f8329482e1d14407bc9e9a1aab3f2c2
+
+Disk 23A • December 1993 • HUNTING##
+MSX-FAN 23A.png
+MSX FAN #23a.zip / MSX FAN #23a.dsk (MSX･FAN#23A), TITL9312.XS7, openMSX FS-A1WSX title screen at 35 s. Matched to playlist entry 16.
+SHA-256 146d347006086d0556ff578bbd39c4dbcf8da852eede385a14360a91214d3aa5
+
+Disk 24A • February 1994 • WAR IN BLUE
+MSX-FAN 24A.png
+MSX FAN #24a.zip / MSX FAN #24a.dsk (MSX･FAN#24A), TITL9402.XS7, openMSX FS-A1WSX title screen at 35 s. Matched to playlist entry 18.
+SHA-256 9e891e82b40a7226b9af4163f577c2e0e4e116563f32c4fc7e3806e9496ec676
+
+Disk 25A • April 1994 • The Last Stronghold
+MSX-FAN 25A.png
+MSX FAN #25a.zip / MSX FAN #25a.dsk (MSX･FAN#25A), TITL9404.XS7, openMSX FS-A1WSX title screen at 35 s. Matched to playlist entry 19.
+SHA-256 7c92be402f622a344f4d408b948f858bdd95474fe74bcfcc347e18ca2b221471
+
+Disk 26A • June 1994 • Pursuit
+MSX-FAN 26A.png
+MSX FAN #26a.zip / MSX FAN #26a.dsk (MSX･FAN#26A), TITL9406.XS7, openMSX FS-A1WSX title screen at 35 s. Matched to playlist entry 21.
+SHA-256 0973953b59e424319024fb2129480cd684bd15bf98a5ebe4e65f710ee6d2bd35
+
+Disk 27A • August 1994 • Active & Passive
+MSX-FAN 27A.png
+MSX FAN #27a.zip / MSX FAN #27a.dsk (MSX･FAN#27A), TITL9408.XS7, openMSX FS-A1WSX title screen at 35 s. Matched to playlist entry 23.
+SHA-256 2473bb19c4ea51aa2d99bfca5b117efc1c49716596f69a0dff6fe8372e80bf58
+
+Disk 28A • October 1994 • Suspicious
+MSX-FAN 28A.png
+MSX FAN #28a.zip / MSX FAN #28a.dsk (MSX･FAN#28A), TITL94X.XS7, openMSX FS-A1WSX title screen at 35 s. Matched to playlist entry 25.
+SHA-256 03644788560acf7d2cbcd662407be88b73a08ca2d32f4435f599f87b04a43579
+
+Disk 29A • December 1994 • INFILTRATION
+MSX-FAN 29A.png
+MSX FAN #29a.zip / MSX FAN #29a.dsk (MSX･FAN#29A), TITL94Z.XS7, openMSX FS-A1WSX title screen at 35 s. Matched to playlist entry 27.
+SHA-256 1ba0717d310b63b0e5179f35f86a2935fb3d3a5b32591982dd02a32b9d6b569b
+
+Disk 30A • February 1995 • Glory
+MSX-FAN 30A.png
+MSX FAN #30a.zip / MSX FAN #30a.dsk (MSX･FAN#30A), TITL952.XS7, openMSX FS-A1WSX title screen at 35 s. Matched to playlist entry 29.
+SHA-256 305232b5af0ae1088e3221c0bc5a63ecb8b4bf4ae3e4f7aa15c99092ed3bb196
+
+Disk 31A • April 1995 • Holy war
+MSX-FAN 31A.png
+MSX FAN #31a.zip / MSX FAN #31a.dsk (MSX･FAN#31A), TITL954.XS7, openMSX FS-A1WSX title screen at 35 s. Matched to playlist entry 31.
+SHA-256 41501bebb11f9e8f6ec4bbe363f502fc32c242ea419b398b816aa67917c0df0e
+
+Disk 32A • June 1995 • Being dissolved!
+MSX-FAN 32A.png
+MSX FAN #32a.zip / MSX FAN #32a.dsk (MSX･FAN#32A), TITL956.XS7, openMSX FS-A1WSX title screen at 35 s. Matched to playlist entry 33.
+SHA-256 81e36b3e648c4c5eab25ea207d0d52ce40ea99e9cad848010263fdb159e4bd17
+
+Disk 33A • August 1995 • Feeling of freedom
+MSX-FAN 33A.png
+MSX FAN #33.zip / MSXF33#1.DSK (MSX･FAN#33A), TITL958.XS7, openMSX FS-A1WSX title screen at 35 s. Matched to playlist entry 35.
+Title graphic by Akihiro Kimura
+https://generation-msx.nl/software/tokuma-shoten-intermedia/msxfan-disk-magazine-33/2031
+SHA-256 37512b84681089e7a697b7ff82ab353314803aefad099f5cbb13b1a8701cf4cd
